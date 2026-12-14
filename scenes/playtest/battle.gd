@@ -35,6 +35,7 @@ const FlameChargeEffect = preload("res://scenes/playtest/flame_charge_effect.gd"
 const LiquidationEffect = preload("res://scenes/playtest/liquidation_effect.gd")
 const HorsepowerEffect = preload("res://scenes/playtest/horsepower_effect.gd")
 const Martial = preload("res://scenes/playtest/martial_effect.gd")
+const Rush = preload("res://scenes/playtest/directional_rush_art.gd")
 const Ram = preload("res://scenes/playtest/ram_effect.gd")
 const BlazeKickEffect = preload("res://scenes/playtest/blaze_kick_effect.gd")
 const HydroPumpEffect = preload("res://scenes/playtest/hydro_pump_effect.gd")
@@ -1031,6 +1032,9 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		var move := fighter.move_at(fighter.action_slot)
 		if move.kind != "dash":
 			continue
+		# A windup can reach zero on a frame that still has no rush launch.
+		if move.has("directional_rush_fx") and not fighter.pending_cast.has("rush_launch_frame"):
+			continue
 		var target := fighters[1 - index]
 		if move.get("locked_dash", false):
 			if fighter.lock_dash_pose == Fighter.LockDashPose.DASH and target.hp > 0:
@@ -1061,7 +1065,14 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if fighter.action_slot < 0:
 			continue
 		var move := fighter.move_at(fighter.action_slot)
-		if move.get("electric_fx") == "spark" and fighter.windup_left == 0 and fighter.position != old_positions[index]:
+		if fighter.moving and move.has("directional_rush_fx") and fighter.pending_cast.has("rush_launch_frame"):
+			var motion := fighter.position - old_positions[index]
+			var style: String = move.directional_rush_fx
+			_burst(old_positions[index], Rush.TINT[style], "directional_rush_wake", motion.normalized(),
+				Rush.WAKE_LIFE[style], motion.length(), null, old_heights[index])
+			bursts.back().merge({"style": style, "end_height": fighter.height,
+				"phase": float(move.dash_distance) - fighter.dash_left - motion.length()})
+		elif move.get("electric_fx") == "spark" and fighter.windup_left == 0 and fighter.position != old_positions[index]:
 			var step := fighter.position - old_positions[index]
 			_burst(old_positions[index], Electric.SUN, "spark_wake", step.normalized(), 8, step.length(), null, fighter.height + 33.0)
 		elif fighter.moving and fighter.has_boundary_dash():
@@ -1081,8 +1092,14 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 				var step := fighter.position - old_positions[index]
 				var style: String = move.martial_fx
 				_burst(old_positions[index], Martial.COLORS[style], "martial_wake", step.normalized(),
-					6, step.length(), null, fighter.height + (8 if style=="low_sweep" else 32))
+					13 if style == "brick_break" else 6, step.length(), null,
+					old_heights[index] + 25.0 if style == "brick_break" else fighter.height + (8 if style=="low_sweep" else 32))
 				bursts.back()["style"] = style
+				if style == "brick_break":
+					bursts.back()["end_height"] = fighter.height + 25.0
+					bursts.back()["tick"] = frame_number
+					if (frame_number - fighter.lock_dash_started) % 3 == 0:
+						_sample_dash_afterimage(fighter, old_positions[index], Color("#c47d69"), 8)
 				if style == "mach_punch" and (frame_number-fighter.lock_dash_started)%2 == 0:
 					_sample_dash_afterimage(fighter, old_positions[index], Color("#91ebff"), 6)
 			elif move.has("blade_fx"):
@@ -1382,7 +1399,9 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	fighter.windup_left = ceili(windup * (1.0 - 0.25 * fighter.speed_bias) * 60.0)
 	# 通过起手检查后利用前摇播放，释放时将同一标识交给弹体和命中事件。
 	fighter.pending_cast = {}
-	_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
+	# The four directional rush clips describe travel, not a looped windup.
+	if not move.has("directional_rush_fx"):
+		_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
 	if move.has("wave_speed"):
 		fighter.facing = SurfWave.aim(fighter, target)
 	if locked_dash:
@@ -1454,10 +1473,17 @@ func _move_fighter(fighter: Fighter, direction: Vector2, target_position: Vector
 			return false
 		if active_move.get("locked_dash", false):
 			return _move_locked_dash(fighter, target_position, active_move)
-		# 电光和直线冲撞先完成前摇，否则突进会在前摇结束前耗尽，无法进入碰撞判定。
-		if (active_move.get("official_move_id") == 209 or active_move.has("ram_fx")) and fighter.windup_left > 0:
+		# These directional moves must finish windup before moving into the swept contact test.
+		var rush_fx: String = active_move.get("directional_rush_fx", "")
+		if (not rush_fx.is_empty() or active_move.get("official_move_id") == 209 or active_move.has("ram_fx")) and fighter.windup_left > 0:
 			fighter.windup_left -= 1
 			return false
+		if not rush_fx.is_empty() and not fighter.pending_cast.has("rush_launch_frame"):
+			fighter.pending_cast["rush_launch_frame"] = frame_number
+			_move_audio.begin_cast(self, active_move, fighter.pending_cast, frame_number, fighter == player)
+			_burst(fighter.position, Rush.TINT[rush_fx], "directional_rush_launch", fighter.facing,
+				Rush.LAUNCH_LIFE, 0.0, null, fighter.height)
+			bursts.back()["style"] = rush_fx
 		if active_move.has("ram_fx") and is_equal_approx(fighter.dash_left, active_move.dash_distance):
 			_burst(fighter.position, Color.WHITE, "ram_wake", fighter.facing, 16, active_move.ram_fx, null, fighter.height)
 			bursts.back()["actor"] = fighter
@@ -1854,6 +1880,9 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 					forward = clampf(contact - SLASH_CONTACT_INSET, SLASH_NEAR_FORWARD, SLASH_FORWARD)
 				var pivot := fighter.position + direction * forward - ArenaArt.visual_lift(SLASH_HEIGHT + fighter.height)
 				_burst(pivot, color, "slash_frames", direction, SLASH_FRAME_COUNT, 0.0, move.slash_frames)
+			elif move.has("directional_rush_fx"):
+				if not hits_target:
+					_move_audio.contact(cast)
 			elif not move.has("impact_frames") and not move.has("electric_fx") and not move.has("ram_fx"):
 				_burst(fighter.position + direction * 19.0, color, "slash", direction, 12, float(move.reach) * 0.75)
 		"projectile", "homing":
@@ -2725,7 +2754,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var target: Fighter = hit.target
 	var move: Dictionary = hit.move
 	var locked_dash: bool = move.get("locked_dash", false)
-	if target_dodge_protected and (locked_dash or hit.get("followup",false) or move.kind in RANGED_KINDS):
+	if target_dodge_protected and (locked_dash or move.has("directional_rush_fx") or hit.get("followup",false) or move.kind in RANGED_KINDS):
 		if hit.get("intermediate",false) and locked_dash: _combos.erase(source)
 		if locked_dash:
 			if source == enemy:
@@ -2865,7 +2894,12 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		target.ace_return_clock = -1
 	var splash: Texture2D = move.get("splash_frames")
 	var impact: Texture2D = move.get("impact_frames")
-	if move.has("martial_fx"):
+	if move.has("directional_rush_fx"):
+		var style: String = move.directional_rush_fx
+		_burst(target.position, Rush.TINT[style], "directional_rush_hit", -toward_impact.normalized(),
+			Rush.CONTACT_LIFE, 0.0, null, target.height + 25.0 * target.sprite_scale)
+		bursts.back().merge({"style": style, "critical": hit.get("cast", {}).get("critical", false)})
+	elif move.has("martial_fx"):
 		var style: String = move.martial_fx
 		var lift := 9.0 if style == "low_sweep" else 30.0
 		_burst(target.position, Martial.COLORS[style], "martial_hit", -toward_impact.normalized(),
@@ -3733,7 +3767,7 @@ func _draw_foreground_effects() -> void:
 		if fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
 			if fighter.lock_dash_style == "close_combat":
 				_draw_close_combat_cue(fighter)
-			elif fighter.lock_dash_style != "flare_blitz" and not fighter.move_at(fighter.action_slot).has("charged_fx") and not fighter.move_at(fighter.action_slot).has("blade_fx"):
+			elif fighter.lock_dash_style not in ["flare_blitz", "brick_break"] and not fighter.move_at(fighter.action_slot).has("charged_fx") and not fighter.move_at(fighter.action_slot).has("blade_fx"):
 				_draw_close_strike_cue(fighter)
 	for effect in projectiles:
 		if effect.frame > frame_number:
@@ -4011,18 +4045,18 @@ func _draw_volley_warp() -> void:
 
 func _draw_orb_effects() -> void:
 	for f in fighters:
+		if f.action_slot >= 0 and f.move_at(f.action_slot).has("directional_rush_fx"):
+			Rush.frame_pose(orb_effects, world_view, f, frame_number)
 		if f.action_slot >= 0 and f.move_at(f.action_slot).has("martial_fx"):
 			Martial.cast(orb_effects, world_view, f, frame_number)
-			if f.lock_dash_style == "brick_break" and f.lock_dash_pose == Fighter.LockDashPose.CLOSE:
-				var other := 1 - fighters.find(f)
-				if not _screens[other].is_empty():
-					Martial.screen(orb_effects, world_view, fighters[other])
 		elif _combos.has(f) and _combos[f].move.get("martial_fx") == "double_kick":
 			Martial.follow(orb_effects, world_view, f, _combos[f].wait)
 		if f.action_slot >= 0 and f.windup_left > 0 and f.move_at(f.action_slot).has("ram_fx"):
 			Ram.charge(orb_effects, world_view, f, frame_number - f.action_started)
 	for burst in bursts:
-		if burst.kind in ["martial_wake","martial_hit","martial_heal"]:
+		if String(burst.kind).begins_with("directional_rush_"):
+			Rush.draw_event(orb_effects, world_view, burst)
+		elif burst.kind in ["martial_wake","martial_hit","martial_heal"]:
 			Martial.draw(orb_effects,world_view,burst)
 		elif burst.kind in ["ram_wake", "ram_hit", "ram_recoil"]:
 			Ram.draw(orb_effects, world_view, burst)

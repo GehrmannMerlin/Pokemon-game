@@ -4,6 +4,7 @@ const Arena = preload("res://scenes/playtest/arena_perspective.gd")
 const Fighter = preload("res://scenes/playtest/fighter.gd")
 const Punch = preload("res://scenes/playtest/punch_effect.gd")
 const Mist = preload("res://scenes/playtest/blizzard_effect.gd")
+const Brick = preload("res://scenes/playtest/brick_break_art.gd")
 const COLORS := {
 	"brick_break":Color("#ffb448"), "cross_chop":Color("#ff6039"),
 	"double_kick":Color("#ffe581"), "low_sweep":Color("#f6aa4a"),
@@ -62,6 +63,9 @@ static func limb(c: CanvasItem,p: Vector2,d: Vector2,key: String,k: float,a: flo
 static func cast(c: CanvasItem,v: Arena,f: Fighter,frame: int) -> void:
 	var m := f.move_at(f.action_slot)
 	var key: String = m.martial_fx
+	# The chop has no pre-contact energy limb; movement is communicated by its wake.
+	if key == "brick_break":
+		return
 	var k := v.screen_scale(f.position)
 	var h := f.height+(10 if key=="low_sweep" else 32)
 	var p := v.screen_point(f.position,h)
@@ -72,9 +76,9 @@ static func cast(c: CanvasItem,v: Arena,f: Fighter,frame: int) -> void:
 	var swing := 1.0-clampf(float(f.lock_dash_strike_frame-frame)/m.strike_delay_frames,0,1) if close else 0.0
 	var q := p+d*k*(24+24*swing)
 	var col: Color = COLORS[key]
-	if key=="cross_chop" or key=="brick_break":
-		for side in range(2 if key=="cross_chop" else 1):
-			var slant := (side*2-1)*0.78 if key=="cross_chop" else 0.0
+	if key=="cross_chop":
+		for side in 2:
+			var slant := (side*2-1)*0.78
 			var blade := Vector2.DOWN.rotated(slant)
 			limb(c,q-blade*k*(54-54*swing),blade,key,k*u,0.9*u)
 	else:
@@ -126,6 +130,13 @@ static func draw(c: CanvasItem,v: Arena,b: Dictionary) -> void:
 	var n := d.orthogonal()
 	var a := 1.0-t
 	var tint := Color(b.color,a)
+	if key == "brick_break":
+		if b.kind == "martial_wake":
+			var end := v.screen_point(b.position + b.direction * b.span, float(b.end_height))
+			Brick.paint(c, Brick.wake(p, end, k, t, int(b.tick)))
+		else:
+			Brick.paint(c, Brick.impact(p, d, k, int(b.max) - int(b.left), bool(b.wall)))
+		return
 	if b.kind=="martial_wake":
 		for i in [-1,1]:
 			var q := p+n*k*float(i)*31

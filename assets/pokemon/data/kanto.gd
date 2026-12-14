@@ -1327,7 +1327,7 @@ const MOVES := {
 	},
 	"aqua_jet": {
 		"name": "水流喷射", "type": "water", "category": "physical", "power": 40, "accuracy": 100, "pp": 20,
-		"official_move_id": 453, "kind": "dash", "windup": 0.11, "recovery": 0.16, "stamina": 11.0,
+		"official_move_id": 453, "kind": "dash", "directional_rush_fx": "aqua_jet", "windup": 0.11, "recovery": 0.16, "stamina": 11.0,
 		"reach": 50.0, "width": 34.0,
 		"dash_distance": 100.0,
 	},
@@ -1474,7 +1474,7 @@ const MOVES := {
 	},
 	"dragon_rush": {
 		"name": "龙之俯冲", "type": "dragon", "category": "physical", "power": 100, "accuracy": 75, "pp": 10,
-		"official_move_id": 407, "kind": "dash", "windup": 0.33, "recovery": 0.30, "stamina": 20.0,
+		"official_move_id": 407, "kind": "dash", "directional_rush_fx": "dragon_rush", "windup": 0.33, "recovery": 0.30, "stamina": 20.0,
 		"official_secondary": {"flinch_chance": 20},
 		"reach": 56.0, "width": 34.0,
 		"dash_distance": 100.0,
@@ -1493,7 +1493,7 @@ const MOVES := {
 	},
 	"drill_run": {
 		"name": "直冲钻", "type": "ground", "category": "physical", "power": 80, "accuracy": 95, "pp": 10,
-		"official_move_id": 529, "kind": "dash", "windup": 0.28, "recovery": 0.25, "stamina": 17.0,
+		"official_move_id": 529, "kind": "dash", "directional_rush_fx": "drill_run", "windup": 0.28, "recovery": 0.25, "stamina": 17.0,
 		"official_secondary": {"crit_rate": 1},
 		"reach": 54.0, "width": 34.0,
 		"dash_distance": 100.0,
@@ -1529,7 +1529,7 @@ const MOVES := {
 	},
 	"flame_wheel": {
 		"name": "火焰轮", "type": "fire", "category": "physical", "power": 60, "accuracy": 100, "pp": 25,
-		"official_move_id": 172, "kind": "dash", "windup": 0.23, "recovery": 0.21, "stamina": 14.0,
+		"official_move_id": 172, "kind": "dash", "directional_rush_fx": "flame_wheel", "windup": 0.23, "recovery": 0.21, "stamina": 14.0,
 		"official_secondary": {"ailment_chance": 10, "meta_ailment_id": 4},
 		"reach": 52.0, "width": 34.0,
 		"dash_distance": 100.0,

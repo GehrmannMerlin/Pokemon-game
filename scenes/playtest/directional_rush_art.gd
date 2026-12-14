@@ -1,0 +1,242 @@
+extends RefCounted
+## Original directional rush VFX: projection and paint only, no collision/aim changes.
+
+const Arena = preload("res://scenes/playtest/arena_perspective.gd")
+const Fighter = preload("res://scenes/playtest/fighter.gd")
+const CELL := 128.0
+const CONTACT_LIFE := 18
+const LAUNCH_LIFE := 9
+const TINT := {"aqua_jet":Color("#5feeff"), "drill_run":Color("#ffbc71"),
+	"flame_wheel":Color("#ff8a41"), "dragon_rush":Color("#a08bf3")}
+const INK := {"aqua_jet":Color("#287fa5"), "drill_run":Color("#88533e"),
+	"flame_wheel":Color("#ac3b48"), "dragon_rush":Color("#504480")}
+const LIGHT := {"aqua_jet":Color("#e4ffff"), "drill_run":Color("#ffedb8"),
+	"flame_wheel":Color("#fff0a9"), "dragon_rush":Color("#cef5ff")}
+const WAKE_LIFE := {"aqua_jet":16, "drill_run":13, "flame_wheel":14, "dragon_rush":18}
+const ART_ROOT := "res://assets/pokemon/vfx/dash4_%s_impact.png"
+static var _textures: Dictionary = {}
+
+
+static func shape(pts: Array, col: Color) -> Dictionary:
+	# Screen-space projection and shrinkage can make a strip reverse winding.
+	var hull := Geometry2D.convex_hull(PackedVector2Array(pts))
+	if hull.size() > 1 and hull[0].is_equal_approx(hull[-1]):
+		hull.remove_at(hull.size()-1)
+	return {"kind":"poly","points":hull,"color":col}
+
+
+static func line(p: Vector2, q: Vector2, col: Color, w := 1.0) -> Dictionary:
+	return {"kind":"line","a":p,"b":q,"color":col,"width":w}
+
+
+static func fleck(p: Vector2, d: Vector2, size: float, color: Color) -> Dictionary:
+	var n := d.orthogonal()
+	return shape([p-d*size,p+n*size*0.44,p+d*size*0.65,p-n*size*0.41],color)
+
+
+static func oval(p: Vector2, rx: float, ry: float, a: float) -> Vector2:
+	return p+Vector2(cos(a)*rx,sin(a)*ry)
+
+
+static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase: float) -> Array:
+	var out: Array = []
+	var axis := p.direction_to(q)
+	if axis.is_zero_approx():
+		return out
+	var n := axis.orthogonal()
+	var keep := pow(clampf(1.0-t,0,1), 1.45)
+	var tint: Color = TINT[key]
+	var ink: Color = INK[key]
+	var pale: Color = LIGHT[key]
+	match key:
+		"aqua_jet":
+			# Older tail sections open outward but never follow the target.
+			for side: float in [-1.0,1.0]:
+				var spread := n*side*k*(10.0+26.0*t)
+				var l := p+spread
+				var r := q+spread*0.80
+				out.append(shape([l-axis*k*5.0,l+n*side*k*10.0,r+n*side*k*7.0,r-n*side*k*4.0],Color(ink,keep*0.82)))
+				out.append(shape([l+n*side*k*6.0,r+n*side*k*4.0,r-n*side*k*2.0,l+n*side*k*2.0],Color(tint,keep*0.80)))
+				out.append(line(l+n*side*k*5.0,r+n*side*k*3.0,Color(pale,keep*0.90),maxf(1.0,k*3*keep)))
+				if int(phase / 6.0)%2==0:
+					var tip := l+n*side*k*(8+16*t)-axis*k*13*t
+					out.append(fleck(tip,axis+n*side*.3,k*4.5,Color(pale,keep*.88)))
+		"drill_run":
+			# Two projected helical edges; the dark center is a narrow visual-only rut.
+			out.append(line(p,q,Color(ink,keep*0.74),maxf(1.0,k*(8-4*t))))
+			out.append(line(p+Vector2.DOWN*k*2,q+Vector2.DOWN*k*2,Color(tint,keep*.50),maxf(1.0,k*2)))
+			for side: float in [-1.0,1.0]:
+				var spin := sin(phase*0.137)*side
+				var next_spin := sin((phase+11)*0.137)*side
+				var l := p+n*(spin*(12+10*t)*k)
+				var r := q+n*(next_spin*(12+10*t)*k)
+				out.append(line(l,r,Color(tint if spin>0 else ink,keep*.90),maxf(1.0,k*(4.4 if spin>0 else 2.7))))
+				if spin>0.16:
+					out.append(line(l,r,Color(pale,keep*.80),maxf(1.0,k*1.9)))
+				var grain := l+n*side*(8+25*t)*k+Vector2.DOWN*k*6*t*t
+				out.append(fleck(grain,axis+n*side*.35,k*3.5,Color(tint,keep*.67)))
+		"flame_wheel":
+			# Broken comma-shaped embers stay on the contact track, not a wall of fire.
+			out.append(line(p,q,Color(ink,keep*0.65),maxf(1.0,k*7.0)))
+			for i in 2:
+				var s := -1.0 if i == 0 else 1.0
+				var u := p.lerp(q,0.27+0.31*i) + n*s*k*(5+19*t)-axis*k*8*t
+				out.append(shape([u-axis*k*9.0,u+n*s*k*7.0,u+axis*k*5.0,u+n*s*k*2.0,u-axis*k*5.0],Color(tint,keep*(0.94-i*0.19))))
+				out.append(fleck(u+n*s*k*3.0,axis,k*3.0,Color(pale,keep*.85)))
+		"dragon_rush":
+			for side: float in [-1.0,1.0]:
+				var spread := n*side*k*(17.0+14.0*t)
+				var l := p+spread+Vector2.UP*k*(14+23*t)
+				var r := q+spread*(1.0-t*.45)+Vector2.UP*k*(11+15*t)
+				out.append(shape([l-axis*k*13,r+n*side*k*10,r-n*side*k*3,l+n*side*k*5],Color(ink,keep*.84)))
+				out.append(shape([l-axis*k*7,r+n*side*k*7,r+n*side*k*1,l+n*side*k*1],Color(tint,keep*.77)))
+				out.append(line(l+n*side*k*2,r+n*side*k*4,Color(pale,keep*.74),maxf(1.0,k*2.3)))
+				if int(phase/5.0)%2==0:
+					out.append(fleck(l+n*side*k*(9+5*t),axis-n*side*.42,k*6.5,Color(tint,keep*.83)))
+	return out
+
+
+static func launch(key: String, p: Vector2, d: Vector2, k: float, t: float) -> Array:
+	var out: Array = []
+	var n := d.orthogonal()
+	for i in (7 if key == "aqua_jet" else 5):
+		var side := (i-2.5)*.35
+		var pos := p-d*k*(13+36*t)+n*side*k*(10+29*t)+Vector2.UP*k*sin(t*PI)*(5+i)
+		out.append(fleck(pos,(-d+n*side).normalized(),k*(3+i*.7)*(1.0-t),
+			Color(LIGHT[key] if i%2==0 else TINT[key], (1.0-t)*.83)))
+	return out
+
+
+static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: float) -> Array:
+	var out: Array = []
+	var n := d.orthogonal()
+	var tint: Color = TINT[key]
+	var pale: Color = LIGHT[key]
+	if run < 0.0:
+		for i in 4:
+			var signum := -1.0 if i%2==0 else 1.0
+			var at := p-d*k*(6+(1-w)*(16+i*4))+n*signum*k*(7+(1-w)*(9+i*3))
+			if key == "dragon_rush":
+				at += Vector2.UP*k*(19+i*5)
+			out.append(fleck(at,d,k*(2.5+w*3.0),Color(tint,w*.82)))
+		return out
+	match key:
+		"flame_wheel":
+			# Open segmented ring in the vertical plane of travel, not a solid ball.
+			var pivot := p+Vector2.UP*k*18.0
+			var side := -1.0 if d.x < 0.0 else 1.0
+			var ux := Vector2(side*maxf(0.39,absf(d.x)), d.y*.69)
+			for arc in 4:
+				var base := run*.064+arc*TAU/4.0
+				for j in 6:
+					var a := base+j*.142
+					var next := a+.148
+					var l := pivot+ux*cos(a)*k*25+Vector2.UP*sin(a)*k*31
+					var r := pivot+ux*cos(next)*k*25+Vector2.UP*sin(next)*k*31
+					out.append(line(l,r,Color(INK[key],.90),maxf(1.0,k*10)))
+					out.append(line(l,r,Color(tint,.96),maxf(1.0,k*6)))
+					if j <= 3:
+						out.append(line(l,r,Color(pale,.86),maxf(1.0,k*2.6)))
+		"aqua_jet":
+			for side: float in [-1.0,1.0]:
+				var l := p+n*side*k*9
+				var q := p-d*k*28+n*side*k*23
+				out.append(shape([l+d*k*10,l+n*side*k*9,q+n*side*k*3,q-d*k*9],Color(tint,.79)))
+				out.append(line(l,q,Color(pale,.94),maxf(1.0,k*3.4)))
+		"drill_run":
+			for i in 12:
+				var ph := run*.135+i*.57
+				var l := p+d*(i-7)*k*4+n*sin(ph)*k*14+Vector2.UP*(8+cos(ph)*7)*k
+				out.append(fleck(l,d+n*cos(ph)*.56,k*(6+cos(ph)*2.5),Color(pale if cos(ph)>.28 else tint,.82)))
+		"dragon_rush":
+			for side: float in [-1.0,1.0]:
+				var root := p-n*side*k*4+Vector2.UP*k*23
+				var high := p-d*k*29+n*side*k*24+Vector2.UP*k*35
+				var tip := p-d*k*46+n*side*k*34+Vector2.UP*k*17
+				out.append(shape([root,high,tip,high-n*side*k*12],Color(INK[key],.82)))
+				out.append(line(root,high,Color(tint,.87),maxf(1.0,k*5)))
+				out.append(line(high,tip,Color(pale,.80),maxf(1.0,k*2.5)))
+	return out
+
+
+static func impact(key: String, p: Vector2, d: Vector2, k: float, age: int, critical: bool) -> Array:
+	var out: Array = []
+	var t := float(age)/CONTACT_LIFE
+	var keep := maxf(0.0,1.0-t)
+	var mirror := d.x < 0.0
+	var angle := atan2(d.y, absf(d.x))*.35*(-1.0 if mirror else 1.0)
+	var scale := k*(2.26 if key=="dragon_rush" else 2.0)
+	out.append({"kind":"sprite","p":p,"frame":mini(age/2,7),"path":ART_ROOT%key,"scale":scale,
+		"angle":angle,"mirror":mirror,"alpha":1.0 if age<12 else keep*3.0})
+	if key in ["drill_run","dragon_rush"] and age<10:
+		var hub := p+Vector2.DOWN*k*18
+		for j in 13:
+			if j in [3,8,9]: continue
+			var a := float(j)*TAU/13.0
+			var radius := (16.0+t*t*240.0)*k
+			out.append(line(oval(hub,radius,radius*.37,a),oval(hub,radius,radius*.37,a+.30),
+				Color(TINT[key],keep*.79),maxf(1.0,k*3*keep)))
+	if key=="drill_run" and critical and age<5:
+		out.append(line(p-d*k*18,p+d*k*27,Color(LIGHT[key],keep),maxf(1.0,k*3.5)))
+	return out
+
+
+static func project_axis(v: Arena, at: Vector2, h: float, d: Vector2) -> Vector2:
+	var axis := v.screen_point(at,h).direction_to(v.screen_point(at+d*30.0,h))
+	return axis if not axis.is_zero_approx() else Vector2.RIGHT
+
+
+static func event_geometry(v: Arena, b: Dictionary) -> Array:
+	var k := v.screen_scale(b.position)
+	var t := 1.0-float(b.left)/float(b.max)
+	var style: String = b.style
+	var p := v.screen_point(b.position,b.height)
+	var d := project_axis(v,b.position,b.height,b.direction)
+	match b.kind:
+		"directional_rush_launch": return launch(style,p,d,k,t)
+		"directional_rush_wake":
+			var q := v.screen_point(b.position+b.direction*float(b.span),float(b.end_height))
+			return wake(style,p,q,k,t,float(b.phase))
+		"directional_rush_hit": return impact(style,p,d,k,int(b.max)-int(b.left),bool(b.critical))
+	return []
+
+
+static func pose_geometry(v: Arena, f: Fighter, frame: int) -> Array:
+	if f.action_slot < 0 or not f.visible:
+		return []
+	var move := f.move_at(f.action_slot)
+	var key: String = move.get("directional_rush_fx","")
+	if key.is_empty(): return []
+	var k := v.screen_scale(f.position)
+	var age := frame-f.action_started
+	var w := clampf(float(age+1)/float(maxi(1,age+f.windup_left)),0,1)
+	var run := float(move.dash_distance)-f.dash_left if f.pending_cast.has("rush_launch_frame") else -1.0
+	var lift := f.height+9.0
+	return pose(key,v.screen_point(f.position,lift),project_axis(v,f.position,lift,f.facing),k,w,run)
+
+
+static func paint(c: CanvasItem, ops: Array) -> void:
+	for op in ops:
+		match op.kind:
+			"line": c.draw_line(op.a,op.b,op.color,op.width,false)
+			"poly":
+				if op.points.size() >= 3:
+					c.draw_colored_polygon(op.points,op.color)
+			"sprite":
+				if not _textures.has(op.path):
+					_textures[op.path] = load(op.path as String) as Texture2D
+				var texture: Texture2D = _textures[op.path]
+				if texture==null: continue
+				var size: float = CELL*op.scale
+				c.draw_set_transform(op.p,float(op.angle),Vector2(-1.0 if op.mirror else 1.0,1.0))
+				c.draw_texture_rect_region(texture,Rect2(-Vector2.ONE*size*.5,Vector2.ONE*size),
+					Rect2(op.frame*CELL,0,CELL,CELL),Color(1,1,1,op.alpha))
+				c.draw_set_transform(Vector2.ZERO)
+
+
+static func frame_pose(c: CanvasItem, v: Arena, f: Fighter, frame: int) -> void:
+	paint(c,pose_geometry(v,f,frame))
+
+
+static func draw_event(c: CanvasItem, v: Arena, b: Dictionary) -> void:
+	paint(c,event_geometry(v,b))
