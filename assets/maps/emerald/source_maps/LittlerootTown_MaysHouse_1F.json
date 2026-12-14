@@ -1,0 +1,2138 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0,
+				1
+			],
+			"frames": [
+				{
+					"height": 16,
+					"index": 0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__BrendansMaysHouse/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16
+				},
+				{
+					"height": 16,
+					"index": 1,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__BrendansMaysHouse/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [],
+	"border_grid": [
+		[
+			543,
+			543
+		],
+		[
+			543,
+			543
+		]
+	],
+	"connections": [],
+	"coord_events": [
+		{
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "coord_0",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_INTRO_STATE",
+				"var_value": "4",
+				"x": 2.0,
+				"y": 8.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 1,
+				"y": 3
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "coord_1",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival0",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival0",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_RIVAL_STATE",
+				"var_value": "2",
+				"x": 1.0,
+				"y": 3.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 4
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "coord_2",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival1",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival1",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_RIVAL_STATE",
+				"var_value": "2",
+				"x": 2.0,
+				"y": 4.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 3,
+				"y": 3
+			},
+			"elevation": 0,
+			"event_index": "3",
+			"id": "coord_3",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival2",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival2",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_RIVAL_STATE",
+				"var_value": "2",
+				"x": 3.0,
+				"y": 3.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		}
+	],
+	"encounter_source_status": "not_present_in_source_map_data",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 8,
+				"y": 6
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM",
+			"graphics_id": "OBJ_EVENT_GFX_MOM",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "PlayersHouse_1F_EventScript_Mom",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM",
+				"graphics_id": "OBJ_EVENT_GFX_MOM",
+				"local_id": "LOCALID_PLAYERS_HOUSE_1F_MOM",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "PlayersHouse_1F_EventScript_Mom",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 8.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 5
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1",
+			"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+			"script_ref": "PlayersHouse_1F_EventScript_Vigoroth1",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1",
+				"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+				"script": "PlayersHouse_1F_EventScript_Vigoroth1",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9,
+				"y": 3
+			},
+			"elevation": 3,
+			"event_index": "2",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2",
+			"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 3,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+			"script_ref": "PlayersHouse_1F_EventScript_Vigoroth2",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2",
+				"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX",
+				"movement_range_x": 3.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+				"script": "PlayersHouse_1F_EventScript_Vigoroth2",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 8,
+				"y": 7
+			},
+			"elevation": 3,
+			"event_index": "3",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "RivalsHouse_1F_EventScript_RivalMom",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+				"local_id": "LOCALID_RIVALS_HOUSE_1F_MOM",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "RivalsHouse_1F_EventScript_RivalMom",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 8.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 5,
+				"y": 6
+			},
+			"elevation": 3,
+			"event_index": "4",
+			"flag": "FLAG_HIDE_PLAYERS_HOUSE_DAD",
+			"graphics_id": "OBJ_EVENT_GFX_NORMAN",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_PLAYERS_HOUSE_DAD",
+				"graphics_id": "OBJ_EVENT_GFX_NORMAN",
+				"local_id": "LOCALID_PLAYERS_HOUSE_1F_DAD",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 5.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9,
+				"y": 5
+			},
+			"elevation": 3,
+			"event_index": "5",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING",
+			"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+			"script_ref": "RivalsHouse_1F_EventScript_RivalSibling",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING",
+				"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+				"script": "RivalsHouse_1F_EventScript_RivalSibling",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "6",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY",
+			"graphics_id": "OBJ_EVENT_GFX_RIVAL_MAY_NORMAL",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY",
+				"graphics_id": "OBJ_EVENT_GFX_RIVAL_MAY_NORMAL",
+				"local_id": "LOCALID_RIVALS_HOUSE_1F_RIVAL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 2.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 1.0,
+				"y": 8.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 2.0,
+				"y": 8.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 2
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "warp_2",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 2.0,
+				"y": 2.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "coord_0",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_INTRO_STATE",
+				"var_value": "4",
+				"x": 2.0,
+				"y": 8.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 1,
+				"y": 3
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "coord_1",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival0",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival0",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_RIVAL_STATE",
+				"var_value": "2",
+				"x": 1.0,
+				"y": 3.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 4
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "coord_2",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival1",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival1",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_RIVAL_STATE",
+				"var_value": "2",
+				"x": 2.0,
+				"y": 4.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 3,
+				"y": 3
+			},
+			"elevation": 0,
+			"event_index": "3",
+			"id": "coord_3",
+			"script_ref": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival2",
+			"source": {
+				"elevation": 0.0,
+				"script": "LittlerootTown_MaysHouse_1F_EventScript_MeetRival2",
+				"type": "trigger",
+				"var": "VAR_LITTLEROOT_RIVAL_STATE",
+				"var_value": "2",
+				"x": 3.0,
+				"y": 3.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 31,
+				"metatile_id": 543,
+				"raw": 1567,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 31,
+				"metatile_id": 543,
+				"raw": 1567,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 31,
+				"metatile_id": 543,
+				"raw": 1567,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 23,
+				"metatile_id": 535,
+				"raw": 1559,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 30,
+				"metatile_id": 542,
+				"raw": 1566,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 30,
+				"metatile_id": 542,
+				"raw": 1566,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 110,
+				"metatile_id": 622,
+				"raw": 1646,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 110,
+				"metatile_id": 622,
+				"raw": 1646,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 110,
+				"metatile_id": 622,
+				"raw": 1646,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 30,
+				"metatile_id": 542,
+				"raw": 1566,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 110,
+				"metatile_id": 622,
+				"raw": 1646,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 110,
+				"metatile_id": 622,
+				"raw": 1646,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 111,
+				"metatile_id": 623,
+				"raw": 1647,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 9,
+				"metatile_id": 521,
+				"raw": 1545,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 109,
+				"metatile_id": 621,
+				"raw": 1645,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 1574,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 1574,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 67,
+				"metatile_id": 579,
+				"raw": 1603,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 68,
+				"metatile_id": 580,
+				"raw": 1604,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 49,
+				"metatile_id": 561,
+				"raw": 1585,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 50,
+				"metatile_id": 562,
+				"raw": 1586,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 48,
+				"metatile_id": 560,
+				"raw": 1584,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 118,
+				"metatile_id": 630,
+				"raw": 1654,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 119,
+				"metatile_id": 631,
+				"raw": 1655,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 96,
+				"behavior_name": "MB_NON_ANIMATED_DOOR",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 17,
+				"metatile_id": 529,
+				"raw": 529,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 117,
+				"metatile_id": 629,
+				"raw": 1653,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 120,
+				"metatile_id": 632,
+				"raw": 12920,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 75,
+				"metatile_id": 587,
+				"raw": 1611,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 76,
+				"metatile_id": 588,
+				"raw": 1612,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 57,
+				"metatile_id": 569,
+				"raw": 1593,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 58,
+				"metatile_id": 570,
+				"raw": 1594,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 56,
+				"metatile_id": 568,
+				"raw": 1592,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 6,
+				"metatile_id": 518,
+				"raw": 12806,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 7,
+				"metatile_id": 519,
+				"raw": 12807,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 121,
+				"metatile_id": 633,
+				"raw": 12921,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 70,
+				"metatile_id": 582,
+				"raw": 12870,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 134,
+				"behavior_name": "MB_TELEVISION",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 2,
+				"raw": 1026,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 64,
+				"metatile_id": 576,
+				"raw": 1600,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 65,
+				"metatile_id": 577,
+				"raw": 1601,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 176,
+				"metatile_id": 688,
+				"raw": 688,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 184,
+				"metatile_id": 696,
+				"raw": 696,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 179,
+				"metatile_id": 691,
+				"raw": 691,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 177,
+				"metatile_id": 689,
+				"raw": 689,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 178,
+				"metatile_id": 690,
+				"raw": 690,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 187,
+				"metatile_id": 699,
+				"raw": 699,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 163,
+				"metatile_id": 675,
+				"raw": 675,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 192,
+				"metatile_id": 704,
+				"raw": 704,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 185,
+				"metatile_id": 697,
+				"raw": 1721,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 186,
+				"metatile_id": 698,
+				"raw": 1722,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 195,
+				"metatile_id": 707,
+				"raw": 707,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 165,
+				"metatile_id": 677,
+				"raw": 677,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 163,
+				"metatile_id": 675,
+				"raw": 675,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 192,
+				"metatile_id": 704,
+				"raw": 704,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 193,
+				"metatile_id": 705,
+				"raw": 1729,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 194,
+				"metatile_id": 706,
+				"raw": 1730,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 195,
+				"metatile_id": 707,
+				"raw": 707,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 165,
+				"metatile_id": 677,
+				"raw": 677,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 514,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 515,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 171,
+				"metatile_id": 683,
+				"raw": 683,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 172,
+				"metatile_id": 684,
+				"raw": 684,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 172,
+				"metatile_id": 684,
+				"raw": 684,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 172,
+				"metatile_id": 684,
+				"raw": 684,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 172,
+				"metatile_id": 684,
+				"raw": 684,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 181,
+				"behavior_name": "MB_HOLDS_SMALL_DECORATION",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 173,
+				"metatile_id": 685,
+				"raw": 685,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 1,
+				"metatile_id": 513,
+				"raw": 12801,
+				"source_tileset": "gTileset_BrendansMaysHouse",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 9,
+	"id": "LittlerootTown_MaysHouse_1F",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16,
+	"music": "MUS_LITTLEROOT",
+	"name": "LittlerootTown_MaysHouse_1F",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 8,
+				"y": 6
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM",
+			"graphics_id": "OBJ_EVENT_GFX_MOM",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "PlayersHouse_1F_EventScript_Mom",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM",
+				"graphics_id": "OBJ_EVENT_GFX_MOM",
+				"local_id": "LOCALID_PLAYERS_HOUSE_1F_MOM",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "PlayersHouse_1F_EventScript_Mom",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 8.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 5
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1",
+			"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+			"script_ref": "PlayersHouse_1F_EventScript_Vigoroth1",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1",
+				"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+				"script": "PlayersHouse_1F_EventScript_Vigoroth1",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9,
+				"y": 3
+			},
+			"elevation": 3,
+			"event_index": "2",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2",
+			"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 3,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+			"script_ref": "PlayersHouse_1F_EventScript_Vigoroth2",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2",
+				"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX",
+				"movement_range_x": 3.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+				"script": "PlayersHouse_1F_EventScript_Vigoroth2",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 8,
+				"y": 7
+			},
+			"elevation": 3,
+			"event_index": "3",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "RivalsHouse_1F_EventScript_RivalMom",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+				"local_id": "LOCALID_RIVALS_HOUSE_1F_MOM",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "RivalsHouse_1F_EventScript_RivalMom",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 8.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 5,
+				"y": 6
+			},
+			"elevation": 3,
+			"event_index": "4",
+			"flag": "FLAG_HIDE_PLAYERS_HOUSE_DAD",
+			"graphics_id": "OBJ_EVENT_GFX_NORMAN",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_PLAYERS_HOUSE_DAD",
+				"graphics_id": "OBJ_EVENT_GFX_NORMAN",
+				"local_id": "LOCALID_PLAYERS_HOUSE_1F_DAD",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 5.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9,
+				"y": 5
+			},
+			"elevation": 3,
+			"event_index": "5",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING",
+			"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+			"script_ref": "RivalsHouse_1F_EventScript_RivalSibling",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING",
+				"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+				"script": "RivalsHouse_1F_EventScript_RivalSibling",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "6",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY",
+			"graphics_id": "OBJ_EVENT_GFX_RIVAL_MAY_NORMAL",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY",
+				"graphics_id": "OBJ_EVENT_GFX_RIVAL_MAY_NORMAL",
+				"local_id": "LOCALID_RIVALS_HOUSE_1F_RIVAL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 2.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		}
+	],
+	"resource_path": "source_maps/LittlerootTown_MaysHouse_1F.json",
+	"schema_version": 1,
+	"source_files": {
+		"border_bin": "data/layouts/LittlerootTown_MaysHouse_1F/border.bin",
+		"layout_id": "LAYOUT_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
+		"map_bin": "data/layouts/LittlerootTown_MaysHouse_1F/map.bin",
+		"map_json": "data/maps/LittlerootTown_MaysHouse_1F/map.json"
+	},
+	"source_id": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 5,
+				"y": 4
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__BrendansMaysHouse/behind_entities.png",
+			"foreground": "tilesets/Building__BrendansMaysHouse/foreground.png",
+			"ground": "tilesets/Building__BrendansMaysHouse/ground.png"
+		},
+		"bundle_id": "Building__BrendansMaysHouse",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_BrendansMaysHouse",
+		"tile_id_map": "tilesets/Building__BrendansMaysHouse/tile_id_map.json",
+		"tile_set": "tilesets/Building__BrendansMaysHouse/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 1,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 1.0,
+				"y": 8.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 2.0,
+				"y": 8.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2,
+				"y": 2
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "warp_2",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 2.0,
+				"y": 2.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
+			"target_warp_id": "0",
+			"type": "warp"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 11
+}

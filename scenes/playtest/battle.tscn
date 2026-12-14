@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/playtest/battle.gd" id="1_battle"]
+[ext_resource type="Script" path="res://scenes/playtest/training_arena_3d.gd" id="2_arena"]
+
+[node name="Battle" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_battle")
+
+[node name="Arena" type="Node3D" parent="."]
+script = ExtResource("2_arena")
+
+[node name="WorldCamera" type="Camera3D" parent="."]
+fov = 46.0
+current = true
+near = 20.0
+far = 6000.0
+
+[node name="EntranceCry" type="AudioStreamPlayer" parent="."]
+volume_db = -5.0
+
+[node name="Interface" type="CanvasLayer" parent="."]

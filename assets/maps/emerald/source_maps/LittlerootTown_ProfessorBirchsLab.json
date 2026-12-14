@@ -1,0 +1,3392 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0,
+				1
+			],
+			"frames": [
+				{
+					"height": 16,
+					"index": 0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__Lab/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16
+				},
+				{
+					"height": 16,
+					"index": 1,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__Lab/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 10,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+				"type": "sign",
+				"x": 10.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 11,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+				"type": "sign",
+				"x": 11.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "background_2",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+				"type": "sign",
+				"x": 7.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "3",
+			"id": "background_3",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+				"type": "sign",
+				"x": 8.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "4",
+			"id": "background_4",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 1.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 0,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "5",
+			"id": "background_5",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 0.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "6",
+			"id": "background_6",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 1.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "7",
+			"id": "background_7",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 2.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "8",
+			"id": "background_8",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 3.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "9",
+			"id": "background_9",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 4.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "10",
+			"id": "background_10",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 3.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 10
+			},
+			"elevation": 0,
+			"event_index": "11",
+			"id": "background_11",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 1.0,
+				"y": 10.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "12",
+			"id": "background_12",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 1.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 11,
+				"y": 10
+			},
+			"elevation": 0,
+			"event_index": "13",
+			"id": "background_13",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 11.0,
+				"y": 10.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 11,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "14",
+			"id": "background_14",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 11.0,
+				"y": 9.0
+			},
+			"type": "background"
+		}
+	],
+	"border_grid": [
+		[
+			513,
+			513
+		],
+		[
+			513,
+			513
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "not_present_in_source_map_data",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 9,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Aide",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+				"local_id": "LOCALID_BIRCHS_LAB_AIDE",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Aide",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 4
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH",
+			"graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Birch",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH",
+				"graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+				"local_id": "LOCALID_BIRCHS_LAB_BIRCH",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Birch",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7,
+				"y": 4
+			},
+			"elevation": 3,
+			"event_index": "2",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL",
+			"graphics_id": "OBJ_EVENT_GFX_VAR_0",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Rival",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL",
+				"graphics_id": "OBJ_EVENT_GFX_VAR_0",
+				"local_id": "LOCALID_BIRCHS_LAB_RIVAL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Rival",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "3",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL",
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL",
+				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+				"local_id": "LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "4",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE",
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Totodile",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE",
+				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+				"local_id": "LOCALID_BIRCHS_LAB_TOTODILE_BALL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Totodile",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "5",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA",
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA",
+				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+				"local_id": "LOCALID_BIRCHS_LAB_CHIKORITA_BALL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 12
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 6.0,
+				"y": 12.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "2",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 7,
+				"y": 12
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 7.0,
+				"y": 12.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "2",
+			"type": "warp"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 10,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+				"type": "sign",
+				"x": 10.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 11,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Machine",
+				"type": "sign",
+				"x": 11.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "background_2",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+				"type": "sign",
+				"x": 7.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "3",
+			"id": "background_3",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Book",
+				"type": "sign",
+				"x": 8.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "4",
+			"id": "background_4",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 1.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 0,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "5",
+			"id": "background_5",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 0.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "6",
+			"id": "background_6",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 1.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "7",
+			"id": "background_7",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 2.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "8",
+			"id": "background_8",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf",
+				"type": "sign",
+				"x": 3.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "9",
+			"id": "background_9",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 4.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 1
+			},
+			"elevation": 0,
+			"event_index": "10",
+			"id": "background_10",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 3.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 10
+			},
+			"elevation": 0,
+			"event_index": "11",
+			"id": "background_11",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 1.0,
+				"y": 10.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 1,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "12",
+			"id": "background_12",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 1.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 11,
+				"y": 10
+			},
+			"elevation": 0,
+			"event_index": "13",
+			"id": "background_13",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 11.0,
+				"y": 10.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 11,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "14",
+			"id": "background_14",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_PC",
+				"type": "sign",
+				"x": 11.0,
+				"y": 9.0
+			},
+			"type": "background"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 16,
+				"metatile_id": 528,
+				"raw": 1552,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 17,
+				"metatile_id": 529,
+				"raw": 1553,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 19,
+				"metatile_id": 531,
+				"raw": 1555,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 9,
+				"metatile_id": 521,
+				"raw": 1545,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 9,
+				"metatile_id": 521,
+				"raw": 1545,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 8,
+				"metatile_id": 520,
+				"raw": 1544,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 24,
+				"metatile_id": 536,
+				"raw": 1560,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 25,
+				"metatile_id": 537,
+				"raw": 1561,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 60,
+				"metatile_id": 572,
+				"raw": 1596,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 27,
+				"metatile_id": 539,
+				"raw": 1563,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 10,
+				"metatile_id": 522,
+				"raw": 1546,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 11,
+				"metatile_id": 523,
+				"raw": 1547,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 1548,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 13,
+				"metatile_id": 525,
+				"raw": 1549,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 14,
+				"metatile_id": 526,
+				"raw": 1550,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 10,
+				"metatile_id": 522,
+				"raw": 1546,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 10,
+				"metatile_id": 522,
+				"raw": 1546,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 10,
+				"metatile_id": 522,
+				"raw": 1546,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 32,
+				"metatile_id": 544,
+				"raw": 1568,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 33,
+				"metatile_id": 545,
+				"raw": 12833,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 68,
+				"metatile_id": 580,
+				"raw": 1604,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 34,
+				"metatile_id": 546,
+				"raw": 12834,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 35,
+				"metatile_id": 547,
+				"raw": 12835,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 12862,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 34,
+				"metatile_id": 546,
+				"raw": 12834,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 51,
+				"metatile_id": 563,
+				"raw": 12851,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 34,
+				"metatile_id": 546,
+				"raw": 12834,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 51,
+				"metatile_id": 563,
+				"raw": 12851,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 12862,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 154,
+				"metatile_id": 666,
+				"raw": 1690,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 154,
+				"metatile_id": 666,
+				"raw": 1690,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 40,
+				"metatile_id": 552,
+				"raw": 1576,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 42,
+				"metatile_id": 554,
+				"raw": 12842,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 42,
+				"metatile_id": 554,
+				"raw": 12842,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 65,
+				"metatile_id": 577,
+				"raw": 12865,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 41,
+				"metatile_id": 553,
+				"raw": 12841,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 58,
+				"metatile_id": 570,
+				"raw": 12858,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 50,
+				"metatile_id": 562,
+				"raw": 1586,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 49,
+				"metatile_id": 561,
+				"raw": 1585,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 66,
+				"metatile_id": 578,
+				"raw": 1602,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 36,
+				"metatile_id": 548,
+				"raw": 12836,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 37,
+				"metatile_id": 549,
+				"raw": 12837,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 54,
+				"metatile_id": 566,
+				"raw": 12854,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 55,
+				"metatile_id": 567,
+				"raw": 12855,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 12863,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 12863,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 20,
+				"metatile_id": 532,
+				"raw": 1556,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 21,
+				"metatile_id": 533,
+				"raw": 1557,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 22,
+				"metatile_id": 534,
+				"raw": 12822,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 52,
+				"metatile_id": 564,
+				"raw": 1588,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 53,
+				"metatile_id": 565,
+				"raw": 1589,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 52,
+				"metatile_id": 564,
+				"raw": 1588,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 53,
+				"metatile_id": 565,
+				"raw": 1589,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 28,
+				"metatile_id": 540,
+				"raw": 1564,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 29,
+				"metatile_id": 541,
+				"raw": 1565,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 30,
+				"metatile_id": 542,
+				"raw": 1566,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 61,
+				"metatile_id": 573,
+				"raw": 12861,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 12862,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 12862,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 12862,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 71,
+				"metatile_id": 583,
+				"raw": 12871,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 12863,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 146,
+				"metatile_id": 658,
+				"raw": 12946,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 48,
+				"metatile_id": 560,
+				"raw": 1584,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 59,
+				"metatile_id": 571,
+				"raw": 1595,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 46,
+				"metatile_id": 558,
+				"raw": 1582,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 72,
+				"metatile_id": 584,
+				"raw": 1608,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 56,
+				"metatile_id": 568,
+				"raw": 1592,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 57,
+				"metatile_id": 569,
+				"raw": 12857,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 73,
+				"metatile_id": 585,
+				"raw": 12873,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 67,
+				"metatile_id": 579,
+				"raw": 1603,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 58,
+				"metatile_id": 570,
+				"raw": 12858,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 72,
+				"metatile_id": 584,
+				"raw": 1608,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 64,
+				"metatile_id": 576,
+				"raw": 1600,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 75,
+				"metatile_id": 587,
+				"raw": 1611,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 66,
+				"metatile_id": 578,
+				"raw": 1602,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 79,
+				"metatile_id": 591,
+				"raw": 12879,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 12863,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 46,
+				"metatile_id": 558,
+				"raw": 1582,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 6,
+				"metatile_id": 518,
+				"raw": 518,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 7,
+				"metatile_id": 519,
+				"raw": 519,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 12863,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 12863,
+				"source_tileset": "gTileset_Lab",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 13,
+	"id": "LittlerootTown_ProfessorBirchsLab",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16,
+	"music": "MUS_BIRCH_LAB",
+	"name": "LittlerootTown_ProfessorBirchsLab",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 9,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Aide",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+				"local_id": "LOCALID_BIRCHS_LAB_AIDE",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Aide",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 4
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH",
+			"graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Birch",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH",
+				"graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+				"local_id": "LOCALID_BIRCHS_LAB_BIRCH",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Birch",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7,
+				"y": 4
+			},
+			"elevation": 3,
+			"event_index": "2",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL",
+			"graphics_id": "OBJ_EVENT_GFX_VAR_0",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Rival",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL",
+				"graphics_id": "OBJ_EVENT_GFX_VAR_0",
+				"local_id": "LOCALID_BIRCHS_LAB_RIVAL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Rival",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "3",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL",
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL",
+				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+				"local_id": "LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "4",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE",
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Totodile",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE",
+				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+				"local_id": "LOCALID_BIRCHS_LAB_TOTODILE_BALL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Totodile",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "5",
+			"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA",
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA",
+				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+				"local_id": "LOCALID_BIRCHS_LAB_CHIKORITA_BALL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		}
+	],
+	"resource_path": "source_maps/LittlerootTown_ProfessorBirchsLab.json",
+	"schema_version": 1,
+	"source_files": {
+		"border_bin": "data/layouts/LittlerootTown_ProfessorBirchsLab/border.bin",
+		"layout_id": "LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+		"map_bin": "data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",
+		"map_json": "data/maps/LittlerootTown_ProfessorBirchsLab/map.json"
+	},
+	"source_id": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 6,
+				"y": 6
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__Lab/behind_entities.png",
+			"foreground": "tilesets/Building__Lab/foreground.png",
+			"ground": "tilesets/Building__Lab/ground.png"
+		},
+		"bundle_id": "Building__Lab",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_Lab",
+		"tile_id_map": "tilesets/Building__Lab/tile_id_map.json",
+		"tile_set": "tilesets/Building__Lab/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 6,
+				"y": 12
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 6.0,
+				"y": 12.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "2",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 7,
+				"y": 12
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_LITTLEROOT_TOWN",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 7.0,
+				"y": 12.0
+			},
+			"target_map": "MAP_LITTLEROOT_TOWN",
+			"target_warp_id": "2",
+			"type": "warp"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 13
+}

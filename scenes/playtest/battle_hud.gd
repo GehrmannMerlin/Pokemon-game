@@ -1,0 +1,728 @@
+extends Control
+## 战斗内 HUD：双方状态卡、天气、技能按钮、招式横幅、伤害数字与结算面板。
+##
+## 配色与菜单页一致：白色圆角卡片 + 深蓝墨色文字 + 属性色点缀。
+## 卡片一律不透明，叠在 3D 场地上仍能读清；散落在场地上的文字一律带深色描边。
+
+const Roster = preload("res://scripts/playtest/roster.gd")
+const TypeArt = preload("res://scripts/playtest/type_art.gd")
+const UI = preload("res://scripts/ui/ui_kit.gd")
+const PIXEL_FONT = preload("res://assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.ttf")
+
+signal exit_requested
+signal rematch_requested
+signal skill_requested(slot: int)
+signal launcher_requested
+signal party_switch_requested(slot: int)
+
+class SkillButton extends Button:
+	func _has_point(point: Vector2) -> bool:
+		var center := size * 0.5
+		return point.distance_squared_to(center) <= center.x * center.x
+
+
+# 字号阶梯固定三档，全部是 12 的整数倍，像素字体放大后不发虚。
+const Abilities = preload("res://scripts/playtest/ability_registry.gd")
+const SIZE_SMALL := 12
+const SIZE_MID := 24
+const SIZE_BIG := 36
+
+const INK := Color("#17283c")
+const MUTED := Color("#47607a")
+const FIELD_INK := Color("#17283c")
+const FIELD_MUTED := Color("#47607a")
+const FIELD_OUTLINE := Color("#ffffff")
+const FIELD_GOLD := Color("#b45309")
+const FIELD_LOW := Color("#b91c1c")
+const GOLD := Color("#ffd76a")
+const PANEL_FILL := Color("#fffffff2")
+const PANEL_EDGE := Color("#a3c0da")
+const PANEL_SHADE := Color(0.07, 0.22, 0.42, 0.22)
+const HP_TRACK := Color("#dbe6f0")
+const STAMINA_TRACK := Color("#f0e6d2")
+const HP_FULL := Color("#35b56a")
+const HP_MID := Color("#f0b429")
+const HP_LOW := Color("#e5484d")
+const HP_GHOST := Color("#f7b4ae")
+const STAMINA := Color("#f2a93b")
+const OUTLINE := Color("#0f1b2d")
+const FIELD_SHADE := Color("#ffffff")
+
+const KEY_LABELS := ["U", "I", "O", "P"]
+const WEATHER_LABELS := {
+	"sun": ["晴天", Color("#d97706")],
+	"rain": ["雨天", Color("#1877e6")],
+	"sand": ["沙暴", Color("#a16207")],
+	"snow": ["下雪", Color("#0891b2")],
+}
+const SKILL_RADIUS := 20.0
+const SKILL_SPACING := 86.0
+const SKILL_CENTER_INSET := 55.0
+const TYPE_ICON_SIZE := Vector2(24, 24)
+const STATUS_SIZE := Vector2(272, 80)
+const STATUS_TOP := 12.0
+const STATUS_MARGIN := 20.0
+const PORTRAIT_RADIUS := 25.0
+const PORTRAIT_CENTER := 34.0
+const CONTENT_INSET := 70.0
+const CONTENT_OUTER := 20.0
+const LABEL_WIDTH := 30.0
+# 名称在上，等级与属性徽标并排写在名称正下方，条形再往下。
+const NAME_BASELINE := 27.0
+const BADGE_TOP := 32.0
+const BADGE_HEIGHT := 13.0
+const BADGE_GAP := 3.0
+const LEVEL_BASELINE := 43.0
+const HP_BAR_TOP := 50.0
+const HP_BAR_HEIGHT := 11.0
+const HP_LABEL_BASELINE := 60.0
+const STAMINA_BAR_TOP := 65.0
+const STAMINA_BAR_HEIGHT := 7.0
+const STAMINA_LABEL_BASELINE := 73.0
+const BANNER_HEIGHT := 30.0
+# 浮动与反馈类文字统一向右倾斜。像素字体关闭抗锯齿后 FontVariation 的
+# variation_transform 不生效，所以改用画布变换做 skew：y 轴 x 分量为负时字顶向右偏。
+const SLANT := 0.25
+const BANNER_HOLD := 78
+const PORTRAIT_SEGMENTS := 28
+const CONTROLS_BOTTOM_INSET := 89.0
+const ARENA_GAP := 8.0
+const DAMAGE_FRAMES := 38
+const FEEDBACK_FRAMES := 54
+
+var battle: Node2D
+var font: FontFile
+var rematch_button: Button
+var select_button: Button
+var launcher_button: Button
+var _player_slots: Array[Button] = []
+var _enemy_slots: Array[Button] = []
+# Keep textures alive until the renderer consumes the queued polygon draws.
+var _portraits: Dictionary[int, Texture2D] = {}
+var skill_buttons: Array[Button] = []
+var _views := {}
+var _styles := {}
+var _showing_struggle := false
+
+
+static func arena_view_rect(view_size: Vector2) -> Rect2:
+	var top := STATUS_TOP + STATUS_SIZE.y + ARENA_GAP
+	var extent := view_size - Vector2(2.0 * ARENA_GAP, top + CONTROLS_BOTTOM_INSET + ARENA_GAP)
+	return Rect2(Vector2(ARENA_GAP, top), extent.max(Vector2.ONE))
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	z_index = 900
+	# 关闭抗锯齿与 hinting，让像素字在 12/24/36 三档上保持硬边。
+	font = PIXEL_FONT.duplicate() as FontFile
+	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	font.hinting = TextServer.HINTING_NONE
+	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	rematch_button = _make_button("R  再战", Vector2(116, 34), &"primary")
+	select_button = _make_button("Esc  换精灵", Vector2(116, 34), &"secondary")
+	rematch_button.pressed.connect(func():
+		Sfx.play(self, Sfx.CONFIRM, -11.0)
+		rematch_requested.emit())
+	select_button.pressed.connect(func():
+		Sfx.play(self, Sfx.SELECT)
+		exit_requested.emit())
+	if battle.player_party.size() > 1:
+		rematch_button.text = "重新对战"
+		select_button.text = "更换队伍"
+		launcher_button = _make_button("返回主菜单", Vector2(116, 34), &"secondary")
+		launcher_button.pressed.connect(func():
+			Sfx.play(self, Sfx.EXIT)
+			launcher_requested.emit())
+		_build_party_slots(battle.player_party, _player_slots, true)
+		_build_party_slots(battle.enemy_party, _enemy_slots, false)
+	var transparent := StyleBoxEmpty.new()
+	for slot in range(KEY_LABELS.size()):
+		var button := SkillButton.new()
+		button.focus_mode = Control.FOCUS_NONE
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
+			button.add_theme_stylebox_override(state, transparent)
+		# 按下技能键不出声：出招节奏很快，一局要按几十次，界面提示音在这里只会变成噪音。
+		button.pressed.connect(func():
+			skill_requested.emit(slot))
+		button.mouse_entered.connect(queue_redraw)
+		button.mouse_exited.connect(queue_redraw)
+		add_child(button)
+		skill_buttons.append(button)
+	get_viewport().size_changed.connect(_layout_controls)
+	_layout_controls()
+	refresh()
+
+
+func _layout_controls() -> void:
+	var frame_size := get_viewport_rect().size
+	var center := (frame_size * 0.5).floor()
+	rematch_button.position = center + Vector2(-126, 26)
+	select_button.position = center + Vector2(10, 26)
+	if launcher_button != null:
+		rematch_button.position = center + Vector2(-186, 26)
+		select_button.position = center + Vector2(-58, 26)
+		launcher_button.position = center + Vector2(70, 26)
+		for slot in _player_slots.size():
+			_player_slots[slot].position = Vector2(20 + slot * 45, frame_size.y - 77)
+		for slot in _enemy_slots.size():
+			_enemy_slots[slot].position = Vector2(frame_size.x - 20 - 45 * (_enemy_slots.size() - slot), frame_size.y - 77)
+	var first_skill_x := center.x - SKILL_SPACING * (skill_buttons.size() - 1) * 0.5
+	for slot in range(skill_buttons.size()):
+		var button := skill_buttons[slot]
+		var skill_x := center.x if _showing_struggle else first_skill_x + slot * SKILL_SPACING
+		var skill_center := Vector2(skill_x, frame_size.y - SKILL_CENTER_INSET)
+		button.size = Vector2.ONE * SKILL_RADIUS * 2.0
+		button.position = skill_center - button.size * 0.5
+	queue_redraw()
+
+
+func _make_button(caption: String, extent: Vector2, kind: StringName) -> Button:
+	var button := Button.new()
+	button.text = caption
+	button.focus_mode = Control.FOCUS_NONE
+	button.size = extent
+	UI.apply_button(button, kind, SIZE_SMALL, Vector2(8, 4), 10)
+	add_child(button)
+	return button
+
+
+func refresh() -> void:
+	var finished: bool = not battle.result.is_empty()
+	var show_result: bool = finished and not battle.impact_beat.holds_result_panel()
+	rematch_button.visible = show_result
+	select_button.visible = show_result
+	if launcher_button != null:
+		launcher_button.visible = show_result
+	var usable_slots: int = battle.player.moves.size() if battle.player != null else 0
+	var showing_struggle: bool = battle.player != null and battle.player.needs_struggle()
+	if showing_struggle != _showing_struggle:
+		_showing_struggle = showing_struggle
+		_layout_controls()
+	var input_blocked: bool = finished or battle.is_showing_entrance() or battle.is_mega_evolving()
+	_refresh_party_slots(_player_slots, battle.player_party, battle.player_party_slot, not battle.can_switch_party())
+	_refresh_party_slots(_enemy_slots, battle.enemy_party, battle.enemy_party_slot, true)
+	for slot in range(skill_buttons.size()):
+		var button := skill_buttons[slot]
+		button.visible = slot == 0 if _showing_struggle else slot < usable_slots
+		button.disabled = not button.visible or input_blocked or (not _showing_struggle and not battle.player.has_pp(slot))
+	if battle.player != null and battle.enemy != null:
+		_track(_view("player", battle.player), battle.player)
+		_track(_view("enemy", battle.enemy), battle.enemy)
+	queue_redraw()
+
+
+func _build_party_slots(party: Array, buttons: Array[Button], player_side: bool) -> void:
+	var transparent := StyleBoxEmpty.new()
+	for slot in party.size():
+		var button := SkillButton.new()
+		button.size = Vector2(42, 42)
+		button.focus_mode = Control.FOCUS_NONE
+		button.mouse_entered.connect(queue_redraw)
+		button.mouse_exited.connect(queue_redraw)
+		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
+			button.add_theme_stylebox_override(state, transparent)
+		add_child(button)
+		var health := ProgressBar.new()
+		health.name = "HP"
+		health.show_percentage = false
+		health.max_value = 1.0
+		health.step = 0.0
+		health.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		health.position = Vector2(5, 45)
+		health.size = Vector2(32, 4)
+		health.add_theme_stylebox_override("background", UI.box(HP_TRACK, HP_TRACK, 0, 0))
+		health.add_theme_stylebox_override("fill", UI.box(HP_FULL, HP_FULL, 0, 0))
+		button.add_child(health)
+		if player_side:
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			button.pressed.connect(func():
+				Sfx.play(self, Sfx.SELECT)
+				party_switch_requested.emit(slot))
+		else:
+			button.mouse_filter = Control.MOUSE_FILTER_PASS
+		buttons.append(button)
+
+
+func _refresh_party_slots(buttons: Array[Button], party: Array, active: int, blocked: bool) -> void:
+	for slot in buttons.size():
+		var button := buttons[slot]
+		var fighter: Node2D = party[slot]
+		button.visible = not battle.is_showing_entrance()
+		button.disabled = blocked or slot == active or fighter.hp <= 0
+		var health := button.get_node("HP") as ProgressBar
+		health.value = float(fighter.hp) / float(fighter.panel[0])
+		button.tooltip_text = "%s%s  %d/%d HP\n%s · %s" % [fighter.species.name, fighter.battle_gender,
+			fighter.hp, fighter.panel[0], Abilities.label_for(fighter.native_ability) + ("（受压制）" if fighter.gas_suppressed else ""),
+			fighter.held_item if fighter.held_item != "" else "未携带"]
+		for key in fighter.effects:
+			button.tooltip_text += "\n" + _badge_text(fighter,key)
+
+
+func _badge_text(f,key: String) -> String:
+	var left := int(f.effects[key])
+	if key == "剧毒": return "剧毒 ×%d" % f.toxic
+	if left < 0 or key == "畏缩": return key
+	return "%s %d秒" % [key,ceili(left/60.0)]
+
+
+const Status = preload("res://scripts/playtest/battle_status.gd")
+
+func _conditions(f, bounds: Rect2, mirrored: bool) -> float:
+	if f.hp <= 0: return 0
+	var labels: Array = f.effects.keys()
+	if f.major != "":
+		labels.erase(f.major)
+		labels.push_front(f.major)
+	var offset := 0.0
+	var row := 0
+	for key: String in labels:
+		var title := _badge_text(f,key)
+		var width := font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_SMALL).x + 16
+		if offset + width > bounds.size.x:
+			row += 1
+			offset = 0
+		var x := bounds.end.x - offset - width if mirrored else bounds.position.x + offset
+		var box := Rect2(x,bounds.end.y + 5 + row * 23,width,20)
+		draw_style_box(_style(Status.tint(key),Color.WHITE,1,7),box)
+		_center(box.get_center()+Vector2(0,4),title,SIZE_SMALL,Color.WHITE)
+		offset += width + 4
+	return 0 if labels.is_empty() else (row + 1) * 23
+
+
+func _commentary(center_x: float) -> void:
+	for side in 2:
+		var feed: Array = battle.status_lines[side]
+		if feed.is_empty(): continue
+		var text: String = feed.front().text
+		var y := STATUS_TOP + (9 if side == 0 else 71)
+		var w := minf(296,font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_SMALL).x + 20)
+		draw_style_box(_style(Color("#17263eed"),battle.fighters[side].accent,1,8),Rect2(center_x-w/2,y-11,w,22))
+		_center(Vector2(center_x,y+4),text,SIZE_SMALL if w < 296 else 10,Color.WHITE)
+
+
+const BurnArt = preload("res://scenes/playtest/blaze_kick_effect.gd")
+const FrostArt = preload("res://scenes/playtest/ice_beam_effect.gd")
+const SnowArt = preload("res://scenes/playtest/blizzard_effect.gd")
+
+
+func _element_status(f, tick: int) -> void:
+	var foot: Vector2 = battle.world_view.screen_point(f.position,f.height)
+	var scale: float = battle.world_view.screen_scale(f.position) * f.sprite_scale
+	if scale <= 0.0: return
+	match f.major:
+		"灼伤":
+			# The damage pulse brightens the same flame cels, without another attack or hit sound.
+			var pulse := clampf((float(f.pulses.get("灼伤",0))-580.0)/20.0,0,1)
+			for i in 3:
+				var age := posmod(tick+i*17,51)
+				var t := age / 51.0
+				var offset := Vector2((i-1)*14+sin(t*TAU+i)*3,-6-27*t)
+				var size := Vector2(20,27)*scale*(1.0+0.35*pulse-0.38*t)
+				BurnArt.draw_flame(self,foot+offset*scale,size,0.13*sin(i+t*TAU),
+					floori(age/3.0),sin(t*PI)*(0.72+0.24*pulse))
+		"冰冻":
+			FrostArt.draw_block(self,foot,44*scale,41*scale,0,0.36)
+			for side in [-1,1]:
+				FrostArt.draw_block(self,foot+Vector2(side*15,0)*scale,14*scale,17*scale,side*0.24,0.77)
+			for i in 4:
+				var t := posmod(tick+i*14,56)/56.0
+				var offset := Vector2((-1 if i%2 else 1)*(18+4*sin(t*TAU)),-47+39*t)
+				SnowArt.draw_crystal(self,foot+offset*scale,9*scale,t*PI+i,sin(t*PI))
+		"麻痹":
+			var active: bool = tick < 12 or f.fail_left > 0
+			if not active and tick%82 >= 17: return
+			for side in [-1,1]:
+				var origin := foot+Vector2(side*14,-34+5*sin(floorf(tick/4.0)+side))*scale
+				var points := PackedVector2Array()
+				for delta in [Vector2(4,0),Vector2(-4,10),Vector2(3,9),Vector2(-3,18)]:
+					points.append(origin+delta*Vector2(side,1)*scale*(1.25 if active else 1.0))
+				draw_polyline(points,Color("#e78a19"),maxf(2,4*scale),true)
+				draw_polyline(points,Color("#fffbc6") if active else Color("#ffe452"),maxf(1,2*scale),true)
+
+
+func _condition_art(f) -> void:
+	if f.hp <= 0 or f.effects.is_empty() or battle._absent(battle.fighters.find(f)): return
+	var p: Vector2 = battle.world_view.screen_point(f.position, f.height + 50.0 * f.sprite_scale)
+	var phase: float = battle.frame_number / 15.0
+	if f.effects.has("束缚"):
+		var origin: Vector2 = battle.world_view.screen_point(f.bind_position,0)
+		draw_arc(origin,28,phase,phase+5.6,24,Color("#f5a950"),2)
+	match f.major:
+		"睡眠": _center(p+Vector2(10,sin(phase)*3),"Zzz",SIZE_MID,Color("#bfe9ff"),2)
+		"冰冻","灼伤","麻痹":
+			_element_status(f,f.major_age)
+		"中毒","剧毒":
+			for i in 3:
+				var age := fposmod(phase + i * 0.66,2)
+				var q := p+Vector2(sin(phase+i*2)*15,24-age*14)
+				draw_circle(q,3,Status.tint(f.major).lightened(0.25))
+				draw_circle(q+Vector2(0,1),1,Color.WHITE)
+	if f.effects.has("混乱"):
+		for i in 3:
+			_center(p+Vector2(cos(phase+i*TAU/3)*18,sin(phase+i*TAU/3)*5),"★",SIZE_SMALL,Color("#ffd352"),1)
+	if f.effects.has("着迷"): _center(p+Vector2(-18,-6),"♥",SIZE_MID,Color("#ff86a8"),1)
+	if f.effects.has("瞌睡"): _center(p+Vector2(12,0),"z",SIZE_SMALL,Color("#ceeaff"),2)
+	if f.effects.has("畏缩"): _center(p,"!",SIZE_MID,Color.WHITE,2)
+	if f.effects.has("寄生种子"):
+		draw_arc(p+Vector2(0,23),14,phase,phase+4,18,Color("#82ee85"),2)
+
+
+func _portrait_for(species: Dictionary) -> Texture2D:
+	var id := Roster.playtest_id(species)
+	if not _portraits.has(id):
+		_portraits[id] = Roster.portrait(species)
+	return _portraits[id]
+
+
+func _draw_party(buttons: Array[Button], party: Array, active: int) -> void:
+	for slot in buttons.size():
+		var button := buttons[slot]
+		var fighter: Node2D = party[slot]
+		var center := button.position + button.size * 0.5
+		var rim := UI.ACCENT if slot == active else UI.LINE_STRONG
+		if not button.disabled and button.is_hovered():
+			rim = UI.ACCENT.lightened(0.25)
+		draw_circle(center, 21, rim, true, -1, true)
+		draw_circle(center, 18 if slot == active else 19, Color.WHITE, true, -1, true)
+		_draw_portrait(_portrait_for(fighter.species), center, 17)
+		if party == battle.player_party and battle.switch_left > 0 and fighter.hp > 0:
+			var fraction: float = float(battle.switch_left) / battle.SWITCH_COOLDOWN
+			draw_arc(center, 19, -PI / 2, -PI / 2 + TAU * fraction, 40, Color("#f5ae39"), 2, true)
+		if fighter.hp <= 0:
+			draw_circle(center, 21, Color(INK, 0.62), true, -1, true)
+
+
+func _view(side: String, fighter: Node2D) -> Dictionary:
+	var view: Dictionary = _views.get(side, {})
+	if view.is_empty() or view.fighter != fighter:
+		view = {"fighter": fighter, "hp": float(fighter.hp), "ghost": float(fighter.hp), "hold": 0,
+			"name": "", "type": "normal", "banner": 0}
+		_views[side] = view
+	return view
+
+
+## 每帧推进血条残影与技能名横幅的动画状态。
+func _track(view: Dictionary, fighter: Node2D) -> void:
+	var hp := float(fighter.hp)
+	if hp < float(view.hp):
+		view.hold = 22
+	view.hp = hp
+	var ghost := float(view.ghost)
+	if ghost < hp:
+		view.ghost = hp
+		view.hold = 0
+	elif ghost > hp:
+		if int(view.hold) > 0:
+			view.hold = int(view.hold) - 1
+		else:
+			view.ghost = move_toward(ghost, hp, maxf(1.0, (ghost - hp) * 0.14))
+	if fighter.action_slot >= 0:
+		var move: Dictionary = fighter.move_at(fighter.action_slot)
+		view.name = move.name
+		view.type = move.type
+		view.banner = BANNER_HOLD
+	elif int(view.banner) > 0:
+		view.banner = int(view.banner) - 1
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not battle.result.is_empty() and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
+		get_viewport().set_input_as_handled()
+		rematch_requested.emit()
+
+
+func _draw() -> void:
+	if battle == null or battle.is_showing_entrance():
+		return
+	var frame_size := get_viewport_rect().size
+	var center := (frame_size * 0.5).floor()
+	var player_bounds := Rect2(Vector2(STATUS_MARGIN, STATUS_TOP), STATUS_SIZE)
+	var enemy_bounds := Rect2(Vector2(frame_size.x - STATUS_SIZE.x - STATUS_MARGIN, STATUS_TOP), STATUS_SIZE)
+	_status(battle.player, player_bounds, false, _view("player", battle.player))
+	_status(battle.enemy, enemy_bounds, true, _view("enemy", battle.enemy))
+	_draw_weather(center.x)
+	_commentary(center.x)
+	_condition_art(battle.player)
+	_condition_art(battle.enemy)
+	player_bounds.position.y += _conditions(battle.player,player_bounds,false)
+	enemy_bounds.position.y += _conditions(battle.enemy,enemy_bounds,true)
+	_draw_party(_player_slots, battle.player_party, battle.player_party_slot)
+	_draw_party(_enemy_slots, battle.enemy_party, battle.enemy_party_slot)
+	_banner(battle.player, player_bounds, false, _view("player", battle.player))
+	_banner(battle.enemy, enemy_bounds, true, _view("enemy", battle.enemy))
+	if _showing_struggle:
+		_draw_skill(0, true)
+	else:
+		for slot in range(battle.player.moves.size()):
+			_draw_skill(slot)
+	_draw_damage()
+	_draw_feedback()
+	if not battle.result.is_empty() and not battle.impact_beat.holds_result_panel():
+		var half_width := 204 if launcher_button != null else 161
+		draw_style_box(_result_style(), Rect2(center + Vector2(-half_width, -72), Vector2(half_width * 2, 150)))
+		_center(center + Vector2(0, -22), battle.result, SIZE_BIG, UI.ACCENT, 0, true)
+		_center(center + Vector2(0, 8), "%s  VS  %s" % [battle.player.species.name, battle.enemy.species.name],
+			SIZE_SMALL, MUTED, 0, true)
+
+
+func _result_style() -> StyleBoxFlat:
+	if not _styles.has("result"):
+		var style := UI.card(18, Color("#fffffff7"), UI.ACCENT, 16)
+		style.set_border_width_all(3)
+		_styles["result"] = style
+	return _styles["result"]
+
+
+func _draw_weather(center_x: float) -> void:
+	var kind: String = battle.weather.kind
+	var frames_left: int = battle.weather.expires - battle.frame_number
+	if not WEATHER_LABELS.has(kind) or frames_left <= 0:
+		return
+	var entry: Array = WEATHER_LABELS[kind]
+	var tint: Color = entry[1]
+	var center := Vector2(center_x, STATUS_TOP + STATUS_SIZE.y * 0.5)
+	var box := Rect2(center - Vector2(67.0, 16.0), Vector2(134.0, 32.0))
+	draw_style_box(_style(PANEL_FILL, tint.lightened(0.35), 2, 16), box)
+	var seconds := ceili(frames_left / 60.0)
+	_center(center + Vector2(0.0, 4.0), "%s  %d秒" % [entry[0], seconds], SIZE_SMALL, tint, 0)
+
+
+func _draw_skill(slot: int, struggle := false) -> void:
+	var player = battle.player
+	var move: Dictionary = Roster.get_move("struggle") if struggle else player.moves[slot]
+	var cooldown: int = player.struggle_cooldown if struggle else player.cooldowns[slot]
+	var button := skill_buttons[slot]
+	var center := button.get_rect().get_center()
+	var gold: bool = move.get("gold_shuriken", false)
+	var out_of_pp: bool = not struggle and player.pp_left[slot] == 0
+	var lock := Status.blocked(player,move)
+	var dim: bool = (lock != "" or cooldown > 0 or player.stamina <= float(move.stamina)
+		or player.break_left > 0 or button.disabled)
+	var hovered := button.is_hovered() and not dim
+	var shade := 0.55 if dim else (1.0 if hovered else 0.88)
+	var type_color := TypeArt.color(move.type)
+	var modulate_icon := Color(shade, shade, shade)
+	var rim := GOLD if gold else Color.WHITE
+	draw_circle(center + Vector2(0, 2), SKILL_RADIUS + 1.0, Color(PANEL_SHADE, 0.9), true, -1.0, true)
+	draw_circle(center, SKILL_RADIUS, type_color * modulate_icon, true, -1.0, true)
+	draw_circle(center, SKILL_RADIUS - 1.0, Color(rim, 0.55 if dim else 0.96), false, 2.0, true)
+	_center(center + Vector2(0, -SKILL_RADIUS - 6), "U / I / O / P" if struggle else KEY_LABELS[slot],
+		SIZE_SMALL, FIELD_INK, 3, false, true)
+	_center(center + Vector2(0, SKILL_RADIUS + 14), move.name, SIZE_SMALL,
+		FIELD_MUTED if dim else (FIELD_GOLD if gold else FIELD_INK), 3, true, true)
+	if struggle:
+		_center(center + Vector2(0, SKILL_RADIUS + 28), "PP 已耗尽", SIZE_SMALL, FIELD_MUTED, 3, false, true)
+	else:
+		var pp_color := FIELD_LOW if out_of_pp else FIELD_MUTED
+		_center(center + Vector2(0, SKILL_RADIUS + 28),
+			"PP %d/%d" % [player.pp_left[slot], player.pp_max[slot]], SIZE_SMALL, pp_color, 3, false, true)
+
+	if lock != "":
+		var left := int(player.effects[lock])
+		_center(center+Vector2(0,3),lock,SIZE_SMALL,Color.WHITE,2)
+		if left > 0: _center(center+Vector2(0,16),"%d秒" % ceili(left/60.0),SIZE_SMALL,GOLD,2)
+	elif cooldown > 0 and not out_of_pp:
+		var baseline := (font.get_ascent(SIZE_SMALL) - font.get_descent(SIZE_SMALL)) * 0.5
+		_center(center + Vector2(0, baseline), "%.1f" % (cooldown / 60.0), SIZE_SMALL, GOLD, 3, true)
+		if not struggle:
+			var duration := maxf(1.0, float(player.cooldown_totals[slot]))
+			var start := -TAU * 0.25
+			draw_arc(center, SKILL_RADIUS - 1.0, start, start + TAU * clampf(cooldown / duration, 0.0, 1.0),
+				48, GOLD, 2.4, true)
+	else:
+		draw_texture_rect(TypeArt.icon(move.type), Rect2(center - TYPE_ICON_SIZE * 0.5, TYPE_ICON_SIZE),
+			false, modulate_icon)
+
+
+func _status(fighter: Node2D, bounds: Rect2, mirrored: bool, view: Dictionary) -> void:
+	var origin := bounds.position
+	var width := bounds.size.x
+	var height := bounds.size.y
+	draw_style_box(_status_style(fighter.accent), bounds)
+	# 靠外侧的队伍色条，是整块面板唯一的强色。
+	var stripe_x := origin.x + (width - 5.0 if mirrored else 0.0)
+	draw_rect(Rect2(stripe_x, origin.y + 8.0, 5.0, height - 16.0), fighter.accent)
+
+	var portrait_center := origin + Vector2(width - PORTRAIT_CENTER if mirrored else PORTRAIT_CENTER, height * 0.5)
+	draw_circle(portrait_center, PORTRAIT_RADIUS + 3.0, fighter.accent)
+	draw_circle(portrait_center, PORTRAIT_RADIUS + 1.0, Color("#ffffff"))
+	_draw_portrait(_portrait_for(fighter.species), portrait_center, PORTRAIT_RADIUS)
+
+	var left := origin.x + (CONTENT_OUTER if mirrored else CONTENT_INSET)
+	var right := origin.x + (width - CONTENT_INSET if mirrored else width - CONTENT_OUTER)
+	var name_point := Vector2(right if mirrored else left, origin.y + NAME_BASELINE)
+	_status_text(name_point, fighter.species.name, SIZE_MID, INK, mirrored)
+
+	# 等级写在名称正下方，属性徽标接在等级外侧。
+	var level_text := "Lv.%d" % Roster.PLAYTEST_LEVEL
+	var level_width := font.get_string_size(level_text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, SIZE_SMALL).x
+	var level_point := Vector2(right if mirrored else left, origin.y + LEVEL_BASELINE)
+	_status_text(level_point, level_text, SIZE_SMALL, MUTED, mirrored)
+	var types: Array = fighter.battle_types
+	var badge_width := TypeArt.badge_size(BADGE_HEIGHT).x
+	var cursor := right - level_width - (badge_width + BADGE_GAP) * types.size() \
+			if mirrored else left + level_width + BADGE_GAP
+	for element: String in types:
+		draw_texture_rect(TypeArt.badge(element), Rect2(Vector2(cursor, origin.y + BADGE_TOP),
+			Vector2(badge_width, BADGE_HEIGHT)), false)
+		cursor += badge_width + BADGE_GAP
+
+	# 数值不再上屏，条形直接顶到内容区外沿。
+	var bar_left := left + (0.0 if mirrored else LABEL_WIDTH)
+	var bar_right := right - (LABEL_WIDTH if mirrored else 0.0)
+	var hp_ratio := clampf(float(fighter.hp) / float(fighter.panel[0]), 0.0, 1.0)
+	var hp_color := HP_FULL
+	if hp_ratio <= 0.2:
+		hp_color = HP_LOW
+	elif hp_ratio <= 0.5:
+		hp_color = HP_MID
+	var hp_rect := Rect2(Vector2(bar_left, origin.y + HP_BAR_TOP), Vector2(bar_right - bar_left, HP_BAR_HEIGHT))
+	_gauge(hp_rect, hp_ratio, clampf(float(view.ghost) / float(fighter.panel[0]), 0.0, 1.0), hp_color, HP_TRACK)
+	_status_text(Vector2(right if mirrored else left, origin.y + HP_LABEL_BASELINE), "HP", SIZE_SMALL, hp_color, mirrored)
+
+	var broken: bool = fighter.break_left > 0
+	var stamina_color := HP_LOW if broken else STAMINA
+	var stamina_ratio := clampf(fighter.stamina / fighter.max_stamina, 0.0, 1.0)
+	var stamina_rect := Rect2(Vector2(bar_left, origin.y + STAMINA_BAR_TOP),
+		Vector2(bar_right - bar_left, STAMINA_BAR_HEIGHT))
+	_gauge(stamina_rect, stamina_ratio, stamina_ratio, stamina_color, STAMINA_TRACK)
+	_status_text(Vector2(right if mirrored else left, origin.y + STAMINA_LABEL_BASELINE),
+		"体力", SIZE_SMALL, stamina_color, mirrored)
+
+
+func _status_style(accent: Color) -> StyleBoxFlat:
+	var key := "status|%s" % accent.to_html(false)
+	if not _styles.has(key):
+		var style := UI.card(14, PANEL_FILL, accent, 10)
+		style.set_border_width_all(2)
+		_styles[key] = style
+	return _styles[key]
+
+
+## 技能名横幅挂在血条下方，随出招滑入、收招淡出。
+func _banner(_fighter: Node2D, bounds: Rect2, mirrored: bool, view: Dictionary) -> void:
+	var left := int(view.banner)
+	var name: String = view.name
+	if left <= 0 or name.is_empty():
+		return
+	var age := BANNER_HOLD - left
+	var fade_in := clampf(float(age) / 6.0, 0.0, 1.0)
+	var fade_out := clampf(float(left) / 14.0, 0.0, 1.0)
+	var alpha := minf(fade_in, fade_out)
+	var text_width := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1.0, SIZE_MID).x
+	var box := Vector2(text_width + 24.0, BANNER_HEIGHT)
+	var slide := (1.0 - fade_in) * 12.0 * (1.0 if mirrored else -1.0)
+	var x := bounds.position.x + bounds.size.x - CONTENT_OUTER - box.x if mirrored else bounds.position.x + CONTENT_OUTER
+	var rect := Rect2(Vector2(x + slide, bounds.position.y + bounds.size.y + 6.0), box)
+	draw_style_box(_fade_style(PANEL_FILL, TypeArt.color(view.type), 2, 10, alpha), rect)
+	var baseline := rect.position.y + box.y * 0.5 + (font.get_ascent(SIZE_MID) - font.get_descent(SIZE_MID)) * 0.5
+	_center(Vector2(rect.get_center().x, baseline), name, SIZE_MID, Color(INK, alpha), 0, true)
+
+
+## 伤害数字只画数字本身，不带底板与描边外壳。
+func _draw_damage() -> void:
+	for event: Dictionary in battle.damage_numbers:
+		var age := DAMAGE_FRAMES - int(event.left)
+		var rise := minf(float(age) * 1.4, 16.0)
+		var pos: Vector2 = battle.world_view.screen_point(event.position, event.lift) - Vector2(0.0, rise)
+		var alpha := clampf(float(event.left) / 10.0, 0.0, 1.0)
+		var baseline := pos.y + (font.get_ascent(SIZE_MID) - font.get_descent(SIZE_MID)) * 0.5
+		_center(Vector2(pos.x, baseline), event.amount, SIZE_MID, Color(event.color, alpha), 3, true)
+
+
+func _draw_feedback() -> void:
+	for item: Dictionary in battle.feedback_texts:
+		var age := FEEDBACK_FRAMES - int(item.left)
+		var rise := minf(float(age) * 0.7, 12.0)
+		var alpha := clampf(float(item.left) / 14.0, 0.0, 1.0)
+		# 反馈文字固定在伤害数字上方的屏幕空间，避免被伤害数字压住。
+		var pos: Vector2 = battle.world_view.screen_point(item.position, item.lift)
+		pos.y -= 30.0 + 16.0 * float(item.get("stack", 0)) + rise
+		_center(pos, item.text, SIZE_SMALL, Color(item.color, alpha), 3, true)
+
+
+func _draw_portrait(texture: Texture2D, center: Vector2, radius: float) -> void:
+	if texture == null:
+		return
+	var size := texture.get_size()
+	if size.x <= 0.0 or size.y <= 0.0:
+		return
+	# 头像比例不统一，按中心方形裁切后再贴进圆形。
+	var span := minf(size.x, size.y)
+	var uv_min := (size - Vector2(span, span)) * 0.5 / size
+	var uv_span := Vector2(span, span) / size
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	var uvs := PackedVector2Array()
+	for step in range(PORTRAIT_SEGMENTS):
+		var angle := TAU * float(step) / float(PORTRAIT_SEGMENTS)
+		var direction := Vector2(cos(angle), sin(angle))
+		points.append(center + direction * radius)
+		colors.append(Color.WHITE)
+		uvs.append(uv_min + (direction * 0.5 + Vector2(0.5, 0.5)) * uv_span)
+	draw_polygon(points, colors, uvs, texture)
+
+
+func _gauge(rect: Rect2, ratio: float, ghost: float, fill: Color, track: Color) -> void:
+	draw_style_box(_style(track, track, 0, 5), rect)
+	if ghost > ratio:
+		_bar(Rect2(rect.position, Vector2(maxf(rect.size.x * ghost, 4.0), rect.size.y)), HP_GHOST)
+	if ratio > 0.0:
+		_bar(Rect2(rect.position, Vector2(maxf(rect.size.x * ratio, 4.0), rect.size.y)), fill)
+
+
+func _bar(rect: Rect2, color: Color) -> void:
+	draw_style_box(_style(color, color, 0, 4), rect)
+	if rect.size.x > 6.0:
+		draw_rect(Rect2(rect.position + Vector2(2.0, 1.0), Vector2(rect.size.x - 4.0, 1.0)), color.lightened(0.38))
+		draw_rect(Rect2(rect.position + Vector2(2.0, rect.size.y - 2.0), Vector2(rect.size.x - 4.0, 1.0)),
+			color.darkened(0.26))
+
+
+func _style(fill: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:
+	var key := "%s|%s|%d|%d" % [fill.to_html(), border.to_html(), border_width, radius]
+	if not _styles.has(key):
+		_styles[key] = _make_style(fill, border, border_width, radius)
+	return _styles[key]
+
+
+## 淡入淡出的元素每帧透明度都不同，不进缓存，直接新建一个短命样式。
+func _fade_style(fill: Color, border: Color, border_width: int, radius: int, alpha: float) -> StyleBoxFlat:
+	return _make_style(Color(fill, fill.a * alpha), Color(border, border.a * alpha), border_width, radius)
+
+
+func _make_style(fill: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(border_width)
+	style.set_corner_radius_all(radius)
+	style.anti_aliasing = true
+	return style
+
+
+func _status_text(point: Vector2, caption: String, size: int, color: Color, align_right := false) -> void:
+	if align_right:
+		point.x -= font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size).x
+	draw_string(font, point, caption, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, color)
+
+
+## `slanted` 让文字向右倾斜，用于伤害数字、提示、技能名、冷却数字与结算文字。
+## 基线保持不动，字顶向右偏，所以水平居中仍按未倾斜的宽度算。
+## `light_outline` 把描边换成白色，用于亮背景上的文字。
+func _center(point: Vector2, text: String, size: int, color: Color, outline := 0, slanted := false,
+		light_outline := false) -> void:
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size).x
+	var at := point - Vector2(width * 0.5, 0.0)
+	if slanted:
+		draw_set_transform_matrix(Transform2D(Vector2(1.0, 0.0), Vector2(-SLANT, 1.0), at))
+		at = Vector2.ZERO
+	if outline > 0:
+		var shade := FIELD_OUTLINE if light_outline else OUTLINE
+		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, outline, Color(shade, color.a))
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, color)
+	if slanted:
+		draw_set_transform_matrix(Transform2D.IDENTITY)

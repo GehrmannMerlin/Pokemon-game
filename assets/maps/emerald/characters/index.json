@@ -1,0 +1,1594 @@
+{
+	"schema_version": 1,
+	"source_revision": {
+		"repository": "https://github.com/pret/pokeemerald.git",
+		"commit": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+		"commit_date": "2026-12-07T16:48:28Z",
+		"sparse_paths": [
+			"data/tilesets",
+			"data/layouts",
+			"data/maps",
+			"graphics/object_events",
+			"graphics/pokemon",
+			"src",
+			"include"
+		]
+	},
+	"hero_frame_canvas": {
+		"width": 128,
+		"height": 128
+	},
+	"hero_foot_anchor": {
+		"x": 64,
+		"y": 83
+	},
+	"facing_order": [
+		"south",
+		"west",
+		"north",
+		"east"
+	],
+	"players": {
+		"brendan": {
+			"idle": {
+				"output": "characters/player/brendan_idle.png",
+				"width": 1024,
+				"height": 512,
+				"frame_size": 128,
+				"frame_count_per_facing": 8,
+				"source": "graphics/object_events/pics/people/brendan/walking.png",
+				"animation_source": "src/data/object_events/object_event_anims.h",
+				"sha256": "f043078ba6999e3a8eadb2c7dda800cacecd741f9a8548d7892653a5ba16a6be"
+			},
+			"walk": {
+				"output": "characters/player/brendan_walk.png",
+				"width": 1024,
+				"height": 512,
+				"frame_size": 128,
+				"frame_count_per_facing": 8,
+				"source": "graphics/object_events/pics/people/brendan/walking.png",
+				"animation_source": "src/data/object_events/object_event_anims.h",
+				"sha256": "a114540d5aa0cd5fef9febe8e3a2fb388ac33e086a66913de52e3358981974d5"
+			},
+			"run": {
+				"output": "characters/player/brendan_run.png",
+				"width": 1024,
+				"height": 512,
+				"frame_size": 128,
+				"frame_count_per_facing": 8,
+				"source": "graphics/object_events/pics/people/brendan/running.png",
+				"animation_source": "src/data/object_events/object_event_anims.h",
+				"sha256": "9c58c13551803a151d447a42c672acb0009a6ac15bb6f65c361734e187e80c5a"
+			}
+		},
+		"may": {
+			"idle": {
+				"output": "characters/player/may_idle.png",
+				"width": 1024,
+				"height": 512,
+				"frame_size": 128,
+				"frame_count_per_facing": 8,
+				"source": "graphics/object_events/pics/people/may/walking.png",
+				"animation_source": "src/data/object_events/object_event_anims.h",
+				"sha256": "21f30c21615ee29c14668024a326cd1761eacd75d60de94969d43bc330e9c0e3"
+			},
+			"walk": {
+				"output": "characters/player/may_walk.png",
+				"width": 1024,
+				"height": 512,
+				"frame_size": 128,
+				"frame_count_per_facing": 8,
+				"source": "graphics/object_events/pics/people/may/walking.png",
+				"animation_source": "src/data/object_events/object_event_anims.h",
+				"sha256": "159f307e8abd0de0d1bea87f106078eed5816f7a0b338ed79ba0b31b5768583a"
+			},
+			"run": {
+				"output": "characters/player/may_run.png",
+				"width": 1024,
+				"height": 512,
+				"frame_size": 128,
+				"frame_count_per_facing": 8,
+				"source": "graphics/object_events/pics/people/may/running.png",
+				"animation_source": "src/data/object_events/object_event_anims.h",
+				"sha256": "ad9ca3ec0c3942f2c6d124a7e1c429a8f24e8102798faa3076c52f9da96b022a"
+			}
+		}
+	},
+	"objects": {
+		"OBJ_EVENT_GFX_AQUA_MEMBER_M": {
+			"graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_AquaMemberM",
+			"picture_table_symbol": "sPicTable_AquaMemberM",
+			"picture_symbol": "gObjectEventPic_AquaMemberM",
+			"source": "graphics/object_events/pics/people/team_aqua/aqua_member_m.png",
+			"output": "characters/objects/people/team_aqua/aqua_member_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "a333c020ee1daf9963ac655dd3ce1d219cdecdd8a54cc21afe66e871db5aac21",
+			"actor_idle": "characters/actors/obj_event_gfx_aqua_member_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_aqua_member_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "7cd0adbfce8509a691fa954aa38a4ecf6642e6c14694e95db0287fef4c2222bc",
+				"walk": "11464008dd07ace60b0d89052e9760f84a627f41f274290c52e988ac40d1769e"
+			}
+		},
+		"OBJ_EVENT_GFX_AZUMARILL": {
+			"graphics_id": "OBJ_EVENT_GFX_AZUMARILL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Azumarill",
+			"picture_table_symbol": "sPicTable_Azumarill",
+			"picture_symbol": "gObjectEventPic_Azumarill",
+			"source": "graphics/object_events/pics/pokemon/azumarill.png",
+			"output": "characters/objects/pokemon/azumarill.png",
+			"width": 48,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "0249d80d642049f1c33366ff9fd43f5ad5d503565b843575fd387dcc8e639ca8",
+			"actor_idle": "characters/actors/obj_event_gfx_azumarill_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_azumarill_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_BEAUTY": {
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Beauty",
+			"picture_table_symbol": "sPicTable_Beauty",
+			"picture_symbol": "gObjectEventPic_Beauty",
+			"source": "graphics/object_events/pics/people/beauty.png",
+			"output": "characters/objects/people/beauty.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "5a323f77b15f6e18254be07fc151ad6a8b10d5b87f9e2551f54ac741d5ec7976",
+			"actor_idle": "characters/actors/obj_event_gfx_beauty_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_beauty_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "b9e2547c2a9b7cb5272eb402a9fb43f853537fcf6a30c5a7d8793c023ff0c638",
+				"walk": "68f6440540860476fed7c88b4f604c739573939ad1aa330b2a408a16e33ff7ae"
+			}
+		},
+		"OBJ_EVENT_GFX_BERRY_TREE": {
+			"graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_BerryTree",
+			"picture_table_symbol": "sPicTable_PechaBerryTree",
+			"picture_symbol": "gObjectEventPic_PechaBerryTree",
+			"source": "graphics/object_events/pics/berry_trees/pecha.png",
+			"output": "characters/objects/berry_trees/pecha.png",
+			"width": 96,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "24f6b484eb4d380b806220c2c7c54a99c57d8c0486f734e8e1574a99f521ce4d",
+			"actor_idle": "characters/actors/obj_event_gfx_berry_tree_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_berry_tree_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "98c543ac386f468ff590a862cbaa621d155e286ad1ce299b2ea1bb021a32104d",
+				"walk": "64936ef1385645bf65334c16c239f691a1b4e8f93d6cca35bbdd771d2fa5c4b4"
+			}
+		},
+		"OBJ_EVENT_GFX_BIRCHS_BAG": {
+			"graphics_id": "OBJ_EVENT_GFX_BIRCHS_BAG",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_BirchsBag",
+			"picture_table_symbol": "sPicTable_BirchsBag",
+			"picture_symbol": "gObjectEventPic_BirchsBag",
+			"source": "graphics/object_events/pics/misc/birchs_bag.png",
+			"output": "characters/objects/misc/birchs_bag.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "b4dc177d7cb8bdac37b953d815fdee195e8fb803889c1ed055e2f7f4e703c18d",
+			"actor_idle": "characters/actors/obj_event_gfx_birchs_bag_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_birchs_bag_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_BLACK_BELT": {
+			"graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_BlackBelt",
+			"picture_table_symbol": "sPicTable_BlackBelt",
+			"picture_symbol": "gObjectEventPic_BlackBelt",
+			"source": "graphics/object_events/pics/people/black_belt.png",
+			"output": "characters/objects/people/black_belt.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "fdf8c0f8d11471e75d5e1c5cb0d5424a1f2f24ef3d750b432ac5ff141ac5f98b",
+			"actor_idle": "characters/actors/obj_event_gfx_black_belt_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_black_belt_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "c98d7ada32c41f095eac925de2499366a430870e5cb6588cb8afdce7584fa2fa",
+				"walk": "b72820a0e18baca927a52fea9e4a42f932b4cdfd3748e5fdbe02fac508b03dc5"
+			}
+		},
+		"OBJ_EVENT_GFX_BOY_1": {
+			"graphics_id": "OBJ_EVENT_GFX_BOY_1",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Boy1",
+			"picture_table_symbol": "sPicTable_Boy1",
+			"picture_symbol": "gObjectEventPic_Boy1",
+			"source": "graphics/object_events/pics/people/boy_1.png",
+			"output": "characters/objects/people/boy_1.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "790c94979f3bddbd24949dadc65075a3749a28584f0c189b7e1890e444e409be",
+			"actor_idle": "characters/actors/obj_event_gfx_boy_1_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_boy_1_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "a0e7c33ce5c41b883bc1345982f0dc76e7f85c1dbb263b2e01e529aaf8dcdd7b",
+				"walk": "4815b1b8e6dc8f6a07265fe426676828625c7733bab15e4d3a4a0a94505f02de"
+			}
+		},
+		"OBJ_EVENT_GFX_BOY_2": {
+			"graphics_id": "OBJ_EVENT_GFX_BOY_2",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Boy2",
+			"picture_table_symbol": "sPicTable_Boy2",
+			"picture_symbol": "gObjectEventPic_Boy2",
+			"source": "graphics/object_events/pics/people/boy_2.png",
+			"output": "characters/objects/people/boy_2.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "ca0ff492c1526491831212d2a24d7457eeeacc658493d22a3a8ccb897a073e96",
+			"actor_idle": "characters/actors/obj_event_gfx_boy_2_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_boy_2_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "fd3a0c18884165007c9502f7a9de68c99238d0a657e21793a04e2e0b9a735b1d",
+				"walk": "e0e338497bcc6ea36d0d6e10e5641e9d890482a29e2fe5b8b607b8c9d81401b8"
+			}
+		},
+		"OBJ_EVENT_GFX_BOY_3": {
+			"graphics_id": "OBJ_EVENT_GFX_BOY_3",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Boy3",
+			"picture_table_symbol": "sPicTable_Boy3",
+			"picture_symbol": "gObjectEventPic_Boy3",
+			"source": "graphics/object_events/pics/people/boy_3.png",
+			"output": "characters/objects/people/boy_3.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "6cdfe34dcda1b32adf15e9dff5c9aab0fd3f5f815a2c39b28a4edbb938f3324f",
+			"actor_idle": "characters/actors/obj_event_gfx_boy_3_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_boy_3_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "fa9e85b050f16f0e57592a408f311532e3a9ff8c50ec832b85cc52af778b51a7",
+				"walk": "124ed60f8fc355fec27448623b038809f11c9e89477da65c33b9861d7b114d59"
+			}
+		},
+		"OBJ_EVENT_GFX_BREAKABLE_ROCK": {
+			"graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_BreakableRock",
+			"picture_table_symbol": "sPicTable_BreakableRock",
+			"picture_symbol": "gObjectEventPic_BreakableRock",
+			"source": "graphics/object_events/pics/misc/breakable_rock.png",
+			"output": "characters/objects/misc/breakable_rock.png",
+			"width": 64,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "c7aec3f10cfde1ad2e9d9f743d1652207ef16ad17d77531175ca47945b364a12",
+			"actor_idle": "characters/actors/obj_event_gfx_breakable_rock_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_breakable_rock_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_BUG_CATCHER": {
+			"graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_BugCatcher",
+			"picture_table_symbol": "sPicTable_BugCatcher",
+			"picture_symbol": "gObjectEventPic_BugCatcher",
+			"source": "graphics/object_events/pics/people/bug_catcher.png",
+			"output": "characters/objects/people/bug_catcher.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "7cdc057232b0b756e87713e10551c9a2e9fef3cc8880d01b8e08a07857e3cd4c",
+			"actor_idle": "characters/actors/obj_event_gfx_bug_catcher_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_bug_catcher_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ca3e6b618539202ec068b91a9da144a189a41dcc4b076ff939fc06387132d50a",
+				"walk": "5d9f45fe150d0df32514fbc3b98abc46333827147be2036f2222040ad04cf65b"
+			}
+		},
+		"OBJ_EVENT_GFX_CAMPER": {
+			"graphics_id": "OBJ_EVENT_GFX_CAMPER",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Camper",
+			"picture_table_symbol": "sPicTable_Camper",
+			"picture_symbol": "gObjectEventPic_Camper",
+			"source": "graphics/object_events/pics/people/camper.png",
+			"output": "characters/objects/people/camper.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "a8ade0ab481234df70b35cfd2954db98bbe93967a300e0662d3aad1053bf30b2",
+			"actor_idle": "characters/actors/obj_event_gfx_camper_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_camper_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "b7774faa8af299d988e42cd0e634d3f2fd2ff39014d5ce6d211316182a7baf23",
+				"walk": "752be13bdd4566f7c4457077aa8d60a181eeb4ec1730b24577315684e97f312a"
+			}
+		},
+		"OBJ_EVENT_GFX_COOK": {
+			"graphics_id": "OBJ_EVENT_GFX_COOK",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Cook",
+			"picture_table_symbol": "sPicTable_Cook",
+			"picture_symbol": "gObjectEventPic_Cook",
+			"source": "graphics/object_events/pics/people/cook.png",
+			"output": "characters/objects/people/cook.png",
+			"width": 48,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "9889fdd03ffa05c2f937cabafe3c9570aa866769db2e485b380ef5b826cf9de5",
+			"actor_idle": "characters/actors/obj_event_gfx_cook_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_cook_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "17dbbf1649d2dc0eb88a5c8f03819ca1d3b6a2a8f54d7d46a9847d5743e8be51",
+				"walk": "17dbbf1649d2dc0eb88a5c8f03819ca1d3b6a2a8f54d7d46a9847d5743e8be51"
+			}
+		},
+		"OBJ_EVENT_GFX_CUTTABLE_TREE": {
+			"graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_CuttableTree",
+			"picture_table_symbol": "sPicTable_CuttableTree",
+			"picture_symbol": "gObjectEventPic_CuttableTree",
+			"source": "graphics/object_events/pics/misc/cuttable_tree.png",
+			"output": "characters/objects/misc/cuttable_tree.png",
+			"width": 64,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "c24298464384bacca2db689211c227bda0acfe926b359ce4d1713c961fc5f9c9",
+			"actor_idle": "characters/actors/obj_event_gfx_cuttable_tree_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_cuttable_tree_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_DEVON_EMPLOYEE": {
+			"graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_DevonEmployee",
+			"picture_table_symbol": "sPicTable_DevonEmployee",
+			"picture_symbol": "gObjectEventPic_DevonEmployee",
+			"source": "graphics/object_events/pics/people/devon_employee.png",
+			"output": "characters/objects/people/devon_employee.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "0d673f202e3de15df3281651ed1689577499531130bd55c822eea9e2f25b7390",
+			"actor_idle": "characters/actors/obj_event_gfx_devon_employee_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_devon_employee_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "6013c19219873e1de29ccdc38b7486ce8d3ca54e553ec667ccd53aa32af83d2d",
+				"walk": "5d7ba2919692cac74e494ec097b0443d744196393405f16158ab17a2966b5224"
+			}
+		},
+		"OBJ_EVENT_GFX_EXPERT_F": {
+			"graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_ExpertF",
+			"picture_table_symbol": "sPicTable_ExpertF",
+			"picture_symbol": "gObjectEventPic_ExpertF",
+			"source": "graphics/object_events/pics/people/expert_f.png",
+			"output": "characters/objects/people/expert_f.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "65dceb1e0897fe1a080233ec3368b0c3b70c0a59b2571bef7d086ba5b043294f",
+			"actor_idle": "characters/actors/obj_event_gfx_expert_f_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_expert_f_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "0a81e2d9093697af9705ee8b6976eb878c32e21b6b4d9c983ebfca3cf369c7c7",
+				"walk": "19d3ad6af469b48ef01da3db5f6364c3b8463fb7ac3e3489f92e85060f72f7ef"
+			}
+		},
+		"OBJ_EVENT_GFX_EXPERT_M": {
+			"graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_ExpertM",
+			"picture_table_symbol": "sPicTable_ExpertM",
+			"picture_symbol": "gObjectEventPic_ExpertM",
+			"source": "graphics/object_events/pics/people/expert_m.png",
+			"output": "characters/objects/people/expert_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "3789960780c9262ece10a232d9f2946e0f346a613cab3961536e2c6ec6691832",
+			"actor_idle": "characters/actors/obj_event_gfx_expert_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_expert_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "e000e5f9bc978b6e659e229c5da514926d66baa5ce7c3a19f7640c639acb83d1",
+				"walk": "1a80c3147a55640e1f2aa43d636a82af542a0acdcf5e20e66123f865ef5acea2"
+			}
+		},
+		"OBJ_EVENT_GFX_FAT_MAN": {
+			"graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_FatMan",
+			"picture_table_symbol": "sPicTable_FatMan",
+			"picture_symbol": "gObjectEventPic_FatMan",
+			"source": "graphics/object_events/pics/people/fat_man.png",
+			"output": "characters/objects/people/fat_man.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "045803baceedfa75f90cef4db1038b257cd56316414f71f01b2429e341c11556",
+			"actor_idle": "characters/actors/obj_event_gfx_fat_man_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_fat_man_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "d7c35194821850a68d96d5050efeba2a4a37b13db12455bcafc6b69aa7e7f998",
+				"walk": "184611d2754f9c2e980526726d6bd4e63e724d05d5faa9085c6b0253b407e72f"
+			}
+		},
+		"OBJ_EVENT_GFX_FISHERMAN": {
+			"graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Fisherman",
+			"picture_table_symbol": "sPicTable_Fisherman",
+			"picture_symbol": "gObjectEventPic_Fisherman",
+			"source": "graphics/object_events/pics/people/fisherman.png",
+			"output": "characters/objects/people/fisherman.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "2fb3fdde72e11e04b7ca732f43830b4f0a64d1cb488317449e3269095cbcbddc",
+			"actor_idle": "characters/actors/obj_event_gfx_fisherman_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_fisherman_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ee9483959fbc009571e90e3f05e9615f23cfbb67f92023acfa873979ea074c00",
+				"walk": "692a12ce8043d23b361a652eed1a20d4106cf927c031d1335e72ee60f468105b"
+			}
+		},
+		"OBJ_EVENT_GFX_GAMEBOY_KID": {
+			"graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_GameboyKid",
+			"picture_table_symbol": "sPicTable_GameboyKid",
+			"picture_symbol": "gObjectEventPic_GameboyKid",
+			"source": "graphics/object_events/pics/people/gameboy_kid.png",
+			"output": "characters/objects/people/gameboy_kid.png",
+			"width": 48,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "2bc5f65bca20f2c7acedf55e991156d137908bdcba18d095b95eaa03e60250ed",
+			"actor_idle": "characters/actors/obj_event_gfx_gameboy_kid_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_gameboy_kid_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "933bab7651393a264586a48f2e6a8eb9a02fd7e0830dab6bc2127805910862e6",
+				"walk": "933bab7651393a264586a48f2e6a8eb9a02fd7e0830dab6bc2127805910862e6"
+			}
+		},
+		"OBJ_EVENT_GFX_GENTLEMAN": {
+			"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Gentleman",
+			"picture_table_symbol": "sPicTable_Gentleman",
+			"picture_symbol": "gObjectEventPic_Gentleman",
+			"source": "graphics/object_events/pics/people/gentleman.png",
+			"output": "characters/objects/people/gentleman.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "adab1fbbb2e16172945d342ee2125383928e194759e6ed339f7c0fecdfc26c6c",
+			"actor_idle": "characters/actors/obj_event_gfx_gentleman_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_gentleman_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "0674ffa9a76e892ef91a2c231cd90e9ea2324864b79dae021191565ab3845856",
+				"walk": "d75deb0440b6f9c35c7aaee811c921103d624b9c0f16d55e5c649504ab07eef9"
+			}
+		},
+		"OBJ_EVENT_GFX_GIRL_1": {
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_1",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Girl1",
+			"picture_table_symbol": "sPicTable_Girl1",
+			"picture_symbol": "gObjectEventPic_Girl1",
+			"source": "graphics/object_events/pics/people/girl_1.png",
+			"output": "characters/objects/people/girl_1.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "7e0464e451444a93afe0e2c9838d90b77f696710693f57d581a77584e5e8e9c8",
+			"actor_idle": "characters/actors/obj_event_gfx_girl_1_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_girl_1_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "93a8d55a11fd873a2f1439c6795c698eb995aad4e00f02a0493705a0751e4433",
+				"walk": "665caf3c026d71227786610332ae8e7464f275a913f58181559c5ca342379f33"
+			}
+		},
+		"OBJ_EVENT_GFX_GIRL_2": {
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Girl2",
+			"picture_table_symbol": "sPicTable_Girl2",
+			"picture_symbol": "gObjectEventPic_Girl2",
+			"source": "graphics/object_events/pics/people/girl_2.png",
+			"output": "characters/objects/people/girl_2.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "31195457502f62fdc241418e5874e524f1171c3d4734947c01badd23b9a15aef",
+			"actor_idle": "characters/actors/obj_event_gfx_girl_2_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_girl_2_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "7ab2ded22fb25ad82d81a10e99a5fe1b17c45405261901332a19c42f20fb186d",
+				"walk": "b9dc903129db0904c2588057b2ff5f0ad9e7f6b8658571a112966ea49e3d16e7"
+			}
+		},
+		"OBJ_EVENT_GFX_GIRL_3": {
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Girl3",
+			"picture_table_symbol": "sPicTable_Girl3",
+			"picture_symbol": "gObjectEventPic_Girl3",
+			"source": "graphics/object_events/pics/people/girl_3.png",
+			"output": "characters/objects/people/girl_3.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "7c8a3ed55a81865c69ab1693ba23229197aa54c114de42742ba99042c4bc675f",
+			"actor_idle": "characters/actors/obj_event_gfx_girl_3_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_girl_3_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "2641bedc84902e206964d22480555e84111907ad9583c2c7d35cc5505e7f10ed",
+				"walk": "9fc0489d86920ae1e7f73f5991e638d35e81924a163dcc966d9977b64d413158"
+			}
+		},
+		"OBJ_EVENT_GFX_HIKER": {
+			"graphics_id": "OBJ_EVENT_GFX_HIKER",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Hiker",
+			"picture_table_symbol": "sPicTable_Hiker",
+			"picture_symbol": "gObjectEventPic_Hiker",
+			"source": "graphics/object_events/pics/people/hiker.png",
+			"output": "characters/objects/people/hiker.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "72c4a9f9e24624535959e05ee86c16f644c9bfde39b6d58e6d8ad2c1e2679b59",
+			"actor_idle": "characters/actors/obj_event_gfx_hiker_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_hiker_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "62c8bfb578c7d56e4c1299148ac96a8b72d15a11128045b24fe6d48c38f5c98f",
+				"walk": "775b3b092341739f4fe408fe6e2384678f4a9399529995da0074682eacfe34d7"
+			}
+		},
+		"OBJ_EVENT_GFX_ITEM_BALL": {
+			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_ItemBall",
+			"picture_table_symbol": "sPicTable_ItemBall",
+			"picture_symbol": "gObjectEventPic_ItemBall",
+			"source": "graphics/object_events/pics/misc/item_ball.png",
+			"output": "characters/objects/misc/item_ball.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "2dc236c74145aa57c6c32d59e605621864c99c107dfee74134f122c952d95f57",
+			"actor_idle": "characters/actors/obj_event_gfx_item_ball_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_item_ball_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_KECLEON": {
+			"graphics_id": "OBJ_EVENT_GFX_KECLEON",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Kecleon",
+			"picture_table_symbol": "sPicTable_KecleonDoll",
+			"picture_symbol": "gObjectEventPic_KecleonDoll",
+			"source": "graphics/object_events/pics/dolls/kecleon_doll.png",
+			"output": "characters/objects/dolls/kecleon_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "322e81cad746755831406b208ff026c35d56d28ea903fcab7cdad2ac7aa9cc3b",
+			"actor_idle": "characters/actors/obj_event_gfx_kecleon_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_kecleon_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_LASS": {
+			"graphics_id": "OBJ_EVENT_GFX_LASS",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Lass",
+			"picture_table_symbol": "sPicTable_Lass",
+			"picture_symbol": "gObjectEventPic_Lass",
+			"source": "graphics/object_events/pics/people/lass.png",
+			"output": "characters/objects/people/lass.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "c08b45c3ecb0938ed6b289327828d244ee12ab54e6ff22d9a4ade6b5c557bbc3",
+			"actor_idle": "characters/actors/obj_event_gfx_lass_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_lass_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "f1a97fff279be9ff618c78012047af7f0e598c0b572dee44f9f6759231664fc0",
+				"walk": "f35f6a60acdf2c397f1804e78822235d03bda250f406df22c3021fae1445fffe"
+			}
+		},
+		"OBJ_EVENT_GFX_LITTLE_BOY": {
+			"graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_LittleBoy",
+			"picture_table_symbol": "sPicTable_LittleBoy",
+			"picture_symbol": "gObjectEventPic_LittleBoy",
+			"source": "graphics/object_events/pics/people/little_boy.png",
+			"output": "characters/objects/people/little_boy.png",
+			"width": 144,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "9292b8982ab405a4bea80b14fc4cc79a914ff8fc02fd4ecd58c6ebf9ba12a7c1",
+			"actor_idle": "characters/actors/obj_event_gfx_little_boy_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_little_boy_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_LITTLE_GIRL": {
+			"graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_LittleGirl",
+			"picture_table_symbol": "sPicTable_LittleGirl",
+			"picture_symbol": "gObjectEventPic_LittleGirl",
+			"source": "graphics/object_events/pics/people/little_girl.png",
+			"output": "characters/objects/people/little_girl.png",
+			"width": 144,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "a62e12380f565e97a67754eacdf76e7bd17f2d076d0755281384d1d19f3abd8a",
+			"actor_idle": "characters/actors/obj_event_gfx_little_girl_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_little_girl_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_MAN_1": {
+			"graphics_id": "OBJ_EVENT_GFX_MAN_1",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Man1",
+			"picture_table_symbol": "sPicTable_Man1",
+			"picture_symbol": "gObjectEventPic_Man1",
+			"source": "graphics/object_events/pics/people/man_1.png",
+			"output": "characters/objects/people/man_1.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "2aa42abda92f7c09d28ece3f910664ba480f69aed50f7c9767955e1dfadb2ecf",
+			"actor_idle": "characters/actors/obj_event_gfx_man_1_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_man_1_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ad0d3a52ce8ae7d1913914afa91f6dcbec9dfdfa9a1bbc3c94860fb23eba4c20",
+				"walk": "7aeec21b357cbe45d7df4b610e46e464aeb1309cb6eed01b5f5fa977dd592a44"
+			}
+		},
+		"OBJ_EVENT_GFX_MAN_2": {
+			"graphics_id": "OBJ_EVENT_GFX_MAN_2",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Man2",
+			"picture_table_symbol": "sPicTable_Man2",
+			"picture_symbol": "gObjectEventPic_Man2",
+			"source": "graphics/object_events/pics/people/man_2.png",
+			"output": "characters/objects/people/man_2.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "87690428e769933c00d92aede756a5c15074ada679da626ffce464a3bfae94d1",
+			"actor_idle": "characters/actors/obj_event_gfx_man_2_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_man_2_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "d1abbe7d24868cfa2093cdc66edd692c32d8e1dd0c617f8719e1e291f219ced9",
+				"walk": "1cfcce3dd67af6f84db8e4090b372410115cea552efc2ea8ea5ec4fbe4725faa"
+			}
+		},
+		"OBJ_EVENT_GFX_MAN_3": {
+			"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Man3",
+			"picture_table_symbol": "sPicTable_Man3",
+			"picture_symbol": "gObjectEventPic_Man3",
+			"source": "graphics/object_events/pics/people/man_3.png",
+			"output": "characters/objects/people/man_3.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "6dd5cac9d89f1513a1e4c8248fe5482b4be86f002a8daafd7509392821225428",
+			"actor_idle": "characters/actors/obj_event_gfx_man_3_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_man_3_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "a1e18717376835d2f18de3a4ea6740e048cd81bd4261924ff254c82a3fb554d5",
+				"walk": "e6113de866c5fc37f2bddcfb29a507ba76f44e72df5b81c37dbde8bc0c02b492"
+			}
+		},
+		"OBJ_EVENT_GFX_MAN_4": {
+			"graphics_id": "OBJ_EVENT_GFX_MAN_4",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Man4",
+			"picture_table_symbol": "sPicTable_Man4",
+			"picture_symbol": "gObjectEventPic_Man4",
+			"source": "graphics/object_events/pics/people/man_4.png",
+			"output": "characters/objects/people/man_4.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "8d5096f98c7a5024846c2c0902323f0079348ba8162fc1d7b18a5b473a4daffa",
+			"actor_idle": "characters/actors/obj_event_gfx_man_4_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_man_4_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "48fa4d431b1f709c302a03332565ee364cce568a6934843f3a5a56ff64f100dc",
+				"walk": "b0afe4a8c6abbbab4789778655df26584aac5391e2e8444109cd1a844d7c23d0"
+			}
+		},
+		"OBJ_EVENT_GFX_MAN_5": {
+			"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Man5",
+			"picture_table_symbol": "sPicTable_Man5",
+			"picture_symbol": "gObjectEventPic_Man5",
+			"source": "graphics/object_events/pics/people/man_5.png",
+			"output": "characters/objects/people/man_5.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "cb91c7b5b77b9e7f1748e3214b50e3c4a104d871521d921b76ee0346557dd90c",
+			"actor_idle": "characters/actors/obj_event_gfx_man_5_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_man_5_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "bd1701af02a697bf982a912bed83937fa69fcbe821c81dc1126a9c2d885176fc",
+				"walk": "de392d4008a34f4b5a5c8c0cf5a5a850884e4bf78b8b3977129b165cc6d33049"
+			}
+		},
+		"OBJ_EVENT_GFX_MANIAC": {
+			"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Maniac",
+			"picture_table_symbol": "sPicTable_Maniac",
+			"picture_symbol": "gObjectEventPic_Maniac",
+			"source": "graphics/object_events/pics/people/maniac.png",
+			"output": "characters/objects/people/maniac.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "d720025a346afc07ae82b89451ecec2e0b9ea685249b7faf322739db56b1a850",
+			"actor_idle": "characters/actors/obj_event_gfx_maniac_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_maniac_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "e9d3df9b12353b6421176eafb799b5ca10ef323ad180c614a9ddd7ff60b34dab",
+				"walk": "e6437dd3bd7f6bc94d320c2137b2ac52763e60880471d8abb8dc0654e8583dd9"
+			}
+		},
+		"OBJ_EVENT_GFX_MART_EMPLOYEE": {
+			"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_MartEmployee",
+			"picture_table_symbol": "sPicTable_MartEmployee",
+			"picture_symbol": "gObjectEventPic_MartEmployee",
+			"source": "graphics/object_events/pics/people/mart_employee.png",
+			"output": "characters/objects/people/mart_employee.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "6a35918761fd6ee7eebc10be6207fb3b216fe564f22ea22a29ea0a17f89aa9d1",
+			"actor_idle": "characters/actors/obj_event_gfx_mart_employee_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_mart_employee_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "a0dae91dc41ab8a21e360747380d078ca2f0d917ed446c6dd8762e601ab3544d",
+				"walk": "c1655ccab56c49a9e02eadacf1c24617ba38ce4eb06422420d202c0857c2f197"
+			}
+		},
+		"OBJ_EVENT_GFX_MOM": {
+			"graphics_id": "OBJ_EVENT_GFX_MOM",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Mom",
+			"picture_table_symbol": "sPicTable_Mom",
+			"picture_symbol": "gObjectEventPic_Mom",
+			"source": "graphics/object_events/pics/people/mom.png",
+			"output": "characters/objects/people/mom.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "bfa6cf5bf9ec2a9089d0abc1b7b5b030250006271b02127eb92da8ddc4623bf0",
+			"actor_idle": "characters/actors/obj_event_gfx_mom_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_mom_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "dbfe50f0a35ee047450e6500c7ae1060477390b344978d35d29054c2ff20912a",
+				"walk": "eee32f5486966755a038a57b711f25a368b3e6580d22c5abf0cb147493be6d51"
+			}
+		},
+		"OBJ_EVENT_GFX_MR_BRINEYS_BOAT": {
+			"graphics_id": "OBJ_EVENT_GFX_MR_BRINEYS_BOAT",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_MrBrineysBoat",
+			"picture_table_symbol": "sPicTable_MrBrineysBoat",
+			"picture_symbol": "gObjectEventPic_MrBrineysBoat",
+			"source": "graphics/object_events/pics/misc/mr_brineys_boat.png",
+			"output": "characters/objects/misc/mr_brineys_boat.png",
+			"width": 96,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "137bd73c45b705dad596742c0ca271d79c78eb38bad7377d21d2f049831caf32",
+			"actor_idle": "characters/actors/obj_event_gfx_mr_brineys_boat_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_mr_brineys_boat_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "5fd55a1712053bf604c84d4fe09c31df0de1dcdaf527a99f15482b9428683ff8",
+				"walk": "0ae0285cf9dde5ba9f34b98af853a0a773077ea77293ae57b70f914b1b62f98f"
+			}
+		},
+		"OBJ_EVENT_GFX_MUDKIP_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_MUDKIP_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_MudkipDoll",
+			"picture_table_symbol": "sPicTable_MudkipDoll",
+			"picture_symbol": "gObjectEventPic_MudkipDoll",
+			"source": "graphics/object_events/pics/dolls/mudkip_doll.png",
+			"output": "characters/objects/dolls/mudkip_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "232cf6df9509ed97d26edfa40b31fb5bd79ed795e485a44a64911cadf566b370",
+			"actor_idle": "characters/actors/obj_event_gfx_mudkip_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_mudkip_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_MYSTERY_GIFT_MAN": {
+			"graphics_id": "OBJ_EVENT_GFX_MYSTERY_GIFT_MAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_MysteryEventDeliveryman",
+			"picture_table_symbol": "sPicTable_MysteryEventDeliveryman",
+			"picture_symbol": "gObjectEventPic_MysteryEventDeliveryman",
+			"source": "graphics/object_events/pics/people/mystery_event_deliveryman.png",
+			"output": "characters/objects/people/mystery_event_deliveryman.png",
+			"width": 48,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "dca7d3708f067e06ac39bf709f375920ce6916d845a45903086d9fa5f229c0be",
+			"actor_idle": "characters/actors/obj_event_gfx_mystery_gift_man_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_mystery_gift_man_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "d75201526e7db3d9c7081b85d456265499e24c52c83a93410814ab8b60aadaa6",
+				"walk": "d75201526e7db3d9c7081b85d456265499e24c52c83a93410814ab8b60aadaa6"
+			}
+		},
+		"OBJ_EVENT_GFX_NINJA_BOY": {
+			"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_NinjaBoy",
+			"picture_table_symbol": "sPicTable_NinjaBoy",
+			"picture_symbol": "gObjectEventPic_NinjaBoy",
+			"source": "graphics/object_events/pics/people/ninja_boy.png",
+			"output": "characters/objects/people/ninja_boy.png",
+			"width": 144,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "243b0d9349a84df8aacf095a408d3c296b33ce567f1e1e8e93228857d7a1f85a",
+			"actor_idle": "characters/actors/obj_event_gfx_ninja_boy_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_ninja_boy_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_NORMAN": {
+			"graphics_id": "OBJ_EVENT_GFX_NORMAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Norman",
+			"picture_table_symbol": "sPicTable_Norman",
+			"picture_symbol": "gObjectEventPic_Norman",
+			"source": "graphics/object_events/pics/people/gym_leaders/norman.png",
+			"output": "characters/objects/people/gym_leaders/norman.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "897af6b44a5d67c8a5308cf60141987d7000b41e10bc272151819952967492ec",
+			"actor_idle": "characters/actors/obj_event_gfx_norman_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_norman_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "0b6a95207492ee4a60c0596d095bc001fe4a9b43931b9619eca2920378e7d6d9",
+				"walk": "14e668f5a2f6417ef2b5979100b6d1f28676394c7bdc444582ba1beb74ba7240"
+			}
+		},
+		"OBJ_EVENT_GFX_NURSE": {
+			"graphics_id": "OBJ_EVENT_GFX_NURSE",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Nurse",
+			"picture_table_symbol": "sPicTable_Nurse",
+			"picture_symbol": "gObjectEventPic_Nurse",
+			"source": "graphics/object_events/pics/people/nurse.png",
+			"output": "characters/objects/people/nurse.png",
+			"width": 64,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "a1567f748b4741e4454813711f8930e6eafcdfcb4f7c20b3fe7b24414ccfbc64",
+			"actor_idle": "characters/actors/obj_event_gfx_nurse_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_nurse_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ae74fc66a99539908e17d3e33fbd0586fe837443dfea92e2d3018e60fa7f4f79",
+				"walk": "ae74fc66a99539908e17d3e33fbd0586fe837443dfea92e2d3018e60fa7f4f79"
+			}
+		},
+		"OBJ_EVENT_GFX_OLD_MAN": {
+			"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_OldMan",
+			"picture_table_symbol": "sPicTable_OldMan",
+			"picture_symbol": "gObjectEventPic_OldMan",
+			"source": "graphics/object_events/pics/people/old_man.png",
+			"output": "characters/objects/people/old_man.png",
+			"width": 48,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "fae38fe420ce26e6ab4cc415450f8737d3fe512a7f6d4e266df6c90fa797dddf",
+			"actor_idle": "characters/actors/obj_event_gfx_old_man_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_old_man_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "4955210a5fd61507045dc39043a3d4951b62efc6172c914c0362fec193e25640",
+				"walk": "4955210a5fd61507045dc39043a3d4951b62efc6172c914c0362fec193e25640"
+			}
+		},
+		"OBJ_EVENT_GFX_OLD_WOMAN": {
+			"graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_OldWoman",
+			"picture_table_symbol": "sPicTable_OldWoman",
+			"picture_symbol": "gObjectEventPic_OldWoman",
+			"source": "graphics/object_events/pics/people/old_woman.png",
+			"output": "characters/objects/people/old_woman.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "d21b02cc23203fb6a2866f4e0368c01877f3ad0739357a0ef11c9f64ff41c785",
+			"actor_idle": "characters/actors/obj_event_gfx_old_woman_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_old_woman_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "8b11fd61308505567b53616326c97ce12becf942b7cb1818e6da8000d9254580",
+				"walk": "3d8b531f0bcf796a2794e95eda968b0b620963e5dfa9617a05c59a6145f9ccb6"
+			}
+		},
+		"OBJ_EVENT_GFX_PICHU_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_PICHU_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_PichuDoll",
+			"picture_table_symbol": "sPicTable_PichuDoll",
+			"picture_symbol": "gObjectEventPic_PichuDoll",
+			"source": "graphics/object_events/pics/dolls/pichu_doll.png",
+			"output": "characters/objects/dolls/pichu_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "89b75282345208287289a2fcc3a3d5910fe366c0f1775ea49b3654bc90c5599a",
+			"actor_idle": "characters/actors/obj_event_gfx_pichu_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_pichu_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_PIKACHU": {
+			"graphics_id": "OBJ_EVENT_GFX_PIKACHU",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Pikachu",
+			"picture_table_symbol": "sPicTable_PikachuDoll",
+			"picture_symbol": "gObjectEventPic_PikachuDoll",
+			"source": "graphics/object_events/pics/dolls/pikachu_doll.png",
+			"output": "characters/objects/dolls/pikachu_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "183f2927b2a1664cfa27c957b56e102dec7cfd57462417d9cf240d380400c003",
+			"actor_idle": "characters/actors/obj_event_gfx_pikachu_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_pikachu_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_PIKACHU_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_PIKACHU_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_PikachuDoll",
+			"picture_table_symbol": "sPicTable_PikachuDoll",
+			"picture_symbol": "gObjectEventPic_PikachuDoll",
+			"source": "graphics/object_events/pics/dolls/pikachu_doll.png",
+			"output": "characters/objects/dolls/pikachu_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "183f2927b2a1664cfa27c957b56e102dec7cfd57462417d9cf240d380400c003",
+			"actor_idle": "characters/actors/obj_event_gfx_pikachu_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_pikachu_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_POKEFAN_F": {
+			"graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_PokefanF",
+			"picture_table_symbol": "sPicTable_PokefanF",
+			"picture_symbol": "gObjectEventPic_PokefanF",
+			"source": "graphics/object_events/pics/people/pokefan_f.png",
+			"output": "characters/objects/people/pokefan_f.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "7bb8ea5de08dc29d6173da2016a39f72810118e2764c9baca8d1f75c61ea348d",
+			"actor_idle": "characters/actors/obj_event_gfx_pokefan_f_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_pokefan_f_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "acbf1d938d9793797a4e4de74302a54105ef2857191f586f6833dc772b0ac8db",
+				"walk": "b7bfc8368d4d086636edf4bb9d9cfc9b58ec5d1bad55d10e3be66bf16b680d25"
+			}
+		},
+		"OBJ_EVENT_GFX_POKEFAN_M": {
+			"graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_PokefanM",
+			"picture_table_symbol": "sPicTable_PokefanM",
+			"picture_symbol": "gObjectEventPic_PokefanM",
+			"source": "graphics/object_events/pics/people/pokefan_m.png",
+			"output": "characters/objects/people/pokefan_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "d5b4106ce7da567e6c73588233409bd584f026429e509754d8554f43ac30a4aa",
+			"actor_idle": "characters/actors/obj_event_gfx_pokefan_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_pokefan_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "d6b6321cae7d4b5a886ca2918059dd1fbfdfbdb2a6a4da4710066a715dac13b0",
+				"walk": "f23221baaa5ddedde6c477a91b24953d9ac09bcfbe70cae9ea7c29221e29cbc9"
+			}
+		},
+		"OBJ_EVENT_GFX_PROF_BIRCH": {
+			"graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_ProfBirch",
+			"picture_table_symbol": "sPicTable_ProfBirch",
+			"picture_symbol": "gObjectEventPic_ProfBirch",
+			"source": "graphics/object_events/pics/people/prof_birch.png",
+			"output": "characters/objects/people/prof_birch.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "0274ff48848c6ffce819107f226e99ccb5f55e886543e308230b7ec92bf4f8aa",
+			"actor_idle": "characters/actors/obj_event_gfx_prof_birch_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_prof_birch_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "f64482b6a4611c6c739b26ceff1d5c9a37322466fdcc56c74b9893ca2563f79d",
+				"walk": "c10d031ea72b0753c380534609f3d687e7c2d98dd3d95ca419133b443fdec502"
+			}
+		},
+		"OBJ_EVENT_GFX_RICH_BOY": {
+			"graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_RichBoy",
+			"picture_table_symbol": "sPicTable_RichBoy",
+			"picture_symbol": "gObjectEventPic_RichBoy",
+			"source": "graphics/object_events/pics/people/rich_boy.png",
+			"output": "characters/objects/people/rich_boy.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "093575c3cec6b721795deb48304f0f7f57adcdb2792f5e3ff45d19893534c688",
+			"actor_idle": "characters/actors/obj_event_gfx_rich_boy_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_rich_boy_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "bcefa737f484ac247b3a3d5a1f2d01a8af32da2a23377e7a0cd64d5c8ea3f648",
+				"walk": "5bf6690a3c7e5b42586598875fe54f3dbb5db7e3f23937d7f184db8db5432a8c"
+			}
+		},
+		"OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL": {
+			"graphics_id": "OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_RivalBrendanNormal",
+			"picture_table_symbol": "sPicTable_BrendanNormal",
+			"picture_symbol": "gObjectEventPic_BrendanNormal",
+			"source": "graphics/object_events/pics/people/brendan/walking.png",
+			"output": "characters/objects/people/brendan/walking.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "97d195e17f7d24d004eab60cf2612c11ee667ab5ba174623f0160b1aa062cb72",
+			"actor_idle": "characters/actors/obj_event_gfx_rival_brendan_normal_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_rival_brendan_normal_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "f043078ba6999e3a8eadb2c7dda800cacecd741f9a8548d7892653a5ba16a6be",
+				"walk": "a114540d5aa0cd5fef9febe8e3a2fb388ac33e086a66913de52e3358981974d5"
+			}
+		},
+		"OBJ_EVENT_GFX_RIVAL_MAY_NORMAL": {
+			"graphics_id": "OBJ_EVENT_GFX_RIVAL_MAY_NORMAL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_RivalMayNormal",
+			"picture_table_symbol": "sPicTable_MayNormal",
+			"picture_symbol": "gObjectEventPic_MayNormal",
+			"source": "graphics/object_events/pics/people/may/walking.png",
+			"output": "characters/objects/people/may/walking.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "d5eb38fb2a4092a24a72d8aae19761d50d7234ce787fab7add0df9fac0dde7b1",
+			"actor_idle": "characters/actors/obj_event_gfx_rival_may_normal_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_rival_may_normal_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "21f30c21615ee29c14668024a326cd1761eacd75d60de94969d43bc330e9c0e3",
+				"walk": "159f307e8abd0de0d1bea87f106078eed5816f7a0b338ed79ba0b31b5768583a"
+			}
+		},
+		"OBJ_EVENT_GFX_ROXANNE": {
+			"graphics_id": "OBJ_EVENT_GFX_ROXANNE",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Roxanne",
+			"picture_table_symbol": "sPicTable_Roxanne",
+			"picture_symbol": "gObjectEventPic_Roxanne",
+			"source": "graphics/object_events/pics/people/gym_leaders/roxanne.png",
+			"output": "characters/objects/people/gym_leaders/roxanne.png",
+			"width": 48,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "59359db445f9532d2e09013643dd9475da9d89c195593f7d580aba4a4d9443e4",
+			"actor_idle": "characters/actors/obj_event_gfx_roxanne_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_roxanne_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "3beb605b8734029cb606d8a3ca41dbd49aea12f7d3c1a8a577e4d478b1e1e770",
+				"walk": "3beb605b8734029cb606d8a3ca41dbd49aea12f7d3c1a8a577e4d478b1e1e770"
+			}
+		},
+		"OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F": {
+			"graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_RunningTriathleteF",
+			"picture_table_symbol": "sPicTable_RunningTriathleteF",
+			"picture_symbol": "gObjectEventPic_RunningTriathleteF",
+			"source": "graphics/object_events/pics/people/running_triathlete_f.png",
+			"output": "characters/objects/people/running_triathlete_f.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "547b7d452614b2165eb3d2346d5fc8a4a8e80614cdcc9549dbf00bd46d9b069e",
+			"actor_idle": "characters/actors/obj_event_gfx_running_triathlete_f_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_running_triathlete_f_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "03459e224d1d9a66e50f0402197898019b0096dda50e7af21a2af3df681e843f",
+				"walk": "2231b31c67ecca1edcf67564d5f35759a3758980c720ed02bf2da9cbaec9cafc"
+			}
+		},
+		"OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M": {
+			"graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_RunningTriathleteM",
+			"picture_table_symbol": "sPicTable_RunningTriathleteM",
+			"picture_symbol": "gObjectEventPic_RunningTriathleteM",
+			"source": "graphics/object_events/pics/people/running_triathlete_m.png",
+			"output": "characters/objects/people/running_triathlete_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "9a8db954bc43e6d57bd0a68742f6c3e52d154d855a45e3eaa792589fd5092b1c",
+			"actor_idle": "characters/actors/obj_event_gfx_running_triathlete_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_running_triathlete_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ab50e544db037f89a5b4d6c20e9053a89802ba0b949aca647a661b4548cfc948",
+				"walk": "92d054a455b9594696764e59d7bd9dfceb59b16f0010294d659b240e9b84248a"
+			}
+		},
+		"OBJ_EVENT_GFX_SCHOOL_KID_M": {
+			"graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_SchoolKidM",
+			"picture_table_symbol": "sPicTable_SchoolKidM",
+			"picture_symbol": "gObjectEventPic_SchoolKidM",
+			"source": "graphics/object_events/pics/people/school_kid_m.png",
+			"output": "characters/objects/people/school_kid_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "656e0529590bc9d8fcf012450183d9056c11563d3b099c15596a8b83a60f8f7c",
+			"actor_idle": "characters/actors/obj_event_gfx_school_kid_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_school_kid_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "b8d782ea4290b3a25c3a86979aaccf51c0e781b0c0ec1743366ce7d937aec6f6",
+				"walk": "ad74e574dafbb974a676cfff1e97a9a736cdd46bfcd47e4fe338107f1d9bfeef"
+			}
+		},
+		"OBJ_EVENT_GFX_SCIENTIST_1": {
+			"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Scientist1",
+			"picture_table_symbol": "sPicTable_Scientist1",
+			"picture_symbol": "gObjectEventPic_Scientist1",
+			"source": "graphics/object_events/pics/people/scientist_1.png",
+			"output": "characters/objects/people/scientist_1.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "ffed0e45696a2e9ecc9e416fbabc1ce5bee504b53f288ef234635824fef56b71",
+			"actor_idle": "characters/actors/obj_event_gfx_scientist_1_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_scientist_1_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ddb13137e79616607b90822c537c62f2c9291abb46cc6cbe5cfba98532bae730",
+				"walk": "1a10f95c5386fc7686ba18429fd0477a060d15f6af9121610d56ac2be041b91f"
+			}
+		},
+		"OBJ_EVENT_GFX_SCOTT": {
+			"graphics_id": "OBJ_EVENT_GFX_SCOTT",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Scott",
+			"picture_table_symbol": "sPicTable_Scott",
+			"picture_symbol": "gObjectEventPic_Scott",
+			"source": "graphics/object_events/pics/people/scott.png",
+			"output": "characters/objects/people/scott.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "63c14950ded1ae74e059207c26a2af136c3f11a398d686f0a8915b3ddae3ac6a",
+			"actor_idle": "characters/actors/obj_event_gfx_scott_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_scott_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "3fd51e77a2148558fb120a0b60686eb692a874a9bee782815aa00bc84586c7e9",
+				"walk": "1ab6859ff40802449e50fcd603a38b359cb34159e32ff98a7ff0b4edcb14dd9e"
+			}
+		},
+		"OBJ_EVENT_GFX_SKITTY": {
+			"graphics_id": "OBJ_EVENT_GFX_SKITTY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Skitty",
+			"picture_table_symbol": "sPicTable_SkittyDoll",
+			"picture_symbol": "gObjectEventPic_SkittyDoll",
+			"source": "graphics/object_events/pics/dolls/skitty_doll.png",
+			"output": "characters/objects/dolls/skitty_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "03fa51587e2629d54e796829a59708a7e473d261346ca03d3c8706525c903e34",
+			"actor_idle": "characters/actors/obj_event_gfx_skitty_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_skitty_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_SKITTY_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_SKITTY_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_SkittyDoll",
+			"picture_table_symbol": "sPicTable_SkittyDoll",
+			"picture_symbol": "gObjectEventPic_SkittyDoll",
+			"source": "graphics/object_events/pics/dolls/skitty_doll.png",
+			"output": "characters/objects/dolls/skitty_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "03fa51587e2629d54e796829a59708a7e473d261346ca03d3c8706525c903e34",
+			"actor_idle": "characters/actors/obj_event_gfx_skitty_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_skitty_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_SWABLU_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_SWABLU_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_SwabluDoll",
+			"picture_table_symbol": "sPicTable_SwabluDoll",
+			"picture_symbol": "gObjectEventPic_SwabluDoll",
+			"source": "graphics/object_events/pics/dolls/swablu_doll.png",
+			"output": "characters/objects/dolls/swablu_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "a7e1df2a15bdcb1b8a6e15eaed6d5dd8fb793942d4c24c6d0fe377358e3e4406",
+			"actor_idle": "characters/actors/obj_event_gfx_swablu_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_swablu_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_SWIMMER_F": {
+			"graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_SwimmerF",
+			"picture_table_symbol": "sPicTable_SwimmerF",
+			"picture_symbol": "gObjectEventPic_SwimmerF",
+			"source": "graphics/object_events/pics/people/swimmer_f.png",
+			"output": "characters/objects/people/swimmer_f.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "55f9d5f20c3e3a9842c88c0808f532efda02fcf58f607fdc3a2687e0abe352e6",
+			"actor_idle": "characters/actors/obj_event_gfx_swimmer_f_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_swimmer_f_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "0b7403e4d9e2e19daa317394ed1391a2625354c894f8a48a3b1429866e615648",
+				"walk": "5e60128f94689ad0c686faa5f8f8a1db01dac58918ac2055373e9a40570e249b"
+			}
+		},
+		"OBJ_EVENT_GFX_SWIMMER_M": {
+			"graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_SwimmerM",
+			"picture_table_symbol": "sPicTable_SwimmerM",
+			"picture_symbol": "gObjectEventPic_SwimmerM",
+			"source": "graphics/object_events/pics/people/swimmer_m.png",
+			"output": "characters/objects/people/swimmer_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "706302e6c077a7e5d0f77a48b618db5b4e6496bb3f86329f6461a9959cbcb8c5",
+			"actor_idle": "characters/actors/obj_event_gfx_swimmer_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_swimmer_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "e3a957bebe79cc9b27c8e4bf3ae10a70312c0fa7bb2ed0d24b5898d49c4066a7",
+				"walk": "3bc0038cf42d77931d5f7e22a2cc89884021546a402f88a319f22301d1dc7606"
+			}
+		},
+		"OBJ_EVENT_GFX_TEALA": {
+			"graphics_id": "OBJ_EVENT_GFX_TEALA",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Teala",
+			"picture_table_symbol": "sPicTable_Teala",
+			"picture_symbol": "gObjectEventPic_Teala",
+			"source": "graphics/object_events/pics/people/teala.png",
+			"output": "characters/objects/people/teala.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "87dcf0a1e1faf8e22d47019ecb3351dde5c0b97049faee2e04dcb7b8d8e57550",
+			"actor_idle": "characters/actors/obj_event_gfx_teala_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_teala_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "9d577106f31c9b319cbf561b4b9b75fe173df01165445c49978aeab77614a8f7",
+				"walk": "7b4858243a20385a4747a12b919843a713261828dc270682164f6f25327651c8"
+			}
+		},
+		"OBJ_EVENT_GFX_TORCHIC_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_TORCHIC_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_TorchicDoll",
+			"picture_table_symbol": "sPicTable_TorchicDoll",
+			"picture_symbol": "gObjectEventPic_TorchicDoll",
+			"source": "graphics/object_events/pics/dolls/torchic_doll.png",
+			"output": "characters/objects/dolls/torchic_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "858ede8dec703892ec99cf3ce5fde84197a93d531ad8c55bce340f2eacca0015",
+			"actor_idle": "characters/actors/obj_event_gfx_torchic_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_torchic_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_TREECKO_DOLL": {
+			"graphics_id": "OBJ_EVENT_GFX_TREECKO_DOLL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_TreeckoDoll",
+			"picture_table_symbol": "sPicTable_TreeckoDoll",
+			"picture_symbol": "gObjectEventPic_TreeckoDoll",
+			"source": "graphics/object_events/pics/dolls/treecko_doll.png",
+			"output": "characters/objects/dolls/treecko_doll.png",
+			"width": 16,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "51fe5c8b8d9a15088df73b0b66a60ca4a573f181702a333994fbf59ef40f4ddb",
+			"actor_idle": "characters/actors/obj_event_gfx_treecko_doll_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_treecko_doll_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_TWIN": {
+			"graphics_id": "OBJ_EVENT_GFX_TWIN",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Twin",
+			"picture_table_symbol": "sPicTable_Twin",
+			"picture_symbol": "gObjectEventPic_Twin",
+			"source": "graphics/object_events/pics/people/twin.png",
+			"output": "characters/objects/people/twin.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "1575edf4eb84a46e175b63726572fc61d586974a88bbbe429b54b4468f1d0ab2",
+			"actor_idle": "characters/actors/obj_event_gfx_twin_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_twin_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "7c0950170c9aba15817c4c7cc159af43f8cfd511391d5e77d08c6ff57cb9b1e3",
+				"walk": "adbbd18e81b039c64d554892b17473f22d5d599875173e10a2098170b11a7ed1"
+			}
+		},
+		"OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX": {
+			"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_VigorothCarryingBox",
+			"picture_table_symbol": "sPicTable_VigorothCarryingBox",
+			"picture_symbol": "gObjectEventPic_Vigoroth",
+			"source": "graphics/object_events/pics/pokemon/vigoroth.png",
+			"output": "characters/objects/pokemon/vigoroth.png",
+			"width": 160,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "ecfdb0cd383d18a84367a9107c9ff8ec3eda3d29b7dbcd2369c8c68899fad372",
+			"actor_idle": "characters/actors/obj_event_gfx_vigoroth_carrying_box_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_vigoroth_carrying_box_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "59582a6de0b0359ba52b3424c09abefd823063fde2b950294e988f0040a94b20",
+				"walk": "257253f766fc0cc63197270285afc2ab733c8b7ec0d79d2ea3fa2b554ed95946"
+			}
+		},
+		"OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY": {
+			"graphics_id": "OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_VigorothFacingAway",
+			"picture_table_symbol": "sPicTable_VigorothFacingAway",
+			"picture_symbol": "gObjectEventPic_Vigoroth",
+			"source": "graphics/object_events/pics/pokemon/vigoroth.png",
+			"output": "characters/objects/pokemon/vigoroth.png",
+			"width": 160,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "ecfdb0cd383d18a84367a9107c9ff8ec3eda3d29b7dbcd2369c8c68899fad372",
+			"actor_idle": "characters/actors/obj_event_gfx_vigoroth_facing_away_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_vigoroth_facing_away_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "59582a6de0b0359ba52b3424c09abefd823063fde2b950294e988f0040a94b20",
+				"walk": "257253f766fc0cc63197270285afc2ab733c8b7ec0d79d2ea3fa2b554ed95946"
+			}
+		},
+		"OBJ_EVENT_GFX_WALLY": {
+			"graphics_id": "OBJ_EVENT_GFX_WALLY",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Wally",
+			"picture_table_symbol": "sPicTable_Wally",
+			"picture_symbol": "gObjectEventPic_Wally",
+			"source": "graphics/object_events/pics/people/wally.png",
+			"output": "characters/objects/people/wally.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "b3c1b5f127fd269bea4068d599b03550dedd92d2c1348d58dd63cf4352f108a9",
+			"actor_idle": "characters/actors/obj_event_gfx_wally_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_wally_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "4ae302f6cc640e358443dbb2c4295eb7481a71ee954113c91400702eda60c8b3",
+				"walk": "af41908d0ac63c2f8ac945f39d1787b536c7aca6db98b6d33ad9513e2039d6ec"
+			}
+		},
+		"OBJ_EVENT_GFX_WATTSON": {
+			"graphics_id": "OBJ_EVENT_GFX_WATTSON",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Wattson",
+			"picture_table_symbol": "sPicTable_Wattson",
+			"picture_symbol": "gObjectEventPic_Wattson",
+			"source": "graphics/object_events/pics/people/gym_leaders/wattson.png",
+			"output": "characters/objects/people/gym_leaders/wattson.png",
+			"width": 48,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "9b4c4fe20cbae1feacbe677c7016b42d3fea2371d565f1b74d94439db95a8d1a",
+			"actor_idle": "characters/actors/obj_event_gfx_wattson_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_wattson_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "9b710fa5af7c5e91e90f9569ce37fdcb0483e33ec98f303e27960fd9a0a1746b",
+				"walk": "9b710fa5af7c5e91e90f9569ce37fdcb0483e33ec98f303e27960fd9a0a1746b"
+			}
+		},
+		"OBJ_EVENT_GFX_WINGULL": {
+			"graphics_id": "OBJ_EVENT_GFX_WINGULL",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Wingull",
+			"picture_table_symbol": "sPicTable_Wingull",
+			"picture_symbol": "gObjectEventPic_Wingull",
+			"source": "graphics/object_events/pics/pokemon/wingull.png",
+			"output": "characters/objects/pokemon/wingull.png",
+			"width": 96,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "07d0bb3ae5c29a3bec318ade721e5f0067eeac7408a0611b9f09eb32dbbb4608",
+			"actor_idle": "characters/actors/obj_event_gfx_wingull_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_wingull_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		},
+		"OBJ_EVENT_GFX_WOMAN_1": {
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Woman1",
+			"picture_table_symbol": "sPicTable_Woman1",
+			"picture_symbol": "gObjectEventPic_Woman1",
+			"source": "graphics/object_events/pics/people/woman_1.png",
+			"output": "characters/objects/people/woman_1.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "83cac06f155cba90fa10a923b90c0692eb59fa8d7e2e6f9e4d67b8d34de51693",
+			"actor_idle": "characters/actors/obj_event_gfx_woman_1_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_woman_1_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "748a4a310b8981e9c16bfa0be44de0a093e5915f49616c9f0859207dde7efbc0",
+				"walk": "1396ceb32d57037fc59f2bcd57dabf8b7d95368c21d95761d6eefce4c59133fb"
+			}
+		},
+		"OBJ_EVENT_GFX_WOMAN_2": {
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Woman2",
+			"picture_table_symbol": "sPicTable_Woman2",
+			"picture_symbol": "gObjectEventPic_Woman2",
+			"source": "graphics/object_events/pics/people/woman_2.png",
+			"output": "characters/objects/people/woman_2.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "409b3b70564a81bbb6785c6c5743b163a7f13b4a5ab68437eea4c4a97318419d",
+			"actor_idle": "characters/actors/obj_event_gfx_woman_2_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_woman_2_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "572397f2e3e048563f64cb514dc5733e1ffae2c7cfb07240e1f3d62b52291aba",
+				"walk": "4002d943f0e775aa1b18aa0366ab5b1b359d796bfe057a8b52ee67c1529cec1e"
+			}
+		},
+		"OBJ_EVENT_GFX_WOMAN_3": {
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Woman3",
+			"picture_table_symbol": "sPicTable_Woman3",
+			"picture_symbol": "gObjectEventPic_Woman3",
+			"source": "graphics/object_events/pics/people/woman_3.png",
+			"output": "characters/objects/people/woman_3.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "5ffa9a77e86fa6cde171835eae3359616aa131169ce1a6ed1b01b9d93aebe546",
+			"actor_idle": "characters/actors/obj_event_gfx_woman_3_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_woman_3_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "ebe81551a0360dd3e4359ab276df336e48b8f7c15bf263c13a8ea127ff167c95",
+				"walk": "a1f51c63e4f68e09ae515b4bd7bfaebfe6a8a0263465ba5b495c22e4a6cf8697"
+			}
+		},
+		"OBJ_EVENT_GFX_WOMAN_4": {
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Woman4",
+			"picture_table_symbol": "sPicTable_Woman4",
+			"picture_symbol": "gObjectEventPic_Woman4",
+			"source": "graphics/object_events/pics/people/woman_4.png",
+			"output": "characters/objects/people/woman_4.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "c9db5bea07007f4e9ad9a8272e24c54da00a9fd585ab851fff533a60517ccc7d",
+			"actor_idle": "characters/actors/obj_event_gfx_woman_4_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_woman_4_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "97283180647c76563076814e93f15405b111a6be05a239ac664cdf7a4c34a33b",
+				"walk": "b7ea47d85b0f32bf5716e3822c778b39fd95fe6aa923f3be8799fd53d3fa4958"
+			}
+		},
+		"OBJ_EVENT_GFX_WOMAN_5": {
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Woman5",
+			"picture_table_symbol": "sPicTable_Woman5",
+			"picture_symbol": "gObjectEventPic_Woman5",
+			"source": "graphics/object_events/pics/people/woman_5.png",
+			"output": "characters/objects/people/woman_5.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "09b1470e6a433f8420ced0d1a48286a1cc7eba5f3bb534afe191ae6bdead1454",
+			"actor_idle": "characters/actors/obj_event_gfx_woman_5_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_woman_5_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "d0e4b85220534f16d9a806e59c293605fa486818eaffbda4dd0752b0e4023987",
+				"walk": "ca479cb52c4e3f1ba9db485e12a28fcb7209d6c6ca329c56dc6d0de28bdcd635"
+			}
+		},
+		"OBJ_EVENT_GFX_YOUNGSTER": {
+			"graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Youngster",
+			"picture_table_symbol": "sPicTable_Youngster",
+			"picture_symbol": "gObjectEventPic_Youngster",
+			"source": "graphics/object_events/pics/people/youngster.png",
+			"output": "characters/objects/people/youngster.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "845c05cd133e3f538a67003d68f36c5039600a873e0669ba7fe3de5e0df5049b",
+			"actor_idle": "characters/actors/obj_event_gfx_youngster_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_youngster_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "cf21d92231f8212abc1acc2f3b9f0260ff4858ad2eac79429f54f4702153e67c",
+				"walk": "4862fa7e45eb658273e3f08333fa7dc44c76624b9748e7567154807f0831fcc6"
+			}
+		},
+		"OBJ_EVENT_GFX_ZIGZAGOON_1": {
+			"graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_1",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_EnemyZigzagoon",
+			"picture_table_symbol": "sPicTable_EnemyZigzagoon",
+			"picture_symbol": "gObjectEventPic_EnemyZigzagoon",
+			"source": "graphics/object_events/pics/pokemon/enemy_zigzagoon.png",
+			"output": "characters/objects/pokemon/enemy_zigzagoon.png",
+			"width": 288,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "241102c838d1a1204412fabc432be334ba3da86e6497735d585e659b0779b471",
+			"actor_idle": "characters/actors/obj_event_gfx_zigzagoon_1_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_zigzagoon_1_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "11bf6cdbdc4042c27e0ad7e85079703548a4efc56d99f1f55d319105dd9c62cb",
+				"walk": "60e80f238b1376ff658d34d957b7c945fb3faa13ca3a402954e8f238181a373f"
+			}
+		},
+		"OBJ_EVENT_GFX_ZIGZAGOON_2": {
+			"graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_2",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Zigzagoon",
+			"picture_table_symbol": "sPicTable_Zigzagoon",
+			"picture_symbol": "gObjectEventPic_Zigzagoon",
+			"source": "graphics/object_events/pics/pokemon/zigzagoon.png",
+			"output": "characters/objects/pokemon/zigzagoon.png",
+			"width": 48,
+			"height": 16,
+			"has_transparency": true,
+			"sha256": "be4e5022d992765a7ba88897d2420f9f0c011b2772116bfcfc2b7112a75bcedd",
+			"actor_idle": "characters/actors/obj_event_gfx_zigzagoon_2_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_zigzagoon_2_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b",
+				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
+			}
+		}
+	},
+	"issues": []
+}

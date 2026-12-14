@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/pret/pokeemerald.git",
+  "commit": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+  "commit_date": "2026-12-07T16:48:28Z",
+  "sparse_paths": [
+    "data/tilesets",
+    "data/layouts",
+    "data/maps",
+    "graphics/object_events",
+    "graphics/pokemon",
+    "src",
+    "include"
+  ]
+}

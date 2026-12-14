@@ -1,0 +1,6 @@
+君主蛇（Serperior #0497）
+出处 https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0497
+普通动作 NeroIntruder
+异色动作 Caitemis
+异色选角头像 Emmuffin
+授权与使用条件 https://sprites.pmdcollab.org/

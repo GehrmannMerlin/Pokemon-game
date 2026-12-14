@@ -1,0 +1,3714 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__MauvilleGym/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__MauvilleGym/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		},
+		{
+			"frame_duration_frames": 2.0,
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 64.0,
+					"index": 0.0,
+					"name": "electric_gates",
+					"output": "tilesets/Building__MauvilleGym/animations/MauvilleGym/electric_gates/0.png",
+					"palette_outputs": {
+						"3": "tilesets/Building__MauvilleGym/animations/MauvilleGym/electric_gates/0_palette_3.png",
+						"9": "tilesets/Building__MauvilleGym/animations/MauvilleGym/electric_gates/0_palette_9.png"
+					},
+					"sha256": "fe82b159359947f1fb71cb8317d59a814e824717d762dc92b28467618e4c5546",
+					"source": "data/tilesets/secondary/mauville_gym/anim/electric_gates/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 64.0,
+					"index": 1.0,
+					"name": "electric_gates",
+					"output": "tilesets/Building__MauvilleGym/animations/MauvilleGym/electric_gates/1.png",
+					"palette_outputs": {
+						"3": "tilesets/Building__MauvilleGym/animations/MauvilleGym/electric_gates/1_palette_3.png",
+						"9": "tilesets/Building__MauvilleGym/animations/MauvilleGym/electric_gates/1_palette_9.png"
+					},
+					"sha256": "ffd6b5a831f55a8668066c46418a99dc3b4143742a592f0437711b6abe6e69e5",
+					"source": "data/tilesets/secondary/mauville_gym/anim/electric_gates/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "electric_gates",
+			"palette_ids": [
+				3.0,
+				9.0
+			],
+			"phase_offset_frames": 0.0,
+			"playback_status": "resolved",
+			"tile_count": 16.0,
+			"tile_start": 656.0,
+			"tileset": "gTileset_MauvilleGym",
+			"timing_period_frames": 2.0,
+			"timing_source": "src/tileset_anims.c"
+		}
+	],
+	"bg_events": [
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 18.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "MauvilleCity_Gym_EventScript_LeftGymStatue",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "MauvilleCity_Gym_EventScript_LeftGymStatue",
+				"type": "sign",
+				"x": 3.0,
+				"y": 18.0
+			},
+			"type": "background",
+			"text": "紫堇市 · 道馆"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 6.0,
+				"y": 18.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "MauvilleCity_Gym_EventScript_RightGymStatue",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "MauvilleCity_Gym_EventScript_RightGymStatue",
+				"type": "sign",
+				"x": 6.0,
+				"y": 18.0
+			},
+			"type": "background",
+			"text": "紫堇市 · 道馆"
+		}
+	],
+	"border_grid": [
+		[
+			1.0,
+			1.0
+		],
+		[
+			1.0,
+			1.0
+		]
+	],
+	"connections": [],
+	"coord_events": [
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 12.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"id": "coord_0",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch2",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch2",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 4.0,
+				"y": 12.0
+			},
+			"trigger_variable": "",
+			"type": "trigger"
+		},
+		{
+			"cell": {
+				"x": 3.0,
+				"y": 9.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"id": "coord_1",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch3",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch3",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 3.0,
+				"y": 9.0
+			},
+			"trigger_variable": "",
+			"type": "trigger"
+		},
+		{
+			"cell": {
+				"x": 0.0,
+				"y": 15.0
+			},
+			"elevation": 3.0,
+			"event_index": "2",
+			"id": "coord_2",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch1",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch1",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 0.0,
+				"y": 15.0
+			},
+			"trigger_variable": "",
+			"type": "trigger"
+		},
+		{
+			"cell": {
+				"x": 8.0,
+				"y": 9.0
+			},
+			"elevation": 3.0,
+			"event_index": "3",
+			"id": "coord_3",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch4",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch4",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 8.0,
+				"y": 9.0
+			},
+			"trigger_variable": "",
+			"type": "trigger"
+		}
+	],
+	"encounter_source_status": "no_wild_encounters_interior",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 2.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
+			"graphics_id": "OBJ_EVENT_GFX_WATTSON",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_Gym_EventScript_Wattson",
+			"source": {
+				"elevation": 0.0,
+				"flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
+				"graphics_id": "OBJ_EVENT_GFX_WATTSON",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_Gym_EventScript_Wattson",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 5.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 8.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_Gym_EventScript_Shawn",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_Gym_EventScript_Shawn",
+				"trainer_sight_or_berry_tree_id": "1",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 7.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 16.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "MauvilleCity_Gym_EventScript_Vivian",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "MauvilleCity_Gym_EventScript_Vivian",
+				"trainer_sight_or_berry_tree_id": "2",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 1.0,
+				"y": 16.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 10.0
+			},
+			"elevation": 0.0,
+			"event_index": "3",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_Gym_EventScript_Ben",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_Gym_EventScript_Ben",
+				"trainer_sight_or_berry_tree_id": "2",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 5.0,
+				"y": 10.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 13.0
+			},
+			"elevation": 0.0,
+			"event_index": "4",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_Gym_EventScript_Kirk",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_Gym_EventScript_Kirk",
+				"trainer_sight_or_berry_tree_id": "2",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 1.0,
+				"y": 13.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 20.0
+			},
+			"elevation": 0.0,
+			"event_index": "5",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_2",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_Gym_EventScript_GymGuide",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_Gym_EventScript_GymGuide",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 20.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 10.0
+			},
+			"elevation": 3.0,
+			"event_index": "6",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "MauvilleCity_Gym_EventScript_Angelo",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "MauvilleCity_Gym_EventScript_Angelo",
+				"trainer_sight_or_berry_tree_id": "1",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 7.0,
+				"y": 10.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 20.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 4.0,
+				"y": 20.0
+			},
+			"target_map": "MAP_MAUVILLE_CITY",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 20.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 5.0,
+				"y": 20.0
+			},
+			"target_map": "MAP_MAUVILLE_CITY",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 12.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"id": "coord_0",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch2",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch2",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 4.0,
+				"y": 12.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 3.0,
+				"y": 9.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"id": "coord_1",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch3",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch3",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 3.0,
+				"y": 9.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 0.0,
+				"y": 15.0
+			},
+			"elevation": 3.0,
+			"event_index": "2",
+			"id": "coord_2",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch1",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch1",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 0.0,
+				"y": 15.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 8.0,
+				"y": 9.0
+			},
+			"elevation": 3.0,
+			"event_index": "3",
+			"id": "coord_3",
+			"script_ref": "MauvilleCity_Gym_EventScript_Switch4",
+			"source": {
+				"elevation": 3.0,
+				"script": "MauvilleCity_Gym_EventScript_Switch4",
+				"type": "trigger",
+				"var": "VAR_TEMP_0",
+				"var_value": "0",
+				"x": 8.0,
+				"y": 9.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 18.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "MauvilleCity_Gym_EventScript_LeftGymStatue",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "MauvilleCity_Gym_EventScript_LeftGymStatue",
+				"type": "sign",
+				"x": 3.0,
+				"y": 18.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 6.0,
+				"y": 18.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "MauvilleCity_Gym_EventScript_RightGymStatue",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+				"script": "MauvilleCity_Gym_EventScript_RightGymStatue",
+				"type": "sign",
+				"x": 6.0,
+				"y": 18.0
+			},
+			"type": "background"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 18.0,
+				"metatile_id": 530.0,
+				"raw": 1554.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 74.0,
+				"metatile_id": 586.0,
+				"raw": 1610.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 1611.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 7.0,
+				"metatile_id": 519.0,
+				"raw": 1543.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 13.0,
+				"metatile_id": 525.0,
+				"raw": 1549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 82.0,
+				"metatile_id": 594.0,
+				"raw": 1618.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 83.0,
+				"metatile_id": 595.0,
+				"raw": 1619.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 1551.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 13.0,
+				"metatile_id": 525.0,
+				"raw": 1549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 36.0,
+				"metatile_id": 548.0,
+				"raw": 1572.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 37.0,
+				"metatile_id": 549.0,
+				"raw": 549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 38.0,
+				"metatile_id": 550.0,
+				"raw": 550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 39.0,
+				"metatile_id": 551.0,
+				"raw": 1575.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 1551.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 13.0,
+				"metatile_id": 525.0,
+				"raw": 1549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 44.0,
+				"metatile_id": 556.0,
+				"raw": 1580.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 45.0,
+				"metatile_id": 557.0,
+				"raw": 557.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 46.0,
+				"metatile_id": 558.0,
+				"raw": 558.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 47.0,
+				"metatile_id": 559.0,
+				"raw": 1583.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 1551.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 13.0,
+				"metatile_id": 525.0,
+				"raw": 1549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 516.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 1551.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 13.0,
+				"metatile_id": 525.0,
+				"raw": 1549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 54.0,
+				"metatile_id": 566.0,
+				"raw": 566.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 55.0,
+				"metatile_id": 567.0,
+				"raw": 567.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 1551.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 13.0,
+				"metatile_id": 525.0,
+				"raw": 1549.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 70.0,
+				"metatile_id": 582.0,
+				"raw": 1606.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 32.0,
+				"metatile_id": 544.0,
+				"raw": 544.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 545.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 71.0,
+				"metatile_id": 583.0,
+				"raw": 1607.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 23.0,
+				"metatile_id": 535.0,
+				"raw": 1559.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 21.0,
+				"metatile_id": 533.0,
+				"raw": 1557.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 70.0,
+				"metatile_id": 582.0,
+				"raw": 1606.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 1577.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 71.0,
+				"metatile_id": 583.0,
+				"raw": 1607.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 31.0,
+				"metatile_id": 543.0,
+				"raw": 1567.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 29.0,
+				"metatile_id": 541.0,
+				"raw": 1565.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 78.0,
+				"metatile_id": 590.0,
+				"raw": 1614.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 64.0,
+				"metatile_id": 576.0,
+				"raw": 1600.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 591.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 514.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 514.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 591.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 514.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 514.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 5.0,
+				"metatile_id": 517.0,
+				"raw": 12805.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 72.0,
+				"metatile_id": 584.0,
+				"raw": 1608.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 5.0,
+				"metatile_id": 517.0,
+				"raw": 12805.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 528.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 32.0,
+				"metatile_id": 544.0,
+				"raw": 544.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 545.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 55.0,
+				"metatile_id": 567.0,
+				"raw": 567.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 50.0,
+				"metatile_id": 562.0,
+				"raw": 562.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 563.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 80.0,
+				"metatile_id": 592.0,
+				"raw": 1616.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 50.0,
+				"metatile_id": 562.0,
+				"raw": 562.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 563.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 528.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 1560.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 1577.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 1603.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 58.0,
+				"metatile_id": 570.0,
+				"raw": 570.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 59.0,
+				"metatile_id": 571.0,
+				"raw": 571.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 1560.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 58.0,
+				"metatile_id": 570.0,
+				"raw": 570.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 59.0,
+				"metatile_id": 571.0,
+				"raw": 571.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 1560.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 26.0,
+				"metatile_id": 538.0,
+				"raw": 538.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 5.0,
+				"metatile_id": 517.0,
+				"raw": 12805.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 11.0,
+				"metatile_id": 523.0,
+				"raw": 523.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 524.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 524.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 81.0,
+				"metatile_id": 593.0,
+				"raw": 593.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 32.0,
+				"metatile_id": 544.0,
+				"raw": 544.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 545.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 528.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 23.0,
+				"metatile_id": 535.0,
+				"raw": 1559.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 1560.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 1577.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 1560.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 31.0,
+				"metatile_id": 543.0,
+				"raw": 1567.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 14.0,
+				"metatile_id": 526.0,
+				"raw": 1550.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 5.0,
+				"metatile_id": 517.0,
+				"raw": 12805.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 591.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 514.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 514.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 68.0,
+				"metatile_id": 580.0,
+				"raw": 1604.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 1588.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 9.0,
+				"metatile_id": 521.0,
+				"raw": 521.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 22.0,
+				"metatile_id": 534.0,
+				"raw": 534.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 22.0,
+				"metatile_id": 534.0,
+				"raw": 534.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 53.0,
+				"metatile_id": 565.0,
+				"raw": 1589.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 68.0,
+				"metatile_id": 580.0,
+				"raw": 1604.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 60.0,
+				"metatile_id": 572.0,
+				"raw": 1596.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 516.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 30.0,
+				"metatile_id": 542.0,
+				"raw": 1566.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 9.0,
+				"metatile_id": 521.0,
+				"raw": 521.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 30.0,
+				"metatile_id": 542.0,
+				"raw": 1566.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 9.0,
+				"metatile_id": 521.0,
+				"raw": 521.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 61.0,
+				"metatile_id": 573.0,
+				"raw": 1597.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 60.0,
+				"metatile_id": 572.0,
+				"raw": 1596.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 516.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 591.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 515.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 591.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 515.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 61.0,
+				"metatile_id": 573.0,
+				"raw": 1597.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 60.0,
+				"metatile_id": 572.0,
+				"raw": 1596.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 516.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 6.0,
+				"raw": 6.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 7.0,
+				"metatile_id": 7.0,
+				"raw": 7.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 522.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 61.0,
+				"metatile_id": 573.0,
+				"raw": 1597.0,
+				"source_tileset": "gTileset_MauvilleGym",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 1.0,
+				"raw": 1025.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 21.0,
+	"id": "mauville_gym",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_MAUVILLE_CITY_GYM",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16.0,
+	"music": "MUS_GYM",
+	"name": "紫堇市 · 道馆",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 2.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
+			"graphics_id": "OBJ_EVENT_GFX_WATTSON",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_Gym_EventScript_Wattson",
+			"source": {
+				"elevation": 0.0,
+				"flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
+				"graphics_id": "OBJ_EVENT_GFX_WATTSON",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_Gym_EventScript_Wattson",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 5.0,
+				"y": 2.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 8.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_Gym_EventScript_Shawn",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_Gym_EventScript_Shawn",
+				"trainer_sight_or_berry_tree_id": "1",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 7.0,
+				"y": 8.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 16.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "MauvilleCity_Gym_EventScript_Vivian",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "MauvilleCity_Gym_EventScript_Vivian",
+				"trainer_sight_or_berry_tree_id": "2",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 1.0,
+				"y": 16.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 10.0
+			},
+			"elevation": 0.0,
+			"event_index": "3",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_Gym_EventScript_Ben",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_Gym_EventScript_Ben",
+				"trainer_sight_or_berry_tree_id": "2",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 5.0,
+				"y": 10.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 13.0
+			},
+			"elevation": 0.0,
+			"event_index": "4",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_Gym_EventScript_Kirk",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_5",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_Gym_EventScript_Kirk",
+				"trainer_sight_or_berry_tree_id": "2",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 1.0,
+				"y": 13.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 20.0
+			},
+			"elevation": 0.0,
+			"event_index": "5",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_2",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_Gym_EventScript_GymGuide",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_Gym_EventScript_GymGuide",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 20.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 10.0
+			},
+			"elevation": 3.0,
+			"event_index": "6",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "MauvilleCity_Gym_EventScript_Angelo",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "MauvilleCity_Gym_EventScript_Angelo",
+				"trainer_sight_or_berry_tree_id": "1",
+				"trainer_type": "TRAINER_TYPE_NORMAL",
+				"x": 7.0,
+				"y": 10.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是紫堇市 · 道馆，慢慢探索周围吧。"
+			]
+		}
+	],
+	"resource_path": "maps/mauville_gym.json",
+	"schema_version": 1.0,
+	"source_files": {
+		"border_bin": "data/layouts/MauvilleCity_Gym/border.bin",
+		"layout_id": "LAYOUT_MAUVILLE_CITY_GYM",
+		"map_bin": "data/layouts/MauvilleCity_Gym/map.bin",
+		"map_json": "data/maps/MauvilleCity_Gym/map.json",
+		"derived_from_imported_map": "MauvilleCity_Gym"
+	},
+	"source_id": "MAP_MAUVILLE_CITY_GYM",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 9.0
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8.0,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__MauvilleGym/behind_entities.png",
+			"foreground": "tilesets/Building__MauvilleGym/foreground.png",
+			"ground": "tilesets/Building__MauvilleGym/ground.png"
+		},
+		"bundle_id": "Building__MauvilleGym",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_MauvilleGym",
+		"tile_id_map": "tilesets/Building__MauvilleGym/tile_id_map.json",
+		"tile_set": "tilesets/Building__MauvilleGym/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 20.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 4.0,
+				"y": 20.0
+			},
+			"target_map": "mauville_city",
+			"target_warp_id": "0",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 20.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 5.0,
+				"y": 20.0
+			},
+			"target_map": "mauville_city",
+			"target_warp_id": "0",
+			"type": "warp"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 10.0,
+	"playable": true,
+	"map_role": "interior",
+	"wild_encounters": []
+}

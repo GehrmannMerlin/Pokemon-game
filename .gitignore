@@ -1,0 +1,15 @@
+/.godot/
+
+# Local tool state and scratch output
+/.superpowers/
+/.workbuddy/
+/.tmp_cut/
+/tmp_emerald_bridge_import/
+/tmp_emerald_world_preview/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pfx
+*.keystore

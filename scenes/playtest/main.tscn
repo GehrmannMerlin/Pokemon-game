@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/playtest/main.gd" id="1_main"]
+
+[node name="HoennPlaytest" type="Node"]
+script = ExtResource("1_main")
+
+[node name="BattleMusic" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+bus = &"Music"

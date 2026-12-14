@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/movement_arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/bulbasaur.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="Rectangle_side"]
+size = Vector2(36, 308)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_end"]
+size = Vector2(696, 32)
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Noto Sans CJK SC", "Arial")
+
+[node name="MovementArena" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="FieldBoundary" type="StaticBody2D" parent="."]
+
+[node name="West" type="CollisionShape2D" parent="FieldBoundary"]
+position = Vector2(54, 312)
+shape = SubResource("Rectangle_side")
+
+[node name="East" type="CollisionShape2D" parent="FieldBoundary"]
+position = Vector2(714, 312)
+shape = SubResource("Rectangle_side")
+
+[node name="North" type="CollisionShape2D" parent="FieldBoundary"]
+position = Vector2(384, 162)
+shape = SubResource("Rectangle_end")
+
+[node name="South" type="CollisionShape2D" parent="FieldBoundary"]
+position = Vector2(384, 462)
+shape = SubResource("Rectangle_end")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(384, 330)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="Interface"]
+offset_left = 31.0
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.91, 0.94, 0.85, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 25
+text = "妙蛙种子"
+
+[node name="DexNumber" type="Label" parent="Interface"]
+offset_left = 550.0
+offset_top = 25.0
+offset_right = 737.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.65, 0.77, 0.68, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 15
+text = "No. 0001"
+horizontal_alignment = 2
+
+[node name="Controls" type="Label" parent="Interface"]
+offset_left = 31.0
+offset_top = 478.0
+offset_right = 737.0
+offset_bottom = 507.0
+theme_override_colors/font_color = Color(0.73, 0.82, 0.75, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 14
+text = "WASD / 方向键移动　　同时按两个方向可斜走"

@@ -1,0 +1,4799 @@
+extends Node2D
+
+signal exit_requested
+signal rematch_requested
+signal launcher_requested
+
+const Roster = preload("res://scripts/playtest/roster.gd")
+const Fighter = preload("res://scenes/playtest/fighter.gd")
+const Volley = preload("res://scenes/playtest/volley_effect.gd")
+const Blade = preload("res://scenes/playtest/blade_effect.gd")
+const Charged = preload("res://scenes/playtest/charged_attack_effect.gd")
+const Electric = preload("res://scenes/playtest/electric_effect.gd")
+const ImpactBeat = preload("res://scenes/playtest/impact_beat.gd")
+const BondCinematic = preload("res://scenes/playtest/bond_cinematic.gd")
+const IceBeamEffect = preload("res://scenes/playtest/ice_beam_effect.gd")
+const Gleam = preload("res://scenes/playtest/dazzling_gleam_effect.gd")
+## 战斗动作 / 特效音统一用原作 SE（水炮除外），常量来源见 scripts/audio/sfx.gd。
+const EnergyBallEffect = preload("res://scenes/playtest/energy_ball_effect.gd")
+const AuraSphereEffect = preload("res://scenes/playtest/aura_sphere_effect.gd")
+const SeedBombEffect = preload("res://scenes/playtest/seed_bomb_effect.gd")
+const LeafStormEffect = preload("res://scenes/playtest/leaf_storm_effect.gd")
+const BlizzardEffect = preload("res://scenes/playtest/blizzard_effect.gd")
+const PowerWhipEffect = preload("res://scenes/playtest/power_whip_effect.gd")
+const PsyshockEffect = preload("res://scenes/playtest/psyshock_effect.gd")
+const MagicalLeafEffect = preload("res://scenes/playtest/magical_leaf_effect.gd")
+const FireBlastEffect = preload("res://scenes/playtest/fire_blast_effect.gd")
+const WaterGunEffect = preload("res://scenes/playtest/water_gun_effect.gd")
+const RockSlideEffect = preload("res://scenes/playtest/rock_slide_effect.gd")
+const AirCutterEffect = preload("res://scenes/playtest/air_cutter_effect.gd")
+const XScissorEffect = preload("res://scenes/playtest/x_scissor_effect.gd")
+const MetalClawEffect = preload("res://scenes/playtest/metal_claw_effect.gd")
+const ProjectilePath = preload("res://scenes/playtest/projectile_path.gd")
+const RangedClashEffect = preload("res://scenes/playtest/ranged_clash_effect.gd")
+const FlameChargeEffect = preload("res://scenes/playtest/flame_charge_effect.gd")
+const LiquidationEffect = preload("res://scenes/playtest/liquidation_effect.gd")
+const HorsepowerEffect = preload("res://scenes/playtest/horsepower_effect.gd")
+const Martial = preload("res://scenes/playtest/martial_effect.gd")
+const Ram = preload("res://scenes/playtest/ram_effect.gd")
+const BlazeKickEffect = preload("res://scenes/playtest/blaze_kick_effect.gd")
+const HydroPumpEffect = preload("res://scenes/playtest/hydro_pump_effect.gd")
+const SurfWave = preload("res://scenes/playtest/surf_wave.gd")
+const SurfEffect = preload("res://scenes/playtest/surf_effect.gd")
+## 冲浪：起手用短促的泡沫音，出手用 1.65 s 的 SE_M_SURF，两条不会叠在一起。
+const GoldenShurikenEffect = preload("res://scenes/playtest/golden_shuriken_effect.gd")
+const GoldenShurikenPose = preload("res://scenes/playtest/golden_shuriken_pose.gd")
+const EarthquakeEffect = preload("res://scenes/playtest/earthquake_effect.gd")
+const GOLD_UNLOCK_USES := 5
+const Hud = preload("res://scenes/playtest/battle_hud.gd")
+const ArenaArt = preload("res://scenes/playtest/arena_art.gd")
+const ArenaPerspective = preload("res://scenes/playtest/arena_perspective.gd")
+const TrainingArena = preload("res://scenes/playtest/training_arena_3d.gd")
+const ArenaScreen = preload("res://scenes/playtest/arena_screen.gd")
+const FLOOR := ArenaArt.FLOOR
+const STEP := 1.0 / 60.0
+## 精灵球音效：上游 pokeemerald 的 se_ball_throw / se_ball_open / se_ball，
+## 由 scripts/tools/render_pokeemerald_sfx.py 渲染到 assets/audio/sfx/。
+## 原作里战斗换人走同一套球动画（PlayerHandleSwitchInAnim），没有专门的「切换」音效。
+const RECALL_SOUND := Sfx.BALL_OPEN
+const CLOSE_SOUND := Sfx.BALL_SHAKE
+const THROW_SOUND := Sfx.BALL_THROW
+const LOB_SOUND := Sfx.BALL_THROW
+const OPEN_SOUND := Sfx.BALL_OPEN
+## 按键起手不绑任何音效：一局要按几十次，按键提示音只会变成噪音。
+## 成功起手时由 MoveSfx 播放招式录音，命中时再补一条克制音
+## （见 `_present_hit_contact`）。三段各自负责一个时刻，互不重叠。
+const DAMAGE_LEVEL_FACTOR := floorf(2.0 * Roster.PLAYTEST_LEVEL / 5.0) + 2.0
+const TrainerEntrance = preload("res://scenes/playtest/trainer_entrance.gd")
+const TRAINER_SHEETS := [
+	preload("res://assets/trainers/sprites/protagonist-male-chibi-idle-4dir.png"),
+	preload("res://assets/trainers/sprites/protagonist-female-chibi-idle-4dir.png"),
+]
+const TRAINER_EDGES := [
+	Vector2(FLOOR.position.x - 22.0, ArenaArt.SIZE.y * 0.5),
+	Vector2(ArenaArt.SIZE.x - FLOOR.position.x + 22.0, ArenaArt.SIZE.y * 0.5),
+]
+const RANGED_KINDS := ["projectile", "homing"]
+const RANGED_CLASH_FRAMES := 150
+const CLASH_PRESSURE_FRAMES := [29, 87, 108]
+const SHAKE_LIGHT := 0
+const SHAKE_CLASH := 1
+const SHAKE_HEAVY := 2
+const SHAKE_BREAK := 3
+const RANGED_CLASH_HEIGHT := 24.0
+const FEEDBACK_FRAMES := 54
+const HIT_COUNT_NAMES := ["", "一", "二", "三", "四", "五"]
+const JUMP_STRIKE_MAX_BONUS := 0.25
+const AI_OPENING_FRAMES := 60
+const AI_MIN_ATTACK_PAUSE := 27
+const AI_MAX_ATTACK_PAUSE := 45
+const AI_MIN_DODGED_CHARGE_PAUSE := 48
+const AI_MAX_DODGED_CHARGE_PAUSE := 66
+const AI_MIN_MOVE_FRAMES := 15
+const AI_MAX_MOVE_FRAMES := 27
+const AI_RANGED_RECHARGE_WAIT := 27
+const AI_REACTION_FRAMES := 8
+const AI_FLIGHT_HOLD_FRAMES := 42
+const FLIGHT_DASH_MIN_HEIGHT := 6.0
+const FLIGHT_DASH_VERTICAL_SPEED := 360.0
+const FLIGHT_DASH_CONTACT_HEIGHT := 12.0
+const AI_WHIFF_WINDOW := 26
+const AI_STAMINA_LOW := 22.0
+const AI_STAMINA_RECOVERED := 34.0
+const AI_RANGED_RETREAT_DISTANCE := 190.0
+const AI_RANGED_APPROACH_DISTANCE := 410.0
+const AI_CLOSE_ENGAGEMENT_DISTANCE := 220.0
+enum AiMovement { PRESS, ORBIT, RETREAT }
+const SPAWNS := ArenaArt.SPAWNS
+const TEAMS := [Color("#8ff9d2"), Color("#ff9c7b")]
+const SLASH_FRAME_SIZE := Vector2(160, 160)
+const EFFECT_FRAME_COLUMNS := 4
+const SLASH_FRAME_COUNT := 12
+const SLASH_FRAME_PIVOT := Vector2(60, 80)
+const SLASH_HEIGHT := 35.0
+const SLASH_FORWARD := 44.0
+const SLASH_NEAR_FORWARD := 26.0
+const SLASH_CONTACT_INSET := 24.0
+const SHURIKEN_SHADER = preload("res://assets/pokemon/vfx/water-shuriken-solid.gdshader")
+const SHURIKEN_FRAME_SIZE := Vector2(72, 72)
+const SHURIKEN_FRAME_COUNT := 12
+const SHURIKEN_SCALE := 1.25
+const SHURIKEN_HEIGHT := 28.0
+const SPLASH_FRAME_SIZE := Vector2(96, 96)
+const SPLASH_FRAME_COUNT := 9
+const SWIFT_FRAME_SIZE := Vector2(64, 64)
+const SWIFT_FRAME_COUNT := 8
+const PROJECTILE_EFFECT_HEIGHT := 27.0
+const HOMING_TRAIL_LENGTH := 4
+const PULSE_FRAME_SIZE := Vector2(192, 192)
+const PULSE_RING_FRAMES := 15
+const PULSE_IMPACT_FRAMES := 23
+const PULSE_RING_COUNT := 14
+const PULSE_RING_SPACING := 55.0
+const PULSE_TRAIN_LENGTH := (PULSE_RING_COUNT - 1) * PULSE_RING_SPACING
+const PULSE_COLLAPSE_DISTANCE := 165.0
+const PULSE_FRAME_SCALE := 1.6
+const PULSE_RING_FRONT_PADDING := 39.0
+const FLAME_FRAME_SIZE := Vector2(1792, 144)
+const FLAME_FRAME_COLUMNS := 2
+const FLAME_FRAME_COUNT := 8
+const FLAME_TIP_LENGTH := 132.0
+const FLAME_FADE_FRAMES := 12
+const DASH_DUST_SIZE := Vector2(96, 64)
+const DASH_DUST_FRAMES := 10
+const IMPACT_FRAME_SIZE := Vector2(128, 128)
+const IMPACT_FRAME_COUNT := 10
+const DASH_AFTERIMAGE_INTERVAL := 3
+const DASH_DUST = preload("res://assets/pokemon/vfx/quick-attack-dust.png")
+const DODGE_AFTERIMAGE_FRAMES := 12
+const QUICK_ATTACK_TRAIL_FRAMES := 7
+const DODGE_DISTANCE := 82.0
+const HIT_RETREAT_DISTANCE := maxf(FLOOR.size.x, FLOOR.size.y) / 3.0
+const HIT_RETREAT_FRAMES := 24
+const DODGE_STAMINA := 12.0
+const LOCK_STRIKE_DELAY := 12
+const LOCK_DASH_FRAME_SIZE := Vector2(384, 320)
+const AMBUSH_SLASH_FRAMES := 20
+const AMBUSH_HIT_FRAMES := 24
+const AMBUSH_EFFECT_SCALE := 1.48
+# Angles of the outward-facing bows in the packed effect frames.
+const AMBUSH_CRESCENT_FORWARD := -2.06
+const LEAF_CRESCENTS_FORWARD := -PI * 0.5 + 0.025
+const AMBUSH_INK := Color("#170d30")
+const AMBUSH_VIOLET := Color("#a754fa")
+const AMBUSH_GLEAM := Color("#f6d8ff")
+const LEAF_SLASH_FRAMES := 22
+const LEAF_HIT_FRAMES := 23
+const LEAF_GREEN := Color("#63ed68")
+const LEAF_LIME := Color("#d7ff76")
+const LEAF_SHADOW := Color("#075b3b")
+const CLOSE_COMBAT_HIT_FRAMES := 23
+const CLOSE_COMBAT_RING_DELAY := 3
+const CLOSE_COMBAT_WHITE := Color("#fff9e8")
+const CLOSE_COMBAT_GOLD := Color("#ffce89")
+const AERIAL_ACE_HIT_FRAMES := 24
+const AERIAL_ACE_WHITE := Color("#f6fdff")
+const AERIAL_ACE_ICE := Color("#a4e7ff")
+const AERIAL_ACE_BLUE := Color("#57addc")
+const Abilities = preload("res://scripts/playtest/ability_registry.gd")
+const Conditions = preload("res://scripts/playtest/conditional_abilities.gd")
+const BattleWeather = preload("res://scenes/playtest/battle_weather.gd")
+const WeatherEffect = preload("res://scenes/playtest/battle_weather_effect.gd")
+const STAGE_LABELS := {"attack": "物攻", "defense": "物防", "special_attack": "特攻",
+	"special_defense": "特防", "speed": "速度", "accuracy": "命中", "evasion": "闪避"}
+const TYPES := {
+	"psychic": [Color("#ef81c5"), {"fighting": 2.0, "poison": 2.0, "steel": 0.5, "psychic": 0.5, "dark": 0.0}],
+	"fairy": [Color("#ffc4f0"), {"fighting": 2.0, "dragon": 2.0, "dark": 2.0, "poison": 0.5, "steel": 0.5, "fire": 0.5}],
+	"steel": [Color("#bccbdc"), {"rock": 2.0, "ice": 2.0, "fairy": 2.0, "fire": 0.5, "water": 0.5, "electric": 0.5, "steel": 0.5}],
+	"normal": [Color("#eff4e5"), {"rock": 0.5, "steel": 0.5, "ghost": 0.0}],
+	"grass": [Color("#a3ef6b"), {"fire": 0.5, "water": 2.0, "grass": 0.5, "ground": 2.0, "poison": 0.5, "flying": 0.5, "bug": 0.5, "rock": 2.0, "dragon": 0.5, "steel": 0.5}],
+	"fire": [Color("#ff9369"), {"fire": 0.5, "water": 0.5, "grass": 2.0, "ice": 2.0, "bug": 2.0, "rock": 0.5, "dragon": 0.5, "steel": 2.0}],
+	"water": [Color("#75d9ff"), {"fire": 2.0, "water": 0.5, "grass": 0.5, "ground": 2.0, "rock": 2.0, "dragon": 0.5}],
+	"fighting": [Color("#ffc8a5"), {"normal": 2.0, "ice": 2.0, "poison": 0.5, "flying": 0.5, "psychic": 0.5, "bug": 0.5, "rock": 2.0, "ghost": 0.0, "dark": 2.0, "steel": 2.0, "fairy": 0.5}],
+	"ground": [Color("#e5b374"), {"fire": 2.0, "electric": 2.0, "grass": 0.5, "poison": 2.0, "flying": 0.0, "bug": 0.5, "rock": 2.0, "steel": 2.0}],
+	"bug": [Color("#cbf780"), {"fire": 0.5, "grass": 2.0, "fighting": 0.5, "poison": 0.5, "flying": 0.5, "psychic": 2.0, "ghost": 0.5, "dark": 2.0, "steel": 0.5, "fairy": 0.5}],
+	"dragon": [Color("#cdb9ff"), {"dragon": 2.0, "steel": 0.5, "fairy": 0.0}],
+	"rock": [Color("#dac689"), {"fire": 2.0, "ice": 2.0, "fighting": 0.5, "ground": 0.5, "flying": 2.0, "bug": 2.0, "steel": 0.5}],
+	"ice": [Color("#aff5ff"), {"fire": 0.5, "water": 0.5, "grass": 2.0, "ice": 0.5, "ground": 2.0, "flying": 2.0, "dragon": 2.0, "steel": 0.5}],
+	"flying": [Color("#b4d2fb"), {"grass": 2.0, "fighting": 2.0, "bug": 2.0, "electric": 0.5, "rock": 0.5, "steel": 0.5}],
+	"dark": [Color("#c0a9df"), {"fighting": 0.5, "psychic": 2.0, "ghost": 2.0, "dark": 0.5, "fairy": 0.5}],
+	"electric": [Color("#ffe17b"), {"water": 2.0, "flying": 2.0, "electric": 0.5, "grass": 0.5, "dragon": 0.5, "ground": 0.0}],
+	"poison": [Color("#d0a1f0"), {"grass": 2.0, "fairy": 2.0, "poison": 0.5, "ground": 0.5, "rock": 0.5, "ghost": 0.5, "steel": 0.0}],
+	"ghost": [Color("#a99ce5"), {"ghost": 2.0, "psychic": 2.0, "dark": 0.5, "normal": 0.0}],
+}
+
+var player: Fighter
+var enemy: Fighter
+var _player_nature := Roster.DEFAULT_NATURE
+var result := ""
+var fighters: Array[Fighter] = []
+var player_party: Array[Fighter] = []
+var enemy_party: Array[Fighter] = []
+var player_party_slot := 0
+var enemy_party_slot := 0
+const SWITCH_COOLDOWN := 180
+var switch_left := 0
+var _slow_swap_tick := false
+var projectiles: Array[Dictionary] = []
+var surf_waves: Array[SurfWave] = []
+var ranged_clashes: Array[Dictionary] = []
+var ice_beams: Array[IceBeamEffect] = []
+var flame_charges: Dictionary[Fighter, FlameChargeEffect] = {}
+var liquidations: Dictionary[Fighter, LiquidationEffect] = {}
+const Rules = preload("res://scripts/playtest/advanced_abilities.gd")
+var _transformed: Dictionary[Fighter, Dictionary] = {}
+var _screens := [{},{}]
+var _damp_notice := 0
+var _deferred_entries: Array[Fighter] = []
+var _base_speeds: Dictionary[Fighter, int] = {}
+var weather := BattleWeather.new()
+var condition_rng := RandomNumberGenerator.new()
+var _pending_fire: Array[Fighter] = []
+var _pending_markers: Array[Dictionary] = []
+var hit_rng := RandomNumberGenerator.new()
+var _pending_stages: Array[Dictionary] = []
+var _pending_weather: Array[Dictionary] = []
+var _pending_transforms: Array[Dictionary] = []
+var _resolving_frame := false
+var _frame_weather := ""
+var bursts: Array[Dictionary] = []
+var _combos: Dictionary = {}
+var dash_afterimages: Array[Dictionary] = []
+var damage_numbers: Array[Dictionary] = []
+var feedback_texts: Array[Dictionary] = []
+var frame_number := 0
+var ai_attack_pause := 0
+var ai_move_mode := AiMovement.ORBIT
+var ai_move_direction := Vector2.ZERO
+var ai_move_until := -1
+var ai_orbit_side := -1.0 if randf() < 0.5 else 1.0
+var ai_regaining_stamina := false
+var ai_player_whiff_frame := -100
+var ai_ground_action_seen := -1
+const Status = preload("res://scripts/playtest/battle_status.gd")
+var status_lines := [[],[]]
+var last_notice := ""
+var notice_left := 0
+var hud: Control
+var ground_effects := Node2D.new()
+var foreground_effects := Node2D.new()
+var shuriken_effects := Node2D.new()
+var electric := Electric.new()
+var cut_echo := Node2D.new()
+var volley_warp := Node2D.new()
+var orb_effects := Node2D.new()
+var fire_blast_effects := Node2D.new()
+var water_gun_effects := Node2D.new()
+var seed_bomb_effects := Node2D.new()
+var leaf_storm_effects := Node2D.new()
+var weather_effects := Node2D.new()
+var blizzard_effects := Node2D.new()
+var _blizzard_weather := 0.0
+var power_whip_effects := Node2D.new()
+var rock_slide_effects := Node2D.new()
+var air_cutter_effects := Node2D.new()
+var x_scissor_effects := Node2D.new()
+var metal_claw_effects := MetalClawEffect.new()
+var ranged_clash_effects := Node2D.new()
+var earthquake_effects := Node2D.new()
+var surf_effects := Node2D.new()
+var horsepower_effects := Node2D.new()
+var blaze_kick_effects := Node2D.new()
+var hydro_pump_effects := Node2D.new()
+var gold_effects := Node2D.new()
+var _gold_camera_weight := 0.0
+var _shake_frame := -1
+var _shake_duration := 0
+var _shake_strength := 0.0
+var _shake_direction := Vector2.ZERO
+var _shake_priority := 0
+var _hit_sound_frame := -1
+var _move_audio := MoveSfx.new()
+var _last_impact_ms := -100
+var impact_beat := ImpactBeat.new()
+var _gold_camera_facing := Vector2.DOWN
+var world_view := ArenaPerspective.new()
+var _bond_cinematic: BondCinematic
+var _bond_facing := Vector2.DOWN
+var _trainer_sprites: Array[Sprite3D] = []
+var _clicked_skill_slots := 0
+var _buffered_jump := false
+var _buffered_dodge := false
+var _trainer_entrance: TrainerEntrance
+var _entrance_time := -1.0
+var _skip_entrance_requested := false
+var _entrance_cry_team := -1
+var _entrance_throw_team := -1
+var _entrance_lob: AudioStreamPlayer
+## 每队当前在场精灵是否已经播过失去战斗能力音效；换人上场后复位。
+var _faint_announced := [false, false]
+
+@onready var _entrance_cry: AudioStreamPlayer = $EntranceCry
+
+@onready var arena: TrainingArena = $Arena
+@onready var world_camera: Camera3D = $WorldCamera
+
+
+func _ready() -> void:
+	ground_effects.draw.connect(_draw_ground_effects)
+	foreground_effects.draw.connect(_draw_foreground_effects)
+	var shuriken_material := ShaderMaterial.new()
+	shuriken_material.shader = SHURIKEN_SHADER
+	shuriken_effects.material = shuriken_material
+	shuriken_effects.show_behind_parent = true
+	shuriken_effects.draw.connect(_draw_shurikens)
+	foreground_effects.add_child(shuriken_effects)
+	add_child(world_view)
+	world_view.setup(world_camera, ground_effects, foreground_effects, arena.framing_points())
+
+
+func setup(player_id: int, enemy_id: int, nature: StringName = Roster.DEFAULT_NATURE,
+		player_ability := 0, enemy_ability := 0) -> void:
+	setup_teams([player_id], [enemy_id], nature, [player_ability], [enemy_ability])
+
+
+func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
+		nature: StringName = Roster.DEFAULT_NATURE, player_abilities: Array[int] = [],
+		enemy_abilities: Array[int] = [], player_items: Dictionary = {}, enemy_items: Dictionary = {}) -> void:
+	_combos.clear()
+	_player_nature = nature
+	player_party = _make_party(player_ids, 0, nature, player_abilities, player_items)
+	enemy_party = _make_party(enemy_ids, 1, Roster.DEFAULT_NATURE, enemy_abilities, enemy_items)
+	player = player_party[0]
+	enemy = enemy_party[0]
+	fighters.assign([player, enemy])
+	_faint_announced = [false, false]
+	for team in range(fighters.size()):
+		var fighter := fighters[team]
+		arena.screens[team].set_fighter(fighter)
+	get_viewport().size_changed.connect(_fit_arena_camera)
+	_fit_arena_camera()
+	cut_echo.material = ShaderMaterial.new()
+	cut_echo.material.shader = Blade.ECHO
+	cut_echo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cut_echo.draw.connect(_draw_cut_echo)
+	$Interface.add_child(cut_echo)
+	volley_warp.material = ShaderMaterial.new()
+	volley_warp.material.shader = Volley.WARP
+	volley_warp.draw.connect(_draw_volley_warp)
+	$Interface.add_child(volley_warp)
+	orb_effects.draw.connect(_draw_orb_effects)
+	$Interface.add_child(orb_effects)
+	fire_blast_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fire_blast_effects.draw.connect(_draw_fire_blast_effects)
+	$Interface.add_child(fire_blast_effects)
+	water_gun_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	water_gun_effects.draw.connect(_draw_water_gun_effects)
+	$Interface.add_child(water_gun_effects)
+	seed_bomb_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	seed_bomb_effects.draw.connect(_draw_seed_bomb_effects)
+	$Interface.add_child(seed_bomb_effects)
+	leaf_storm_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	leaf_storm_effects.draw.connect(_draw_leaf_storm_effects)
+	$Interface.add_child(leaf_storm_effects)
+	weather_effects.draw.connect(_draw_battle_weather)
+	$Interface.add_child(weather_effects)
+	blizzard_effects.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	blizzard_effects.draw.connect(_draw_blizzard_effects)
+	$Interface.add_child(blizzard_effects)
+	power_whip_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	power_whip_effects.draw.connect(_draw_power_whip_effects)
+	$Interface.add_child(power_whip_effects)
+	rock_slide_effects.draw.connect(_draw_rock_slide_effects)
+	$Interface.add_child(rock_slide_effects)
+	air_cutter_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	air_cutter_effects.draw.connect(_draw_air_cutter_effects)
+	$Interface.add_child(air_cutter_effects)
+	x_scissor_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	x_scissor_effects.draw.connect(_draw_x_scissor_effects)
+	$Interface.add_child(x_scissor_effects)
+	$Interface.add_child(metal_claw_effects)
+	surf_effects.draw.connect(_draw_surf_waves)
+	$Interface.add_child(surf_effects)
+	ranged_clash_effects.draw.connect(_draw_ranged_clash_effects)
+	$Interface.add_child(ranged_clash_effects)
+	earthquake_effects.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	earthquake_effects.draw.connect(_draw_earthquake_air)
+	$Interface.add_child(earthquake_effects)
+	horsepower_effects.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	horsepower_effects.draw.connect(_draw_horsepower_debris)
+	$Interface.add_child(horsepower_effects)
+	blaze_kick_effects.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	blaze_kick_effects.draw.connect(_draw_blaze_kick_effects)
+	$Interface.add_child(blaze_kick_effects)
+	hydro_pump_effects.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	hydro_pump_effects.draw.connect(_draw_hydro_pump_effects)
+	$Interface.add_child(hydro_pump_effects)
+	gold_effects.draw.connect(_draw_gold_effects)
+	$Interface.add_child(gold_effects)
+	_add_trainers()
+	_trainer_entrance = TrainerEntrance.new()
+	_trainer_entrance.name = "TrainerEntrance"
+	_trainer_entrance.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_trainer_entrance.world = world_view
+	_trainer_entrance.trainers.assign(TRAINER_EDGES)
+	_trainer_entrance.landings.assign(SPAWNS)
+	$Interface.add_child(_trainer_entrance)
+	_entrance_time = 0.0
+	_entrance_cry_team = -1
+	_update_entrance_view()
+	impact_beat.name = "ImpactBeat"
+	impact_beat.world_view = world_view
+	_sync_gas(false)
+	for side in 2:
+		_on_ability_entry(fighters[side],fighters[1-side])
+	hud = Hud.new()
+	hud.battle = self
+	$Interface.add_child(hud)
+	$Interface.add_child(impact_beat)
+	hud.exit_requested.connect(func(): exit_requested.emit())
+	hud.rematch_requested.connect(func(): rematch_requested.emit())
+	hud.launcher_requested.connect(func(): launcher_requested.emit())
+	hud.party_switch_requested.connect(switch_player_to_slot)
+	_apply_frame_effects()
+	hud.skill_requested.connect(func(slot: int): _clicked_skill_slots |= 1 << slot)
+
+
+func _fit_arena_camera() -> void:
+	world_view.fit(Hud.arena_view_rect(get_viewport_rect().size))
+	electric.sync(orb_effects, world_view, fighters, frame_number)
+	metal_claw_effects.sync(world_view, fighters, bursts, frame_number)
+	air_cutter_effects.queue_redraw()
+	water_gun_effects.queue_redraw()
+	seed_bomb_effects.queue_redraw()
+	leaf_storm_effects.queue_redraw()
+	weather_effects.queue_redraw()
+	blizzard_effects.queue_redraw()
+	power_whip_effects.queue_redraw()
+	rock_slide_effects.queue_redraw()
+	fire_blast_effects.queue_redraw()
+	cut_echo.queue_redraw()
+	volley_warp.queue_redraw()
+	orb_effects.queue_redraw()
+	x_scissor_effects.queue_redraw()
+	ranged_clash_effects.queue_redraw()
+	earthquake_effects.queue_redraw()
+	surf_effects.queue_redraw()
+	horsepower_effects.queue_redraw()
+	blaze_kick_effects.queue_redraw()
+	hydro_pump_effects.queue_redraw()
+	if is_showing_entrance():
+		for fighter in fighters:
+			world_view.sync_fighter(fighter)
+		_update_entrance_view()
+	elif _gold_camera_weight > 0.0:
+		world_view.focus_cast(player.position, _gold_camera_facing, smoothstep(0.0, 1.0, _gold_camera_weight))
+		for fighter in fighters:
+			world_view.sync_fighter(fighter)
+		gold_effects.queue_redraw()
+	for flame in flame_charges.values():
+		flame.sync(frame_number)
+	for water in liquidations.values():
+		water.sync(frame_number)
+	if is_mega_evolving():
+		_present_bond_cinematic()
+
+
+func is_showing_entrance() -> bool:
+	return _entrance_time >= 0.0
+
+
+func finish_entrance() -> void:
+	if is_instance_valid(_entrance_lob):
+		_entrance_lob.stop()
+		_entrance_lob.queue_free()
+	_trainer_entrance.clock = -1
+	_entrance_time = -1.0
+	_skip_entrance_requested = false
+	_clicked_skill_slots = 0
+	for fighter in fighters:
+		fighter.show()
+	world_view.restore_overview()
+	_trainer_entrance.hide()
+	ground_effects.queue_redraw()
+	hud.refresh()
+
+
+func _add_trainers() -> void:
+	for team in range(TRAINER_SHEETS.size()):
+		var cutout := AtlasTexture.new()
+		cutout.atlas = TRAINER_SHEETS[team]
+		var row := 3 if team == 0 else 1
+		cutout.region = Rect2(0, row * 128, 128, 83)
+		var trainer := Sprite3D.new()
+		trainer.name = "PlayerTrainer" if team == 0 else "OpponentTrainer"
+		trainer.texture = cutout
+		trainer.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		trainer.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		trainer.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		trainer.centered = false
+		trainer.offset = Vector2(-64.0, 0.0)
+		trainer.pixel_size = 1.48
+		trainer.position = ArenaPerspective.world_point(TRAINER_EDGES[team])
+		world_view.add_child(trainer)
+		_trainer_sprites.append(trainer)
+
+
+func _update_entrance_view() -> void:
+	_trainer_entrance.show_frame(_entrance_time)
+	for team in range(fighters.size()):
+		var revealed := _entrance_time >= TrainerEntrance.release_time(team)
+		var throw_time := TrainerEntrance.release_time(team) - TrainerEntrance.FLIGHT_TIME
+		if team > _entrance_throw_team and _entrance_time >= throw_time:
+			_entrance_throw_team = team
+			if not revealed:
+				_entrance_lob = _play_effect_sound(LOB_SOUND, -9.0)
+		var fighter := fighters[team]
+		if fighter.visible != revealed:
+			fighter.visible = revealed
+			world_view.sync_fighter(fighter)
+		if revealed and team > _entrance_cry_team:
+			_entrance_cry_team = team
+			_play_effect_sound(OPEN_SOUND, -9.0)
+			ground_effects.queue_redraw()
+			var path := "res://assets/audio/cries/%04d.mp3" % int(fighters[team].species.id)
+			if ResourceLoader.exists(path, "AudioStream"):
+				_entrance_cry.stream = load(path) as AudioStream
+				_entrance_cry.play()
+
+
+func _make_fighter(id: int, team: int, nature: StringName = Roster.DEFAULT_NATURE) -> Fighter:
+	var entry := Roster.get_species(id)
+	var fighter := Fighter.new()
+	fighter.position = SPAWNS[team]
+	fighter.facing = Vector2.RIGHT if team == 0 else Vector2.LEFT
+	fighter.configure(entry, Roster.stats(entry, Roster.PLAYTEST_LEVEL, nature), Roster.loadout(entry), TEAMS[team])
+	add_child(fighter)
+	return fighter
+
+
+func _make_party(ids: Array[int], team: int, nature: StringName, abilities: Array[int], items: Dictionary = {}) -> Array[Fighter]:
+	var party: Array[Fighter] = []
+	for slot in ids.size():
+		var fighter := _make_fighter(ids[slot], team, nature)
+		fighter.held_item = items.get(ids[slot], "")
+		fighter.battle_gender = Conditions.roll_gender(fighter.species.id, condition_rng)
+		if slot < abilities.size() and abilities[slot] > 0:
+			if Abilities.slots_for(fighter.species).values().has(abilities[slot]):
+				fighter.ability_id = abilities[slot]
+		party.append(fighter)
+		fighter.hide()
+		world_view.attach_fighter(fighter)
+	return party
+
+
+func switch_player_to_slot(slot: int) -> bool:
+	if not can_switch_party():
+		return false
+	if slot < 0 or slot >= player_party.size() or slot == player_party_slot or player_party[slot].hp <= 0:
+		return false
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	_begin_swap(0, slot, direction)
+	switch_left = SWITCH_COOLDOWN
+	hud.refresh()
+	return true
+
+
+func can_switch_party() -> bool:
+	return result.is_empty() and not is_showing_entrance() and not is_mega_evolving() and (
+		not player.effects.has("束缚") and not player.effects.has("黑色目光") and
+		player.hp > 0 and player.break_left == 0 and switch_left == 0 and _trainer_entrance.swaps[0].is_empty())
+
+
+func _begin_swap(team: int, slot: int, direction := Vector2.ZERO) -> void:
+	var fighter := fighters[team]
+	if fighter.hp > 0:
+		_play_effect_sound(RECALL_SOUND, -9.0)
+	_cancel(fighter)
+	fighter.dodge_clock = -1
+	fighter.ace_return_clock = -1
+	fighter.lock_dash_pose = Fighter.LockDashPose.NONE
+	fighter.moving = false
+	_trainer_entrance.swaps[team] = {
+		"age": -33 if fighter.hp <= 0 else 0, "slot": slot,
+		"origin": fighter.position, "lift": fighter.height + 26 * fighter.sprite_scale,
+		"landing": _clamp_position(fighter.position + direction * 125.0)}
+	_trainer_entrance.show()
+	_trainer_entrance.queue_redraw()
+
+
+func _absent(team: int) -> bool:
+	var swap := _trainer_entrance.swaps[team]
+	return not swap.is_empty() and swap.age >= TrainerEntrance.RECALL and swap.age < TrainerEntrance.SOLID
+
+
+func _step_swaps() -> void:
+	switch_left = maxi(0, switch_left - 1)
+	for team in 2:
+		var swap := _trainer_entrance.swaps[team]
+		if swap.is_empty():
+			continue
+		swap.age += 1
+		var age: int = swap.age
+		var trainer := _trainer_sprites[team]
+		var lean := sin(PI * clampf(float(age) / (TrainerEntrance.RECALL + 6.0), 0, 1))
+		trainer.rotation.z = lean * (-0.16 if team == 0 else 0.16)
+		if age == 0:
+			_play_effect_sound(RECALL_SOUND, -9.0)
+		elif age == TrainerEntrance.RECALL:
+			_play_effect_sound(CLOSE_SOUND, -9.0)
+			fighters[team].hide()
+		elif age == TrainerEntrance.RECALL + 2:
+			_play_effect_sound(THROW_SOUND, -9.0)
+		elif age == TrainerEntrance.OPEN:
+			_play_effect_sound(OPEN_SOUND, -9.0)
+			_switch_party_member(team, swap.slot, swap.landing)
+		elif age == TrainerEntrance.SOLID:
+			var incoming := fighters[team]
+			var path := "res://assets/audio/cries/%04d.mp3" % int(incoming.species.id)
+			if ResourceLoader.exists(path):
+				_play_effect_sound(load(path), -5.0)
+			_sync_gas()
+			_on_ability_entry(incoming, fighters[1 - team])
+			_burst(incoming.position, Color("#c4efff"), "ring", Vector2.RIGHT, 12, 32.0)
+			_start_camera_shake(Vector2.DOWN, 4, 3.0, SHAKE_LIGHT)
+		elif age >= TrainerEntrance.READY:
+			swap.clear()
+	if _trainer_entrance.visible:
+		_trainer_entrance.queue_redraw()
+		if _trainer_entrance.swaps[0].is_empty() and _trainer_entrance.swaps[1].is_empty():
+			_trainer_entrance.hide()
+
+
+func _sync_swap_pose(team: int) -> void:
+	var swap := _trainer_entrance.swaps[team]
+	if swap.is_empty():
+		return
+	var age: int = swap.age
+	var sprite := world_view.sprite_for(fighters[team])
+	if age >= 0 and age < TrainerEntrance.RECALL:
+		var t := smoothstep(0, TrainerEntrance.RECALL - 2, age)
+		sprite.scale *= maxf(0.01, 1.0 - t)
+		sprite.modulate = Color(3, 0.5, 0.65, 1 - t)
+	elif age >= TrainerEntrance.OPEN and age < TrainerEntrance.SOLID:
+		var t := smoothstep(TrainerEntrance.OPEN, TrainerEntrance.SOLID, age)
+		sprite.scale *= 0.1 + t * 0.9
+		sprite.modulate = Color(3, 4, 5).lerp(Color.WHITE, t)
+
+
+func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
+	var outgoing := fighters[team]
+	var incoming := player_party[slot] if team == 0 else enemy_party[slot]
+	_cancel(outgoing)
+	outgoing.flash_fire_active = false
+	outgoing.unburden_active = false
+	outgoing.condition_frames = 0
+	status_lines[team].clear()
+	if outgoing.hp > 0:
+		if outgoing.ability_id == 30 and outgoing.major != "":
+			Status.clear(self,outgoing,outgoing.major,false)
+			Status.say(self,outgoing,"通过自然回复解除了异常")
+		elif outgoing.ability_id == 144:
+			var healed := _ability_heal(outgoing,3)
+			if healed > 0: Status.say(self,outgoing,"通过再生力恢复了%d HP" % healed)
+	Status.withdraw(self,outgoing,fighters[1 - team])
+	outgoing.gas_suppressed = false
+	outgoing.changed_type = ""
+	outgoing.substitute_hp = 0
+	_restore_form(outgoing)
+	if outgoing.trace_original >= 0:
+		outgoing.ability_id = outgoing.trace_original
+		outgoing.trace_original = -1
+	outgoing.active_passive = false
+	outgoing.last_release_frame = -10000
+	outgoing.last_release_cast = {}
+	outgoing.dodge_clock = -1
+	outgoing.ace_return_clock = -1
+	outgoing.hit_retreat_pending = false
+	outgoing.hit_retreat_left = 0
+	outgoing.lock_dash_pose = Fighter.LockDashPose.NONE
+	outgoing.gold_release_clock = 0
+	outgoing.gold_front_pose = false
+	outgoing.moving = false
+	outgoing.hide()
+	world_view.sync_fighter(outgoing)
+	incoming.show()
+	incoming.position = landing
+	incoming.facing = landing.direction_to(fighters[1 - team].position)
+	incoming.height = 0.0
+	incoming.jump_clock = -1
+	incoming.flight_state = Fighter.FlightState.GROUNDED
+	fighters[team] = incoming
+	_faint_announced[team] = false
+	if team == 0:
+		player = incoming
+		player_party_slot = slot
+		_clicked_skill_slots = 0
+		_buffered_jump = false
+		_buffered_dodge = false
+	else:
+		enemy = incoming
+		enemy_party_slot = slot
+		ai_regaining_stamina = false
+		ai_attack_pause = 0
+	_sync_gas()
+	arena.screens[team].set_fighter(incoming)
+	_update_effective_speed(incoming)
+	incoming.refresh_pose(frame_number)
+	_show_feedback(incoming, "%s 上场" % incoming.species.name, Color.WHITE)
+
+
+func _first_living_slot(party: Array[Fighter]) -> int:
+	for slot in party.size():
+		if party[slot].hp > 0:
+			return slot
+	return -1
+
+
+func _replace_knocked_out_fighters() -> void:
+	for team in range(2):
+		if fighters[team].hp > 0:
+			continue
+		var swap := _trainer_entrance.swaps[team]
+		if not swap.is_empty() and swap.age < TrainerEntrance.OPEN and swap.get("forced", false):
+			continue
+		var slot := _first_living_slot(player_party if team == 0 else enemy_party)
+		if slot >= 0:
+			_begin_swap(team, slot)
+			_trainer_entrance.swaps[team].forced = true
+
+
+func has_mega_evolution() -> bool:
+	return player != null and result.is_empty() and not _transformed.has(player) and Roster.playtest_id(player.species) == 658
+
+
+## Ranged moves that participate in the clash rules: projectiles, homing shots and Surf's wave.
+func _is_ranged_move(move: Dictionary) -> bool:
+	return move.get("kind", "") in RANGED_KINDS or move.has("wave_speed")
+
+
+## Ranged releases stay blocked from the first clash frame until the clash resolves and its
+## surviving shot has landed. A tie, an expired shot or a defeated target leaves no follow-up,
+## so the lock clears on its own.
+func _ranged_release_locked() -> bool:
+	if not ranged_clashes.is_empty():
+		return true
+	for shot: Dictionary in projectiles:
+		if shot.get("clash_followup", false):
+			return true
+	for wave in surf_waves:
+		if wave.clash_followup:
+			return true
+	return false
+
+
+func _clear_clash_followup(shot: Dictionary) -> void:
+	shot.erase("clash_followup")
+	if shot.has("wave"):
+		var wave: SurfWave = shot.wave
+		wave.clash_followup = false
+
+
+func _ranged_cast_pose_direction(fighter: Fighter) -> Vector2:
+	var cast := fighter.ranged_pose_cast
+	if cast.is_empty():
+		return Vector2.ZERO
+	for shot in projectiles:
+		if is_same(shot.get("cast"), cast) and not (shot.has("pulse_stop_distance")
+				or shot.has("flame_until") or shot.has("psyshock_until") or shot.has("hydro_until")):
+			return cast.pose_direction
+	for clash in ranged_clashes:
+		if is_same(clash.first.get("cast"), cast) or is_same(clash.second.get("cast"), cast):
+			return cast.pose_direction
+	for wave in surf_waves:
+		if is_same(wave.cast, cast) and not wave.spent and (wave.holding() or frame_number < wave.end_frame):
+			return cast.pose_direction
+	# All shots missed, expired or were consumed by a clash.
+	fighter.ranged_pose_cast = {}
+	return Vector2.ZERO
+
+
+func is_mega_evolving() -> bool:
+	return _bond_cinematic != null
+
+
+func can_start_mega_evolution() -> bool:
+	if not ranged_clashes.is_empty() or _trainer_entrance.visible:
+		return false
+	return has_mega_evolution() and not is_showing_entrance() and not is_mega_evolving() and player.can_act() and not player.height_action_active() and (
+		player.major not in Status.HARD and not player.effects.has("畏缩") and player.fail_left == 0)
+
+
+func _begin_mega_evolution() -> void:
+	_bond_cinematic = BondCinematic.new()
+	$Interface.add_child(_bond_cinematic)
+	_bond_facing = player.facing
+	player.moving = false
+	hud.hide()
+	_present_bond_cinematic()
+
+
+func _present_bond_cinematic() -> void:
+	var trainer_shot := _bond_cinematic.trainer_shot()
+	var center: Vector2 = TRAINER_EDGES[0] if trainer_shot else player.position
+	var facing := Vector2.RIGHT if trainer_shot else _bond_facing
+	world_view.focus_transformation(center, facing, _bond_cinematic.camera_weight())
+	for fighter in fighters:
+		world_view.sync_fighter(fighter)
+	var show_battle_sprites := _bond_cinematic.stage == BondCinematic.Stage.RETURN and _bond_cinematic.tick >= 12
+	if not trainer_shot and not show_battle_sprites:
+		world_view.sprite_for(player).hide()
+		world_view.sprite_for(enemy).hide()
+	_trainer_sprites[0].visible = show_battle_sprites or (trainer_shot and _bond_cinematic.trainer_art_opacity() < 0.65)
+	_trainer_sprites[1].visible = show_battle_sprites or trainer_shot
+	_bond_cinematic.present(world_view.screen_point(center))
+
+
+func _step_mega_evolution() -> void:
+	if _bond_cinematic.stage == BondCinematic.Stage.DIALOGUE:
+		return
+	_bond_cinematic.advance()
+	if (_bond_cinematic.stage == BondCinematic.Stage.WATER
+			and _bond_cinematic.tick == BondCinematic.WaterColumn.SWITCH_FRAME):
+		var entry := Roster.get_species(65802)
+		player.change_form(entry, Roster.stats(entry, Roster.PLAYTEST_LEVEL, _player_nature), Roster.loadout(entry))
+		_base_speeds[player] = player.panel[5]
+		_update_effective_speed(player)
+		arena.screens[0].set_fighter(player)
+		_maybe_unlock_golden_shuriken(player)
+		# 原作形态变化 / 进化完成播 SE_REAPOKE（evolution_graphics.c），归档为 special/se_shiny。
+		Sfx.play_battle(self, Sfx.SHINY, -6.0)
+	if _bond_cinematic.stage != BondCinematic.Stage.FINISHED:
+		_present_bond_cinematic()
+		return
+	_bond_cinematic.hide()
+	_bond_cinematic.queue_free()
+	_bond_cinematic = null
+	for trainer in _trainer_sprites:
+		trainer.show()
+	player.hit_pose_clock = -1
+	player.hit_flash = 0
+	player.attack_flash = 0
+	player.refresh_pose(frame_number)
+	last_notice = "小智版甲贺忍蛙 · 羁绊变身"
+	notice_left = 90
+	world_view.restore_overview()
+	_gold_camera_weight = 0.0
+	hud.show()
+	hud.refresh()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_echo():
+		return
+	var key := event as InputEventKey
+	if key != null and key.pressed and player_party.size() > 1:
+		var code := key.physical_keycode if key.physical_keycode != 0 else key.keycode
+		if code >= KEY_1 and code <= KEY_6:
+			get_viewport().set_input_as_handled()
+			switch_player_to_slot(code - KEY_1)
+			return
+	if event.is_action_pressed("battle_jump") and is_showing_entrance():
+		get_viewport().set_input_as_handled()
+		_skip_entrance_requested = true
+	elif event.is_action_pressed("interact") and is_mega_evolving():
+		get_viewport().set_input_as_handled()
+		_bond_cinematic.continue_dialogue()
+	elif event.is_action_pressed("battle_mega") and can_start_mega_evolution():
+		get_viewport().set_input_as_handled()
+		_begin_mega_evolution()
+	elif event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		exit_requested.emit()
+
+
+func _physics_process(delta: float) -> void:
+	if fighters.is_empty():
+		return
+	if is_showing_entrance():
+		_clicked_skill_slots = 0
+		_entrance_time += delta
+		if _skip_entrance_requested or _entrance_time >= TrainerEntrance.DURATION:
+			finish_entrance()
+		else:
+			_update_entrance_view()
+		return
+	if is_mega_evolving():
+		_step_mega_evolution()
+		return
+	for index in range(4):
+		if Input.is_action_just_pressed("battle_skill_%d" % (index + 1)):
+			_clicked_skill_slots |= 1 << index
+	_buffered_jump = _buffered_jump or Input.is_action_just_pressed("battle_jump")
+	_buffered_dodge = _buffered_dodge or Input.is_action_just_pressed("battle_dodge")
+	if impact_beat.step():
+		return
+	var swap := _trainer_entrance.swaps[0]
+	if not swap.is_empty() and swap.age >= 0 and swap.age < 4 and result.is_empty():
+		_slow_swap_tick = not _slow_swap_tick
+		if _slow_swap_tick:
+			return
+	var slots: Array[int] = []
+	for index in range(4):
+		if (_clicked_skill_slots & (1 << index)) != 0:
+			slots.append(index)
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var computer := _computer_input()
+	var enemy_slots := [] if computer.slot < 0 else [computer.slot]
+	var jump := _buffered_jump
+	var dodge := _buffered_dodge
+	_clicked_skill_slots = 0
+	_buffered_jump = false
+	_buffered_dodge = false
+	advance(direction, jump, slots, computer.direction, enemy_slots, computer.jump, dodge)
+
+
+func advance(direction: Vector2, jump: bool, slots: Array,
+		enemy_direction := Vector2.ZERO, enemy_slots: Array = [], enemy_jump := false,
+		dodge := false, enemy_dodge := false) -> void:
+	if is_mega_evolving():
+		_step_mega_evolution()
+		return
+	if result.is_empty():
+		_replace_knocked_out_fighters()
+		_step_swaps()
+		_sync_gas()
+		for barriers: Dictionary in _screens:
+			for key in barriers.keys():
+				barriers[key] -= 1
+				if barriers[key] <= 0: barriers.erase(key)
+	frame_number += 1
+	notice_left = maxi(0, notice_left - 1)
+	for feed: Array in status_lines:
+		if not feed.is_empty() and feed.front().until <= frame_number:
+			feed.pop_front()
+			if not feed.is_empty(): feed.front().until = frame_number + 100
+	_age_visuals()
+	if not result.is_empty():
+		var positions: Array[Vector2] = [player.position, enemy.position]
+		var ignored_hits: Array[Dictionary] = []
+		_step_ranged_attacks(positions, ignored_hits, false)
+		for fighter in fighters:
+			fighter.moving = false
+			fighter.tick_status()
+			if fighter.flight_state == Fighter.FlightState.FLYING:
+				fighter.begin_descent(frame_number)
+			fighter.update_height(frame_number)
+			if fighter.ace_return_clock >= 0:
+				_step_ace_return(fighter)
+			else:
+				_step_hit_retreat(fighter)
+			fighter.finish_frame(fighter.break_left > 0, false, frame_number)
+		_sync_view()
+		hud.refresh()
+		return
+
+	var old_positions: Array[Vector2] = [player.position, enemy.position]
+	var old_heights: Array[float] = [player.height, enemy.height]
+	var broken: Array[bool] = [player.break_left > 0, enemy.break_left > 0]
+	var previous_weather := _active_weather()
+	var ability_tick := previous_weather != "" and frame_number <= weather.expires and (
+		(weather.expires - frame_number) % BattleWeather.PULSE_INTERVAL == 0)
+	var weather_pulse := weather.step(frame_number)
+	if previous_weather != _active_weather():
+		_refresh_weather_speeds()
+	_frame_weather = _active_weather()
+	_resolving_frame = true
+	var retreating: Array[bool] = [player.hit_retreat_left > 0, enemy.hit_retreat_left > 0]
+	var movement_locked := not ranged_clashes.is_empty()
+	var releases: Array[bool] = [false, false]
+	var hits: Array[Dictionary] = []
+	for fighter in fighters:
+		if not _absent(fighters.find(fighter)):
+			fighter.tick_status(movement_locked)
+	_take_input(player, enemy, direction, jump, slots, dodge, movement_locked)
+	_take_input(enemy, player, enemy_direction, enemy_jump, enemy_slots, enemy_dodge, movement_locked)
+	var dodge_protected: Array[bool] = [player.dodge_invulnerable(), enemy.dodge_invulnerable()]
+
+	var directions: Array[Vector2] = [direction, enemy_direction]
+	for index in range(2):
+		var fighter := fighters[index]
+		if not _trainer_entrance.swaps[index].is_empty():
+			continue
+		if not movement_locked or fighter.flight_active():
+			fighter.update_height(frame_number)
+		releases[index] = _move_fighter(fighter, Vector2.ZERO if _combos.has(fighter) else directions[index], old_positions[1 - index], movement_locked)
+	# Resolve close-in movement against both fighters' positions after their ordinary movement.
+	var positions_after_movement: Array[Vector2] = [player.position, enemy.position]
+	for index in range(2):
+		var fighter := fighters[index]
+		if not movement_locked and fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+			var move := fighter.move_at(fighter.action_slot)
+			_close_on_target(fighter, positions_after_movement[1 - index], move)
+
+	# Resolve dash contact against the original paths before any body separation.
+	if not movement_locked and not fighters.any(func(fighter: Fighter) -> bool:
+		return fighter.has_boundary_dash() or fighter.ace_return_flying() or (
+			fighter.dodge_clock >= 0 and fighter.dodge_clock < Fighter.DODGE_MOVE_FRAMES) or (
+			fighter.lock_dash_pose in [Fighter.LockDashPose.DASH, Fighter.LockDashPose.CLOSE])):
+		if not _absent(0) and not _absent(1):
+			_separate_fighters()
+
+	if not movement_locked:
+		var target_heights: Array[float] = [enemy.height, player.height]
+		for index in range(2):
+			var fighter := fighters[index]
+			if fighter.flight_state == Fighter.FlightState.FLYING and fighter.is_flight_dashing():
+				var move := fighter.move_at(fighter.action_slot)
+				var gap := fighter.position.distance_to(fighters[1 - index].position)
+				var frames_to_contact := 1.0 + maxf(0.0, gap - float(move.reach)) / (float(move.dash_speed) * STEP)
+				var goal := maxf(FLIGHT_DASH_MIN_HEIGHT, target_heights[index])
+				var step := minf(FLIGHT_DASH_VERTICAL_SPEED * STEP, absf(goal - fighter.height) / frames_to_contact)
+				fighter.height = move_toward(fighter.height, goal, step)
+
+	var dash_contacts: Array[float] = [-1.0, -1.0]
+	for index in range(2):
+		if movement_locked:
+			break
+		var fighter := fighters[index]
+		if fighter.action_slot < 0 or fighter.windup_left > 0:
+			continue
+		var move := fighter.move_at(fighter.action_slot)
+		if move.kind != "dash":
+			continue
+		var target := fighters[1 - index]
+		if move.get("locked_dash", false):
+			if fighter.lock_dash_pose == Fighter.LockDashPose.DASH and target.hp > 0:
+				var start := old_positions[1 - index] - old_positions[index]
+				var end := target.position - fighter.position
+				if fighter.is_flight_dashing():
+					dash_contacts[index] = _swept_height_contact(start, end, old_heights[1 - index] - old_heights[index],
+						target.height - fighter.height, float(move.reach), FLIGHT_DASH_CONTACT_HEIGHT)
+				else:
+					dash_contacts[index] = _swept_circle_contact(start, end, float(move.reach))
+		else:
+			dash_contacts[index] = _dash_contact(fighter, target, move, old_positions[index], old_positions[1 - index])
+	for index in range(2):
+		if dash_contacts[index] >= 0.0:
+			var fighter := fighters[index]
+			fighter.position = old_positions[index].lerp(fighter.position, dash_contacts[index])
+			if fighter.flight_state == Fighter.FlightState.FLYING and fighter.is_flight_dashing():
+				fighter.height = lerpf(old_heights[index], fighter.height, dash_contacts[index])
+
+	for index in range(2):
+		var fighter := fighters[index]
+		var distance := fighter.position.distance_to(old_positions[index])
+		fighter.moving = distance > 0.1
+		if fighter.moving:
+			fighter.walked = fposmod(fighter.walked + distance, 64.0)
+			if fighter.dodge_clock >= 0:
+				_sample_dodge_trail(fighter, old_positions[index])
+		if fighter.action_slot < 0:
+			continue
+		var move := fighter.move_at(fighter.action_slot)
+		if move.get("electric_fx") == "spark" and fighter.windup_left == 0 and fighter.position != old_positions[index]:
+			var step := fighter.position - old_positions[index]
+			_burst(old_positions[index], Electric.SUN, "spark_wake", step.normalized(), 8, step.length(), null, fighter.height + 33.0)
+		elif fighter.moving and fighter.has_boundary_dash():
+			var origin := old_positions[index]
+			var motion := fighter.position - origin
+			_burst(origin - ArenaArt.visual_lift(21.0), Color.WHITE, "quick_attack_trail",
+				motion.normalized(), QUICK_ATTACK_TRAIL_FRAMES, motion.length())
+		elif fighter.moving and fighter.lock_dash_style == "liquidation" and fighter.lock_dash_pose in [
+					Fighter.LockDashPose.DASH, Fighter.LockDashPose.CLOSE]:
+			liquidations[fighter].record_motion(old_positions[index], fighter.position, frame_number)
+		elif (fighter.lock_dash_style in ["flame_charge", "flare_blitz"]
+				and fighter.lock_dash_pose == Fighter.LockDashPose.DASH and (
+					fighter.moving or not is_equal_approx(fighter.height, old_heights[index]))):
+			flame_charges[fighter].record_motion(old_positions[index], fighter.position, frame_number, old_heights[index])
+		elif fighter.moving and fighter.lock_dash_pose == Fighter.LockDashPose.DASH:
+			if move.has("martial_fx"):
+				var step := fighter.position - old_positions[index]
+				var style: String = move.martial_fx
+				_burst(old_positions[index], Martial.COLORS[style], "martial_wake", step.normalized(),
+					6, step.length(), null, fighter.height + (8 if style=="low_sweep" else 32))
+				bursts.back()["style"] = style
+				if style == "mach_punch" and (frame_number-fighter.lock_dash_started)%2 == 0:
+					_sample_dash_afterimage(fighter, old_positions[index], Color("#91ebff"), 6)
+			elif move.has("blade_fx"):
+				var step := fighter.position - old_positions[index]
+				var style: String = move.blade_fx
+				if style == "shadow_claw":
+					_sample_ambush_trail(fighter, old_positions[index])
+				elif style == "slash":
+					_burst(old_positions[index], MetalClawEffect.SILVER, "slash_trail", step.normalized(), 7, step.length(), null, fighter.height)
+				elif style == "scratch" and frame_number % 3 == 0:
+					_sample_dash_afterimage(fighter, old_positions[index], Color("#c0bbaa"), 4)
+				if style != "slash":
+					_burst(old_positions[index], Blade.TINT[style], "blade_wake", step.normalized(),
+						4 if style == "scratch" else 7, step.length(), null, old_heights[index] + 34.0)
+					bursts.back()["style"] = style
+			elif move.has("charged_fx"):
+				var step := fighter.position - old_positions[index]
+				_burst(old_positions[index], Electric.SUN, "charged_wake", step.normalized(), 5 if move.charged_fx == "bite" else 9, step.length(), null, fighter.height + 36.0)
+				bursts.back().merge({"style":move.charged_fx, "on_floor":fighter.grounded()})
+				if move.charged_fx in ["bite","crunch"]:
+					_sample_ambush_trail(fighter, old_positions[index])
+			elif fighter.lock_dash_style == "ambush":
+				_sample_ambush_trail(fighter, old_positions[index])
+			elif fighter.lock_dash_style == "leaf_blade":
+				var motion := fighter.position - old_positions[index]
+				_burst(old_positions[index], LEAF_GREEN, "leaf_trail", motion.normalized(),
+					8, motion.length(), null, fighter.height)
+			elif fighter.lock_dash_style == "x_scissor":
+				var motion := fighter.position - old_positions[index]
+				_burst(old_positions[index], XScissorEffect.CYAN, "x_scissor_trail", motion.normalized(),
+					XScissorEffect.TRAIL_FRAMES, motion.length(), null, fighter.height)
+			elif fighter.metal_claw_dashing():
+				var motion := fighter.position - old_positions[index]
+				_burst(old_positions[index], MetalClawEffect.SILVER, "metal_claw_trail", motion.normalized(),
+					MetalClawEffect.TRAIL_FRAMES, motion.length(), null, fighter.height)
+				bursts.back()["source"] = fighter
+			elif fighter.lock_dash_style == "close_combat":
+				_sample_close_combat_wake(fighter, old_positions[index])
+			elif fighter.lock_dash_style == "aerial_ace":
+				_sample_ace_wake(fighter, old_positions[index])
+			elif fighter.lock_dash_style == "high_horsepower" and (frame_number - fighter.lock_dash_started) % 2 == 0:
+				var motion := fighter.position - old_positions[index]
+				_burst(old_positions[index], Color.WHITE, "horsepower_wake", motion.normalized(), 19, motion.length())
+			elif fighter.lock_dash_style == "blaze_kick" and (frame_number - fighter.lock_dash_started) % 2 == 0:
+				var motion := fighter.position - old_positions[index]
+				_burst(old_positions[index], Color.WHITE, "blaze_kick_wake",
+					motion.normalized(), BlazeKickEffect.WAKE_FRAMES, 0.0)
+		var dash_connected := dash_contacts[index] >= 0.0
+		if dash_connected and move.get("locked_dash", false):
+			var strike_delay := int(move.get("strike_delay_frames", LOCK_STRIKE_DELAY))
+			if strike_delay > 0:
+				fighter.lock_dash_pose = Fighter.LockDashPose.CLOSE
+				fighter.lock_dash_strike_frame = frame_number + strike_delay
+				if fighter.lock_dash_style == "close_combat" and fighter.moving:
+					_burst(fighter.position, Color.WHITE, "quick_dust", fighter.facing, DASH_DUST_FRAMES, 0.0, DASH_DUST)
+				continue
+		if releases[index] or dash_connected:
+			_release(fighter, fighters[1 - index], move, dash_connected, hits)
+
+	_step_combos(hits, movement_locked)
+	_step_ranged_attacks(old_positions, hits)
+	var was_hit := [false, false]
+	var health_before_hits := [player.hp, enemy.hp]
+	var ace_hits: Array[Dictionary] = []
+	var indirect_hits: Array[Dictionary] = []
+	var recoil_hp: Dictionary[Fighter, int] = {}
+	var drained_hp: Dictionary[Fighter, int] = {}
+	var break_contacts: Array[Dictionary] = [{}, {}]
+	for hit in hits:
+		var target_index := fighters.find(hit.target)
+		if target_index < 0 or _absent(target_index):
+			continue
+		var source: Fighter = hit.source
+		var source_index := fighters.find(source)
+		var source_hp: int = health_before_hits[source_index] if source_index >= 0 else source.hp
+		if _apply_hit(hit, broken[target_index], source_hp, dodge_protected[target_index]):
+			was_hit[target_index] = true
+			if hit.get("broke_stamina", false):
+				break_contacts[target_index] = hit
+			if hit.has("indirect"):
+				indirect_hits.append({"source":source,"amount":hit.indirect,"label":Abilities.label_for(hit.target.ability_id)})
+			if hit.has("recoil_hp"):
+				recoil_hp[source] = recoil_hp.get(source, 0) + int(hit.recoil_hp)
+				if hit.move.has("ram_fx") and source.hp > 0:
+					_burst(source.position, Color.WHITE, "ram_recoil", -source.attack_direction,
+						14, hit.move.ram_fx, null, source.height + 24.0 * source.sprite_scale)
+			if hit.has("drained_hp"):
+				if hit.move.get("martial_fx") == "drain_punch" and source.hp > 0 and not source.effects.has("回复封锁") and source.hp < source.panel[0]:
+					var heal := mini(int(hit.drained_hp),source.panel[0]-source.hp)
+					_burst(hit.target.position, Martial.COLORS.drain_punch, "martial_heal", Vector2.RIGHT, 29,
+						heal, null, hit.target.height + 32.0)
+					bursts.back()["actor"] = source
+					_show_damage(source,"+%d" % heal,Color("#78ffad"),Vector2.LEFT*42,26)
+				drained_hp[source] = drained_hp.get(source, 0) + int(hit.drained_hp)
+			if hit.move.has("aerial_ace_frames"):
+				ace_hits.append(hit)
+			_queue_hit_stages(hit)
+		elif hit.move.has("volley_fx") and hit.has("impact_point"):
+			_burst(hit.impact_point,type_color(hit.move.type),"volley_fade",-hit.toward_impact,9,0,null,hit.impact_height)
+			if hit.move.volley_fx in Volley.VOLUMES:
+				bursts.back()["storm"] = hit.move.volley_fx
+	for fighter in drained_hp:
+		if fighter.hp > 0 and not fighter.effects.has("回复封锁"):
+			fighter.hp = mini(fighter.panel[0], fighter.hp + drained_hp[fighter])
+	for event in indirect_hits:
+		var loss := mini(event.source.hp,event.amount)
+		if loss > 0:
+			event.source.hp -= loss
+			_show_damage(event.source,"%s −%d" % [event.label,loss],Color("#e897fe"))
+	for fighter in recoil_hp:
+		var recoil := mini(fighter.hp, recoil_hp[fighter])
+		if recoil > 0:
+			fighter.hp -= recoil
+			if fighter.lock_dash_style == "flare_blitz" and flame_charges.has(fighter):
+				fighter.flare_blitz_recoil_left = 8
+				flame_charges[fighter].recoil(frame_number)
+			_show_damage(fighter, "反伤 %d" % recoil, Color("#ff9673"), -fighter.attack_direction * 64.0, 48.0)
+	if ability_tick:
+		_weather_abilities(previous_weather)
+	if ability_tick and previous_weather == "sun":
+		for team in fighters.size():
+			var solar := fighters[team]
+			if solar.ability_id == 94 and solar.hp > 0 and not _absent(team):
+				var cost := mini(solar.hp, maxi(1, floori(solar.panel[0] / 8.0)))
+				solar.hp -= cost
+				_show_damage(solar, "太阳之力 %d" % cost, Color("#ffae69"))
+	if not weather_pulse.is_empty() and weather_pulse == previous_weather:
+		_apply_weather_pulse(weather_pulse)
+	_tick_conditions()
+	for hit in ace_hits:
+		var source: Fighter = hit.source
+		if fighters.has(source) and source.hp > 0 and source.stamina > 0.0 and source.break_left == 0:
+			_begin_ace_return(source, float(hit.move.return_distance))
+	var holding_clash := not ranged_clashes.is_empty()
+	if holding_clash:
+		var toward_enemy := player.position.direction_to(enemy.position)
+		if not toward_enemy.is_zero_approx():
+			player.facing = toward_enemy
+			enemy.facing = -toward_enemy
+	for index in range(2):
+		var fighter := fighters[index]
+		# All hits have resolved against the pre-retreat paths. Apply the first step before drawing this frame.
+		if (was_hit[index] and not retreating[index] and fighter.hit_retreat_left == 0
+				and not movement_locked and not holding_clash and _can_start_hit_retreat(fighter)):
+			_step_hit_retreat(fighter)
+		fighter.finish_frame(broken[index], was_hit[index], frame_number, holding_clash,
+			_ranged_cast_pose_direction(fighter))
+		if not broken[index] and fighter.break_left > 0:
+			if not fighter.break_impact_direction.is_zero_approx():
+				_start_camera_shake(fighter.break_impact_direction, 14, 29.0, SHAKE_BREAK)
+				var contact := break_contacts[index]
+				var point: Vector2 = contact.get("impact_point", fighter.position)
+				var lift: float = contact.get("impact_height", fighter.height + 26.0 * fighter.sprite_scale)
+				impact_beat.queue_impact(frame_number, ImpactBeat.Strength.BREAK, point, lift,
+					fighter.break_impact_direction)
+			fighter.break_impact_direction = Vector2.ZERO
+		if fighter.hp <= 0:
+			# 原作在倒下动画启动前播 SE_FAINT（battle_controller_player.c / _opponent.c）。
+			if not _faint_announced[index]:
+				_faint_announced[index] = true
+				_play_effect_sound(Sfx.FAINT, -7.0)
+			_cancel(fighter)
+		elif not broken[index] and fighter.break_left > 0:
+			_cancel(fighter)
+	_resolving_frame = false
+	_sync_gas()
+	_apply_frame_effects()
+	var player_defeated := player.hp <= 0 and _first_living_slot(player_party) < 0
+	var enemy_defeated := enemy.hp <= 0 and _first_living_slot(enemy_party) < 0
+	if player_defeated or enemy_defeated:
+		for team in 2:
+			_trainer_entrance.swaps[team].clear()
+			_trainer_sprites[team].rotation.z = 0
+			fighters[team].show()
+		_trainer_entrance.hide()
+		for fighter in fighters:
+			fighter.dodge_clock = -1
+			if fighter.charging_gold() or fighter.has_boundary_dash() or fighter.lock_dash_pose in [
+					Fighter.LockDashPose.WINDUP, Fighter.LockDashPose.DASH, Fighter.LockDashPose.CLOSE]:
+				_cancel(fighter)
+			fighter.refresh_pose(frame_number)
+		if player_defeated and enemy_defeated:
+			result = "平局"
+		else:
+			result = "对手获胜" if player_defeated else "你赢了"
+		weather.clear()
+		weather_effects.queue_redraw()
+		for ice in ice_beams:
+			ice.stop(frame_number)
+		for wave in surf_waves:
+			if wave.holding():
+				wave.finish_clash(frame_number, false)
+		_move_audio.end_clash()
+		ranged_clashes.clear()
+		# Finish the volley or flame stream without changing the settled result.
+		projectiles = projectiles.filter(func(effect: Dictionary) -> bool:
+			return (effect.segments > 1 or effect.has("flame_origin") or effect.has("hydro_origin")
+				or effect.has("pulse_stop_distance") or effect.has("psyshock_until")))
+
+	_sync_view()
+	hud.refresh()
+
+
+func _take_input(fighter: Fighter, target: Fighter, direction: Vector2, jump: bool,
+		slots: Array, dodge: bool, movement_locked: bool) -> void:
+	if not _trainer_entrance.swaps[fighters.find(fighter)].is_empty():
+		return
+	if _combos.has(fighter) or fighter.fail_left > 0 or fighter.effects.has("畏缩"): return
+	if fighter.major in Status.HARD:
+		jump = false
+		dodge = false
+	if jump and fighter.flight_state == Fighter.FlightState.FLYING:
+		fighter.begin_descent(frame_number)
+		return
+	if not fighter.can_act() or fighter.fail_left > 0:
+		return
+	if not movement_locked and dodge and not fighter.height_action_active() and fighter.stamina > DODGE_STAMINA:
+		var heading := direction.normalized() if not direction.is_zero_approx() else fighter.last_move_direction
+		if not heading.is_zero_approx():
+			fighter.facing = heading
+		fighter.dodge_clock = 0
+		fighter.spend(DODGE_STAMINA)
+		return
+	if not movement_locked and jump and not fighter.height_action_active() and fighter.stamina > Fighter.HEIGHT_ACTION_STAMINA:
+		fighter.start_height_action(frame_number)
+		return
+	for slot: int in slots:
+		if fighter.needs_struggle() and slot >= 0 and slot < 4:
+			slot = 0
+		if slot < 0 or slot >= fighter.moves.size():
+			continue
+		var move := _input_move(fighter, slot)
+		if movement_locked and move.kind == "dash":
+			continue
+		# Ranged moves stay locked from the first clash frame until the clash winner lands.
+		if _ranged_release_locked() and _is_ranged_move(move):
+			continue
+		if _start_move(fighter, target, direction, slot):
+			return
+
+
+func _input_move(fighter: Fighter, slot: int) -> Dictionary:
+	return Roster.get_move("struggle") if fighter.needs_struggle() else fighter.moves[slot]
+
+
+func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: int) -> bool:
+	var move := _input_move(fighter, slot)
+	if move.is_empty() or fighter.fail_left > 0 or fighter.effects.has("畏缩") or Status.blocked(fighter,move) != "":
+		return false
+	var struggle: bool = move.get("struggle", false)
+	if struggle and fighter.struggle_cooldown > 0:
+		return false
+	if not struggle and (not fighter.has_pp(slot) or fighter.cooldowns[slot] > 0):
+		return false
+	if fighter.stamina <= float(move.stamina):
+		return false
+	if not fighter.can_start_move_at_height(move):
+		return false
+	var locked_dash: bool = move.get("locked_dash", false)
+	var transform_move: bool = move.get("status_effect") == "transform"
+	if transform_move and (_transformed.has(fighter) or _transformed.has(target)):
+		return false
+	var needs_target: bool = (move.kind in RANGED_KINDS or locked_dash or move.has("wave_speed")
+		or transform_move or move.has("target_stages"))
+	if needs_target and target.hp <= 0:
+		return false
+
+	if _damp_blocks(fighter,target,move):
+		if fighter == player and frame_number >= _damp_notice:
+			_show_feedback(fighter,"湿气 · 无法使用",Color("#a4deff"))
+			_damp_notice = frame_number + 60
+		return false
+	if move.name == "睡觉" and fighter.ability_id == 102 and _active_weather() == "sun": return false
+	if Status.fail_cast(self,fighter,move):
+		return false
+	fighter.action_slot = slot
+	fighter.action_move_override = move if struggle else {}
+	fighter.action_started = frame_number
+	fighter.action_power_multiplier = 1.0
+	if move.get("jump_strike", false) and fighter.jump_clock >= 0:
+		var jump_fraction := clampf(fighter.height / Fighter.JUMP_PEAK_HEIGHT, 0.0, 1.0)
+		fighter.action_power_multiplier += JUMP_STRIKE_MAX_BONUS * jump_fraction
+	if fighter == enemy:
+		ai_attack_pause = randi_range(AI_MIN_ATTACK_PAUSE, AI_MAX_ATTACK_PAUSE)
+		ai_orbit_side = -ai_orbit_side
+		ai_move_until = -1
+	var cooldown_power := float(move.get("cooldown_power", _move_power(fighter, target, move, fighter.hp)))
+	var effective_speed_bias := Fighter.bias(fighter.panel[5], Fighter.REFERENCE_SPEED)
+	var cooldown_multiplier := float(move.get("cooldown_multiplier", 1.0))
+	fighter.action_cooldown_seconds = (
+		(1.0 + 0.075 * cooldown_power) * (1.0 - 0.35 * effective_speed_bias) * cooldown_multiplier
+	)
+	fighter.spend(float(move.stamina))
+	var windup := float(move.windup)
+	if move.name in ["日光束", "日光刃"] and _active_weather() == "sun":
+		windup = minf(windup, 0.18)
+	fighter.windup_left = ceili(windup * (1.0 - 0.25 * fighter.speed_bias) * 60.0)
+	# 通过起手检查后利用前摇播放，释放时将同一标识交给弹体和命中事件。
+	fighter.pending_cast = {}
+	_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
+	if move.has("wave_speed"):
+		fighter.facing = SurfWave.aim(fighter, target)
+	if locked_dash:
+		fighter.dash_left = 0.0
+		fighter.hit_pose_clock = -1
+		if not fighter.position.is_equal_approx(target.position):
+			fighter.facing = fighter.position.direction_to(target.position)
+		fighter.lock_dash_pose = Fighter.LockDashPose.WINDUP
+		fighter.lock_dash_style = move.get("dash_style", "")
+		fighter.lock_dash_strike_frame = -1
+		if fighter.lock_dash_style in ["flame_charge", "flare_blitz"]:
+			if not flame_charges.has(fighter):
+				var flame := FlameChargeEffect.new(fighter, world_view)
+				$Interface.add_child(flame)
+				flame_charges[fighter] = flame
+			flame_charges[fighter].begin(move.get("flare_blitz_frames") as Texture2D)
+		elif fighter.lock_dash_style == "liquidation" and not liquidations.has(fighter):
+			var water := LiquidationEffect.new(fighter, world_view)
+			$Interface.add_child(water)
+			liquidations[fighter] = water
+	elif fighter.has_boundary_dash():
+		fighter.dash_left = _distance_to_boundary(fighter.position, fighter.facing, FLOOR)
+		fighter.hit_pose_clock = -1
+	elif move.kind == "dash":
+		fighter.dash_left = float(move.get("dash_distance", 57.0))
+		if not direction.is_zero_approx():
+			fighter.facing = direction.normalized()
+	elif move.kind != "ground" and (needs_target or (
+			move.kind == "melee" and fighter.position.distance_to(target.position) <= float(move.reach))):
+		fighter.facing = fighter.position.direction_to(target.position)
+	fighter.attack_direction = fighter.facing
+	if move.get("gold_shuriken", false):
+		fighter.gold_front_pose = fighter == player
+		if fighter == player:
+			_gold_camera_facing = fighter.facing
+	return true
+
+
+func _move_fighter(fighter: Fighter, direction: Vector2, target_position: Vector2, movement_locked: bool) -> bool:
+	if fighter.fail_left > 0 or fighter.effects.has("畏缩") or fighter.major in Status.HARD:
+		direction = Vector2.ZERO
+		fighter.moving = false
+		if fighter.action_slot < 0:
+			_step_hit_retreat(fighter)
+			return false
+	if fighter.ace_return_clock >= 0:
+		if not movement_locked:
+			_step_ace_return(fighter)
+		return false
+	if fighter.dodge_clock >= 0:
+		if not movement_locked and fighter.dodge_clock < Fighter.DODGE_MOVE_FRAMES:
+			var to_boundary := _distance_to_boundary(fighter.position, fighter.facing, FLOOR)
+			var distance := minf(DODGE_DISTANCE / Fighter.DODGE_MOVE_FRAMES, to_boundary)
+			fighter.position = _clamp_position(fighter.position + fighter.facing * distance)
+		return false
+	var active_move: Dictionary = {} if fighter.action_slot < 0 else fighter.move_at(fighter.action_slot)
+	var sliding := false
+	if not movement_locked and active_move.get("kind") != "dash":
+		sliding = _step_hit_retreat(fighter)
+	if fighter.break_left > 0 or fighter.hp <= 0:
+		return false
+	var pace := 1.0
+	if fighter.action_slot >= 0 and active_move.kind == "dash":
+		if movement_locked:
+			if fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+				fighter.lock_dash_strike_frame += 1
+			if fighter.lock_dash_started >= 0:
+				fighter.lock_dash_started += 1
+			return false
+		if active_move.get("locked_dash", false):
+			return _move_locked_dash(fighter, target_position, active_move)
+		# 电光和直线冲撞先完成前摇，否则突进会在前摇结束前耗尽，无法进入碰撞判定。
+		if (active_move.get("official_move_id") == 209 or active_move.has("ram_fx")) and fighter.windup_left > 0:
+			fighter.windup_left -= 1
+			return false
+		if active_move.has("ram_fx") and is_equal_approx(fighter.dash_left, active_move.dash_distance):
+			_burst(fighter.position, Color.WHITE, "ram_wake", fighter.facing, 16, active_move.ram_fx, null, fighter.height)
+			bursts.back()["actor"] = fighter
+		var step_distance := float(active_move.get("dash_distance", 57.0)) / 9.0
+		if fighter.has_boundary_dash():
+			step_distance = float(active_move.dash_speed) * STEP
+		var distance := minf(fighter.dash_left, step_distance)
+		var intended := fighter.position + fighter.facing * distance
+		fighter.position = _clamp_position(intended)
+		fighter.dash_left -= distance
+		return fighter.dash_left <= 0.001 or not intended.is_equal_approx(fighter.position)
+	if fighter.action_slot >= 0 and fighter.windup_left > 0:
+		pace = 0.40
+	elif fighter.recovery_left > 0:
+		pace = 0.70
+	elif fighter.action_slot < 0 and not movement_locked and not sliding and not direction.is_zero_approx():
+		fighter.facing = direction.normalized()
+	if movement_locked or sliding or fighter.charging_gold() or fighter.gold_release_clock > 0:
+		pace = 0.0
+	var next := _clamp_position(fighter.position + direction.limit_length() * fighter.move_speed * pace * STEP * (0.7 if fighter.bind_slow > 0 else 1.0))
+	if fighter.action_slot < 0 and not next.is_equal_approx(fighter.position):
+		fighter.last_move_direction = direction.normalized()
+	fighter.position = next
+	if fighter.action_slot < 0:
+		return false
+	# A ranged windup that is already running holds its release point until the clash winner lands.
+	if _ranged_release_locked() and _is_ranged_move(active_move):
+		return false
+	if frame_number > fighter.action_started:
+		fighter.windup_left = maxi(0, fighter.windup_left - 1)
+		if active_move.get("rock_slide_effect", false):
+			var age := frame_number - fighter.action_started
+			if age == ceili(float(age + fighter.windup_left) * RockSlideEffect.LIFT_PHASE):
+				var paw := fighter.position + fighter.facing * 19.0
+				_burst(paw, Color.WHITE, "rock_slide_lift", fighter.facing, RockSlideEffect.LIFT_FRAMES, 0.0)
+	return fighter.windup_left == 0
+
+
+func _can_start_hit_retreat(fighter: Fighter) -> bool:
+	return fighter.ace_return_clock < 0 and fighter.dodge_clock < 0 and (
+		fighter.action_slot < 0 or fighter.move_at(fighter.action_slot).kind != "dash")
+
+
+func _step_hit_retreat(fighter: Fighter) -> bool:
+	if fighter.hit_retreat_left == 0:
+		if not fighter.hit_retreat_pending:
+			return false
+		fighter.begin_hit_retreat()
+		fighter.hit_retreat_direction = -fighter.incoming_hit_direction
+		fighter.hit_retreat_distance = minf(HIT_RETREAT_DISTANCE,
+			_distance_to_boundary(fighter.position, fighter.hit_retreat_direction, FLOOR))
+		fighter.hit_retreat_left = HIT_RETREAT_FRAMES
+	var remaining := float(fighter.hit_retreat_left) / HIT_RETREAT_FRAMES
+	if fighter.hp > 0 and fighter.break_left == 0:
+		var elapsed := HIT_RETREAT_FRAMES - fighter.hit_retreat_left
+		var hold := fighter.hit_pose_hold_frames
+		var pose_progress := float(maxi(0, elapsed - hold)) / (HIT_RETREAT_FRAMES - hold)
+		fighter.hit_pose_clock = floori(pose_progress * Fighter.HIT_POSE_END)
+	fighter.hit_retreat_left -= 1
+	var next_remaining := float(fighter.hit_retreat_left) / HIT_RETREAT_FRAMES
+	var distance := fighter.hit_retreat_distance * (remaining * remaining - next_remaining * next_remaining)
+	fighter.position = _clamp_position(fighter.position + fighter.hit_retreat_direction * distance)
+	return true
+
+
+func _move_locked_dash(fighter: Fighter, target_position: Vector2, move: Dictionary) -> bool:
+	if fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+		return frame_number >= fighter.lock_dash_strike_frame
+	var offset := target_position - fighter.position
+	var tracking: bool = move.get("dash_tracking", false)
+	var starting := fighter.lock_dash_pose == Fighter.LockDashPose.WINDUP
+	if (starting or tracking or fighter.dash_left <= 0.001) and not offset.is_zero_approx():
+		fighter.facing = offset.normalized()
+	if fighter.windup_left > 0 and frame_number > fighter.action_started:
+		fighter.windup_left -= 1
+	if fighter.windup_left > 0:
+		return false
+	if starting:
+		fighter.lock_dash_started = frame_number
+		if not tracking:
+			fighter.dash_left = offset.length()
+			if (fighter.lock_dash_style == "close_combat" or ((move.has("charged_fx") or move.has("blade_fx")) and fighter.grounded())) and offset.length() > float(move.reach):
+				_burst(fighter.position, Color.WHITE, "quick_dust", fighter.facing, DASH_DUST_FRAMES, 0.0, DASH_DUST)
+			elif fighter.lock_dash_style == "high_horsepower":
+				var foothold := _clamp_position(fighter.position - fighter.facing * 20.0)
+				_burst(foothold, Color.WHITE, "horsepower_launch", fighter.facing, 27, 0.0)
+		elif fighter.lock_dash_style == "ambush" and offset.length() > float(move.reach):
+			_burst(fighter.position, AMBUSH_VIOLET, "ambush_launch", fighter.facing, 15, 0.0)
+	fighter.lock_dash_pose = Fighter.LockDashPose.DASH
+	var straight_approach := not tracking and fighter.dash_left > 0.001
+	var approach_left := fighter.dash_left if straight_approach else maxf(0.0, offset.length() - 32.0)
+	var speed := float(move.dash_speed)
+	var acceleration_frames := int(move.get("dash_acceleration_frames", 0))
+	if acceleration_frames > 0:
+		speed *= minf(1.0, (frame_number - fighter.lock_dash_started + 0.5) / acceleration_frames)
+	var distance := minf(approach_left, speed * STEP)
+	fighter.position = _clamp_position(fighter.position + fighter.facing * distance)
+	if straight_approach:
+		fighter.dash_left = maxf(0.0, fighter.dash_left - distance)
+	return false
+
+
+func _close_on_target(fighter: Fighter, target_position: Vector2, move: Dictionary) -> void:
+	var offset := target_position - fighter.position
+	if offset.is_zero_approx():
+		return
+	var gap := offset.length()
+	fighter.facing = offset / gap
+	if gap > float(move.reach) + 0.001:
+		var distance := minf(gap - float(move.reach) + 13.0, float(move.dash_speed) * STEP)
+		fighter.position = _clamp_position(fighter.position + fighter.facing * distance)
+
+
+static func _swept_circle_contact(relative_start: Vector2, relative_end: Vector2, reach: float) -> float:
+	if relative_start.length_squared() <= reach * reach + 0.1:
+		return 0.0
+	return Geometry2D.segment_intersects_circle(relative_start, relative_end, Vector2.ZERO, reach)
+
+
+func _clamp_position(point: Vector2) -> Vector2:
+	return point.clamp(FLOOR.position, FLOOR.end)
+
+
+func _begin_ace_return(fighter: Fighter, max_distance: float) -> void:
+	var facing := fighter.attack_direction
+	var exit_axis := Vector2.ZERO
+	var best_distance := 0.0
+	var side := 1.0
+	for degrees: float in [150.0, -150.0, 110.0, -110.0, 90.0, -90.0, 70.0, -70.0, 45.0, -45.0]:
+		var axis := facing.rotated(deg_to_rad(degrees))
+		var distance := minf(max_distance, _distance_to_boundary(fighter.position, axis, FLOOR))
+		if distance > best_distance:
+			best_distance = distance
+			exit_axis = axis
+			side = signf(degrees)
+		if is_equal_approx(best_distance, max_distance):
+			break
+	if best_distance <= 0.1:
+		return
+	fighter.ace_return_start = fighter.position
+	fighter.ace_return_end = _clamp_position(fighter.position + exit_axis * best_distance)
+	fighter.ace_return_control = _clamp_position(fighter.position.lerp(fighter.ace_return_end, 0.42) +
+		exit_axis.orthogonal() * (side * best_distance * 0.18))
+	fighter.ace_return_clock = 0
+
+
+func _step_ace_return(fighter: Fighter) -> void:
+	var age := fighter.ace_return_clock - Fighter.ACE_RETURN_DELAY
+	if age < 0 or age > Fighter.ACE_RETURN_TRAVEL:
+		return
+	var progress := smoothstep(0.0, float(Fighter.ACE_RETURN_TRAVEL), float(age))
+	var from := fighter.ace_return_start.lerp(fighter.ace_return_control, progress)
+	var to := fighter.ace_return_control.lerp(fighter.ace_return_end, progress)
+	var origin := fighter.position
+	fighter.position = _clamp_position(from.lerp(to, progress))
+	var step := fighter.position - origin
+	if not step.is_zero_approx():
+		fighter.facing = step.normalized()
+		_burst(origin - ArenaArt.visual_lift(42.0 + fighter.height), AERIAL_ACE_WHITE, "aerial_ace_wake",
+			fighter.facing, 7, step.length())
+	if age == Fighter.ACE_RETURN_TRAVEL:
+		_burst(fighter.position, AERIAL_ACE_ICE, "aerial_ace_land", fighter.facing, 12, fighter.height)
+
+
+func _sample_ace_wake(fighter: Fighter, origin: Vector2) -> void:
+	var step := fighter.position - origin
+	_burst(origin - ArenaArt.visual_lift(24.0 + fighter.height), AERIAL_ACE_WHITE, "aerial_ace_wake",
+		step.normalized(), 8, step.length())
+	if (frame_number - fighter.lock_dash_started) % DASH_AFTERIMAGE_INTERVAL == 0:
+		_sample_dash_afterimage(fighter, origin, AERIAL_ACE_ICE, 8)
+
+
+func _sample_dodge_trail(fighter: Fighter, origin: Vector2) -> void:
+	if fighter.dodge_clock % DASH_AFTERIMAGE_INTERVAL == 0:
+		_sample_dash_afterimage(fighter, origin, Color("#748e9d"), DODGE_AFTERIMAGE_FRAMES)
+		_burst(origin, Color.WHITE, "quick_dust", fighter.facing, DASH_DUST_FRAMES, 0.0, DASH_DUST)
+	if fighter.dodge_invulnerable():
+		var step := fighter.position - origin
+		var direction := step.normalized()
+		var trail_origin := origin - ArenaArt.visual_lift(19.0) + direction.orthogonal() * 18.0
+		_burst(trail_origin, Color.WHITE, "dodge_trail", direction, 6, step.length())
+
+
+func _sample_ambush_trail(fighter: Fighter, origin: Vector2) -> void:
+	var motion := fighter.position - origin
+	var trail_origin := origin - ArenaArt.visual_lift(19.0 + fighter.height)
+	_burst(trail_origin, AMBUSH_VIOLET, "ambush_trail", motion.normalized(), 5, motion.length())
+	if frame_number % 2 == 0:
+		_sample_dash_afterimage(fighter, origin, Color("#6730b7"), 8)
+
+
+func _sample_close_combat_wake(fighter: Fighter, origin: Vector2) -> void:
+	var step := fighter.position - origin
+	var start := origin - ArenaArt.visual_lift(15.0)
+	_burst(start, CLOSE_COMBAT_WHITE, "close_combat_wake", step.normalized(), 9, step.length())
+	if (frame_number - fighter.lock_dash_started) % DASH_AFTERIMAGE_INTERVAL == 0:
+		_sample_dash_afterimage(fighter, origin, Color("#d9b994"), 9)
+
+
+func _sample_dash_afterimage(fighter: Fighter, origin: Vector2, tint: Color, frames: int) -> void:
+	fighter.refresh_pose()
+	dash_afterimages.append({"texture": fighter.frame.atlas, "region": fighter.frame.region,
+		"position": origin + fighter.visual.position, "size": fighter.frame.region.size * fighter.visual.scale,
+		"mirror": fighter.visual.flip_h, "tint": tint, "left": frames, "max": frames})
+
+
+func _separate_fighters() -> void:
+	var difference := enemy.position - player.position
+	var length := difference.length()
+	const RADIUS_SUM := 31.0
+	if length >= RADIUS_SUM:
+		return
+	var axis := difference / length if length > 0.001 else Vector2.RIGHT
+	var overlap := axis * (RADIUS_SUM - length)
+	if player.break_left > 0:
+		enemy.position = _clamp_position(enemy.position + overlap)
+	elif enemy.break_left > 0:
+		player.position = _clamp_position(player.position - overlap)
+	else:
+		player.position = _clamp_position(player.position - overlap * 0.5)
+		enemy.position = _clamp_position(enemy.position + overlap * 0.5)
+
+
+func _dash_contact(fighter: Fighter, target: Fighter, move: Dictionary,
+		origin: Vector2, target_origin: Vector2) -> float:
+	if not _height_contact(fighter, target):
+		return -1.0
+	var relative_start := target_origin - origin
+	var relative_end := target.position - fighter.position
+	var facing := fighter.facing
+	var start := Vector2(relative_start.dot(facing), relative_start.cross(facing))
+	var finish := Vector2(relative_end.dot(facing), relative_end.cross(facing))
+	var delta := finish - start
+	var reach := float(move.reach)
+	var half_width := float(move.get("width", 60.0)) * 0.5
+	var low := Vector2(0.0, -half_width)
+	var high := Vector2(reach, half_width)
+	# Clip to the forward strip first so a crossing can enter through its side.
+	var entry := 0.0
+	var exit := 1.0
+	for axis in range(2):
+		if is_zero_approx(delta[axis]):
+			if start[axis] < low[axis] or start[axis] > high[axis]:
+				return -1.0
+			continue
+		var first := (low[axis] - start[axis]) / delta[axis]
+		var last := (high[axis] - start[axis]) / delta[axis]
+		entry = maxf(entry, minf(first, last))
+		exit = minf(exit, maxf(first, last))
+		if entry > exit:
+			return -1.0
+	var contact := _swept_circle_contact(start.lerp(finish, entry), start.lerp(finish, exit), reach)
+	return lerpf(entry, exit, contact) if contact >= 0.0 else -1.0
+
+
+# A sequence shares one cast, one PP cost and one cooldown. Recheck contact at each beat.
+func _step_combos(hits: Array[Dictionary], paused: bool) -> void:
+	for source: Fighter in _combos.keys():
+		var seq: Dictionary = _combos[source]
+		var target: Fighter = seq.target
+		if not fighters.has(source) or not fighters.has(target) or source.hp <= 0 or target.hp <= 0 or (
+				_absent(fighters.find(source)) or _absent(fighters.find(target)) or source.break_left > 0
+				or source.effects.has("畏缩") or source.major in Status.HARD):
+			_combos.erase(source)
+			continue
+		if paused: continue
+		seq.wait -= 1
+		if seq.wait > 0: continue
+		var gap := source.position.distance_to(target.position)
+		if gap > float(seq.move.reach) + 42.0 or not _height_contact(source,target):
+			_combos.erase(source)
+			continue
+		var dir := source.position.direction_to(target.position)
+		if dir.is_zero_approx(): dir = source.facing
+		source.facing = dir
+		source.attack_direction = dir
+		source.attack_flash = 9
+		seq.index += 1
+		seq.wait = seq.interval
+		var final: bool = seq.index == seq.count
+		hits.append({"source":source, "target":target, "move":seq.move, "cast":seq.cast,
+			"power_multiplier":seq.power, "toward_impact":-dir, "intermediate":not final, "followup":true})
+		if final: _combos.erase(source)
+
+
+func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connected: bool,
+		hits: Array[Dictionary]) -> void:
+	if _damp_blocks(fighter,target,move):
+		_cancel(fighter)
+		return
+	move = Rules.converted(fighter.ability_id,move)
+	if fighter.ability_id in [168,236] and fighter.changed_type == "" and not move.get("struggle",false):
+		fighter.changed_type = move.type
+		arena.screens[fighters.find(fighter)].set_fighter(fighter)
+		_announce_passive(fighter)
+	var hits_before := hits.size()
+	fighter.last_move = move.name
+	var cast := fighter.pending_cast
+	fighter.pending_cast = {}
+	var prior := target.last_release_frame
+	if prior == frame_number:
+		# 同帧双方出手，撤销先处理一方在本帧暂记的后手奖励。
+		target.last_release_cast.erase("analytic")
+	elif fighter.ability_id == 148 and prior > fighter.last_release_frame and frame_number - prior <= Conditions.ANALYTIC_WINDOW:
+		cast["analytic"] = true
+	fighter.last_release_cast = cast
+	fighter.last_release_frame = frame_number
+	if not move.get("struggle", false):
+		fighter.spend_pp(fighter.action_slot, Abilities.pp_cost(target.ability_id, _targets_foe(move)))
+	var direction := fighter.facing
+	var color := type_color(move.type)
+	match move.kind:
+		"melee", "dash":
+			var connects := dash_connected if move.kind == "dash" else _direction_contact(
+				fighter.position, target.position, direction, move)
+			var hits_target := connects and _height_contact(fighter, target)
+			if move.get("locked_dash", false):
+				hits_target = target.hp > 0
+				if hits_target and not fighter.position.is_equal_approx(target.position):
+					direction = fighter.position.direction_to(target.position)
+					fighter.facing = direction
+			if hits_target and move.get("requires_target_attack", false):
+				var response_slot := target.action_slot if target.action_slot >= 0 else (
+					target.released_slot if target.attack_flash == 9 else -1)
+				hits_target = response_slot >= 0 and target.moves[response_slot].category != "status"
+			if hits_target:
+				var strikes := int(move.get("contact_hits", 1))
+				if move.get("official_secondary",{}).get("max_hits",0) == 5:
+					strikes = 5 if fighter.ability_id == 92 else _projectile_count({"hit_weights":{2:35,3:35,4:15,5:15}})
+				if strikes > 1:
+					var interval := 10 if move.get("martial_fx") == "double_kick" else 6
+					_combos[fighter] = {"target":target, "move":move, "cast":cast, "power":fighter.action_power_multiplier,
+						"count":strikes, "index":1, "wait":interval+1, "interval":interval}
+				hits.append({"source": fighter, "target": target, "move": move, "intermediate":strikes > 1,
+					"power_multiplier": fighter.action_power_multiplier, "toward_impact": -direction})
+			var evaded_offset := target.facing * 34.0 if hits_target and target.dodge_invulnerable() else Vector2.ZERO
+			if move.has("martial_fx"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+			elif move.has("blade_fx"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				var style: String = move.blade_fx
+				_burst(target.position - evaded_offset, Blade.TINT[style], "blade_swing", direction,
+					Blade.LIFE[style], 0.0, null, target.height + 32.0 * target.sprite_scale)
+				var swing := bursts.back() as Dictionary
+				swing.merge({"style":style, "swing_cast":cast, "hit":false})
+				if style == "cut":
+					fighter.refresh_pose(frame_number)
+					swing.merge({"start":fighter.position, "region":fighter.frame.region,
+						"size":fighter.frame.region.size*fighter.visual.scale,"mirror":fighter.visual.flip_h})
+					swing.texture = fighter.frame.atlas
+			elif move.has("charged_fx"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				_burst(target.position - evaded_offset, Electric.SUN, "charged_swing", direction, 10, 0.0, null, target.height + 32.0 * target.sprite_scale)
+				bursts.back().merge({"style":move.charged_fx, "swing_cast":cast})
+			elif move.has("ambush_frames"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				var pivot := _ambush_target_center(target) - evaded_offset if hits_target else (
+					fighter.position + direction * float(move.reach) - ArenaArt.visual_lift(52.0 + fighter.height))
+				_burst(pivot, color, "ambush_blade", direction, AMBUSH_SLASH_FRAMES, 0.0, move.ambush_frames)
+			elif move.has("leaf_crescent_frames"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				var pivot := _leaf_contact_center(target) - evaded_offset if hits_target else _clamp_position(
+					fighter.position + direction * (float(move.reach) * 0.66)) - ArenaArt.visual_lift(57.0)
+				_burst(pivot, LEAF_GREEN, "leaf_blade", direction, LEAF_SLASH_FRAMES, 0.0, move.leaf_crescent_frames)
+			elif fighter.lock_dash_style == "x_scissor":
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+			elif move.has("close_combat_frames"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				_burst(_close_combat_fist_center(fighter, 37.0), CLOSE_COMBAT_WHITE, "close_combat_punch",
+					direction, 6, 0.0)
+			elif fighter.lock_dash_style == "high_horsepower":
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				if not hits_target or target.dodge_invulnerable():
+					_burst(fighter.position + direction * 16.0, Color.WHITE, "horsepower_skid", direction, 26, 0.0)
+			elif fighter.lock_dash_style == "blaze_kick":
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				_burst(fighter.position, Color.WHITE, "blaze_kick_sweep", direction,
+					BlazeKickEffect.SWEEP_FRAMES, 0.0, null, fighter.height)
+			elif fighter.lock_dash_style == "metal_claw":
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				var claw_point := fighter.position + direction * 28.0
+				_burst(claw_point, MetalClawEffect.SILVER, "metal_claw_swing", direction,
+					MetalClawEffect.SWING_FRAMES, fighter.sprite_scale / Fighter.ARENA_SPRITE_SCALE,
+					null, fighter.height + 35.0 * fighter.sprite_scale)
+			elif move.has("flare_blitz_frames"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				flame_charges[fighter].finish_strike(direction, frame_number)
+			elif move.has("aerial_ace_frames") or fighter.lock_dash_style in ["flame_charge", "liquidation"]:
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+			elif move.has("slash_frames"):
+				var forward := SLASH_FORWARD
+				if hits_target:
+					var contact := (target.position - fighter.position).dot(direction)
+					forward = clampf(contact - SLASH_CONTACT_INSET, SLASH_NEAR_FORWARD, SLASH_FORWARD)
+				var pivot := fighter.position + direction * forward - ArenaArt.visual_lift(SLASH_HEIGHT + fighter.height)
+				_burst(pivot, color, "slash_frames", direction, SLASH_FRAME_COUNT, 0.0, move.slash_frames)
+			elif not move.has("impact_frames") and not move.has("electric_fx") and not move.has("ram_fx"):
+				_burst(fighter.position + direction * 19.0, color, "slash", direction, 12, float(move.reach) * 0.75)
+		"projectile", "homing":
+			if target.hp > 0:
+				direction = fighter.position.direction_to(target.position)
+				fighter.facing = direction
+				var speed := float(move.get("speed", 370.0))
+				var shots := _projectile_count(move,fighter.ability_id)
+				var interval := int(move.get("shot_interval", 0))
+				for shot in range(shots):
+					var effect := {"source": fighter, "target": target, "move": move,
+						"position": fighter.position + direction * 14.0, "direction": direction, "speed": speed,
+						"frame": frame_number + shot * interval,
+						"release_frame": frame_number + shot * interval, "source_speed": fighter.panel[5],
+						"height": fighter.height, "color": color, "segments": shots, "intermediate": shot+1 < shots, "cast": cast}
+					if move.get("gold_shuriken", false):
+						effect.position = GoldenShurikenEffect.launch_point(fighter.position, target.position, direction, move.width)
+						effect["gold_charge_frames"] = frame_number - fighter.action_started
+						fighter.gold_release_clock = GoldenShurikenPose.RELEASE_FRAMES
+					_prepare_ranged_visuals(effect)
+					projectiles.append(effect)
+				if shots > 1:
+					_show_feedback(fighter, "%s连击" % HIT_COUNT_NAMES[mini(shots, HIT_COUNT_NAMES.size() - 1)],
+						Color("#bfe9ff"))
+				if move.has("air_cutter_frames") or move.get("volley_fx") in ["gust","air_slash"]:
+					fighter.air_cutter_flap_left = Fighter.AIR_CUTTER_FLAP_TICKS
+				if move.get("rock_slide_effect", false):
+					fighter.rock_slide_pose_left = 8
+				if move.get("hydro_pump", false):
+					fighter.hydro_recoil_left = 10
+					_burst(fighter.position, color, "hydro_launch", direction, 17, 0.0, null, fighter.height)
+				if move.get("counts_for_gold", false):
+					fighter.shuriken_uses = mini(GOLD_UNLOCK_USES, fighter.shuriken_uses + 1)
+		"ground":
+			var covers_court: bool = move.get("arena_wide", false)
+			if move.has("wave_speed"):
+				var wave := SurfWave.new(fighter, target, move, frame_number)
+				wave.cast = cast
+				surf_waves.append(wave)
+				direction = wave.heading
+				fighter.facing = direction
+			elif covers_court:
+				_burst(fighter.position, color, "earthquake_impact", Vector2.RIGHT, EarthquakeEffect.IMPACT_FRAMES, 0.0)
+				bursts.back()["earthquake"] = EarthquakeEffect.prepare(fighter.position)
+				fighter.earthquake_pose_left = 9
+			else:
+				_burst(fighter.position, color, "ring", Vector2.RIGHT, 23, float(move.reach))
+			if not move.has("wave_speed") and target.grounded() and (
+					covers_court or fighter.position.distance_to(target.position) <= float(move.reach)):
+				hits.append({"source": fighter, "target": target, "move": move})
+	for index in range(hits_before, hits.size()):
+		hits[index]["cast"] = cast
+	if fighter.species.get("asset_stem") == "0658-ash" and _is_ranged_move(move) and not move.get("gold_shuriken", false):
+		cast["pose_direction"] = direction if not direction.is_zero_approx() else fighter.attack_direction
+		fighter.ranged_pose_cast = cast
+	if fighter == player and hits.size() == hits_before and move.kind != "status" and not _is_ranged_move(move) and (
+			fighter.position.distance_squared_to(target.position) <= AI_CLOSE_ENGAGEMENT_DISTANCE ** 2):
+		ai_player_whiff_frame = frame_number
+	fighter.attack_direction = direction
+	fighter.released_slot = fighter.action_slot
+	fighter.attack_flash = 9
+	_start_cooldown(fighter)
+	fighter.recovery_left = ceili(float(move.recovery) * (1.0 - 0.35 * fighter.speed_bias) * 60.0)
+	if _combos.has(fighter):
+		var seq: Dictionary = _combos[fighter]
+		fighter.recovery_left += int(seq.count - 1) * int(seq.interval)
+	fighter.dash_left = 0.0
+	fighter.lock_dash_strike_frame = -1
+	fighter.action_slot = -1
+	if move.kind == "status":
+		_release_status(fighter, target, move, hits)
+	if move.get("counts_for_gold", false):
+		_maybe_unlock_golden_shuriken(fighter)
+
+
+func _targets_foe(move: Dictionary) -> bool:
+	return move.category != "status" or move.name in Status.BY_NAME or move.has("ailment") or _is_ranged_move(move) or move.has("target_stages") or (
+		move.get("status_effect", "") == "transform")
+
+
+func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: Array[Dictionary]) -> void:
+	var self_stages: Dictionary = move.get("self_stages", {})
+	if move.get("status_effect", "") == "harden" and self_stages.is_empty():
+		self_stages = {"defense": 1}
+	if not self_stages.is_empty():
+		_pending_stages.append({"fighter": fighter, "changes": self_stages})
+		_burst(fighter.position, Color("#c7ddfa"), "ring", Vector2.RIGHT, 22, 40.0)
+	if move.name in ["反射壁","光墙","极光幕"]:
+		_screens[fighters.find(fighter)][move.name] = 3000
+	elif move.name == "替身":
+		var cost := maxi(1,floori(fighter.panel[0]/4.0))
+		if fighter.hp > cost and fighter.substitute_hp == 0:
+			fighter.hp -= cost
+			fighter.substitute_hp = cost
+	elif move.name == "睡觉" and fighter.hp < fighter.panel[0] and fighter.ability_id not in [15,72]:
+		Status.clear(self,fighter,fighter.major,false)
+		fighter.hp = fighter.panel[0]
+		Status.apply(self,fighter,"睡眠",fighter,240)
+	elif move.name == "灭亡之歌":
+		for member in fighters:
+			if Rules.defender(fighter.ability_id,member.ability_id) != 43:
+				Status.apply(self,member,"灭亡之歌",fighter)
+	elif move.name == "封印":
+		Status.apply(self,target,"封印",fighter)
+	elif move.name == "诅咒" and "ghost" in fighter.battle_types:
+		if Status.apply(self,target,"诅咒",fighter): fighter.hp = maxi(0,fighter.hp - maxi(1,floori(fighter.panel[0]/2.0)))
+	elif (move.has("target_stages") or move.name in Status.BY_NAME or move.has("ailment")) and target.hp > 0:
+		hits.append({"source": fighter, "target": target, "move": move})
+	if move.has("weather"):
+		_queue_weather(fighter, move.weather)
+	match move.get("status_effect", ""):
+		"splash":
+			_show_feedback(fighter, "什么也没有发生", Color("#bfe9ff"))
+		"transform":
+			if target.hp > 0 and not _transformed.has(target):
+				_pending_transforms.append({"fighter": fighter, "target": target})
+
+
+func _copy_form(fighter: Fighter, target: Fighter) -> void:
+	if _transformed.has(fighter) or _transformed.has(target) or target.substitute_hp > 0 or fighter.hp <= 0: return
+	_transformed[fighter] = {"species":fighter.species,"moves":fighter.moves,"panel":fighter.panel.duplicate(),
+		"speed":_base_speeds.get(fighter,fighter.panel[5]),"ability":fighter.native_ability,
+		"pp":fighter.pp_left.duplicate(),"max":fighter.pp_max.duplicate(),"spent":fighter.pp_spent.duplicate(),
+		"stamina":fighter.max_stamina,"cooldowns":fighter.cooldowns.duplicate(),"totals":fighter.cooldown_totals.duplicate()}
+	var max_hp := fighter.panel[0]
+	var current_hp := fighter.hp
+	var current_stamina := fighter.stamina
+	fighter.change_form(target.species, Roster.stats(target.species), target.moves.duplicate())
+	fighter.ability_id = target.native_ability
+	fighter.changed_type = target.changed_type
+	fighter.flash_fire_active = false
+	fighter.condition_frames = 0
+	fighter.active_passive = false
+	fighter.reset_pp(true)
+	fighter.panel.assign(target.panel)
+	fighter.panel[0] = max_hp
+	fighter.hp = current_hp
+	fighter.stamina = minf(current_stamina, fighter.max_stamina)
+	fighter.cooldowns.fill(0)
+	fighter.cooldown_totals.fill(0)
+	fighter.stages = target.stages.duplicate()
+	_base_speeds[fighter] = _base_speeds.get(target, target.panel[5])
+	_update_effective_speed(fighter)
+	_sync_gas(false)
+	var active_side := fighters.find(fighter)
+	if active_side >= 0:
+		arena.screens[active_side].set_fighter(fighter)
+	fighter.refresh_pose(frame_number)
+	_burst(fighter.position, Color("#f3ceff"), "ring", Vector2.RIGHT, 24, 60.0)
+	_show_feedback(fighter, "变身为 " + str(target.species.name), Color("#f3ceff"))
+
+
+func _update_effective_speed(fighter: Fighter) -> void:
+	var stage: int = fighter.stages.speed
+	if not _base_speeds.has(fighter):
+		_base_speeds[fighter] = fighter.panel[5]
+	var speed := _stat_at_stage(_base_speeds[fighter], stage)
+	fighter.panel[5] = Abilities.modify_speed(fighter.ability_id, speed, _active_weather())
+	if fighter.ability_id == 95 and fighter.major != "":
+		fighter.panel[5] = floori(speed * 1.5)
+	elif fighter.ability_id == 84 and fighter.unburden_active:
+		fighter.panel[5] = speed * 2
+	if fighter.major == "麻痹" and fighter.ability_id != 95:
+		fighter.panel[5] = maxi(1,floori(fighter.panel[5] * 0.5))
+	fighter.speed_bias = Fighter.bias(fighter.panel[5], Fighter.REFERENCE_SPEED)
+	fighter.move_speed = 144.0 * (1.0 + 0.30 * fighter.speed_bias)
+	fighter.recovery_multiplier = 1.0 + 0.35 * fighter.speed_bias
+
+
+static func _stat_at_stage(base: int, stage: int) -> int:
+	return maxi(1, floori(float(base) * (2.0 + stage) / 2.0 if stage >= 0
+		else float(base) * 2.0 / (2.0 - stage)))
+
+
+static func _move_power(source: Fighter, target: Fighter, move: Dictionary, source_hp: int) -> float:
+	if move.get("flail_power", false):
+		var step := floori(48.0 * source_hp / source.panel[0])
+		for band: Vector2i in [Vector2i(2, 200), Vector2i(5, 150), Vector2i(10, 100),
+				Vector2i(17, 80), Vector2i(33, 40)]:
+			if step < band.x:
+				return float(band.y)
+		return 20.0
+	var base := float(move.get("power", 0))
+	if move.get("brine_power", false) and target.hp * 2 <= target.panel[0]:
+		return base * 2.0
+	return base
+
+
+func _maybe_unlock_golden_shuriken(fighter: Fighter) -> void:
+	if fighter.shuriken_uses < GOLD_UNLOCK_USES:
+		return
+	for slot in range(fighter.moves.size()):
+		var upgrade: String = fighter.moves[slot].get("shuriken_upgrade", "")
+		if not upgrade.is_empty():
+			fighter.moves[slot] = Roster.get_move(upgrade)
+			if fighter == player:
+				last_notice = "飞水手里剑升级 · 黄金水手里剑"
+				notice_left = 96
+				_show_feedback(player, "黄金水手里剑", Color("#ffe07a"))
+			return
+
+
+static func _projectile_count(move: Dictionary, id := 0) -> int:
+	var weights: Dictionary = move.get("hit_weights", {})
+	if weights.is_empty():
+		return 1
+	if id == 92: return int(weights.keys().max())
+	var roll := randi_range(1, 100)
+	for count: int in weights:
+		roll -= int(weights[count])
+		if roll <= 0:
+			return count
+	return 1
+
+
+func _cancel(fighter: Fighter) -> void:
+	_combos.erase(fighter)
+	_move_audio.contact(fighter.pending_cast)
+	fighter.pending_cast = {}
+	if fighter.action_slot < 0:
+		return
+	var move := fighter.move_at(fighter.action_slot)
+	_start_cooldown(fighter, 1.0 if move.kind == "dash" and fighter.windup_left == 0 else 0.40)
+	fighter.action_slot = -1
+	fighter.dash_left = 0.0
+	if move.get("locked_dash", false):
+		fighter.lock_dash_pose = Fighter.LockDashPose.NONE
+		fighter.lock_dash_strike_frame = -1
+
+
+func _start_cooldown(fighter: Fighter, fraction := 1.0) -> void:
+	var frames := ceili(fighter.action_cooldown_seconds * fraction / STEP)
+	if not fighter.action_move_override.is_empty():
+		fighter.struggle_cooldown = frames
+		return
+	var slot := fighter.action_slot
+	fighter.cooldowns[slot] = frames
+	fighter.cooldown_totals[slot] = frames
+
+
+func _direction_contact(origin: Vector2, target: Vector2, direction: Vector2, move: Dictionary) -> bool:
+	var offset := target - origin
+	return offset.length_squared() <= float(move.reach) ** 2 + 0.1 and offset.dot(direction) >= 0.0 and (
+		absf(offset.cross(direction)) <= float(move.get("width", 60.0)) * 0.5)
+
+
+func _height_contact(source: Fighter, target: Fighter) -> bool:
+	return absf(source.height - target.height) < 24.0
+
+
+static func _distance_to_boundary(point: Vector2, direction: Vector2, bounds: Rect2) -> float:
+	var horizontal := INF
+	var vertical := INF
+	if not is_zero_approx(direction.x):
+		var edge_x := bounds.end.x if direction.x > 0.0 else bounds.position.x
+		horizontal = (edge_x - point.x) / direction.x
+	if not is_zero_approx(direction.y):
+		var edge_y := bounds.end.y if direction.y > 0.0 else bounds.position.y
+		vertical = (edge_y - point.y) / direction.y
+	return maxf(0.0, minf(horizontal, vertical))
+
+
+func _ice_lift(fighter: Fighter) -> Vector2:
+	var muzzle: Vector2 = fighter.species.get("ice_muzzle", Vector2(16.0, -27.0))
+	return ArenaArt.visual_lift(fighter.height - muzzle.y * fighter.sprite_scale)
+
+
+func _ice_muzzle(fighter: Fighter, direction: Vector2) -> Vector2:
+	var muzzle: Vector2 = fighter.species.get("ice_muzzle", Vector2(16.0, -27.0))
+	return fighter.position + direction * muzzle.x * fighter.sprite_scale - _ice_lift(fighter)
+
+
+func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
+	var move: Dictionary = effect.move
+	var source: Fighter = effect.source
+	var target: Fighter = effect.target
+	var direction: Vector2 = effect.direction
+	if move.get("power_whip_effect", false):
+		if resumed:
+			effect.path.add(effect.position, effect.height)
+		else:
+			effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	if not resumed and (move.has("pulse_frames") or move.get("aura_sphere_effect", false)
+			or move.get("psyshock_effect", false)):
+		var safe_offset := maxf(0.0, source.position.distance_to(target.position) - _projectile_radius(effect))
+		var launch_offset := float(move.get("pulse_launch_offset", 25.0))
+		effect.position = source.position + direction * minf(launch_offset, safe_offset)
+	if move.has("pulse_frames"):
+		effect["pulse_origin"] = effect.position
+		effect["pulse_lift_offset"] = 27.0 * source.sprite_scale
+		effect["pulse_travel"] = 0.0
+		effect["pulse_hit"] = false
+	elif move.get("aura_sphere_effect", false) or move.get("energy_ball_effect", false) or move.get("volley_fx") in Volley.Arcane.KEYS:
+		effect["orb_launch_offset"] = Vector2.ZERO if resumed else (
+			AuraSphereEffect.charge_point(source, target) - Vector2(effect.position))
+		effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	elif move.has("water_gun_frames"):
+		var offset := Vector3.ZERO
+		if not resumed:
+			var mouth := WaterGunEffect.muzzle_offset(source)
+			var shift := source.position - Vector2(effect.position) + Vector2(mouth.x, mouth.y)
+			offset = Vector3(shift.x, shift.y, mouth.z - WaterGunEffect.FLIGHT_LIFT)
+		effect["water_gun_launch_offset"] = offset
+		effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	elif move.has("seed_bomb_frames"):
+		effect["seed_bomb_launch_offset"] = Vector3.ZERO if resumed else (
+			SeedBombEffect.launch_offset(source, direction, effect.position))
+	elif move.get("rock_slide_effect", false):
+		effect["rock_launch_offset"] = Vector2.ZERO if resumed else (
+			RockSlideEffect.charge_point(source, target) - Vector2(effect.position))
+		effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	elif move.has("fire_blast_frames"):
+		if not resumed:
+			var mouth := FireBlastEffect.muzzle_offset(source)
+			var shift := source.position - Vector2(effect.position) + Vector2(mouth.x, mouth.y)
+			effect["fire_blast_launch_offset"] = Vector3(shift.x, shift.y, mouth.z - FireBlastEffect.FLIGHT_LIFT)
+	elif move.has("flame_frames"):
+		var muzzle: Vector2 = source.species.get("flame_muzzle", Vector2(12.0, -20.0))
+		effect["flame_origin"] = effect.position
+		effect["flame_lift"] = -muzzle.y * source.sprite_scale
+		effect["flame_until"] = -1
+		effect["flame_offset"] = Vector2.ZERO if resumed else source.position - effect.position + direction * muzzle.x * source.sprite_scale
+	elif move.get("hydro_pump", false):
+		var mouth := HydroPumpEffect.muzzle(source, direction)
+		var lift := mouth.z - source.height
+		effect["hydro_lift"] = lift
+		effect["hydro_origin"] = Vector3(effect.position.x, effect.position.y, float(effect.height) + lift) if resumed else mouth
+		effect["hydro_until"] = -1
+		effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	elif move.get("ice_trail", false):
+		var muzzle_point := Vector2(effect.position) - _ice_lift(source) if resumed else _ice_muzzle(source, direction)
+		var lift_offset := _ice_lift(source) - ArenaArt.visual_lift(source.height)
+		if resumed:
+			muzzle_point = Vector2(effect.position) - lift_offset - ArenaArt.visual_lift(float(effect.height))
+		var ice := IceBeamEffect.new(effect.position, direction, muzzle_point, lift_offset, FLOOR,
+			float(effect.height), float(effect.speed) * STEP, frame_number)
+		effect["ice_effect"] = ice
+		ice_beams.append(ice)
+	if move.get("gleam_effect", false) and not resumed:
+		effect["gleam_origin"] = source.position
+		effect["gleam_radius"] = 0.0
+		effect.position = source.position
+	if (move.get("volley_fx") in ["bubble_beam","heat_wave","hurricane","gust","twister","icy_wind","air_slash"] or move.get("electric_fx") == "shock_wave" or move.has("pulse_frames") or move.has("flame_frames") or move.has("air_cutter_frames")
+			or move.has("leaf_storm_frames") or move.get("magical_leaf_effect", false)):
+		effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	if move.get("psyshock_effect", false):
+		if resumed:
+			effect.path.add(effect.position, effect.height)
+		else:
+			effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	if move.kind == "homing" and not move.get("aura_sphere_effect", false) and not move.get("magical_leaf_effect", false):
+		effect["trail"] = PackedVector2Array()
+
+
+func _projectile_radius(effect: Dictionary) -> float:
+	return float(effect.move.get("tracking_contact_radius", float(effect.move.get("width", 28.0)) * 0.5))
+
+
+func _projectile_step(effect: Dictionary, previous_target: Vector2, allow_hits: bool) -> Dictionary:
+	var start: Vector2 = effect.position
+	var distance := float(effect.speed) * STEP
+	var target: Fighter = effect.target
+	var next := start + Vector2(effect.direction) * distance
+	var height := float(effect.height)
+	var hit_time := -1.0
+	if effect.has("gleam_radius"):
+		var origin: Vector2 = effect.gleam_origin
+		var radius: float = effect.gleam_radius
+		var radial := origin.direction_to(target.position)
+		if allow_hits and target.hp > 0:
+			hit_time = Gleam.crossing(previous_target - origin, target.position - origin,
+				radius + _projectile_radius(effect), distance)
+		return {"next": origin + radial * (radius + distance), "height": height, "hit_time": hit_time,
+			"growth": distance, "target_end": target.position, "target_start": previous_target}
+	if allow_hits and target.hp > 0:
+		var target_motion := target.position - previous_target
+		var gap := start.distance_to(target.position)
+		var radius := _projectile_radius(effect)
+		var lead := clampf((gap - distance - radius - target_motion.length() * 2.0) / distance * 0.45, 0.0, 8.0)
+		var aim := _clamp_position(target.position + target_motion * lead)
+		next = start.move_toward(aim, distance)
+		height = lerpf(height, target.height, 0.36)
+		hit_time = _swept_circle_contact(start - previous_target, next - target.position, radius)
+	return {"next": next, "height": height, "hit_time": hit_time}
+
+
+func _move_projectile(effect: Dictionary, point: Vector2, height: float) -> void:
+	var previous: Vector2 = effect.position
+	if effect.has("trail"):
+		var trail: PackedVector2Array = effect.trail
+		trail.append(previous - ArenaArt.visual_lift(PROJECTILE_EFFECT_HEIGHT + float(effect.height)))
+		if trail.size() > HOMING_TRAIL_LENGTH:
+			trail.remove_at(0)
+		effect.trail = trail
+	if not previous.is_equal_approx(point):
+		if effect.move.get("volley_fx")=="icy_wind" and height<18 and effect.height<18:
+			_burst(previous,Color.WHITE,"wind_frost",previous.direction_to(point),42,previous.distance_to(point))
+		effect.direction = previous.direction_to(point)
+	effect.position = point
+	effect.height = height
+	if effect.has("path"):
+		effect.path.add(point, height)
+		if effect.has("pulse_origin"):
+			effect.pulse_travel = effect.path.length
+	if effect.has("ice_effect"):
+		effect.ice_effect.move_front(point, height)
+
+
+func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary], allow_hits := true) -> void:
+	var removed := {}
+	var plans: Array[Dictionary] = []
+	for index in range(projectiles.size()):
+		var effect := projectiles[index]
+		if effect.frame >= frame_number:
+			if effect.frame == frame_number and effect.segments > 1:
+				var source: Fighter = effect.source
+				effect.position = source.position + Vector2(effect.direction) * 14.0
+				effect.height = source.height
+				effect.source_speed = source.panel[5]
+			continue
+		if effect.has("pulse_stop_distance"):
+			effect.pulse_travel += float(effect.speed) * STEP
+			var collapse := PULSE_COLLAPSE_DISTANCE if effect.pulse_hit else 0.0
+			if effect.pulse_travel >= effect.pulse_stop_distance + PULSE_TRAIN_LENGTH + collapse:
+				removed[index] = true
+			continue
+		var stream_end := int(effect.get("flame_until", effect.get("psyshock_until", -1)))
+		if stream_end >= 0:
+			if frame_number >= stream_end:
+				removed[index] = true
+			continue
+		if effect.get("hydro_until", -1) >= 0:
+			if frame_number >= effect.hydro_until:
+				removed[index] = true
+			continue
+		var target_index := fighters.find(effect.target)
+		var target_active := target_index >= 0 and not _absent(target_index)
+		var previous_target: Vector2 = old_positions[target_index] if target_active else effect.target.position
+		var plan := _projectile_step(effect, previous_target, allow_hits and target_active)
+		plan["shot"] = effect
+		plan["index"] = index
+		plans.append(plan)
+
+	if allow_hits:
+		for wave in surf_waves:
+			if not wave.can_sweep(frame_number):
+				continue
+			var target_index := fighters.find(wave.target)
+			var previous := old_positions[target_index] if target_index >= 0 else wave.target.position
+			var time := wave.contact_time(frame_number, previous, wave.target.position) if target_index >= 0 and not _absent(target_index) else -1.0
+			var shot := {"wave": wave, "source": wave.source, "target": wave.target, "move": wave.move,
+				"position": wave.origin + wave.heading * wave.front_at(frame_number - 1), "direction": wave.heading,
+				"release_frame": wave.release_frame, "source_speed": wave.source_speed, "color": type_color(wave.move.type)}
+			plans.append({"shot": shot, "hit_time": time, "hit_position": previous.lerp(wave.target.position, time)})
+		_intercept_ranged_attacks(plans)
+	for plan in plans:
+		var effect: Dictionary = plan.shot
+		if effect.has("wave"):
+			var wave: SurfWave = effect.wave
+			if not plan.get("held", false) and float(plan.hit_time) >= 0.0:
+				wave.spent = true
+				wave.hit_position = plan.hit_position
+				wave.clash_followup = false
+				if wave.target.grounded():
+					hits.append({"source": wave.source, "target": wave.target, "move": wave.move,
+							"toward_impact": -wave.heading, "surf_wave": wave, "cast": wave.cast})
+			continue
+		var index: int = plan.index
+		if plan.get("held", false):
+			removed[index] = true
+			continue
+		var time: float = plan.hit_time
+		if time >= 0.0:
+			var start: Vector2 = effect.position
+			var point := start.lerp(plan.next, time)
+			if effect.has("gleam_radius"):
+				effect.gleam_radius += float(plan.growth) * time
+				point = Vector2(plan.target_start).lerp(plan.target_end, time)
+				plan.height = effect.target.height
+			_move_projectile(effect, point, lerpf(float(effect.height), plan.height, time))
+			# The clash winner has reached its target, so ranged releases unlock again.
+			_clear_clash_followup(effect)
+			if not _finish_projectile_contact(effect, hits):
+				removed[index] = true
+		else:
+			_move_projectile(effect, plan.next, plan.height)
+			var target: Fighter = effect.target
+			if effect.has("gleam_radius"):
+				effect.gleam_radius += float(plan.growth)
+			var expired := float(effect.gleam_radius) > FLOOR.size.length() + 40.0 if effect.has("gleam_radius") else not FLOOR.grow(6.0).has_point(effect.position)
+			if (target.hp <= 0 and allow_hits) or expired:
+				if effect.has("ice_effect"):
+					effect.ice_effect.stop(frame_number)
+				if effect.move.get("power_whip_effect", false):
+					_retract_power_whip(effect)
+				_clear_clash_followup(effect)
+				removed[index] = true
+
+	for index in range(projectiles.size() - 1, -1, -1):
+		if removed.has(index):
+			projectiles.remove_at(index)
+	if allow_hits:
+		_resolve_ranged_clashes()
+
+
+func _finish_projectile_contact(effect: Dictionary, hits: Array[Dictionary]) -> bool:
+	var target: Fighter = effect.target
+	var hit := {"source": effect.source, "target": target, "move": effect.move,
+		"toward_impact": -Vector2(effect.direction), "segments": effect.segments, "intermediate":effect.get("intermediate",false), "cast": effect.get("cast", {})}
+	hit["impact_point"] = effect.position
+	hit["impact_height"] = float(effect.height) + 26.0 * target.sprite_scale
+	var preserve_visual := false
+	if effect.has("pulse_origin"):
+		effect["pulse_stop_distance"] = effect.path.length
+		effect.pulse_hit = not target.dodge_invulnerable()
+		hit["pulse_contact"] = effect.position
+		hit["pulse_lift"] = float(effect.height) + float(effect.pulse_lift_offset)
+		hit["impact_height"] = hit.pulse_lift
+		preserve_visual = true
+	elif effect.move.get("gleam_effect", false):
+		hit["gleam_contact"] = effect.position
+		hit["gleam_height"] = effect.height
+	elif effect.move.get("aura_sphere_effect", false):
+		hit["aura_sphere_contact"] = effect.position
+		hit["aura_sphere_height"] = effect.height
+	elif effect.has("flame_origin"):
+		effect.flame_until = frame_number + FLAME_FADE_FRAMES
+		preserve_visual = true
+	elif effect.has("hydro_origin"):
+		effect.hydro_until = frame_number + HydroPumpEffect.FADE_FRAMES
+		preserve_visual = true
+	elif effect.has("ice_effect"):
+		effect.ice_effect.stop(frame_number)
+		hit["ice_effect"] = effect.ice_effect
+	elif effect.move.has("air_cutter_frames"):
+		hit["air_cutter_contact"] = effect.position
+	elif effect.move.has("water_gun_frames"):
+		hit["water_gun_contact"] = effect.position
+	elif effect.move.has("seed_bomb_frames"):
+		hit["seed_bomb_contact"] = effect.position
+		hit["seed_bomb_height"] = effect.height
+	elif effect.move.has("leaf_storm_frames"):
+		hit["leaf_storm_contact"] = effect.position
+		hit["leaf_storm_height"] = effect.height
+		if target.dodge_invulnerable():
+			_burst(effect.position, Color.WHITE, "leaf_storm_fade", effect.direction,
+				LeafStormEffect.FADE_FRAMES, 0.0, effect.move.leaf_storm_frames, effect.height)
+	elif effect.move.get("blizzard_effect", false):
+		_burst(effect.position, Color.WHITE, "blizzard_fade", effect.direction,
+			BlizzardEffect.FADE_FRAMES, 0.0, null, effect.height)
+	elif effect.move.get("power_whip_effect", false):
+		hit["power_whip_contact"] = effect.position
+		hit["power_whip_height"] = effect.height
+		_retract_power_whip(effect)
+	elif effect.move.get("psyshock_effect", false):
+		hit["psyshock_contact"] = effect.position
+		hit["psyshock_height"] = effect.height
+		effect["psyshock_until"] = frame_number + PsyshockEffect.STREAM_FADE_FRAMES
+		preserve_visual = true
+	elif effect.move.get("magical_leaf_effect", false):
+		hit["magical_leaf_contact"] = effect.position
+		hit["magical_leaf_height"] = effect.height
+		if target.dodge_invulnerable():
+			_burst(effect.position, Color.WHITE, "magical_leaf_fade", effect.direction,
+				MagicalLeafEffect.FADE_FRAMES, 0.0, null, float(effect.height))
+	elif effect.move.get("rock_slide_effect", false):
+		hit["rock_slide_contact"] = effect.position
+		hit["rock_slide_height"] = effect.height
+		if target.dodge_invulnerable():
+			_burst(effect.position, Color.WHITE, "rock_slide_miss", effect.direction,
+				RockSlideEffect.MISS_FRAMES, 0.0, null, effect.height)
+			bursts.back()["spin"] = RockSlideEffect.flight_rotation(effect.path.length)
+	elif effect.move.get("energy_ball_effect", false):
+		hit["energy_ball_contact"] = effect.position
+		hit["energy_ball_height"] = effect.height
+		if target.dodge_invulnerable():
+			_burst(effect.position, Color.WHITE, "energy_ball_fade", effect.direction, EnergyBallEffect.FADE_FRAMES, effect.height)
+	hits.append(hit)
+	return preserve_visual
+
+
+func _retract_power_whip(shot: Dictionary) -> void:
+	_burst(shot.position, shot.color, "power_whip_retract", shot.direction,
+		PowerWhipEffect.RETRACT_FRAMES, 0.0, null, shot.height)
+	bursts.back()["whip"] = shot
+
+
+func _intercept_ranged_attacks(plans: Array[Dictionary]) -> void:
+	var contacts: Array[Dictionary] = []
+	for index in range(plans.size()):
+		var first_plan := plans[index]
+		var first: Dictionary = first_plan.shot
+		for next_index in range(index + 1, plans.size()):
+			var second_plan := plans[next_index]
+			var second: Dictionary = second_plan.shot
+			if first.source == second.source:
+				continue
+			var geometry := _ranged_contact(first_plan, second_plan)
+			if geometry.is_empty():
+				continue
+			var time: float = geometry.time
+			if (first_plan.hit_time >= 0.0 and first_plan.hit_time < time) or (
+					second_plan.hit_time >= 0.0 and second_plan.hit_time < time):
+				continue
+			geometry.merge({"first": first_plan, "second": second_plan, "order": contacts.size()})
+			contacts.append(geometry)
+	contacts.sort_custom(func(left: Dictionary, right: Dictionary) -> bool:
+		return left.order < right.order if left.time == right.time else left.time < right.time)
+	for contact in contacts:
+		var first_plan: Dictionary = contact.first
+		var second_plan: Dictionary = contact.second
+		if first_plan.get("held", false) or second_plan.get("held", false):
+			continue
+		var first: Dictionary = first_plan.shot
+		var second: Dictionary = second_plan.shot
+		_hold_ranged_attack(first_plan, contact.time)
+		_hold_ranged_attack(second_plan, contact.time)
+		if ranged_clashes.is_empty():
+			_move_audio.begin_clash(self, first.move, second.move)
+		ranged_clashes.append({"first": first, "second": second, "position": contact.position,
+			"height": contact.height, "axis": contact.axis,
+			"start": frame_number, "winner": _clash_winner(first, second)})
+		_start_camera_shake(contact.axis, 5, 8.0, SHAKE_CLASH)
+		last_notice = "远程对波"
+		notice_left = 70
+
+
+func _ranged_contact(first_plan: Dictionary, second_plan: Dictionary) -> Dictionary:
+	var first: Dictionary = first_plan.shot
+	var second: Dictionary = second_plan.shot
+	if first.has("gleam_radius") or second.has("gleam_radius"):
+		var first_is_ring := first.has("gleam_radius")
+		var ring := first_plan if first_is_ring else second_plan
+		var other := second_plan if first_is_ring else first_plan
+		var contact := _gleam_contact(ring, other)
+		if not contact.is_empty() and not first_is_ring:
+			contact.axis = -Vector2(contact.axis)
+		return contact
+	if first.has("wave") and second.has("wave"):
+		var contact: Dictionary = first.wave.wave_clash(second.wave, frame_number)
+		if not contact.is_empty():
+			contact["axis"] = first.direction
+		return contact
+	if first.has("wave") or second.has("wave"):
+		var wave_first := first.has("wave")
+		var wave: SurfWave = first.wave if wave_first else second.wave
+		var plan := second_plan if wave_first else first_plan
+		var shot: Dictionary = plan.shot
+		var contact := wave.projectile_clash(frame_number, shot.position, plan.next,
+			shot.height, plan.height, _projectile_radius(shot), RANGED_CLASH_HEIGHT)
+		if not contact.is_empty():
+			contact["axis"] = wave.heading if wave_first else -wave.heading
+		return contact
+	var time := _swept_height_contact(Vector2(first.position) - Vector2(second.position),
+		Vector2(first_plan.next) - Vector2(second_plan.next),
+		float(first.height) - float(second.height), float(first_plan.height) - float(second_plan.height),
+		_projectile_radius(first) + _projectile_radius(second), RANGED_CLASH_HEIGHT)
+	if time < 0.0:
+		return {}
+	var a := Vector2(first.position).lerp(first_plan.next, time)
+	var b := Vector2(second.position).lerp(second_plan.next, time)
+	var axis := a.direction_to(b)
+	if axis.is_zero_approx():
+		axis = Vector2(first.position).direction_to(first_plan.next)
+		if axis.is_zero_approx():
+			axis = first.direction
+	return {"time": time, "position": (a + b) * 0.5, "axis": axis,
+		"height": (lerpf(first.height, first_plan.height, time) + lerpf(second.height, second_plan.height, time)) * 0.5}
+
+
+func _gleam_contact(ring: Dictionary, other: Dictionary) -> Dictionary:
+	var light: Dictionary = ring.shot
+	var shot: Dictionary = other.shot
+	var origin: Vector2 = light.gleam_origin
+	var radius := float(light.gleam_radius)
+	var time := -1.0
+	var point: Vector2
+	var height := float(light.height)
+	if shot.has("wave"):
+		var wave: SurfWave = shot.wave
+		for index in range(17):
+			var t := float(index) / 16.0
+			var front := wave.origin + wave.heading * lerpf(wave.front_at(frame_number - 1), wave.front_at(frame_number), t)
+			var span := SurfWave.cross_section(front, wave.side, wave.half_width)
+			if span.x > span.y:
+				continue
+			var nearest := Geometry2D.get_closest_point_to_segment(origin, front + wave.side * span.x, front + wave.side * span.y)
+			var farthest := maxf(origin.distance_to(front + wave.side * span.x), origin.distance_to(front + wave.side * span.y))
+			var reach := radius + float(ring.growth) * t
+			if origin.distance_to(nearest) <= reach + 1.0 and farthest >= reach - 1.0:
+				var lateral := clampf((origin - front).dot(wave.side), span.x, span.y)
+				var offset := sqrt(maxf(0.0, reach * reach - pow((origin - front).dot(wave.heading), 2.0)))
+				var middle := (origin - front).dot(wave.side)
+				var a := clampf(middle - offset, span.x, span.y)
+				var b := clampf(middle + offset, span.x, span.y)
+				point = front + wave.side * (a if absf(a - lateral) < absf(b - lateral) else b)
+				time = t
+				break
+	elif shot.has("gleam_radius"):
+		var opposite: Vector2 = shot.gleam_origin
+		time = Gleam.crossing(opposite - origin, opposite - origin,
+			radius + float(shot.gleam_radius), float(ring.growth) + float(other.growth))
+		point = origin + origin.direction_to(opposite) * (radius + float(ring.growth) * maxf(0.0, time))
+	else:
+		var start: Vector2 = shot.position
+		var end: Vector2 = other.next
+		var padding := _projectile_radius(shot)
+		# A shot already behind the advancing edge must cross it from inside to collide.
+		if start.distance_to(origin) < radius - padding:
+			var reversed := Gleam.crossing(end - origin, start - origin, radius + float(ring.growth) - padding, -float(ring.growth))
+			if end.distance_to(origin) >= radius + float(ring.growth) - padding and reversed >= 0.0:
+				time = 1.0 - reversed
+		else:
+			time = Gleam.crossing(start - origin, end - origin, radius + padding, float(ring.growth))
+		if time >= 0.0:
+			height = lerpf(shot.height, other.height, time)
+			if absf(height - float(light.height)) > RANGED_CLASH_HEIGHT:
+				return {}
+			var heading := origin.direction_to(start.lerp(end, time))
+			point = origin + heading * (radius + float(ring.growth) * time)
+	if time < 0.0 or not FLOOR.grow(1.0).has_point(point):
+		return {}
+	var axis := origin.direction_to(point)
+	return {"time": time, "position": point, "height": height,
+		"axis": light.direction if axis.is_zero_approx() else axis}
+
+
+static func _swept_height_contact(start: Vector2, end: Vector2, start_gap: float, end_gap: float,
+		radius: float, height_tolerance: float) -> float:
+	var height_step := end_gap - start_gap
+	if is_zero_approx(height_step):
+		return _swept_circle_contact(start, end, radius) if absf(start_gap) <= height_tolerance else -1.0
+	var first := (-height_tolerance - start_gap) / height_step
+	var second := (height_tolerance - start_gap) / height_step
+	var begin := maxf(0.0, minf(first, second))
+	var finish := minf(1.0, maxf(first, second))
+	if begin > finish:
+		return -1.0
+	var fraction := _swept_circle_contact(start.lerp(end, begin), start.lerp(end, finish), radius)
+	return lerpf(begin, finish, fraction) if fraction >= 0.0 else -1.0
+
+
+func _hold_ranged_attack(plan: Dictionary, time: float) -> void:
+	plan["held"] = true
+	var effect: Dictionary = plan.shot
+	if effect.has("wave"):
+		effect.wave.hold(frame_number, time)
+		return
+	if effect.has("gleam_radius"):
+		effect.gleam_radius += float(plan.growth) * time
+		return
+	if effect.move.has("volley_fx"):
+		effect["volley_weather"] = _active_weather()
+	var start: Vector2 = effect.position
+	_move_projectile(effect, start.lerp(plan.next, time), lerpf(float(effect.height), plan.height, time))
+	if effect.has("ice_effect"):
+		effect.ice_effect.hold_for_clash()
+
+
+func _clash_winner(first: Dictionary, second: Dictionary) -> int:
+	var first_chart: Dictionary = TYPES[first.move.type][1]
+	var second_chart: Dictionary = TYPES[second.move.type][1]
+	var first_advantage := float(first_chart.get(second.move.type, 1.0)) > 1.0
+	var second_advantage := float(second_chart.get(first.move.type, 1.0)) > 1.0
+	if first_advantage != second_advantage:
+		return 0 if first_advantage else 1
+	if first.move.power != second.move.power:
+		return 0 if first.move.power > second.move.power else 1
+	if first.release_frame != second.release_frame:
+		return 0 if first.release_frame < second.release_frame else 1
+	if first.source_speed != second.source_speed:
+		return 0 if first.source_speed > second.source_speed else 1
+	return -1
+
+
+func _resolve_ranged_clashes() -> void:
+	for index in range(ranged_clashes.size() - 1, -1, -1):
+		var clash := ranged_clashes[index]
+		var age := frame_number - int(clash.start)
+		if age < RANGED_CLASH_FRAMES:
+			var pulse := CLASH_PRESSURE_FRAMES.find(age)
+			if pulse >= 0:
+				if index == 0:
+					_move_audio.pulse_clash(pulse)
+				var axis: Vector2 = clash.axis if pulse == 1 else -clash.axis
+				_start_camera_shake(axis, 4, 3.0, SHAKE_CLASH)
+			continue
+		ranged_clashes.remove_at(index)
+		if ranged_clashes.is_empty():
+			_move_audio.resolve_clash(self, clash.winner < 0)
+		var sides: Array = [clash.first, clash.second]
+		for side in range(sides.size()):
+			var shot: Dictionary = sides[side]
+			if shot.move.get("charged_fx") == "charge_beam" and side != int(clash.winner):
+				_burst(clash.position, Electric.ICE, "beam_retract", shot.direction, 7, 0.0, null, clash.height + 32.0)
+				bursts.back()["origin"] = shot.source.position
+				bursts.back()["origin_lift"] = shot.source.height + 32.0
+			if shot.has("ice_effect"):
+				shot.ice_effect.stop(frame_number)
+			if shot.move.get("power_whip_effect", false) and (side != int(clash.winner) or shot.target.hp <= 0):
+				_retract_power_whip(shot)
+			if shot.has("wave"):
+				var winning := side == int(clash.winner) and int(shot.target.hp) > 0
+				shot.wave.finish_clash(frame_number, winning)
+				# A winning wave keeps advancing, so it holds the ranged lock until it lands.
+				shot.wave.clash_followup = winning
+		var color: Color = clash.first.color.lerp(clash.second.color, 0.5)
+		if clash.winner < 0:
+			_start_camera_shake(clash.axis, 6, 10.0, SHAKE_CLASH)
+			_burst(clash.position, color, "ranged_clash_tie", clash.axis, 36, clash.height)
+			last_notice = "对波平局"
+			_show_feedback_at(clash.position, float(clash.height) + 58.0, "对波平局", Color("#e9eef8"))
+		else:
+			var projectile: Dictionary = clash.first if clash.winner == 0 else clash.second
+			var target: Fighter = projectile.target
+			var push_direction: Vector2 = projectile.wave.heading if projectile.has("wave") else (
+				Vector2(clash.position).direction_to(target.position))
+			_start_camera_shake(push_direction, 8, 12.0, SHAKE_CLASH)
+			if target.hp > 0 and not projectile.has("wave"):
+				projectile.position = clash.position
+				projectile.height = clash.height
+				projectile.direction = Vector2(clash.position).direction_to(target.position)
+				projectile.frame = frame_number
+				# The winner holds the ranged lock until it lands on its target.
+				projectile["clash_followup"] = true
+				_prepare_ranged_visuals(projectile, true)
+				projectiles.append(projectile)
+			_burst(clash.position, projectile.color, "ranged_clash_break", clash.axis, 24, clash.height)
+			last_notice = "%s · 对波胜出" % projectile.move.name
+			_show_feedback_at(clash.position, float(clash.height) + 58.0, "对波胜出", Color("#ffe07a"))
+		notice_left = 65
+
+
+func _passes_accuracy(hit: Dictionary) -> bool:
+	var move: Dictionary = hit.move
+	if move.get("always_hits", false):
+		return true
+	var base_accuracy := float(move.get("accuracy", 0))
+	var current_weather := _active_weather()
+	if not current_weather.is_empty():
+		base_accuracy = weather.accuracy(base_accuracy, move.name)
+	if base_accuracy <= 0.0:
+		return true
+	var cast: Dictionary = hit.get("cast", {})
+	var shared: bool = not move.get("multi_accuracy", false)
+	if shared and cast.has("accuracy_passed"):
+		return cast.accuracy_passed
+	var source: Fighter = hit.source
+	var target: Fighter = hit.target
+	var defense := Rules.defender(source.ability_id,target.ability_id)
+	if source.ability_id == 99 or defense == 99: return true
+	if defense == 147 and move.get("category") == "status": base_accuracy = minf(50.0,base_accuracy)
+	var stage := Rules.inaccurate_stage(source,target,defense)
+	var factor := (3.0 + stage) / 3.0 if stage >= 0 else 3.0 / (3.0 - stage)
+	if source.ability_id == 55 and move.get("category") == "physical": factor *= 0.8
+	if defense == 77 and target.effects.has("混乱"):
+		factor *= 0.5
+	var threshold := floori(clampf(base_accuracy * factor *
+		Abilities.accuracy_multiplier(source.ability_id, defense, current_weather), 0.0, 100.0) + 0.00001)
+	var passed := threshold == 100 or hit_rng.randi_range(1, 100) <= threshold
+	if shared:
+		cast["accuracy_passed"] = passed
+	return passed
+
+
+func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target_dodge_protected := false) -> bool:
+	_move_audio.contact(hit.get("cast"))
+	var source: Fighter = hit.source
+	var target: Fighter = hit.target
+	var move: Dictionary = hit.move
+	var locked_dash: bool = move.get("locked_dash", false)
+	if target_dodge_protected and (locked_dash or hit.get("followup",false) or move.kind in RANGED_KINDS):
+		if hit.get("intermediate",false) and locked_dash: _combos.erase(source)
+		if locked_dash:
+			if source == enemy:
+				ai_attack_pause = randi_range(AI_MIN_DODGED_CHARGE_PAUSE, AI_MAX_DODGED_CHARGE_PAUSE)
+			elif source.position.distance_squared_to(target.position) <= AI_CLOSE_ENGAGEMENT_DISTANCE ** 2:
+				ai_player_whiff_frame = frame_number
+		last_notice = "%s · 闪避成功" % target.species.name
+		notice_left = 66
+		_show_feedback(target, "闪避成功", Color("#e9eef8"))
+		return false
+	if target.hp <= 0: return false
+	var defense_id := Rules.defender(source.ability_id,target.ability_id)
+	var type_multiplier := 1.0
+	var struggle: bool = move.get("struggle", false)
+	if move.category != "status" and not struggle:
+		var chart: Dictionary = TYPES[move.type][1]
+		var affects_grounded_flying: bool = move.get("affects_grounded_flying", false) and target.grounded()
+		for element: String in target.battle_types:
+			if element == "ghost" and move.type in ["normal","fighting"] and source.ability_id == 113: continue
+			if element != "flying" or not affects_grounded_flying:
+				type_multiplier *= float(chart.get(element, 1.0))
+	var absorbed := not struggle and Abilities.immune_to(defense_id,move)
+	if not absorbed and is_zero_approx(type_multiplier):
+		_show_damage(target, "无效", Color("#e5eadf"))
+		return false
+	if not _passes_accuracy(hit):
+		_show_feedback(target, "未命中", Color("#e9eef8"))
+		return false
+	if absorbed:
+		_absorb_hit(target,hit.get("cast",{}))
+		return false
+	var bypass: bool = source.ability_id == 151 or Rules.sound(move) or move.get("bypass_substitute",false)
+	if move.category == "status":
+		if defense_id == 156 and not hit.get("reflected",false) and move.get("reflectable",move.name in Rules.REFLECT):
+			_announce_passive(target)
+			var reflected := {"source":target,"target":source,"move":move,"reflected":true,"cast":{"accuracy_passed":true}}
+			return _apply_hit(reflected,false,target.hp)
+		if target.substitute_hp > 0 and not bypass: return false
+		Status.queue_hit(self,source,target,move,hit.get("cast",{}))
+		_queue_hit_stages(hit)
+		return false
+
+	var physical: bool = move.category == "physical"
+	var attack := float(source.effective_attack("attack" if physical else "special_attack",defense_id == 109))
+	if not physical and ((source.ability_id == 94 and _active_weather() == "sun") or (
+			source.ability_id == 57 and _has_plus_partner(source))):
+		attack = floorf(attack * 1.5)
+	var reads_physical_defense: bool = physical or move.get("uses_physical_defense", false)
+	var defense := float(target.staged_stat("defense" if reads_physical_defense else "special_defense",source.ability_id == 109,defense_id != target.ability_id))
+	if not _active_weather().is_empty():
+		defense *= weather.defense_multiplier(target.battle_types, reads_physical_defense)
+	attack = Abilities.modify_attack(source.ability_id, move.type, attack, source_hp, source.panel[0])
+	if not struggle and defense_id == 47 and move.type in ["fire","ice"]:
+		attack = maxf(1.0,floorf(attack * 0.5))
+	var stab := (2.0 if source.ability_id == 91 else 1.5) if not struggle and move.type in source.battle_types else 1.0
+	var segments := float(hit.get("segments", 1))
+	var power := _move_power(source, target, move, source_hp) * segments
+	var weight := 1.0 / segments
+	var power_multiplier := float(hit.get("power_multiplier", 1.0))
+	var current_weather := _active_weather()
+	if not struggle:
+		var cast: Dictionary = hit.get("cast", {})
+		var passive_power := Conditions.power(source.ability_id, move.type, current_weather,
+				source.battle_gender, target.battle_gender, cast.get("analytic", false))
+		if source.ability_id == 18 and source.flash_fire_active and move.type == "fire":
+			passive_power *= 1.5
+		passive_power *= Rules.power(source.ability_id,move,power / segments)
+		power_multiplier *= passive_power
+		if passive_power != 1.0 and not cast.get("power_announced", false):
+			cast["power_announced"] = true
+			_show_feedback(source, Abilities.label_for(source.ability_id) + " ×" + str(passive_power), Color("#ffe091"))
+	if current_weather in ["rain", "sand", "snow"] and move.name in ["日光束", "日光刃"]:
+		power_multiplier *= 0.5
+	var base_damage := floorf(floorf(DAMAGE_LEVEL_FACTOR * power * power_multiplier * attack / defense) / 50.0) + 2.0
+	var protection := 1.0 if target_was_broken else 0.60
+	var weather_damage := weather.damage_multiplier(move.type) if not current_weather.is_empty() and not struggle else 1.0
+	var full_hp := target.hp == target.panel[0]
+	var mitigation := Abilities.damage_factor(defense_id,full_hp,type_multiplier)
+	var defensive_trigger: bool = mitigation < 1.0 or (defense_id == 47 and move.type in ["fire","ice"] and not struggle)
+	if defense_id == 87 and move.type == "fire": mitigation *= 1.25
+	if source.ability_id == 110 and type_multiplier < 1.0: mitigation *= 2.0
+	var barriers: Dictionary = _screens[fighters.find(target)]
+	if move.get("martial_fx") == "brick_break" and not barriers.is_empty():
+		for wall in ["反射壁", "光墙", "极光幕"]:
+			if barriers.erase(wall): hit["shattered"] = true
+	if source.ability_id != 151 and (barriers.has("极光幕") or barriers.has("反射壁" if physical else "光墙")):
+		mitigation *= 0.5
+	var damage := maxi(1, floori(base_damage * stab * type_multiplier * 0.65 * protection * weight * weather_damage * mitigation))
+	if defensive_trigger:
+		_announce_passive(target)
+	if physical and source.major == "灼伤" and source.ability_id != 62 and move.name != "硬撑":
+		damage = maxi(1,floori(damage * 0.5))
+	if target.substitute_hp > 0 and not bypass:
+		target.substitute_hp = maxi(0,target.substitute_hp-damage)
+		_show_feedback(target,"替身消失" if target.substitute_hp == 0 else "替身抵挡",Color.WHITE)
+		return false
+	if defense_id == 5 and full_hp and damage >= target.hp:
+		damage = target.hp - 1
+		_announce_passive(target)
+	var strong_brine: bool = move.get("brine_power", false) and power > float(move.power)
+	var hp_lost := mini(target.hp, damage)
+	target.hp -= hp_lost
+	if hp_lost > 0:
+		_queue_condition_hit(source, target, move, hit.get("cast",{}))
+	if hp_lost > 0 and is_same(hit.get("cast"), source.ranged_pose_cast):
+		source.ranged_pose_cast = {}
+	var recoil_fraction := float(move.get("recoil_fraction", 0.0))
+	if struggle and hp_lost > 0:
+		hit["recoil_hp"] = maxi(1, roundi(float(source.panel[0]) / 4.0))
+	elif recoil_fraction > 0.0 and hp_lost > 0 and source.ability_id not in [69,98]:
+		hit["recoil_hp"] = maxi(1, roundi(float(hp_lost) * recoil_fraction))
+	var drain_fraction := float(move.get("drain_fraction", 0.0))
+	if drain_fraction > 0.0 and hp_lost > 0:
+		var drain := maxi(1,roundi(float(hp_lost)*drain_fraction))
+		if defense_id == 64:
+			if source.ability_id != 98: hit["indirect"] = drain
+			_announce_passive(target)
+		else:
+			hit["drained_hp"] = drain
+	if hp_lost > 0 and target.hp == 0 and defense_id == 106 and Rules.contact(source.ability_id,move) and source.ability_id not in [6,98]:
+		hit["indirect"] = maxi(1,floori(source.panel[0]/4.0))
+		_announce_passive(target)
+	var toward_impact: Vector2 = hit.get("toward_impact", source.position - target.position)
+	if toward_impact.is_zero_approx():
+		toward_impact = -source.attack_direction
+	if not target_was_broken:
+		var stamina_before := target.stamina
+		var ratio := 2.0 * attack / (attack + defense)
+		target.spend(15.0 * (power / 80.0) * ratio * sqrt(type_multiplier)
+			* float(move.get("stamina_damage_multiplier", 1.0)) * weight)
+		if hp_lost > 0 and stamina_before > 0.0 and is_zero_approx(target.stamina):
+			target.break_impact_direction = -toward_impact
+			hit["broke_stamina"] = true
+	if move.get("interrupt", true) and not target.has_locked_dash_armor():
+		_cancel(target)
+		target.dodge_clock = -1
+		target.ace_return_clock = -1
+	var splash: Texture2D = move.get("splash_frames")
+	var impact: Texture2D = move.get("impact_frames")
+	if move.has("martial_fx"):
+		var style: String = move.martial_fx
+		var lift := 9.0 if style == "low_sweep" else 30.0
+		_burst(target.position, Martial.COLORS[style], "martial_hit", -toward_impact.normalized(),
+			9 if hit.get("intermediate",false) else 19, 0.0, null, target.height + lift*target.sprite_scale)
+		bursts.back().merge({"style":style,"second":hit.get("followup",false),
+			"wall":hit.get("shattered",false),"critical":hit.get("cast",{}).get("critical",false)})
+	elif move.has("ram_fx"):
+		_burst(target.position, Color.WHITE, "ram_hit", -toward_impact.normalized(),
+			Ram.LIFE[move.ram_fx], move.ram_fx, null, target.height + 28.0 * target.sprite_scale)
+	elif move.has("volley_fx"):
+		_burst(target.position, Color.WHITE, "volley_hit", -toward_impact.normalized(),
+			Volley.LIFE[move.volley_fx], 0.0, null, target.height+32.0*target.sprite_scale)
+		bursts.back().merge({"style":move.volley_fx,"victim":target,"strong":strong_brine,"weather":_active_weather()})
+	elif move.has("blade_fx"):
+		for swing in bursts:
+			if swing.kind == "blade_swing" and is_same(swing.swing_cast, hit.get("cast")):
+				swing.hit = true
+				break
+		if move.blade_fx in ["shadow_claw","cut"]:
+			var ghost: bool = move.blade_fx == "shadow_claw"
+			_burst(target.position, Color.WHITE, "ghost_rift" if ghost else "cut_rift",
+				-toward_impact, 16, 0.68 if ghost else 0.92, null, target.height + 32.0 * target.sprite_scale)
+	elif move.has("charged_fx"):
+		for swing in bursts:
+			if swing.kind == "charged_swing" and is_same(swing.swing_cast, hit.get("cast")):
+				swing.left = 0
+		_burst(target.position, Electric.SUN, "charged_hit", -toward_impact, Charged.Element.LIFE.get(move.charged_fx, 14), 0.0, null, target.height + 32.0 * target.sprite_scale)
+		bursts.back().merge({"style":move.charged_fx, "origin":source.position, "origin_lift":source.height + 33.0})
+	elif move.has("electric_fx"):
+		var key: String = move.electric_fx
+		_burst(target.position, Electric.SUN, "electric_hit", -toward_impact, Electric.LIFE[key], 0.0,
+			null, target.height + 32.0 * target.sprite_scale)
+		bursts.back().merge({"electric_fx":key, "grounded":target.grounded(), "origin":source.position,
+			"origin_lift":source.height + 32.0 * source.sprite_scale})
+	elif move.has("ambush_frames"):
+		_burst(_ambush_target_center(target), AMBUSH_GLEAM, "ambush_hit",
+			source.attack_direction, AMBUSH_HIT_FRAMES, 0.0, move.ambush_frames)
+		_burst(target.position, AMBUSH_VIOLET, "ambush_ring", Vector2.ZERO, 18, 0.0)
+	elif move.has("leaf_crescent_frames"):
+		_burst(_leaf_contact_center(target), LEAF_LIME, "leaf_hit", source.attack_direction,
+			LEAF_HIT_FRAMES, 0.0, move.leaf_crescent_frames)
+	elif move.get("dash_style", "") == "x_scissor":
+		_burst(target.position, XScissorEffect.CYAN, "x_scissor_impact", source.attack_direction,
+			XScissorEffect.IMPACT_FRAMES, target.height)
+	elif move.get("dash_style", "") == "metal_claw":
+		var size := clampf(target.sprite_scale / Fighter.ARENA_SPRITE_SCALE, 0.95, 1.26)
+		_burst(target.position, MetalClawEffect.SILVER, "metal_claw_impact", -toward_impact,
+			MetalClawEffect.IMPACT_FRAMES, size, null, target.height + 34.0 * target.sprite_scale)
+	elif move.has("close_combat_frames"):
+		var center := target.position - ArenaArt.visual_lift(target.height + target.sprite_scale * 32.0)
+		_burst(center, CLOSE_COMBAT_WHITE, "close_combat_impact", source.attack_direction,
+			CLOSE_COMBAT_HIT_FRAMES, 0.0, move.close_combat_frames)
+		_burst(target.position, CLOSE_COMBAT_GOLD, "close_combat_floor", Vector2.RIGHT,
+			CLOSE_COMBAT_HIT_FRAMES, 0.0)
+	elif move.has("aerial_ace_frames"):
+		var center := target.position - ArenaArt.visual_lift(target.height + target.sprite_scale * 30.0)
+		_burst(center, AERIAL_ACE_WHITE, "aerial_ace_hit", source.attack_direction,
+			AERIAL_ACE_HIT_FRAMES, 0.0, move.aerial_ace_frames)
+		_burst(target.position, AERIAL_ACE_ICE, "aerial_ace_shock", Vector2.RIGHT, AERIAL_ACE_HIT_FRAMES, 0.0)
+	elif move.has("flare_blitz_frames"):
+		if hp_lost > 0:
+			flame_charges[source].ignite_impact(target, frame_number)
+	elif move.get("dash_style", "") == "flame_charge":
+		flame_charges[source].ignite_impact(target, frame_number)
+	elif move.get("dash_style", "") == "liquidation":
+		liquidations[source].strike(target, source.attack_direction, frame_number)
+	elif move.get("dash_style", "") == "high_horsepower":
+		_burst(target.position, Color.WHITE, "horsepower_impact", source.attack_direction,
+			HorsepowerEffect.IMPACT_FRAMES, 0.0, null, target.height)
+	elif move.get("dash_style", "") == "blaze_kick":
+		_burst(target.position, Color.WHITE, "blaze_kick_impact", source.attack_direction,
+			BlazeKickEffect.IMPACT_FRAMES, 0.0, null, target.height)
+	elif move.get("hydro_pump", false):
+		_burst(target.position, type_color("water"), "hydro_impact", -toward_impact,
+			HydroPumpEffect.IMPACT_FRAMES, 0.0, null, target.height)
+	elif hit.has("surf_wave"):
+		hit.surf_wave.hit_frame = frame_number
+	elif hit.has("gleam_contact"):
+		_burst(hit.gleam_contact, Color.WHITE, "gleam_impact", -toward_impact, Gleam.IMPACT_FRAMES,
+			clampf(target.sprite_scale / Fighter.ARENA_SPRITE_SCALE, 0.9, 1.3), null, hit.gleam_height)
+	elif hit.has("aura_sphere_contact"):
+		_burst(hit.aura_sphere_contact, AuraSphereEffect.PALE, "aura_sphere_impact", -toward_impact,
+			AuraSphereEffect.IMPACT_FRAMES, 0.0, null, float(hit.aura_sphere_height))
+	elif move.has("pulse_frames"):
+		var direction := -toward_impact
+		var center: Vector2 = hit.get("pulse_contact", target.position)
+		center -= ArenaArt.visual_lift(float(hit.get("pulse_lift", target.height + 27.0 * target.sprite_scale)))
+		_burst(center, move.get("pulse_tint", Color.WHITE), "pulse_impact", direction,
+			PULSE_IMPACT_FRAMES, 0.0, move.pulse_frames)
+		_burst(target.position, move.pulse_color, "pulse_shock", Vector2.RIGHT, PULSE_IMPACT_FRAMES, 0.0)
+	elif move.get("gold_shuriken", false):
+		_burst(target.position, Color.WHITE, "gold_water_columns", Vector2.ZERO, GoldenShurikenEffect.IMPACT_LIFE, 0.0)
+	elif hit.has("ice_effect"):
+		hit.ice_effect.impact_frame = frame_number
+	elif hit.has("energy_ball_contact"):
+		_burst(hit.energy_ball_contact, Color.WHITE, "energy_ball_impact", -toward_impact,
+			EnergyBallEffect.IMPACT_FRAMES, hit.energy_ball_height)
+	elif hit.has("air_cutter_contact"):
+		_burst(hit.air_cutter_contact, Color.WHITE, "air_cutter_impact", -toward_impact,
+			AirCutterEffect.IMPACT_FRAMES, 0.0, move.air_cutter_frames, target.height)
+	elif hit.has("water_gun_contact"):
+		_burst(hit.water_gun_contact, Color.WHITE, "water_gun_impact", -toward_impact,
+			WaterGunEffect.IMPACT_FRAMES, 0.0, move.water_gun_frames, target.height)
+	elif hit.has("seed_bomb_contact"):
+		_burst(hit.seed_bomb_contact, Color.WHITE, "seed_bomb_impact", -toward_impact,
+			SeedBombEffect.IMPACT_FRAMES, 0.0, move.seed_bomb_frames, float(hit.seed_bomb_height))
+	elif hit.has("leaf_storm_contact"):
+		_burst(hit.leaf_storm_contact, Color.WHITE, "leaf_storm_impact", -toward_impact,
+			LeafStormEffect.IMPACT_FRAMES, 0.0, move.leaf_storm_frames, float(hit.leaf_storm_height))
+	elif hit.has("power_whip_contact"):
+		_burst(hit.power_whip_contact, Color.WHITE, "power_whip_impact", -toward_impact,
+			PowerWhipEffect.IMPACT_FRAMES, 0.0, null, float(hit.power_whip_height))
+	elif hit.has("psyshock_contact"):
+		_burst(hit.psyshock_contact, Color.WHITE, "psyshock_impact", -toward_impact,
+			PsyshockEffect.IMPACT_FRAMES, 0.0, null, float(hit.psyshock_height))
+	elif hit.has("magical_leaf_contact"):
+		_burst(hit.magical_leaf_contact, Color.WHITE, "magical_leaf_impact", -toward_impact,
+			MagicalLeafEffect.IMPACT_FRAMES, 0.0, null, float(hit.magical_leaf_height))
+	elif hit.has("rock_slide_contact"):
+		_burst(hit.rock_slide_contact, Color.WHITE, "rock_slide_impact", -toward_impact,
+			RockSlideEffect.IMPACT_FRAMES, 0.0, null, float(hit.rock_slide_height))
+		bursts.back()["grounded"] = target.grounded()
+	elif move.has("fire_blast_frames"):
+		_burst(target.position, Color.WHITE, "fire_blast_impact", -toward_impact,
+			FireBlastEffect.IMPACT_FRAMES, 0.0, move.fire_blast_frames, target.height)
+	elif splash != null:
+		var splash_center := target.position - ArenaArt.visual_lift(22.0 * target.sprite_scale + target.height)
+		_burst(splash_center, type_color(move.type), "water_splash", Vector2.RIGHT, SPLASH_FRAME_COUNT, 0.0, splash)
+	elif impact != null:
+		var center := target.position - ArenaArt.visual_lift(24.0 * target.sprite_scale + target.height)
+		var scale := target.sprite_scale / Fighter.ARENA_SPRITE_SCALE
+		_burst(center, Color.WHITE, "impact_frames", Vector2.RIGHT, IMPACT_FRAME_COUNT, scale, impact)
+	else:
+		var center := target.position - ArenaArt.visual_lift(23.0 + target.height)
+		_burst(center, type_color(move.type), "hit", Vector2.RIGHT, 16, 22.0)
+	if hp_lost > 0:
+		if hit.get("intermediate",false) and target.hp > 0:
+			target.incoming_hit_direction = toward_impact.normalized()
+			target.hit_flash = 3
+			target.hit_pose_clock = 0
+			target.hit_pose_hold_frames = 1
+			if hit.get("broke_stamina",false): target.break_impact_direction = Vector2.ZERO
+		else:
+			target.react_to_hit(toward_impact)
+			_present_hit_contact(hit, -toward_impact)
+	var number_offset := Vector2.ZERO
+	if hit.get("intermediate",false) or hit.get("followup",false):
+		number_offset.x = -54.0 if hit.get("intermediate",false) else 54.0
+	_show_damage(target, str(damage), Color("#ffe49c") if type_multiplier > 1.0 else Color.WHITE, number_offset)
+	var aerial_bonus := float(hit.get("power_multiplier", 1.0))
+	if aerial_bonus > 1.0:
+		_show_feedback(source, "空中强化 +%d%%" % roundi((aerial_bonus - 1.0) * 100.0), Color("#9fe8ff"))
+	if type_multiplier > 1.0:
+		_show_feedback(target, "效果拔群", Color("#ffe07a"))
+	elif type_multiplier < 1.0:
+		_show_feedback(target, "效果不佳", Color("#c9d6e8"))
+	if hp_lost > 0 and _hit_sound_frame != frame_number and Time.get_ticks_msec() - _last_impact_ms >= 100:
+		_last_impact_ms = Time.get_ticks_msec()
+		# 全招式共用这一条克制音（原作 SE_KOUKA_H / SE_KOUKA_L / SE_KOUKA_M，
+		# 见 battle_script_commands.c）：不再叠各招式的专属命中音，同一帧多次命中只响一次。
+		_hit_sound_frame = frame_number
+		if type_multiplier > 1.0:
+			_play_effect_sound(Sfx.HIT_SUPER, -11.0)
+		elif type_multiplier < 1.0:
+			_play_effect_sound(Sfx.HIT_WEAK, -15.0)
+		else:
+			_play_effect_sound(Sfx.HIT_NORMAL, -13.0)
+	last_notice = "%s · %s" % [source.species.name, move.name]
+	if power_multiplier > 1.0:
+		last_notice += "  空中强化 +%d%%" % roundi((power_multiplier - 1.0) * 100.0)
+	if type_multiplier > 1.0:
+		last_notice += "  效果绝佳"
+	elif type_multiplier < 1.0:
+		last_notice += "  效果一般"
+	notice_left = 93
+	return true
+
+
+func _present_hit_contact(hit: Dictionary, direction: Vector2) -> void:
+	var move: Dictionary = hit.move
+	var target: Fighter = hit.target
+	var dash_style: String = move.get("dash_style", "")
+	var heavy: bool = move.get("electric_fx") == "thunder" or dash_style in ["cross_chop", "brick_break", "double_kick", "dragon_claw", "crunch", "liquidation", "high_horsepower", "flare_blitz", "close_combat"] or (
+		move.get("hydro_pump", false) or (hit.has("rock_slide_contact") and target.grounded()))
+	target.hit_pose_hold_frames = 3 if heavy else 2
+	var point: Vector2 = hit.get("impact_point", target.position)
+	var lift: float = hit.get("impact_height", target.height + 26.0 * target.sprite_scale)
+	hit["impact_point"] = point
+	hit["impact_height"] = lift
+	var strength := ImpactBeat.Strength.HEAVY if heavy else ImpactBeat.Strength.NORMAL
+	impact_beat.queue_impact(frame_number, strength, point, lift, direction)
+	if heavy:
+		_start_camera_shake(direction, 10, 18.0, SHAKE_HEAVY)
+	else:
+		_start_camera_shake(direction, 6, 3.0 if (move.get("electric_fx") == "thunder_shock" or dash_style == "scratch") else 10.0, SHAKE_LIGHT)
+
+
+func _computer_input() -> Dictionary:
+	var input := {"direction": Vector2.ZERO, "slot": -1, "jump": false}
+	if fighters.is_empty() or not result.is_empty() or not _trainer_entrance.swaps[1].is_empty() or _absent(0):
+		return input
+	if enemy.action_slot >= 0 and enemy.move_at(enemy.action_slot).kind == "ground":
+		return input
+	var offset := player.position - enemy.position
+	var distance := offset.length()
+	var has_ranged := false
+	for slot in range(enemy.moves.size()):
+		if enemy.has_pp(slot) and enemy.moves[slot].kind in RANGED_KINDS:
+			has_ranged = true
+			break
+	ai_regaining_stamina = enemy.stamina < (
+		AI_STAMINA_RECOVERED if ai_regaining_stamina else AI_STAMINA_LOW)
+	input.direction = _computer_movement(offset, distance, has_ranged)
+	if enemy.flight_state == Fighter.FlightState.FLYING and (ai_regaining_stamina
+			or frame_number - enemy.flight_started >= AI_FLIGHT_HOLD_FRAMES):
+		input.jump = true
+		return input
+	if not enemy.can_act():
+		return input
+	var waiting := ai_attack_pause > 0
+	ai_attack_pause = maxi(0, ai_attack_pause - 1)
+	var can_rise := not enemy.height_action_active() and enemy.stamina > Fighter.HEIGHT_ACTION_STAMINA
+	if can_rise:
+		for wave in surf_waves:
+			if wave.target == enemy and frame_number - wave.release_frame >= AI_REACTION_FRAMES:
+				var until_contact := wave.frames_until_contact(frame_number, enemy.position)
+				if until_contact > Fighter.JUMP_TAKEOFF_FRAMES and until_contact <= 13.0:
+					input.jump = true
+					return input
+	if player.action_slot >= 0 and can_rise and (
+			player.action_started != ai_ground_action_seen and frame_number - player.action_started >= AI_REACTION_FRAMES):
+		var threat: Dictionary = player.move_at(player.action_slot)
+		if threat.kind == "ground":
+			var until_contact := float(player.windup_left)
+			var in_range := true
+			if threat.has("wave_speed"):
+				until_contact += distance * 60.0 / float(threat.wave_speed)
+			else:
+				in_range = threat.get("arena_wide", false) or distance < float(threat.reach)
+			if in_range and until_contact > Fighter.JUMP_TAKEOFF_FRAMES and until_contact <= 14.0:
+				ai_ground_action_seen = player.action_started
+				input.jump = true
+				return input
+	if waiting or ai_regaining_stamina or frame_number < AI_OPENING_FRAMES:
+		return input
+	var slot := _computer_attack_slot(distance, offset)
+	if slot != -1:
+		input.slot = slot
+		var move := _input_move(enemy, slot)
+		if move.kind == "ground":
+			input.direction = Vector2.ZERO
+		elif move.kind == "dash" and not move.get("locked_dash", false) and not move.get("dash_to_boundary", false):
+			input.direction = offset.normalized()
+	return input
+
+
+func _computer_attack_slot(distance: float, offset: Vector2) -> int:
+	if enemy.needs_struggle():
+		var struggle := Roster.get_move("struggle")
+		return 0 if enemy.struggle_cooldown == 0 and _computer_contact_in_range(struggle, distance, offset) else -1
+	var best_slot := -1
+	var best_score := -INF
+	var ranged_recharging := false
+	var whiff_age := frame_number - ai_player_whiff_frame
+	var can_punish := whiff_age >= AI_REACTION_FRAMES and whiff_age <= AI_WHIFF_WINDOW
+	for slot in range(enemy.moves.size()):
+		if not enemy.has_pp(slot):
+			continue
+		var move := enemy.moves[slot]
+		if Status.blocked(enemy,move) != "" or _damp_blocks(enemy,player,move): continue
+		if enemy.stamina <= float(move.stamina) + 4.0 or not enemy.can_start_move_at_height(move):
+			continue
+		var cooldown := enemy.cooldowns[slot]
+		var ranged: bool = move.kind in RANGED_KINDS
+		if cooldown > 0:
+			if ranged and cooldown <= AI_RANGED_RECHARGE_WAIT:
+				ranged_recharging = true
+			continue
+		var locked: bool = move.get("locked_dash", false)
+		var score: float
+		if move.get("requires_target_attack", false) and (
+				player.action_slot < 0 or player.move_at(player.action_slot).category == "status"):
+			continue
+		if move.kind == "status":
+			var effect: String = move.get("status_effect", "")
+			if effect == "transform" and not _transformed.has(enemy) and not _transformed.has(player):
+				score = 50.0
+			elif effect == "harden" and int(enemy.stages.defense) < 2:
+				score = 17.0
+			elif move.has("weather") and move.weather != weather.kind:
+				score = 24.0
+			elif _useful_stages(enemy, move.get("self_stages", {})) or _useful_stages(player, move.get("target_stages", {})):
+				score = 19.0
+			else:
+				continue
+		elif ranged:
+			if move.get("status_effect") == "string_shot" and int(player.stages.speed) <= -4:
+				continue
+			score = 29.0 if move.get("status_effect") == "string_shot" else (34.0 if move.kind == "projectile" else 30.0)
+		elif locked:
+			if enemy.stamina <= float(move.stamina) + DODGE_STAMINA:
+				continue
+			score = 27.0 if distance <= AI_CLOSE_ENGAGEMENT_DISTANCE else 20.0
+		elif _computer_contact_in_range(move, distance, offset):
+			score = 39.0 if move.has("wave_speed") else 43.0
+		else:
+			continue
+		if can_punish and not ranged and distance <= AI_CLOSE_ENGAGEMENT_DISTANCE and float(move.windup) <= 0.20:
+			score += 14.0
+		score -= float(move.windup) * 12.0
+		if score > best_score:
+			best_score = score
+			best_slot = slot
+	if best_slot >= 0 and distance > AI_CLOSE_ENGAGEMENT_DISTANCE and ranged_recharging and (
+			enemy.moves[best_slot].get("locked_dash", false)):
+		return -1
+	return best_slot
+
+
+func _computer_movement(offset: Vector2, distance: float, has_ranged: bool) -> Vector2:
+	var mode := AiMovement.ORBIT
+	if ai_regaining_stamina:
+		mode = AiMovement.RETREAT
+	elif has_ranged:
+		var retreat_distance := AI_RANGED_RETREAT_DISTANCE + (40.0 if ai_move_mode == AiMovement.RETREAT else 0.0)
+		var approach_distance := AI_RANGED_APPROACH_DISTANCE - (65.0 if ai_move_mode == AiMovement.PRESS else 0.0)
+		if distance < retreat_distance:
+			mode = AiMovement.RETREAT
+		elif distance > approach_distance and ai_attack_pause == 0:
+			mode = AiMovement.PRESS
+	else:
+		var contact_distance := 0.0
+		for move in enemy.moves:
+			if move.kind in ["melee", "ground"] and move.has("reach"):
+				contact_distance = maxf(contact_distance, float(move.reach) - 6.0)
+		if contact_distance == 0.0:
+			contact_distance = 75.0
+		if ai_attack_pause > 0 and distance < contact_distance + 23.0:
+			mode = AiMovement.RETREAT
+		elif ai_attack_pause == 0 and distance > contact_distance + (0.0 if ai_move_mode == AiMovement.PRESS else 13.0):
+			mode = AiMovement.PRESS
+	if mode == ai_move_mode and frame_number < ai_move_until and not ai_move_direction.is_zero_approx() and (
+			_distance_to_boundary(enemy.position, ai_move_direction.normalized(), FLOOR) >= 8.0):
+		return ai_move_direction
+
+	var toward := offset.normalized() if distance > 0.1 else enemy.facing
+	var lateral := toward.orthogonal() * ai_orbit_side
+	var side_room := _distance_to_boundary(enemy.position, lateral, FLOOR)
+	var other_room := _distance_to_boundary(enemy.position, -lateral, FLOOR)
+	if side_room < 48.0 and other_room > side_room:
+		ai_orbit_side = -ai_orbit_side
+		lateral = -lateral
+		side_room = other_room
+	var radial := Vector2.ZERO
+	if mode == AiMovement.PRESS:
+		radial = toward * 0.78
+	elif mode == AiMovement.RETREAT and _distance_to_boundary(enemy.position, -toward, FLOOR) >= 18.0:
+		radial = -toward * 0.78
+	elif mode == AiMovement.ORBIT and not has_ranged and ai_attack_pause == 0:
+		radial = toward * 0.24
+	ai_move_direction = radial + lateral * 0.60
+	if side_room < 18.0 and _distance_to_boundary(enemy.position, ai_move_direction.normalized(), FLOOR) < 8.0:
+		ai_move_direction = enemy.position.direction_to(FLOOR.get_center()) * 0.70
+	ai_move_mode = mode
+	ai_move_until = frame_number + randi_range(AI_MIN_MOVE_FRAMES, AI_MAX_MOVE_FRAMES)
+	return ai_move_direction
+
+
+func _computer_contact_in_range(move: Dictionary, distance: float, offset: Vector2) -> bool:
+	if move.kind == "ground" and (move.get("arena_wide", false) or move.has("wave_speed")):
+		return player.grounded()
+	if not (player.grounded() if move.kind == "ground" else _height_contact(enemy, player)):
+		return false
+	if move.get("dash_to_boundary", false):
+		var travel := _distance_to_boundary(enemy.position, enemy.facing, FLOOR)
+		var approach := clampf(offset.dot(enemy.facing) - float(move.reach) * 0.5, 0.0, travel)
+		return _direction_contact(enemy.position + enemy.facing * approach, player.position, enemy.facing, move)
+	var dash_margin := float(move.get("dash_distance", 57.0)) * 0.80 if move.kind == "dash" else 0.0
+	return distance <= (float(move.reach) + dash_margin) * 0.94
+
+
+static func type_color(type: String) -> Color:
+	return TYPES.get(type, TYPES["normal"])[0]
+
+
+func _burst(point: Vector2, color: Color, kind: String, direction: Vector2, time: int,
+		span: float, texture: Texture2D = null, height := 0.0) -> void:
+	bursts.append({"position": point, "color": color, "kind": kind, "direction": direction,
+		"max": time, "left": time, "span": span, "texture": texture, "height": height})
+
+
+func _show_damage(fighter: Fighter, amount: String, color: Color,
+		offset := Vector2.ZERO, extra_lift := 0.0) -> void:
+	damage_numbers.append({"position": fighter.position + offset,
+		"lift": 64.0 * fighter.sprite_scale + fighter.height + extra_lift,
+		"amount": amount, "color": color, "left": 38})
+
+
+func _useful_stages(fighter: Fighter, changes: Dictionary) -> bool:
+	for stat in changes:
+		var stage := int(fighter.stages.get(stat, 0))
+		if (int(changes[stat]) > 0 and stage < 2) or (int(changes[stat]) < 0 and stage > -2):
+			return true
+	return false
+
+
+func _queue_hit_stages(hit: Dictionary) -> void:
+	var move: Dictionary = hit.move
+	if Rules.forced(hit.source.ability_id,move): return
+	var self_changes: Dictionary = move.get("self_stages", move.get("self_attack_stages_on_hit", {}))
+	var target_changes: Dictionary = move.get("target_stages", move.get("target_attack_stages_on_hit", {}))
+	if move.get("status_effect", "") == "string_shot" and target_changes.is_empty():
+		target_changes = {"speed": -2}
+	var defense_id := Rules.defender(hit.source.ability_id,hit.target.ability_id)
+	if defense_id == 19 and move.category != "status": target_changes = {}
+	if self_changes.is_empty() and target_changes.is_empty():
+		return
+	var cast: Dictionary = hit.get("cast", {})
+	var per_hit: bool = move.get("stage_per_hit", false)
+	if not per_hit and cast.get("stages_checked", false):
+		return
+	if not per_hit:
+		cast["stages_checked"] = true
+	var chance := Abilities.secondary_chance(hit.source.ability_id,move,int(move.get("stage_chance", 100)))
+	if chance < 100 and hit_rng.randi_range(1, 100) > chance:
+		return
+	if not self_changes.is_empty():
+		_pending_stages.append({"fighter": hit.source, "changes": self_changes, "beam":move.get("charged_fx") == "charge_beam"})
+	if not target_changes.is_empty():
+		_pending_stages.append({"fighter": hit.target, "changes": target_changes, "opponent": hit.source != hit.target,"defense_id":defense_id,
+			"icy_wind":move.get("volley_fx")=="icy_wind" or move.get("martial_fx")=="low_sweep","arcane":move.get("volley_fx",""),
+			"bubble":move.get("volley_fx")=="bubble_beam","crunch":move.get("charged_fx") == "crunch"})
+
+
+func _apply_attack_stage_changes(fighter: Fighter, changes: Dictionary, opponent := false, defense_id := -1) -> void:
+	if defense_id < 0: defense_id = fighter.ability_id
+	var lowered := false
+	for stat: String in changes:
+		var requested: int = changes[stat]
+		if requested == 0 or not STAGE_LABELS.has(stat):
+			continue
+		requested = Rules.stage_delta(defense_id,stat,requested,opponent)
+		if requested == 0:
+			_announce_passive(fighter)
+			continue
+		var actual := fighter.change_attack_stage(stat, requested)
+		lowered = lowered or actual < 0
+		if stat == "speed" and actual != 0:
+			_update_effective_speed(fighter)
+		var label: String = STAGE_LABELS[stat]
+		if actual < 0: Status.say(self,fighter,"的%s下降了%d级" % [label,-actual],true)
+		var message: String
+		if actual == 0:
+			message = label + ("已升至最高" if requested > 0 else "已降至最低")
+		else:
+			var emphasis: String = ["", "大幅", "巨幅"][mini(absi(actual), 3) - 1]
+			message = label + emphasis + ("上升" if actual > 0 else "下降")
+		_show_feedback(fighter, message, Color("#ffba90") if requested > 0 else Color("#a5d8ff"))
+
+
+	if opponent and lowered and fighter.hp > 0 and fighter.ability_id in [128, 172]:
+		_announce_passive(fighter)
+		_apply_attack_stage_changes(fighter, {"attack": 2} if fighter.ability_id == 128 else {"special_attack": 2})
+
+
+func _active_weather() -> String:
+	if _resolving_frame:
+		return _frame_weather
+	for fighter in fighters:
+		if fighter.hp > 0 and Abilities.suppresses_weather(fighter.ability_id):
+			return ""
+	return weather.kind
+
+
+func _queue_weather(fighter: Fighter, kind: String) -> void:
+	if not kind.is_empty():
+		_pending_weather.append({"fighter": fighter, "kind": kind, "speed": fighter.panel[5]})
+
+
+func _refresh_weather_speeds() -> void:
+	for fighter in fighters:
+		_update_effective_speed(fighter)
+	weather_effects.queue_redraw()
+
+
+func _apply_weather_pulse(kind: String) -> void:
+	var tint := Color("#e8c68d") if kind == "sand" else Color("#bdeaff")
+	for team in fighters.size():
+		var fighter := fighters[team]
+		if fighter.hp <= 0 or _absent(team):
+			continue
+		var amount := BattleWeather.pulse_damage(kind, fighter.battle_types, fighter.ability_id, fighter.panel[0])
+		var damage := mini(fighter.hp, amount)
+		if damage > 0:
+			fighter.hp -= damage
+			_show_damage(fighter, "%s %d" % [BattleWeather.LABELS[kind], damage], tint)
+
+
+func _charged_feedback(fighter: Fighter, kind: String, frames: int) -> void:
+	_burst(fighter.position, Electric.SUN, kind, Vector2.UP, frames, 0.0)
+	bursts.back()["owner_fighter"] = fighter
+
+
+func _apply_frame_effects() -> void:
+	for event in _pending_stages:
+		if event.get("passive", false):
+			if event.fighter.hp <= 0:
+				continue
+			_announce_passive(event.fighter)
+		var previous_spd := int(event.fighter.stages.special_defense)
+		var previous_speed := int(event.fighter.stages.speed)
+		var previous_def := int(event.fighter.stages.defense)
+		var previous_spa := int(event.fighter.stages.get("special_attack", 0))
+		_apply_attack_stage_changes(event.fighter, event.changes, event.get("opponent", false),event.get("defense_id",-1))
+		if event.get("arcane","") in Volley.Arcane.KEYS and event.fighter.stages.special_defense<previous_spd:
+			_charged_feedback(event.fighter,"special_guard",29)
+			bursts.back()["style"]=event.arcane
+		if event.get("icy_wind",false) and int(event.fighter.stages.speed)<previous_speed:
+			_charged_feedback(event.fighter,"wind_slow",32)
+		if event.get("bubble",false) and int(event.fighter.stages.speed)<previous_speed:
+			_charged_feedback(event.fighter,"bubble_slow",26)
+		if event.get("crunch", false) and int(event.fighter.stages.defense) < previous_def:
+			_charged_feedback(event.fighter, "armor_drop", 33)
+		if event.get("beam", false) and int(event.fighter.stages.get("special_attack", 0)) > previous_spa:
+			_charged_feedback(event.fighter, "charge_boost", 26)
+	_pending_stages.clear()
+	for holder in _pending_fire:
+		if holder.hp > 0 and holder.ability_id == 18: holder.flash_fire_active = true
+	_pending_fire.clear()
+	for event in _pending_markers:
+		var holder: Fighter = event.fighter
+		if event.marker == "解冻":
+			Status.clear(self,holder,"冰冻")
+		else:
+			if Status.apply(self,holder,event.marker,event.source,0,false,event.get("disable_name","")):
+				if event.has("passive"):
+					_announce_passive(event.passive)
+				if event.marker == "灼伤" and (event.get("charged_fx") in ["fire_punch", "fire_fang"] or event.get("volley_fx") in ["ember","heat_wave"]):
+					_charged_feedback(holder, "burn_flare", 30)
+				if event.get("volley_fx") in ["twister","air_slash"] and event.marker=="畏缩":
+					_charged_feedback(holder,"fang_flinch",16)
+				if event.get("charged_fx") in ["force_palm","thunder_punch", "thunder_fang", "fire_fang", "bite"]:
+					if event.marker == "麻痹":
+						_charged_feedback(holder, "charged_paralysis", 30)
+					elif event.marker == "畏缩":
+						_charged_feedback(holder, "fang_flinch", 16)
+	_pending_markers.clear()
+	var previous_weather := _active_weather()
+	for event in _pending_transforms:
+		if event.target.hp > 0 and not _transformed.has(event.target):
+			_copy_form(event.fighter, event.target)
+	_pending_transforms.clear()
+	if _pending_weather.size() == 2:
+		if _pending_weather[0].speed < _pending_weather[1].speed or (
+				_pending_weather[0].speed == _pending_weather[1].speed and hit_rng.randi_range(0, 1) == 1):
+			_pending_weather.reverse()
+	for event in _pending_weather:
+		if weather.start(event.kind, frame_number, event.fighter.held_item):
+			_show_feedback(event.fighter, BattleWeather.LABELS[event.kind], Color("#d0eeff"))
+		else:
+			_show_feedback(event.fighter, "天气已生效", Color("#d0eeff"))
+	_pending_weather.clear()
+	if previous_weather != _active_weather():
+		_refresh_weather_speeds()
+
+
+func _draw_battle_weather() -> void:
+	if not weather.kind.is_empty():
+		WeatherEffect.draw(weather_effects, get_viewport_rect().size, weather.kind, frame_number)
+
+
+## Battle feedback floats beside its fighter instead of sitting in a fixed header.
+func _show_feedback(fighter: Fighter, text: String, color: Color,
+		offset := Vector2.ZERO, extra_lift := 0.0) -> void:
+	var stack := 0
+	for item: Dictionary in feedback_texts:
+		if item.fighter == fighter:
+			stack += 1
+	feedback_texts.append({"fighter": fighter, "position": fighter.position + offset,
+		"lift": 64.0 * fighter.sprite_scale + fighter.height + extra_lift,
+		"text": text, "color": color, "left": FEEDBACK_FRAMES, "max": FEEDBACK_FRAMES, "stack": stack})
+
+
+func _show_feedback_at(point: Vector2, lift: float, text: String, color: Color) -> void:
+	feedback_texts.append({"fighter": null, "position": point, "lift": lift,
+		"text": text, "color": color, "left": FEEDBACK_FRAMES, "max": FEEDBACK_FRAMES, "stack": 0})
+
+
+func _play_effect_sound(stream: AudioStream, volume: float) -> AudioStreamPlayer:
+	# 统一走 Sfx：限制同一条音的叠层数、限制总声部数、短音自动放慢一点，
+	# 并在起播时把 BGM 压低 180 ms，保证这一声不会被音乐盖住。
+	return Sfx.play_battle(self, stream, volume)
+
+
+func _age_visuals() -> void:
+	for index in range(surf_waves.size() - 1, -1, -1):
+		var wave := surf_waves[index]
+		if wave.holding():
+			continue
+		if frame_number >= wave.end_frame:
+			# The wave has swept the whole court, so it can no longer land.
+			wave.clash_followup = false
+		if frame_number >= wave.end_frame + SurfWave.RECEDE_FRAMES:
+			surf_waves.remove_at(index)
+	for items in [bursts, damage_numbers, feedback_texts, dash_afterimages]:
+		for index in range(items.size() - 1, -1, -1):
+			items[index].left -= 1
+			if items[index].left <= 0:
+				items.remove_at(index)
+	for index in range(ice_beams.size() - 1, -1, -1):
+		if ice_beams[index].expired(frame_number):
+			ice_beams.remove_at(index)
+
+
+func _start_camera_shake(direction: Vector2, duration: int, strength: float, priority: int) -> void:
+	if _shake_frame >= 0 and frame_number - _shake_frame < _shake_duration:
+		# Rapid light hits share the current pulse so it can finish decaying.
+		if _shake_priority > priority or (
+				_shake_priority == priority and (priority == SHAKE_LIGHT or (
+					_shake_frame == frame_number and _shake_strength >= strength))):
+			return
+	_shake_frame = frame_number
+	_shake_duration = duration
+	_shake_strength = strength
+	_shake_direction = direction.normalized() if not direction.is_zero_approx() else Vector2.RIGHT
+	_shake_priority = priority
+
+
+func _camera_shake_offset() -> Vector2:
+	var age := frame_number - _shake_frame
+	if _shake_frame < 0 or age >= _shake_duration:
+		return Vector2.ZERO
+	var direction := ArenaPerspective.world_point(_shake_direction)
+	var axes := world_camera.basis
+	var screen_axis := Vector2(axes.x.dot(direction), axes.y.dot(direction)).normalized()
+	var decay := 1.0 - smoothstep(0.0, float(_shake_duration), float(age))
+	return screen_axis * (_shake_strength * cos(float(age) * 1.45) * decay)
+
+
+func _sync_view() -> void:
+	var quake_age := -1
+	for index in range(bursts.size() - 1, -1, -1):
+		if bursts[index].kind == "earthquake_impact":
+			quake_age = int(bursts[index].max) - int(bursts[index].left)
+			break
+	var quake_visible := quake_age >= 0 or fighters.any(func(fighter: Fighter) -> bool:
+		return fighter.action_slot >= 0 and fighter.move_at(fighter.action_slot).get("arena_wide", false))
+	var focusing := not quake_visible and result.is_empty() and ranged_clashes.is_empty() and (
+		player.charging_gold() or player.gold_release_clock >= GoldenShurikenPose.CLOSE_UP_HOLD)
+	_gold_camera_weight = move_toward(_gold_camera_weight, 1.0 if focusing else 0.0, 0.075)
+	if quake_visible:
+		_gold_camera_weight = 0.0
+	var shake := EarthquakeEffect.camera_offset(quake_age) if quake_age >= 0 else Vector2.ZERO
+	if shake.is_zero_approx():
+		for index in range(bursts.size() - 1, -1, -1):
+			if bursts[index].kind == "horsepower_impact":
+				shake = HorsepowerEffect.camera_offset(bursts[index])
+				break
+			if bursts[index].kind == "hydro_impact":
+				shake = HydroPumpEffect.camera_offset(bursts[index])
+				break
+			if bursts[index].kind == "rock_slide_impact" and bursts[index].grounded:
+				shake = RockSlideEffect.camera_offset(bursts[index])
+				break
+	if shake.is_zero_approx():
+		for flame in flame_charges.values():
+			shake += flame.camera_offset(frame_number)
+	var contact_shake := _camera_shake_offset()
+	if not contact_shake.is_zero_approx() and (shake.is_zero_approx() or _shake_priority == SHAKE_BREAK or (
+			_shake_priority == SHAKE_HEAVY and quake_age < 0)):
+		shake = contact_shake
+	arena.set_earthquake(quake_age)
+	world_view.focus_cast(player.position, _gold_camera_facing, smoothstep(0.0, 1.0, _gold_camera_weight), shake)
+	electric.sync(orb_effects, world_view, fighters, frame_number)
+	metal_claw_effects.sync(world_view, fighters, bursts, frame_number)
+	air_cutter_effects.queue_redraw()
+	water_gun_effects.queue_redraw()
+	seed_bomb_effects.queue_redraw()
+	leaf_storm_effects.queue_redraw()
+	var snowing := result.is_empty() and _blizzard_in_progress()
+	_blizzard_weather = move_toward(_blizzard_weather, 1.0 if snowing else 0.0, 0.48 if snowing else 0.046)
+	blizzard_effects.queue_redraw()
+	if not weather.kind.is_empty():
+		weather_effects.queue_redraw()
+	power_whip_effects.queue_redraw()
+	rock_slide_effects.queue_redraw()
+	fire_blast_effects.queue_redraw()
+	cut_echo.queue_redraw()
+	volley_warp.queue_redraw()
+	orb_effects.queue_redraw()
+	x_scissor_effects.queue_redraw()
+	ranged_clash_effects.queue_redraw()
+	earthquake_effects.queue_redraw()
+	surf_effects.queue_redraw()
+	horsepower_effects.queue_redraw()
+	blaze_kick_effects.queue_redraw()
+	hydro_pump_effects.queue_redraw()
+	gold_effects.queue_redraw()
+	for fighter in fighters:
+		world_view.sync_fighter(fighter)
+	for team in 2:
+		_sync_swap_pose(team)
+	for flame in flame_charges.values():
+		flame.sync(frame_number)
+	for water in liquidations.values():
+		water.sync(frame_number)
+	ground_effects.queue_redraw()
+	foreground_effects.queue_redraw()
+	shuriken_effects.queue_redraw()
+
+
+func _draw_effect_frame(canvas: CanvasItem, texture: Texture2D, size: Vector2, frame: int,
+		destination: Rect2, tint := Color.WHITE) -> void:
+	var coords := Vector2(frame % EFFECT_FRAME_COLUMNS, floori(float(frame) / EFFECT_FRAME_COLUMNS))
+	var source := Rect2(coords * size, size)
+	canvas.draw_texture_rect_region(texture, destination, source, tint)
+
+
+func _draw_swift(effect: Dictionary) -> void:
+	var texture: Texture2D = effect.move.star_frames
+	var head: Vector2 = effect.position - ArenaArt.visual_lift(PROJECTILE_EFFECT_HEIGHT + effect.height)
+	var age := frame_number - int(effect.frame)
+	var trail: PackedVector2Array = effect.trail
+	for index in range(trail.size()):
+		var strength := float(index + 1) / HOMING_TRAIL_LENGTH
+		var point := trail[index]
+		var later := trail[index + 1] if index + 1 < trail.size() else head
+		foreground_effects.draw_line(point, later, Color(1.0, 0.73, 0.20, strength * 0.78), 1.0 + strength * 3.5)
+		var sample_frame := age - trail.size() + index
+		if sample_frame % 3 == 0:
+			var flip := 1.0 if sample_frame % 2 == 0 else -1.0
+			var offset := (later - point).normalized().orthogonal() * flip * (3.0 + 7.0 * (1.0 - strength))
+			var size := Vector2.ONE * lerpf(8.0, 20.0, strength) / ArenaArt.GROUND_PROJECTION
+			_draw_effect_frame(foreground_effects, texture, SWIFT_FRAME_SIZE, 0,
+				Rect2(point + offset - size * 0.5, size), Color(1.0, 0.95, 0.61, strength))
+	var head_size := SWIFT_FRAME_SIZE / ArenaArt.GROUND_PROJECTION
+	_draw_effect_frame(foreground_effects, texture, SWIFT_FRAME_SIZE, (age / 2) % SWIFT_FRAME_COUNT,
+		Rect2(head - head_size * 0.5, head_size))
+
+
+func _draw_pulse(effect: Dictionary) -> void:
+	var path: ProjectilePath = effect.path
+	var stop := float(effect.get("pulse_stop_distance", INF))
+	var age := frame_number - int(effect.frame)
+	var tint: Color = effect.move.get("pulse_tint", Color.WHITE)
+	for ring in range(PULSE_RING_COUNT - 1, -1, -1):
+		var traveled := float(effect.pulse_travel) - ring * PULSE_RING_SPACING
+		if traveled < 0.0:
+			continue
+		var growth := smoothstep(0.0, 160.0, traveled)
+		var base := lerpf(0.58, 1.0, growth) * PULSE_FRAME_SCALE
+		var shape_scale := Vector2(base, base * (1.0 + sin(ring * 0.97) * 0.09))
+		var opacity := smoothstep(0.0, 54.0, traveled) * (0.86 if ring % 3 != 0 else 1.0)
+		if traveled >= stop:
+			if not effect.pulse_hit:
+				continue
+			var collapse := (traveled - stop) / PULSE_COLLAPSE_DISTANCE
+			if collapse >= 1.0:
+				continue
+			shape_scale.x *= lerpf(0.46, 0.13, collapse)
+			shape_scale.y *= lerpf(1.19, 1.43, collapse)
+			opacity = (1.0 - collapse) ** 1.6 * (1.0 if ring == 0 else 0.68)
+		var tip := path.sample(minf(traveled, stop))
+		var direction: Vector2 = tip.direction
+		var projected := direction * ArenaArt.GROUND_PROJECTION
+		var inset := PULSE_RING_FRONT_PADDING * shape_scale.x / maxf(0.001, projected.length())
+		var center: Vector2 = tip.point - direction * inset - ArenaArt.visual_lift(float(tip.height) + float(effect.pulse_lift_offset))
+		_draw_pulse_frame(effect.move.pulse_frames, (age + ring * 3) % PULSE_RING_FRAMES,
+			center, projected.angle(), shape_scale, opacity, tint)
+
+
+func _draw_pulse_charge(source: Fighter, move: Dictionary) -> void:
+	var age := frame_number - source.action_started
+	var progress := smoothstep(0.0, float(age + source.windup_left), float(age + 1))
+	var angle := (source.facing * ArenaArt.GROUND_PROJECTION).angle()
+	var center := source.position + source.facing * 25.0 - ArenaArt.visual_lift(source.height + 27.0 * source.sprite_scale)
+	var shape_scale := Vector2(lerpf(0.26, 0.47, progress), lerpf(0.36, 0.63, progress)) * PULSE_FRAME_SCALE
+	_draw_pulse_frame(move.pulse_frames, age % PULSE_RING_FRAMES, center, angle,
+		shape_scale, progress * 0.92, move.get("pulse_tint", Color.WHITE))
+
+
+func _draw_pulse_frame(texture: Texture2D, index: int, center: Vector2, angle: float,
+		shape_scale: Vector2, opacity: float, tint: Color) -> void:
+	var x_axis := Vector2.RIGHT.rotated(angle) * shape_scale.x / ArenaArt.GROUND_PROJECTION
+	var y_axis := Vector2.DOWN.rotated(angle) * shape_scale.y / ArenaArt.GROUND_PROJECTION
+	foreground_effects.draw_set_transform_matrix(Transform2D(x_axis, y_axis, center))
+	_draw_effect_frame(foreground_effects, texture, PULSE_FRAME_SIZE, index,
+		Rect2(-PULSE_FRAME_SIZE * 0.5, PULSE_FRAME_SIZE), Color(tint, opacity))
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_flame(effect: Dictionary) -> void:
+	var path: ProjectilePath = effect.path
+	var length := path.length
+	if length <= 0.0:
+		return
+	var frame := (frame_number - int(effect.frame)) % FLAME_FRAME_COUNT
+	var alpha := 1.0
+	if effect.flame_until >= 0:
+		alpha = pow(float(effect.flame_until - frame_number) / FLAME_FADE_FRAMES, 0.8)
+	var texture: Texture2D = effect.move.flame_frames
+	var tip_length := minf(length * 0.65, FLAME_TIP_LENGTH)
+	var body_length := length - tip_length
+	var row := floori(float(frame) / FLAME_FRAME_COLUMNS)
+	var body_region := Vector2(frame % FLAME_FRAME_COLUMNS, row) * FLAME_FRAME_SIZE
+	var count := maxi(1, ceili(length / 14.0))
+	var step := length / count
+	var texture_scale := minf(1.0, FLAME_FRAME_SIZE.x / length)
+	var first_point := _flame_path_point(effect, path, 0.0)
+	for index in range(count):
+		var begin := float(index) * step
+		var last_point := _flame_path_point(effect, path, begin + step)
+		var span := first_point.distance_to(last_point)
+		var tip := clampf((begin + step * 0.85 - body_length) / tip_length, 0.0, 1.0)
+		var height := FLAME_FRAME_SIZE.y * sqrt(1.0 - pow(tip, 3.6))
+		var opacity := alpha * (1.0 - smoothstep(0.65, 1.0, tip))
+		foreground_effects.draw_set_transform(first_point, first_point.angle_to_point(last_point))
+		foreground_effects.draw_texture_rect_region(texture,
+			Rect2(Vector2(0.0, -height * 0.5), Vector2(span + 1.0, height)),
+			Rect2(body_region + Vector2(begin * texture_scale, 0.0), Vector2(step * texture_scale, FLAME_FRAME_SIZE.y)),
+			Color(1.0, 1.0, 1.0, opacity))
+		first_point = last_point
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _flame_path_point(effect: Dictionary, path: ProjectilePath, distance: float) -> Vector2:
+	var sample := path.sample(distance)
+	var offset: Vector2 = effect.flame_offset
+	return Vector2(sample.point) - ArenaArt.visual_lift(float(sample.height) + float(effect.flame_lift)) + (
+		offset * (1.0 - smoothstep(0.0, 72.0, distance)))
+
+
+func _draw_foreground_effects() -> void:
+	for ice in ice_beams:
+		ice.draw_beam(foreground_effects, frame_number)
+		ice.draw_blocks(foreground_effects, frame_number, true)
+	for index in range(fighters.size()):
+		var fighter := fighters[index]
+		if fighter.action_slot >= 0 and fighter.windup_left > 0:
+			var move := fighter.move_at(fighter.action_slot)
+			if move.has("pulse_frames"):
+				_draw_pulse_charge(fighter, move)
+			elif move.get("ice_trail", false):
+				var age := frame_number - fighter.action_started
+				IceBeamEffect.draw_charge(foreground_effects, _ice_muzzle(fighter, fighter.facing),
+					fighter.facing, age, age + fighter.windup_left)
+		if fighter.ace_return_flying():
+			_draw_ace_return_light(fighter)
+		if fighter.lock_dash_style == "aerial_ace":
+			_draw_ace_orbit(foreground_effects, fighter, false)
+		if fighter.lock_dash_pose not in [
+				Fighter.LockDashPose.WINDUP, Fighter.LockDashPose.DASH, Fighter.LockDashPose.CLOSE]:
+			continue
+		if fighter.lock_dash_style == "slash":
+			_draw_blade_lock(fighter, fighters[1-index], MetalClawEffect.SILVER)
+		elif fighter.lock_dash_style in ["leaf_blade", "x_scissor"]:
+			var color := LEAF_LIME if fighter.lock_dash_style == "leaf_blade" else XScissorEffect.CYAN
+			_draw_blade_lock(fighter, fighters[1 - index], color)
+		elif fighter.lock_dash_style == "ambush":
+			_draw_ambush_lock(fighter, fighters[1 - index])
+		elif fighter.lock_dash_style == "close_combat":
+			_draw_close_combat_lock(fighter, fighters[1 - index])
+		elif fighter.lock_dash_style == "aerial_ace":
+			_draw_ace_lock(fighter, fighters[1 - index])
+		if fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+			if fighter.lock_dash_style == "close_combat":
+				_draw_close_combat_cue(fighter)
+			elif fighter.lock_dash_style != "flare_blitz" and not fighter.move_at(fighter.action_slot).has("charged_fx") and not fighter.move_at(fighter.action_slot).has("blade_fx"):
+				_draw_close_strike_cue(fighter)
+	for effect in projectiles:
+		if effect.frame > frame_number:
+			continue
+		if effect.move.has("star_frames"):
+			_draw_swift(effect)
+		elif effect.has("pulse_origin"):
+			_draw_pulse(effect)
+		elif effect.has("flame_origin"):
+			_draw_flame(effect)
+	for burst in bursts:
+		var index := int(burst.max) - int(burst.left)
+		match burst.kind:
+			"quick_attack_trail":
+				_draw_quick_attack_trail(burst)
+			"dodge_trail":
+				var position: Vector2 = burst.position
+				var tail: Vector2 = burst.direction * float(burst.span)
+				var fade := float(burst.left) / float(burst.max)
+				foreground_effects.draw_line(position, position + tail, Color(0.83, 0.96, 1.0, fade * 0.48), 8.0 * fade, true)
+				foreground_effects.draw_line(position, position + tail, Color(Color.WHITE, fade), 3.8 * fade, true)
+			"ambush_blade", "ambush_hit":
+				var offset := AMBUSH_SLASH_FRAMES if burst.kind == "ambush_hit" else 0
+				_draw_locked_dash_frame(burst, index + offset, AMBUSH_EFFECT_SCALE, AMBUSH_CRESCENT_FORWARD)
+			"leaf_blade", "leaf_hit":
+				var offset := LEAF_SLASH_FRAMES if burst.kind == "leaf_hit" else 0
+				_draw_locked_dash_frame(burst, index + offset, 1.53, LEAF_CRESCENTS_FORWARD)
+			"close_combat_impact":
+				_draw_locked_dash_frame(burst, index, 1.48, 0.0)
+			"close_combat_punch":
+				_draw_close_combat_press(burst.position, burst.direction, float(burst.left) / float(burst.max))
+			"aerial_ace_hit":
+				_draw_locked_dash_frame(burst, index, 1.46, 0.0)
+			"pulse_impact":
+				var angle := (Vector2(burst.direction) * ArenaArt.GROUND_PROJECTION).angle()
+				_draw_pulse_frame(burst.texture, PULSE_RING_FRAMES + index, burst.position,
+					angle, Vector2.ONE * PULSE_FRAME_SCALE, 1.0, burst.color)
+			"aerial_ace_land":
+				var point: Vector2 = burst.position - ArenaArt.visual_lift(42.0 + float(burst.span))
+				var fade := float(burst.left) / float(burst.max)
+				_draw_ace_glint(foreground_effects, point, 21.0 * fade, fade * 0.8)
+			"slash_frames":
+				foreground_effects.draw_set_transform(burst.position, burst.direction.angle())
+				_draw_effect_frame(foreground_effects, burst.texture, SLASH_FRAME_SIZE, index,
+					Rect2(-SLASH_FRAME_PIVOT, SLASH_FRAME_SIZE))
+				foreground_effects.draw_set_transform(Vector2.ZERO)
+			"water_splash":
+				var pos: Vector2 = burst.position - SPLASH_FRAME_SIZE * 0.5
+				_draw_effect_frame(foreground_effects, burst.texture, SPLASH_FRAME_SIZE, index, Rect2(pos, SPLASH_FRAME_SIZE))
+			"impact_frames":
+				var size := IMPACT_FRAME_SIZE * float(burst.span)
+				_draw_effect_frame(foreground_effects, burst.texture, IMPACT_FRAME_SIZE, index,
+					Rect2(Vector2(burst.position) - size * 0.5, size))
+
+
+func _draw_ranged_clash_effects() -> void:
+	for clash in ranged_clashes:
+		RangedClashEffect.draw_hold(ranged_clash_effects, world_view, clash, frame_number - int(clash.start), RANGED_CLASH_FRAMES)
+	for burst in bursts:
+		if burst.kind in ["ranged_clash_tie", "ranged_clash_break"]:
+			RangedClashEffect.draw_finish(ranged_clash_effects, world_view, burst)
+
+
+func _draw_earthquake_air() -> void:
+	for burst in bursts:
+		if burst.kind == "earthquake_impact":
+			EarthquakeEffect.draw_air(earthquake_effects, world_view, burst.earthquake, int(burst.max) - int(burst.left))
+
+
+func _draw_surf_waves() -> void:
+	for wave in surf_waves:
+		SurfEffect.draw_wave(surf_effects, world_view, wave, frame_number)
+
+
+func _draw_horsepower_debris() -> void:
+	for burst in bursts:
+		if burst.kind.begins_with("horsepower_"):
+			HorsepowerEffect.draw_air(horsepower_effects, world_view, burst)
+
+
+func _draw_blaze_kick_effects() -> void:
+	for fighter in fighters:
+		if fighter.lock_dash_style == "blaze_kick" and fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+			BlazeKickEffect.draw_charge(blaze_kick_effects, world_view, fighter, frame_number)
+	for burst in bursts:
+		if burst.kind.begins_with("blaze_kick_"):
+			BlazeKickEffect.draw(blaze_kick_effects, world_view, burst)
+
+
+func _draw_hydro_pump_effects() -> void:
+	for fighter in fighters:
+		if fighter.action_slot >= 0 and fighter.windup_left > 0 and fighter.move_at(fighter.action_slot).get("hydro_pump", false):
+			HydroPumpEffect.draw_charge(hydro_pump_effects, world_view, fighter, frame_number)
+	for effect in projectiles:
+		if effect.has("hydro_origin") and effect.frame <= frame_number:
+			HydroPumpEffect.draw_projectile(hydro_pump_effects, world_view, effect, frame_number)
+	for burst in bursts:
+		if burst.kind == "hydro_launch":
+			HydroPumpEffect.draw_launch(hydro_pump_effects, world_view, burst)
+		elif burst.kind == "hydro_impact":
+			HydroPumpEffect.draw_impact(hydro_pump_effects, world_view, burst)
+
+
+func _draw_x_scissor_effects() -> void:
+	for burst in bursts:
+		if burst.kind == "x_scissor_trail":
+			XScissorEffect.draw_trail(x_scissor_effects, world_view, burst)
+		elif burst.kind == "x_scissor_impact":
+			XScissorEffect.draw_impact(x_scissor_effects, world_view, burst)
+
+
+func _draw_air_cutter_effects() -> void:
+	for fighter in fighters:
+		if fighter.action_slot >= 0 and fighter.move_at(fighter.action_slot).has("air_cutter_frames"):
+			AirCutterEffect.draw_charge(air_cutter_effects, world_view, fighter, frame_number - fighter.action_started)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.has("air_cutter_frames"):
+			AirCutterEffect.draw_flight(air_cutter_effects, world_view, effect, frame_number - int(effect.frame))
+	for burst in bursts:
+		if burst.kind == "air_cutter_impact":
+			AirCutterEffect.draw_impact(air_cutter_effects, world_view, burst)
+
+
+func _draw_water_gun_effects() -> void:
+	for fighter in fighters:
+		if fighter.action_slot >= 0 and fighter.move_at(fighter.action_slot).has("water_gun_frames"):
+			WaterGunEffect.draw_charge(water_gun_effects, world_view, fighter, frame_number - fighter.action_started)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.has("water_gun_frames"):
+			WaterGunEffect.draw_flight(water_gun_effects, world_view, effect, frame_number - int(effect.frame))
+	for burst in bursts:
+		if burst.kind == "water_gun_impact":
+			WaterGunEffect.draw_impact(water_gun_effects, world_view, burst)
+
+
+func _draw_seed_bomb_effects() -> void:
+	for fighter in fighters:
+		if (fighter.action_slot >= 0 and fighter.windup_left > 0
+				and fighter.move_at(fighter.action_slot).has("seed_bomb_frames")):
+			SeedBombEffect.draw_charge(seed_bomb_effects, world_view, fighter, frame_number - fighter.action_started)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.has("seed_bomb_frames"):
+			SeedBombEffect.draw_flight(seed_bomb_effects, world_view, effect, frame_number - int(effect.frame))
+	for burst in bursts:
+		if burst.kind == "seed_bomb_impact":
+			SeedBombEffect.draw_impact(seed_bomb_effects, world_view, burst)
+
+
+func _draw_leaf_storm_effects() -> void:
+	for fighter in fighters:
+		if (fighter.action_slot >= 0 and fighter.windup_left > 0
+				and fighter.move_at(fighter.action_slot).has("leaf_storm_frames")):
+			LeafStormEffect.draw_charge(leaf_storm_effects, world_view, fighter, frame_number - fighter.action_started)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.has("leaf_storm_frames"):
+			LeafStormEffect.draw_flight(leaf_storm_effects, world_view, effect, frame_number - int(effect.frame))
+	for burst in bursts:
+		if burst.kind in ["leaf_storm_impact", "leaf_storm_fade"]:
+			LeafStormEffect.draw_impact(leaf_storm_effects, world_view, burst)
+
+
+func _charging_blizzard(fighter: Fighter) -> bool:
+	return (fighter.action_slot >= 0 and fighter.windup_left > 0
+		and fighter.move_at(fighter.action_slot).get("blizzard_effect", false))
+
+
+func _blizzard_in_progress() -> bool:
+	return (fighters.any(_charging_blizzard)
+		or projectiles.any(func(shot: Dictionary) -> bool:
+			return shot.frame <= frame_number and shot.move.get("blizzard_effect", false))
+		or ranged_clashes.any(func(clash: Dictionary) -> bool:
+			return clash.first.move.get("blizzard_effect", false) or clash.second.move.get("blizzard_effect", false)))
+
+
+func _draw_blizzard_effects() -> void:
+	if _blizzard_weather > 0.0:
+		BlizzardEffect.draw_weather(blizzard_effects, get_viewport_rect().size, frame_number, _blizzard_weather)
+	for fighter in fighters:
+		if _charging_blizzard(fighter):
+			BlizzardEffect.draw_charge(blizzard_effects, world_view, fighter.position, fighter.facing,
+				fighter.height, frame_number - fighter.action_started, fighter.windup_left)
+	for shot in projectiles:
+		if shot.frame <= frame_number and shot.move.get("blizzard_effect", false):
+			BlizzardEffect.draw_flight(blizzard_effects, world_view, shot, frame_number)
+	for burst in bursts:
+		if burst.kind == "blizzard_fade":
+			BlizzardEffect.draw_fade(blizzard_effects, world_view, burst)
+
+
+func _draw_power_whip_effects() -> void:
+	for fighter in fighters:
+		if (fighter.action_slot >= 0 and fighter.windup_left > 0
+				and fighter.move_at(fighter.action_slot).get("power_whip_effect", false)):
+			PowerWhipEffect.draw_charge(power_whip_effects, world_view, fighter, frame_number - fighter.action_started)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.get("power_whip_effect", false):
+			PowerWhipEffect.draw_flight(power_whip_effects, world_view, effect, frame_number)
+	for burst in bursts:
+		match burst.kind:
+			"power_whip_retract":
+				PowerWhipEffect.draw_retract(power_whip_effects, world_view, burst)
+			"power_whip_impact":
+				PowerWhipEffect.draw_impact(power_whip_effects, world_view, burst)
+
+
+func _draw_rock_slide_effects() -> void:
+	for fighter in fighters:
+		if fighter.action_slot < 0 or not fighter.move_at(fighter.action_slot).get("rock_slide_effect", false):
+			continue
+		var age := frame_number - fighter.action_started
+		var progress := float(age) / maxf(1.0, age + fighter.windup_left - 1)
+		var target := enemy if fighter == player else player
+		RockSlideEffect.draw_charge(rock_slide_effects, world_view, fighter, target, progress)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.get("rock_slide_effect", false):
+			RockSlideEffect.draw_flight(rock_slide_effects, world_view, effect, frame_number - int(effect.frame))
+	for burst in bursts:
+		match burst.kind:
+			"rock_slide_lift":
+				RockSlideEffect.draw_lift(rock_slide_effects, world_view, burst)
+			"rock_slide_impact":
+				RockSlideEffect.draw_impact(rock_slide_effects, world_view, burst)
+			"rock_slide_miss":
+				RockSlideEffect.draw_miss(rock_slide_effects, world_view, burst)
+
+
+func _draw_fire_blast_effects() -> void:
+	for fighter in fighters:
+		if fighter.action_slot >= 0 and fighter.move_at(fighter.action_slot).has("fire_blast_frames"):
+			FireBlastEffect.draw_charge(fire_blast_effects, world_view, fighter, frame_number - fighter.action_started)
+	for effect in projectiles:
+		if effect.frame <= frame_number and effect.move.has("fire_blast_frames"):
+			FireBlastEffect.draw_flight(fire_blast_effects, world_view, effect, frame_number - int(effect.release_frame))
+	for burst in bursts:
+		if burst.kind == "fire_blast_impact":
+			FireBlastEffect.draw_impact(fire_blast_effects, world_view, burst)
+
+
+func _draw_cut_echo() -> void:
+	for burst in bursts:
+		if burst.kind == "blade_swing" and burst.style == "cut":
+			Blade.echo(cut_echo, world_view, burst)
+
+
+func _draw_volley_warp() -> void:
+	volley_warp.material.set_shader_parameter("clock",frame_number/60.0)
+	for f in fighters:
+		if f.action_slot<0 or f.windup_left<=0: continue
+		var key: String = f.move_at(f.action_slot).get("volley_fx","")
+		if key in Volley.VOLUMES:
+			var age := frame_number-int(f.action_started)
+			Volley.cast(volley_warp,world_view,f,key,age,float(age+1)/(age+f.windup_left),enemy if f==player else player)
+	for shot in projectiles:
+		if shot.frame<=frame_number and shot.move.get("volley_fx") in Volley.VOLUMES:
+			Volley.flight(volley_warp,world_view,shot,frame_number-int(shot.frame),_active_weather())
+	for b in bursts:
+		if b.kind=="volley_hit" and b.style in Volley.VOLUMES:
+			Volley.impact(volley_warp,world_view,b)
+		elif b.kind=="volley_fade" and b.has("storm"):
+			var t := float(b.left)/float(b.max)
+			if b.storm in Volley.Arcane.KEYS:
+				Volley.Arcane.fade(volley_warp,world_view,b,t)
+				continue
+			if b.storm in Volley.Wind.KEYS:
+				Volley.Wind.fade(volley_warp,world_view,b,t)
+				continue
+			var size := Volley.Storm.COLUMN_SIZE*world_view.screen_scale(b.position)
+			var foot := world_view.screen_point(b.position,b.height-24)-Vector2.DOWN*size.y*(1-t)*0.32
+			Volley.tornado(volley_warp,foot,Volley.axis(world_view,b.position,b.height,b.direction),
+				size*Vector2(1.25-0.25*t,t),b.storm,0,"",t*t)
+	for clash in ranged_clashes:
+		if clash.first.move.get("volley_fx") in Volley.VOLUMES or clash.second.move.get("volley_fx") in Volley.VOLUMES:
+			RangedClashEffect.draw_hold(volley_warp,world_view,clash,frame_number-int(clash.start),RANGED_CLASH_FRAMES,true)
+
+
+func _draw_orb_effects() -> void:
+	for f in fighters:
+		if f.action_slot >= 0 and f.move_at(f.action_slot).has("martial_fx"):
+			Martial.cast(orb_effects, world_view, f, frame_number)
+			if f.lock_dash_style == "brick_break" and f.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+				var other := 1 - fighters.find(f)
+				if not _screens[other].is_empty():
+					Martial.screen(orb_effects, world_view, fighters[other])
+		elif _combos.has(f) and _combos[f].move.get("martial_fx") == "double_kick":
+			Martial.follow(orb_effects, world_view, f, _combos[f].wait)
+		if f.action_slot >= 0 and f.windup_left > 0 and f.move_at(f.action_slot).has("ram_fx"):
+			Ram.charge(orb_effects, world_view, f, frame_number - f.action_started)
+	for burst in bursts:
+		if burst.kind in ["martial_wake","martial_hit","martial_heal"]:
+			Martial.draw(orb_effects,world_view,burst)
+		elif burst.kind in ["ram_wake", "ram_hit", "ram_recoil"]:
+			Ram.draw(orb_effects, world_view, burst)
+		elif burst.kind=="special_guard":
+			Volley.Arcane.barrier(orb_effects,world_view,burst)
+		elif burst.kind == "wind_slow":
+			Volley.Wind.slow(orb_effects,world_view,burst)
+		elif burst.kind == "bubble_slow":
+			Volley.slow(orb_effects,world_view,burst)
+		elif burst.kind == "volley_hit":
+			Volley.impact(orb_effects,world_view,burst)
+		elif burst.kind == "volley_fade":
+			var t := float(burst.left)/float(burst.max)
+			var pos := world_view.screen_point(burst.position,burst.height)
+			var dir := Volley.axis(world_view,burst.position,burst.height,burst.direction)
+			for i in 7:
+				var ray := dir.rotated((i-3)*0.18)
+				Volley.fleck(orb_effects,pos+ray*38*(1-t),ray,5*t,Color(burst.color,t))
+		elif burst.kind == "blade_wake":
+			Blade.wake(orb_effects, world_view, burst)
+		elif burst.kind == "blade_swing":
+			Blade.swing(orb_effects, world_view, burst)
+	for fighter in fighters:
+		if fighter.visible and fighter.major == "冰冻":
+			Charged.Element.frozen(orb_effects, Electric.body(world_view, fighter), world_view.screen_scale(fighter.position) * fighter.sprite_scale)
+		if fighter.action_slot >= 0 and fighter.visible:
+			var active := fighter.move_at(fighter.action_slot)
+			if active.has("blade_fx"):
+				Blade.cast(orb_effects, world_view, fighter, active.blade_fx, frame_number, LOCK_STRIKE_DELAY)
+			elif active.has("charged_fx"):
+				Charged.cast(orb_effects, world_view, fighter, enemy if fighter == player else player,
+					active.charged_fx, frame_number, LOCK_STRIKE_DELAY)
+			var key: String = active.get("electric_fx", "")
+			if not key.is_empty():
+				Electric.charge(orb_effects, world_view, fighter, key, frame_number - fighter.action_started)
+	for burst in bursts:
+		if burst.kind == "beam_retract":
+			var start := world_view.screen_point(burst.origin, burst.origin_lift)
+			var tip := world_view.screen_point(burst.position, burst.height)
+			var fade := float(burst.left) / float(burst.max)
+			Charged.Beam.beam(orb_effects, start, start.lerp(tip, fade), world_view.screen_scale(burst.origin), frame_number, fade)
+		elif burst.kind == "charged_wake":
+			Charged.trail(orb_effects, world_view, burst)
+		elif burst.kind in ["charged_hit", "charged_swing"] and burst.left > 0:
+			Charged.finish(orb_effects, world_view, burst)
+		elif burst.kind in ["charge_boost", "charged_paralysis", "fang_flinch", "armor_drop", "burn_flare"]:
+			Charged.feedback(orb_effects, world_view, burst)
+		elif burst.kind in ["electric_hit", "spark_wake"]:
+			Electric.impact(orb_effects, world_view, burst)
+	for fighter in fighters:
+		if fighter.action_slot < 0 or fighter.windup_left <= 0:
+			continue
+		var move := fighter.move_at(fighter.action_slot)
+		var age := frame_number - fighter.action_started
+		var progress := float(age + 1) / float(age + fighter.windup_left)
+		var target := enemy if fighter == player else player
+		if move.has("volley_fx"):
+			Volley.cast(orb_effects,world_view,fighter,move.volley_fx,age,progress,target)
+		elif move.get("psyshock_effect", false):
+			PsyshockEffect.draw_charge(orb_effects, world_view, fighter, age, progress)
+		elif move.get("magical_leaf_effect", false):
+			MagicalLeafEffect.draw_charge(orb_effects, world_view, fighter, target, progress)
+		elif move.get("energy_ball_effect", false):
+			var muzzle := AuraSphereEffect.charge_point(fighter, target)
+			EnergyBallEffect.draw_charge(orb_effects, world_view, muzzle, fighter.height, age, progress)
+		elif move.get("aura_sphere_effect", false):
+			AuraSphereEffect.draw_charge(orb_effects, world_view, fighter, target, age, progress)
+		elif move.get("gleam_effect", false):
+			var point := fighter.position + fighter.facing * minf(25.0, maxf(0.0, fighter.position.distance_to(target.position) - float(move.width) * 0.5))
+			Gleam.draw_charge(orb_effects, world_view, point, fighter.height, progress)
+
+	for effect in projectiles:
+		if effect.frame > frame_number:
+			continue
+		var age := frame_number - int(effect.frame)
+		if effect.move.has("volley_fx"):
+			Volley.flight(orb_effects,world_view,effect,age,_active_weather())
+		elif effect.move.has("charged_fx"):
+			Charged.Beam.beam(orb_effects, Electric.body(world_view, effect.source),
+				world_view.screen_point(effect.position, effect.height + 32.0), world_view.screen_scale(effect.position), frame_number)
+		elif effect.move.has("electric_fx"):
+			Electric.flight(orb_effects, world_view, effect, age)
+		elif effect.move.get("psyshock_effect", false):
+			PsyshockEffect.draw_flight(orb_effects, world_view, effect, age)
+		elif effect.move.get("magical_leaf_effect", false):
+			MagicalLeafEffect.draw_flight(orb_effects, world_view, effect, age)
+		elif effect.move.get("energy_ball_effect", false):
+			EnergyBallEffect.draw_flight(orb_effects, world_view, effect, age)
+		elif effect.move.get("aura_sphere_effect", false):
+			AuraSphereEffect.draw_flight(orb_effects, world_view, effect, age)
+		elif effect.move.get("gleam_effect", false):
+			Gleam.draw_ring(orb_effects, world_view, effect.gleam_origin, effect.gleam_radius, effect.height, age)
+
+	for burst in bursts:
+		if burst.kind == "psyshock_impact":
+			PsyshockEffect.draw_impact(orb_effects, world_view, burst)
+			continue
+		if burst.kind in ["magical_leaf_impact", "magical_leaf_fade"]:
+			MagicalLeafEffect.draw_impact(orb_effects, world_view, burst)
+			continue
+		if burst.kind == "gleam_impact":
+			Gleam.draw_impact(orb_effects, world_view, burst)
+			continue
+		if burst.kind == "aura_sphere_impact":
+			AuraSphereEffect.draw_impact(orb_effects, world_view, burst)
+			continue
+		if burst.kind not in ["energy_ball_impact", "energy_ball_fade"]:
+			continue
+		var position: Vector2 = burst.position
+		var lift := EnergyBallEffect.HEIGHT + float(burst.span)
+		var center := world_view.screen_point(position, lift)
+		var scale := world_view.screen_scale(position)
+		var age := int(burst.max) - int(burst.left)
+		if burst.kind == "energy_ball_impact":
+			var ahead := world_view.screen_point(position + Vector2(burst.direction) * 48.0, lift)
+			EnergyBallEffect.draw_impact(orb_effects, center, (ahead - center).angle(), scale, age)
+		else:
+			EnergyBallEffect.draw_fade(orb_effects, center, scale, age)
+
+
+func _draw_gold_effects() -> void:
+	for index in range(fighters.size()):
+		var fighter := fighters[index]
+		if not fighter.charging_gold():
+			continue
+		var target := fighters[1 - index]
+		var age := frame_number - fighter.action_started
+		var progress := float(age) / maxf(1.0, age + fighter.windup_left)
+		var move := fighter.move_at(fighter.action_slot)
+		var launch := GoldenShurikenEffect.launch_point(fighter.position, target.position, fighter.facing, move.width)
+		var gather := fighter.position.lerp(launch, 0.32)
+		var ground := gather.lerp(launch, smoothstep(0.12, 0.94, progress))
+		var focus := _gold_camera_weight if fighter == player else 0.0
+		GoldenShurikenEffect.draw_charge(gold_effects, world_view, ground, progress, age, focus)
+	for effect in projectiles:
+		if effect.has("gold_charge_frames"):
+			var focus := _gold_camera_weight if effect.source == player else 0.0
+			GoldenShurikenEffect.draw_flight(gold_effects, world_view, effect.position,
+				effect.direction, frame_number - int(effect.frame), effect.gold_charge_frames, focus)
+	for burst in bursts:
+		if burst.kind == "gold_water_columns":
+			GoldenShurikenEffect.draw_impact(gold_effects, world_view, burst.position, burst.max - burst.left)
+
+
+func _draw_shurikens() -> void:
+	var size := SHURIKEN_FRAME_SIZE * SHURIKEN_SCALE / ArenaArt.GROUND_PROJECTION
+	for effect in projectiles:
+		if effect.frame > frame_number or not effect.move.has("projectile_frames"):
+			continue
+		var pos: Vector2 = effect.position - ArenaArt.visual_lift(SHURIKEN_HEIGHT + effect.height)
+		var index := (frame_number - int(effect.frame)) % SHURIKEN_FRAME_COUNT
+		_draw_effect_frame(shuriken_effects, effect.move.projectile_frames, SHURIKEN_FRAME_SIZE, index,
+			Rect2(pos - size * 0.5, size))
+
+
+func _draw_quick_attack_trail(burst: Dictionary) -> void:
+	var start: Vector2 = burst.position
+	var axis: Vector2 = burst.direction
+	var finish := start + axis * float(burst.span)
+	var across := axis.orthogonal()
+	var head := float(burst.left) / QUICK_ATTACK_TRAIL_FRAMES
+	var tail := maxf(0.0, head - 1.0 / QUICK_ATTACK_TRAIL_FRAMES)
+	for core: bool in [false, true]:
+		var width := 7.5 if core else 16.0
+		var tint := Color.WHITE if core else Color("#d9f2ff")
+		var head_side := across * width * head
+		var tail_side := across * width * tail
+		var head_color := Color(tint, smoothstep(0.0, 0.54, head) if core else head * 0.34)
+		var tail_color := Color(tint, smoothstep(0.0, 0.54, tail) if core else tail * 0.34)
+		var points := PackedVector2Array([start - tail_side, finish - head_side, finish + head_side])
+		var colors := PackedColorArray([tail_color, head_color, head_color])
+		if tail > 0.0:
+			points.append(start + tail_side)
+			colors.append(tail_color)
+		foreground_effects.draw_polygon(points, colors)
+
+
+func _ambush_target_center(target: Fighter) -> Vector2:
+	return target.position - ArenaArt.visual_lift(52.0 + target.height)
+
+
+func _leaf_contact_center(target: Fighter) -> Vector2:
+	return target.position - ArenaArt.visual_lift(57.0 + target.height)
+
+
+func _close_combat_fist_center(source: Fighter, reach: float, height_offset := 0.0) -> Vector2:
+	return source.position + source.facing * reach - ArenaArt.visual_lift(
+		source.sprite_scale * 40.0 + source.height + height_offset)
+
+
+func _draw_close_combat_lock(source: Fighter, target: Fighter) -> void:
+	var progress := smoothstep(0.0, 8.0, float(frame_number - source.action_started + 1))
+	var radius := lerpf(58.0, 42.0, progress)
+	foreground_effects.draw_set_transform(target.position, 0.0, Vector2(1.0, 0.35))
+	foreground_effects.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 28,
+		Color(CLOSE_COMBAT_GOLD, progress * 0.61), 2.1, true)
+	foreground_effects.draw_colored_polygon(PackedVector2Array([
+		Vector2(-7, 48), Vector2(0, 36), Vector2(7, 48), Vector2(0, 60)
+	]), Color(CLOSE_COMBAT_GOLD, progress * 0.82))
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_close_combat_cue(source: Fighter) -> void:
+	var elapsed := frame_number - (source.lock_dash_strike_frame - LOCK_STRIKE_DELAY)
+	if elapsed <= 3:
+		var glow := 1.0 - float(elapsed) / 6.0
+		var center := _close_combat_fist_center(source, 28.0)
+		foreground_effects.draw_set_transform(center, 0.0, Vector2.ONE / ArenaArt.GROUND_PROJECTION)
+		foreground_effects.draw_colored_polygon(PackedVector2Array([
+			Vector2(-16, 0), Vector2(-3, -3), Vector2(0, -13), Vector2(3, -3),
+			Vector2(16, 0), Vector2(3, 3), Vector2(0, 13), Vector2(-3, 3)
+		]), Color(CLOSE_COMBAT_WHITE, glow))
+		foreground_effects.draw_set_transform(Vector2.ZERO)
+	elif elapsed < LOCK_STRIKE_DELAY:
+		var beat := 4 if elapsed < 8 else 8
+		var strength := 1.0 - float(elapsed - beat) / 4.0
+		var level := 5.0 if beat == 4 else -4.0
+		_draw_close_combat_press(_close_combat_fist_center(source, 32.0, level), source.facing, strength * 0.63)
+
+
+func _draw_close_combat_press(center: Vector2, direction: Vector2, strength: float) -> void:
+	var angle := (direction * ArenaArt.GROUND_PROJECTION).angle()
+	var scale := Vector2.ONE * (0.55 + strength * 0.45) / ArenaArt.GROUND_PROJECTION
+	foreground_effects.draw_set_transform_matrix(Transform2D(
+		Vector2.RIGHT.rotated(angle) * scale, Vector2.DOWN.rotated(angle) * scale, center))
+	foreground_effects.draw_colored_polygon(PackedVector2Array([
+		Vector2(-15, -5), Vector2(-2, -8), Vector2(6, -12), Vector2(14, -9), Vector2(19, -4),
+		Vector2(19, 5), Vector2(12, 10), Vector2(4, 11), Vector2(-4, 7), Vector2(-15, 5)
+	]), Color(CLOSE_COMBAT_GOLD, strength * 0.72))
+	foreground_effects.draw_colored_polygon(PackedVector2Array([
+		Vector2(-9, -3), Vector2(4, -6), Vector2(11, -7), Vector2(15, -3),
+		Vector2(13, 5), Vector2(4, 6), Vector2(-9, 4)
+	]), Color(CLOSE_COMBAT_WHITE, strength * 0.86))
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_blade_lock(source: Fighter, target: Fighter, color: Color) -> void:
+	var progress := smoothstep(0.0, 6.0, float(frame_number - source.action_started + 1))
+	var radius := lerpf(57.0, 42.0, progress)
+	foreground_effects.draw_set_transform(target.position, 0.0, Vector2(1.0, 0.38))
+	foreground_effects.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 24, Color(color, progress * 0.74), 2.7, true)
+	var marker := PackedVector2Array([Vector2(-13, 53), Vector2(-6, 30), Vector2(14, 28),
+		Vector2(7, 48), Vector2(-4, 55)])
+	foreground_effects.draw_colored_polygon(marker, Color(color, progress))
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+	if source.lock_dash_pose != Fighter.LockDashPose.WINDUP:
+		return
+	var wrist := source.position + source.facing * 34.0 - ArenaArt.visual_lift(43.0)
+	var blade := source.facing * lerpf(5.0, 42.0, progress)
+	var width := ArenaArt.visual_lift(6.0 * progress)
+	foreground_effects.draw_colored_polygon(PackedVector2Array([
+		wrist - width, wrist + blade - width * 0.55, wrist + blade * 0.37 + width * 0.15, wrist + width
+	]), Color(color, progress))
+
+
+func _draw_ambush_lock(source: Fighter, target: Fighter) -> void:
+	var progress := smoothstep(0.0, 10.0, float(frame_number - source.action_started))
+	var radius := lerpf(97.0, 52.0, progress)
+	var marker := _ambush_target_center(target) - ArenaArt.visual_lift(12.0)
+	foreground_effects.draw_set_transform(marker, 0.0, Vector2.ONE / ArenaArt.GROUND_PROJECTION)
+	for angle: float in [0.0, PI]:
+		var axis := Vector2.from_angle(angle)
+		foreground_effects.draw_arc(Vector2.ZERO, radius, angle - 0.46, angle + 0.46, 14, AMBUSH_VIOLET, 6.0, true)
+		foreground_effects.draw_arc(Vector2.ZERO, radius, angle - 0.28, angle + 0.28, 12, AMBUSH_GLEAM, 2.0, true)
+		var tip := axis * (radius - 14.0)
+		var base := axis * (radius - 6.0)
+		foreground_effects.draw_colored_polygon(PackedVector2Array([
+			tip, base + axis.orthogonal() * 5.0, base - axis.orthogonal() * 5.0]), AMBUSH_GLEAM)
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+	if source.lock_dash_pose == Fighter.LockDashPose.WINDUP:
+		var hand := source.position + source.facing * 28.0 - ArenaArt.visual_lift(35.0)
+		var angle := (source.facing * ArenaArt.GROUND_PROJECTION).angle() - 0.53
+		foreground_effects.draw_set_transform(hand, 0.0, Vector2.ONE / ArenaArt.GROUND_PROJECTION)
+		var glint := Vector2.from_angle(angle) * 18.0 * progress
+		foreground_effects.draw_line(-glint, glint, Color(AMBUSH_VIOLET, progress), 6.0, true)
+		foreground_effects.draw_line(-glint * 0.5, glint * 0.5, Color(AMBUSH_GLEAM, progress), 2.0, true)
+		foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_close_strike_cue(source: Fighter) -> void:
+	var elapsed := frame_number - (source.lock_dash_strike_frame - LOCK_STRIKE_DELAY)
+	var progress := clampf(float(elapsed) / LOCK_STRIKE_DELAY, 0.0, 1.0)
+	var color := LEAF_LIME if source.lock_dash_style == "leaf_blade" else AMBUSH_VIOLET
+	if source.lock_dash_style == "x_scissor":
+		color = XScissorEffect.CYAN
+	elif source.lock_dash_style == "aerial_ace":
+		color = AERIAL_ACE_ICE
+	var glint := source.position + source.facing * 29.0 - ArenaArt.visual_lift(45.0)
+	var angle := (source.facing * ArenaArt.GROUND_PROJECTION).angle() - 0.49
+	foreground_effects.draw_set_transform(glint, angle, Vector2.ONE / ArenaArt.GROUND_PROJECTION)
+	var width := lerpf(42.0, 21.0, progress)
+	var alpha := lerpf(1.0, 0.55, progress)
+	var blade := PackedVector2Array([
+		Vector2(-width * 0.55, 0), Vector2(0, -6),
+		Vector2(width, 0), Vector2(0, 6)])
+	foreground_effects.draw_colored_polygon(blade, Color(color, alpha * 0.92))
+	foreground_effects.draw_line(Vector2(-width * 0.36, 0), Vector2(width * 0.84, 0), Color.WHITE, 2.8, true)
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_ace_lock(source: Fighter, target: Fighter) -> void:
+	var alpha := smoothstep(0.0, 11.0, float(frame_number - source.action_started + 1))
+	var radius := lerpf(66.0, 47.0, alpha)
+	var center := target.position - ArenaArt.visual_lift(51.0 + target.height)
+	foreground_effects.draw_set_transform(center, 0.0, Vector2.ONE / ArenaArt.GROUND_PROJECTION)
+	for angle: float in [0.0, PI]:
+		foreground_effects.draw_arc(Vector2.ZERO, radius, angle - 0.37, angle + 0.37, 14,
+			Color(AERIAL_ACE_ICE, alpha * 0.82), 2.6, true)
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_ace_orbit(canvas: CanvasItem, fighter: Fighter, behind: bool) -> void:
+	var alpha := 0.0
+	var elapsed := float(frame_number - fighter.action_started)
+	match fighter.lock_dash_pose:
+		Fighter.LockDashPose.WINDUP:
+			alpha = smoothstep(0.0, 10.0, elapsed + 1.0)
+		Fighter.LockDashPose.DASH:
+			alpha = 1.0 - smoothstep(0.0, 5.0, float(frame_number - fighter.lock_dash_started))
+	if alpha <= 0.0:
+		return
+	var center := fighter.position - ArenaArt.visual_lift(51.0 + fighter.height)
+	var horizontal := lerpf(50.0, 106.0, alpha)
+	var vertical := lerpf(29.0, 56.0, alpha)
+	var edge := PackedVector2Array([Vector2(-35, 9), Vector2(-22, -5), Vector2(-10, -13),
+		Vector2(8, -17), Vector2(34, -15), Vector2(17, -9), Vector2(5, -1), Vector2(-13, 3)])
+	var core := PackedVector2Array([Vector2(-25, 5), Vector2(-12, -7), Vector2(8, -14),
+		Vector2(29, -15), Vector2(11, -8), Vector2(0, -1)])
+	for index in range(8):
+		var angle := index * TAU / 8.0 + elapsed * 0.21
+		var depth := sin(angle)
+		if (depth < 0.0) != behind:
+			continue
+		var point := center + Vector2(cos(angle) * horizontal, depth * vertical) / ArenaArt.GROUND_PROJECTION
+		var rotation := angle + PI * 0.48
+		var scale := Vector2(lerpf(0.68, 1.0, alpha) + float(index % 3) * 0.1, lerpf(0.63, 1.0, alpha))
+		scale /= ArenaArt.GROUND_PROJECTION
+		canvas.draw_set_transform_matrix(Transform2D(
+			Vector2.RIGHT.rotated(rotation) * scale, Vector2.DOWN.rotated(rotation) * scale, point))
+		var visibility := alpha * (0.69 if behind else 1.0)
+		canvas.draw_colored_polygon(edge, Color(AERIAL_ACE_BLUE, 0.80 * visibility))
+		canvas.draw_colored_polygon(core, Color(AERIAL_ACE_WHITE, visibility))
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_ace_glint(canvas: CanvasItem, position: Vector2, radius: float, opacity: float) -> void:
+	var shape := PackedVector2Array([Vector2(-radius, 0), Vector2(-4, -3), Vector2(0, -radius * 0.78),
+		Vector2(4, -3), Vector2(radius, 0), Vector2(4, 3), Vector2(0, radius * 0.78), Vector2(-4, 3)])
+	canvas.draw_set_transform(position, -0.38, Vector2.ONE / ArenaArt.GROUND_PROJECTION)
+	canvas.draw_colored_polygon(shape, Color(AERIAL_ACE_WHITE, opacity))
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_ace_return_light(fighter: Fighter) -> void:
+	var elapsed := fighter.ace_return_clock - Fighter.ACE_RETURN_DELAY
+	var alpha := 1.0 - smoothstep(float(Fighter.ACE_RETURN_TRAVEL - 3),
+		float(Fighter.ACE_RETURN_TRAVEL), float(elapsed))
+	var point := fighter.position - ArenaArt.visual_lift(42.0 + fighter.height)
+	var angle := (fighter.facing * ArenaArt.GROUND_PROJECTION).angle()
+	var scale := Vector2.ONE / ArenaArt.GROUND_PROJECTION
+	foreground_effects.draw_set_transform_matrix(Transform2D(
+		Vector2.RIGHT.rotated(angle) * scale, Vector2.DOWN.rotated(angle) * scale, point))
+	foreground_effects.draw_colored_polygon(PackedVector2Array([
+		Vector2(-45, 0), Vector2(-14, -8), Vector2(5, -16), Vector2(27, -8),
+		Vector2(34, 0), Vector2(25, 9), Vector2(5, 16), Vector2(-15, 8)
+	]), Color(AERIAL_ACE_ICE, alpha * 0.87))
+	foreground_effects.draw_colored_polygon(PackedVector2Array([
+		Vector2(-36, 0), Vector2(-10, -5), Vector2(9, -10), Vector2(24, -5),
+		Vector2(29, 0), Vector2(22, 5), Vector2(9, 10), Vector2(-10, 5)
+	]), Color(AERIAL_ACE_WHITE, alpha))
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+	if elapsed < 4:
+		_draw_ace_glint(foreground_effects, point, 35.0 - elapsed * 4.0, alpha * (1.0 - elapsed * 0.20))
+
+
+func _draw_locked_dash_frame(burst: Dictionary, index: int, effect_scale: float, art_forward: float) -> void:
+	var direction: Vector2 = burst.direction * ArenaArt.GROUND_PROJECTION
+	if direction.is_zero_approx():
+		direction = Vector2.RIGHT
+	var angle := direction.angle() - art_forward
+	var scale := Vector2.ONE * effect_scale / ArenaArt.GROUND_PROJECTION
+	foreground_effects.draw_set_transform_matrix(Transform2D(
+		Vector2.RIGHT.rotated(angle) * scale, Vector2.DOWN.rotated(angle) * scale, burst.position))
+	_draw_effect_frame(foreground_effects, burst.texture, LOCK_DASH_FRAME_SIZE, index,
+		Rect2(-LOCK_DASH_FRAME_SIZE * 0.5, LOCK_DASH_FRAME_SIZE))
+	foreground_effects.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_ground_effects() -> void:
+	for ice in ice_beams:
+		ice.draw_ground(ground_effects, frame_number)
+		ice.draw_blocks(ground_effects, frame_number, false)
+	for team in range(fighters.size()):
+		if _absent(team):
+			continue
+		if is_showing_entrance() and _entrance_time < TrainerEntrance.release_time(team):
+			continue
+		var fighter := fighters[team]
+		var opacity := 1.0 - 0.80 * _gold_camera_weight if fighter == player else 1.0
+		fighter.draw_ground_shadow(ground_effects, opacity)
+	var dim := 0.0
+	for fighter in fighters:
+		if fighter.lock_dash_style != "ambush":
+			continue
+		match fighter.lock_dash_pose:
+			Fighter.LockDashPose.WINDUP:
+				dim = maxf(dim, smoothstep(0.0, 10.0, float(frame_number - fighter.action_started)) * 0.19)
+			Fighter.LockDashPose.DASH:
+				dim = maxf(dim, 0.19)
+			Fighter.LockDashPose.CLOSE:
+				dim = maxf(dim, 0.15)
+			Fighter.LockDashPose.STRIKE:
+				dim = maxf(dim, float(fighter.attack_flash) / 9.0 * 0.19)
+	if dim > 0.0:
+		ground_effects.draw_rect(Rect2(Vector2.ZERO, ArenaArt.SIZE), Color(AMBUSH_INK, dim))
+	for ghost in dash_afterimages:
+		var alpha := 0.58 * pow(float(ghost.left) / float(ghost.max), 1.4)
+		var pos: Vector2 = ghost.position
+		var size: Vector2 = ghost.size
+		if ghost.mirror:
+			ground_effects.draw_set_transform(pos + Vector2(size.x, 0.0), 0.0, Vector2(-1.0, 1.0))
+		else:
+			ground_effects.draw_set_transform(pos)
+		ground_effects.draw_texture_rect_region(ghost.texture, Rect2(Vector2.ZERO, size), ghost.region,
+			Color(ghost.tint, alpha))
+	ground_effects.draw_set_transform(Vector2.ZERO)
+	for fighter in fighters:
+		if fighter.lock_dash_style == "aerial_ace":
+			_draw_ace_orbit(ground_effects, fighter, true)
+	for fighter in fighters:
+		if fighter.action_slot < 0 or fighter.windup_left <= 0:
+			continue
+		var move: Dictionary = fighter.move_at(fighter.action_slot)
+		if move.kind != "ground":
+			continue
+		var color := Color(type_color(move.type), 0.72)
+		if move.has("wave_speed"):
+			var target := enemy if fighter == player else player
+			var age := float(frame_number - fighter.action_started)
+			var progress := age / maxf(1.0, age + fighter.windup_left)
+			SurfEffect.draw_gather(ground_effects, fighter.position, SurfWave.aim(fighter, target), float(move.width) * 0.5, progress)
+			continue
+		if move.get("arena_wide", false):
+			var age := float(frame_number - fighter.action_started)
+			var progress := age / maxf(1.0, age + fighter.windup_left)
+			EarthquakeEffect.draw_warning(ground_effects, fighter.position, progress)
+			continue
+		ground_effects.draw_circle(fighter.position, float(move.reach), Color(color, 0.13))
+		ground_effects.draw_arc(fighter.position, float(move.reach), 0.0, TAU, 48, color, 2)
+	for wave in surf_waves:
+		SurfEffect.draw_waterline(ground_effects, wave, frame_number)
+	for effect in projectiles:
+		if (effect.frame > frame_number or effect.move.kind == "homing" or effect.move.has("volley_fx") or effect.move.has("electric_fx") or effect.move.has("charged_fx")
+				or effect.move.has("projectile_frames") or effect.has("pulse_origin") or effect.has("gold_charge_frames")
+				or effect.has("flame_origin") or effect.has("hydro_origin") or effect.has("ice_effect")
+				or effect.move.get("energy_ball_effect", false) or effect.move.has("fire_blast_frames")
+				or effect.move.has("water_gun_frames") or effect.move.has("air_cutter_frames")
+				or effect.move.has("seed_bomb_frames")
+				or effect.move.has("leaf_storm_frames")
+				or effect.move.get("blizzard_effect", false)
+				or effect.move.get("power_whip_effect", false)
+				or effect.move.get("psyshock_effect", false)
+				or effect.move.get("rock_slide_effect", false) or effect.move.get("gleam_effect", false)):
+			continue
+		var pos: Vector2 = effect.position - ArenaArt.visual_lift(15.0 + effect.height)
+		var color: Color = effect.color
+		ground_effects.draw_rect(Rect2(pos - effect.direction * 9.0 - Vector2(5, 5), Vector2(10, 10)), Color(color, 0.36))
+		ground_effects.draw_circle(pos, 8.0, color)
+		ground_effects.draw_circle(pos, 4.0, Color("#ffffed"))
+	for burst in bursts:
+		var progress := 1.0 - float(burst.left) / float(burst.max)
+		var pos: Vector2 = burst.position
+		var color := Color(burst.color, lerpf(1.0, 0.15, progress))
+		match burst.kind:
+			"wind_frost":
+				Volley.Wind.frost(ground_effects,burst,progress)
+			"pulse_shock":
+				var spread := 1.0 - (1.0 - progress) ** 2.3
+				ground_effects.draw_set_transform(pos, 0.0, Vector2(1.0, 0.35))
+				ground_effects.draw_arc(Vector2.ZERO, lerpf(19.0, 133.0, spread), 0.0, TAU, 46,
+					Color(burst.color, (1.0 - progress) * 0.56), lerpf(4.0, 2.0, spread), true)
+				ground_effects.draw_set_transform(Vector2.ZERO)
+			"aerial_ace_wake":
+				var tail: Vector2 = burst.direction * float(burst.span)
+				var fade := 1.0 - progress
+				ground_effects.draw_line(pos, pos + tail, Color(AERIAL_ACE_ICE, fade * 0.42), 7.5 * fade, true)
+				ground_effects.draw_line(pos, pos + tail, Color(AERIAL_ACE_WHITE, fade * 0.94), 3.0 * fade, true)
+			"aerial_ace_shock", "aerial_ace_land":
+				var power := 1.0 - (1.0 - progress) ** 2
+				var radius := 170.0 if burst.kind == "aerial_ace_shock" else 70.0
+				ground_effects.draw_set_transform(pos, 0.0, Vector2(1.0, 0.34))
+				ground_effects.draw_arc(Vector2.ZERO, lerpf(22.0, radius, power), 0.0, TAU, 44,
+					Color(AERIAL_ACE_ICE, (1.0 - progress) ** 1.35 * 0.8), lerpf(5.0, 2.0, power), true)
+				ground_effects.draw_set_transform(Vector2.ZERO)
+			"close_combat_wake":
+				var tail: Vector2 = burst.direction * float(burst.span)
+				var fade := 1.0 - progress
+				ground_effects.draw_line(pos, pos + tail, Color(CLOSE_COMBAT_GOLD, fade * 0.38), 13.0 * fade, true)
+				ground_effects.draw_line(pos, pos + tail, Color(CLOSE_COMBAT_WHITE, fade * 0.88), 4.0 * fade, true)
+				var low := ArenaArt.visual_lift(12.0)
+				ground_effects.draw_line(pos + low, pos + low + tail, Color(CLOSE_COMBAT_GOLD, fade * 0.63), 2.0 * fade, true)
+			"close_combat_floor":
+				var age := int(burst.max) - int(burst.left) - CLOSE_COMBAT_RING_DELAY
+				if age >= 0:
+					var lifetime := float(burst.max) - CLOSE_COMBAT_RING_DELAY
+					var ring_progress := 1.0 - (1.0 - age / lifetime) ** 2
+					var fade := 1.0 - age / lifetime
+					ground_effects.draw_set_transform(pos, 0.0, Vector2(1.0, 0.35))
+					ground_effects.draw_arc(Vector2.ZERO, lerpf(23.0, 178.0, ring_progress), 0.0, TAU, 48,
+						Color(CLOSE_COMBAT_GOLD, fade * 0.84), lerpf(5.0, 2.0, ring_progress), true)
+					ground_effects.draw_set_transform(Vector2.ZERO)
+			"leaf_trail", "slash_trail":
+				_draw_leaf_trail(burst, progress)
+			"ambush_trail":
+				var tail: Vector2 = burst.direction * float(burst.span)
+				var fade := 1.0 - progress
+				ground_effects.draw_line(pos, pos + tail, Color(AMBUSH_INK, fade * 0.82), 24.0 * fade, true)
+				ground_effects.draw_line(pos, pos + tail, Color(AMBUSH_VIOLET, fade * 0.95), 4.0 * fade, true)
+				var glint := ArenaArt.visual_lift(13.0)
+				ground_effects.draw_line(pos - glint, pos + tail - glint, Color(AMBUSH_GLEAM, fade * 0.60), 2.0, true)
+			"ambush_launch", "ambush_ring":
+				var spread := 1.0 - (1.0 - progress) ** 2
+				ground_effects.draw_set_transform(pos, 0.0, Vector2(1.0, 0.31))
+				ground_effects.draw_arc(Vector2.ZERO, 14.0 + 93.0 * spread, 0.0, TAU, 36,
+					Color(AMBUSH_VIOLET, (1.0 - progress) * 0.63), 5.0, true)
+				ground_effects.draw_set_transform(Vector2.ZERO)
+				if burst.kind == "ambush_launch":
+					for index in range(10):
+						var offset := Vector2.from_angle(index * TAU / 10.0) * Vector2(57.0, 24.0) * spread
+						ground_effects.draw_circle(pos + offset - burst.direction * 16.0 * spread,
+							(5.0 + index % 3 * 3.0) * (1.0 - progress), Color(AMBUSH_INK, 0.71 * (1.0 - progress)), true)
+			"quick_dust":
+				var index := int(burst.max) - int(burst.left)
+				ground_effects.draw_set_transform(pos, burst.direction.angle())
+				_draw_effect_frame(ground_effects, burst.texture, DASH_DUST_SIZE, index,
+					Rect2(-DASH_DUST_SIZE * 0.5, DASH_DUST_SIZE))
+				ground_effects.draw_set_transform(Vector2.ZERO)
+			"slash":
+				var angle: float = burst.direction.angle()
+				ground_effects.draw_arc(pos, burst.span, angle - 0.75, angle + 0.75, 16, color, 3.0)
+			"ring":
+				ground_effects.draw_arc(pos, maxf(2.0, burst.span * progress), 0.0, TAU, 40, color, 3.0)
+				ground_effects.draw_arc(pos, burst.span, 0.0, TAU, 40, Color(color, color.a * 0.55), 2.0)
+			"earthquake_impact":
+				EarthquakeEffect.draw_floor(ground_effects, burst.earthquake, int(burst.max) - int(burst.left))
+			"horsepower_launch", "horsepower_skid", "horsepower_impact":
+				HorsepowerEffect.draw_floor(ground_effects, burst)
+			"hit":
+				for index in range(6):
+					var offset := Vector2.from_angle(index * TAU / 6.0)
+					ground_effects.draw_line(pos + offset * 6.0, pos + offset * (10.0 + burst.span * progress), color, 2)
+
+
+func _draw_leaf_trail(burst: Dictionary, progress: float) -> void:
+	var silver: bool = burst.kind == "slash_trail"
+	var direction: Vector2 = burst.direction
+	var tail := direction * float(burst.span)
+	var fade := 1.0 - progress
+	var point: Vector2 = burst.position - ArenaArt.visual_lift(13.0 + float(burst.height))
+	ground_effects.draw_line(point, point + tail, Color(MetalClawEffect.STEEL if silver else LEAF_SHADOW, fade * 0.62), 16.0 * fade, true)
+	ground_effects.draw_line(point, point + tail, Color(burst.color, fade * 0.85), 4.0 * fade, true)
+	for side: float in [-1.0, 1.0]:
+		var drift := direction.orthogonal() * side
+		var leaf := point + tail * (0.32 if side < 0.0 else 0.68) + drift * (10.0 + progress * 28.0)
+		ground_effects.draw_colored_polygon(PackedVector2Array([
+			leaf - direction * (8.0 * fade), leaf + drift * (4.0 * fade), leaf + direction * (8.0 * fade)
+		]), Color(MetalClawEffect.WHITE if silver else LEAF_LIME, fade * 0.75))
+
+
+func _announce_passive(fighter: Fighter) -> void:
+	_show_feedback(fighter, Abilities.label_for(fighter.ability_id), Color("#ffe091"))
+
+
+func _queue_passive(fighter: Fighter, changes: Dictionary) -> void:
+	if not changes.is_empty():
+		_pending_stages.append({"fighter": fighter, "changes": changes, "passive": true})
+
+
+func _has_plus_partner(fighter: Fighter) -> bool:
+	var party := player_party if player_party.has(fighter) else enemy_party
+	for partner in party:
+		if partner != fighter and partner.hp > 0 and partner.ability_id in [57, 58]:
+			return true
+	return false
+
+
+func _on_ability_entry(fighter: Fighter, opponent: Fighter) -> void:
+	if fighter.hp <= 0 or fighter.gas_suppressed: return
+	if fighter.ability_id == 36 and opponent.ability_id not in Rules.NO_TRACE:
+		fighter.trace_original = 36
+		fighter.ability_id = opponent.ability_id
+		arena.screens[fighters.find(fighter)].set_fighter(fighter)
+		_show_feedback(fighter,"复制 · "+Abilities.label_for(fighter.ability_id),Color("#ffe091"))
+	elif fighter.ability_id == 150 and opponent.ability_id != 150 and opponent.hp > 0 and not _transformed.has(fighter):
+		_copy_form(fighter,opponent)
+	_update_effective_speed(fighter)
+	_queue_weather(fighter, Abilities.ENTRY_WEATHER.get(fighter.ability_id, ""))
+	fighter.condition_frames = 0
+	if fighter.ability_id == 88:
+		var defense := float(opponent.staged_stat("defense"))
+		var special := float(opponent.staged_stat("special_defense"))
+		if not _active_weather().is_empty():
+			defense *= weather.defense_multiplier(opponent.battle_types, true)
+			special *= weather.defense_multiplier(opponent.battle_types, false)
+		_queue_passive(fighter, {"attack": 1} if defense < special else {"special_attack": 1})
+	if fighter.ability_id == 22 and opponent.hp > 0:
+		_announce_passive(fighter)
+		if opponent.ability_id in [12,20,39,113]:
+			_announce_passive(opponent)
+		else:
+			_pending_stages.append({"fighter":opponent,"changes":{"attack":-1},"opponent":true})
+			if opponent.ability_id == 155: _queue_passive(opponent,{"speed":1})
+
+
+func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, cast := {}) -> void:
+	if source == target:
+		return
+	Status.queue_hit(self,source,target,move,cast)
+	if target.hp == 0:
+		if source.hp <= 0 or not fighters.has(source):
+			return
+		if source.ability_id == 153:
+			_queue_passive(source, {"attack": 1})
+		elif source.ability_id == 210 and not source.bond_triggered and not _transformed.has(source):
+			source.bond_triggered = true
+			_queue_passive(source, {"attack": 1, "special_attack": 1, "speed": 1})
+		return
+	var changes := Conditions.reactive_stages(target.ability_id, move, condition_rng)
+	if move.get("martial_fx") == "cross_chop" and target.ability_id == 83 and not changes.is_empty():
+		cast["critical"] = true
+	if target.ability_id == 83 and not changes.is_empty():
+		changes.attack = 6 - int(target.stages.attack)
+	_queue_passive(target, changes)
+
+
+func _tick_conditions() -> void:
+	for team in fighters.size():
+		var fighter := fighters[team]
+		if fighter.hp <= 0 or _absent(team):
+			continue
+		var id := fighter.ability_id
+		Status.tick(self,fighter,fighters[1 - team])
+		if fighter.hp <= 0: continue
+		if not fighter.effects.has("回复封锁") and fighter.held_item == Conditions.BERRY and fighter.hp * 2 <= fighter.panel[0]:
+			fighter.held_item = ""
+			var heal := maxi(1, floori(fighter.panel[0] / 4.0))
+			fighter.hp = mini(fighter.panel[0], fighter.hp + heal)
+			_show_feedback(fighter, "文柚果 +%d" % heal, Color("#c5f9d3"))
+			if id == 84:
+				fighter.unburden_active = true
+				_update_effective_speed(fighter)
+				_announce_passive(fighter)
+		if id in [3, 61, 141]:
+			fighter.condition_frames += 1
+			if fighter.condition_frames >= Conditions.PERIOD:
+				fighter.condition_frames = 0
+				if id == 61:
+					if fighter.major != "" and condition_rng.randi_range(1,3) == 1:
+						Status.clear(self,fighter,fighter.major)
+						_announce_passive(fighter)
+				else:
+					_queue_passive(fighter, {"speed": 1} if id == 3 else Conditions.moody(fighter.stages, condition_rng))
+		var boosted: bool = (Abilities.LOW_HP_BOOSTS.has(id) and fighter.hp * 3 <= fighter.panel[0]) or (
+				id == 57 and _has_plus_partner(fighter)) or (id == 94 and _active_weather() == "sun") or (
+				Abilities.WEATHER_SPEED.has(id) and Abilities.WEATHER_SPEED[id] == _active_weather())
+		if boosted and not fighter.active_passive:
+			_announce_passive(fighter)
+		fighter.active_passive = boosted
+
+ 
+func _ability_heal(fighter: Fighter, divisor: int) -> int:
+	if fighter.hp <= 0 or fighter.effects.has("回复封锁"): return 0
+	var amount := mini(fighter.panel[0] - fighter.hp, maxi(1,floori(float(fighter.panel[0]) / divisor)))
+	if amount > 0:
+		fighter.hp += amount
+		_show_feedback(fighter,"%s +%d" % [Abilities.label_for(fighter.ability_id),amount],Color("#a4ffc2"))
+	return amount
+
+
+func _weather_abilities(kind: String) -> void:
+	for team in fighters.size():
+		var f := fighters[team]
+		if f.hp <= 0 or _absent(team): continue
+		if f.ability_id == 87:
+			if kind == "rain": _ability_heal(f,8)
+			elif kind == "sun":
+				var cost := mini(f.hp,maxi(1,floori(f.panel[0]/8.0)))
+				f.hp -= cost
+				_show_damage(f,"干燥皮肤 −%d" % cost,Color("#ffae69"))
+		elif (kind == "rain" and f.ability_id == 44) or (kind == "snow" and f.ability_id == 115):
+			_ability_heal(f,16)
+		elif kind == "rain" and f.ability_id == 93 and f.major != "":
+			Status.clear(self,f,f.major)
+			_announce_passive(f)
+
+
+func _absorb_hit(f: Fighter, cast: Dictionary) -> void:
+	# Each segment is immune. Trigger the benefit only once per recipient and cast.
+	var key := "absorbed_%d" % f.get_instance_id()
+	if f.hp <= 0 or cast.has(key): return
+	cast[key] = true
+	match f.ability_id:
+		10,11,87:
+			if _ability_heal(f,4) > 0: return
+		18:
+			_pending_fire.append(f)
+		78:
+			_queue_passive(f,{"speed":1})
+			return
+		31,114:
+			_queue_passive(f,{"special_attack":1})
+			return
+		157:
+			_queue_passive(f,{"attack":1})
+			return
+	_announce_passive(f)
+
+ 
+func _damp_blocks(source: Fighter,target: Fighter,move: Dictionary) -> bool:
+	if not Rules.explosive(move): return false
+	return source.ability_id == 6 or Rules.defender(source.ability_id,target.ability_id) == 6
+
+
+func _sync_gas(resume := true) -> void:
+	var gas := false
+	for side in 2:
+		if fighters[side].hp > 0 and fighters[side].native_ability == 256 and not _absent(side):
+			gas = true
+	var changed := false
+	for side in 2:
+		var f := fighters[side]
+		var suppress := gas and f.native_ability not in Rules.UNSUPPRESSIBLE
+		if f.gas_suppressed == suppress: continue
+		f.gas_suppressed = suppress
+		arena.screens[side].set_fighter(f)
+		changed = true
+		if suppress:
+			f.active_passive = false
+			f.condition_frames = 0
+		elif resume and f.hp > 0 and not _absent(side):
+			if not _deferred_entries.has(f): _deferred_entries.append(f)
+	if changed:
+		for f in fighters: _update_effective_speed(f)
+	if not resume: return
+	for member in _deferred_entries.duplicate():
+		var side := fighters.find(member)
+		if side < 0 or member.hp <= 0 or member.gas_suppressed or _absent(side):
+			_deferred_entries.erase(member)
+			continue
+		if _absent(1-side) or fighters[1-side].hp <= 0: continue
+		_deferred_entries.erase(member)
+		_on_ability_entry(member,fighters[1-side])
+
+
+func _restore_form(f: Fighter) -> void:
+	if not _transformed.has(f): return
+	var saved: Dictionary = _transformed[f]
+	_transformed.erase(f)
+	var health := f.hp
+	f.change_form(saved.species,Roster.stats(saved.species),saved.moves)
+	f.panel.assign(saved.panel)
+	f.hp = health
+	f.max_stamina = saved.stamina
+	f.stamina = minf(f.stamina,f.max_stamina)
+	f.ability_id = saved.ability
+	f.pp_left.assign(saved.pp)
+	f.pp_max.assign(saved.max)
+	f.pp_spent.assign(saved.spent)
+	f.cooldowns.assign(saved.cooldowns)
+	f.cooldown_totals.assign(saved.totals)
+	_base_speeds[f] = saved.speed
+	f.released_slot = -1
+	f.attack_flash = 0
+	_update_effective_speed(f)

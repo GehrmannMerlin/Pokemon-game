@@ -1,0 +1,317 @@
+PMD Sprite Repository
+https://sprites.pmdcollab.org/
+https://github.com/PMDCollab/SpriteCollab
+
+0001  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0002  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0003  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0004  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, baronessfaron
+0005  Sprites: CHUNSOFT, Grimlin, bwappi  Portrait: 0palite, CHUNSOFT
+0006  Sprites: CHUNSOFT, Emboarger  Portrait: 0palite, CHUNSOFT
+0007  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0008  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0009  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin, Top_Kec
+0252  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0253  Sprites: CHUNSOFT, Deeshura, JFain  Portrait: CHUNSOFT, Davilos, baronessfaron
+0254  Sprites: CHUNSOFT  Portrait: 0palite, CHUNSOFT, baronessfaron
+0255  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0256  Sprites: CHUNSOFT  Portrait: Blanky, CHUNSOFT, JFain
+0257  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Noo
+0258  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0259  Sprites: CHUNSOFT  Portrait: CHUNSOFT, C_Pariah
+0260  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Emmuffin
+0280  Sprites: CHUNSOFT, JFain, NeroIntruder  Portrait: CHUNSOFT, JFain, baronessfaron
+0281  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, JFain, PhillipsYoung
+0282  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin, Ichor
+0447  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Fearless-Quit
+0448  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Deeshura, Emmuffin, G〜, JFain, MilesFarber
+0497  Sprites: NeroIntruder  Portrait: Emboarger, Emmuffin, NeroIntruder
+0656  Sprites: Emmuffin  Portrait: C_Pariah, Cloudy, Emmuffin, G〜, baronessfaron, ◥θ┴θ◤
+0657  Sprites: Caitemis, Keldaan  Portrait: JustAGunk, NOLASMOR, baronessfaron, ◥θ┴θ◤
+0658-ash  Sprites: Jhony-Rex, Soulja, ◥θ┴θ◤  Portrait: Emmuffin
+0658  Sprites: Jhony-Rex, Soulja, ◥θ┴θ◤  Portrait: Emmuffin
+
+0497-shiny  Sprites: Caitemis  Portrait: Emmuffin
+0658-ash battle sprites adapted from pokeemerald-expansion's Ash-Greninja overworld sprite by wiz1989.
+https://github.com/rh-hideout/pokeemerald-expansion/pull/6976
+Its selection portrait is from the SpriteCollab Ash entry.
+
+SpriteCollab starter additions (noncommercial use with credit)
+0152  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0153  Sprites: CHUNSOFT  Portrait: C_Pariah, CHUNSOFT
+0154  Sprites: CHUNSOFT  Portrait: 0palite, CHUNSOFT
+0155  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0156  Sprites: CHUNSOFT, JFain  Portrait: C_Pariah, CHUNSOFT
+0157  Sprites: CHUNSOFT, Emmuffin  Portrait: 0palite, CHUNSOFT
+0158  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0159  Sprites: CHUNSOFT  Portrait: C_Pariah, CHUNSOFT
+0160  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Noo
+0387  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0388  Sprites: Caitemis, CHUNSOFT  Portrait: CHUNSOFT, Emboarger
+0389  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0390  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0391  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, Emmuffin
+0392  Sprites: Caitemis, CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0393  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0394  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, Emmuffin
+0395  Sprites: CHUNSOFT  Portrait: 0palite, CHUNSOFT
+0495  Sprites: G〜, NeroIntruder  Portrait: Emmuffin
+0496  Sprites: NeroIntruder  Portrait: Blanca, Deeshura, NeroIntruder, ShyStarryRain
+0498  Sprites: 3P1C, Emboarger, NeroIntruder, NikolaP  Portrait: Emmuffin, mucrush, Noivern
+0499  Sprites: Emboarger, NeroIntruder  Portrait: baronessfaron, Gust, mucrush
+0500  Sprites: Emboarger, NeroIntruder  Portrait: Emboarger, G〜, mucrush
+0501  Sprites: Emmuffin, ◥θ┴θ◤  Portrait: Emmuffin, mucrush
+0502  Sprites: JFain  Portrait: baronessfaron, JFain, mucrush
+0503  Sprites: Top_Kec  Portrait: Emmuffin, mucrush
+0650  Sprites: Emmuffin, G〜  Portrait: Emmuffin, Noo
+0651  Sprites: baronessfaron, Soulja, ◥θ┴θ◤  Portrait: baronessfaron, JustAGunk
+0652  Sprites: Soulja  Portrait: Soulja
+0653  Sprites: Emmuffin, Smalusion, XModxGodX  Portrait: Deeshura, G〜, Smalusion
+0654  Sprites: baronessfaron, Emmuffin  Portrait: Emmuffin, Waffluffe
+0655  Sprites: Emmuffin, Jhony-Rex  Portrait: baronessfaron, Emmuffin
+0722  Sprites: Emmuffin, Reimu\_needs\_$$$  Portrait: Emmuffin
+0723  Sprites: Reimu\_needs\_$$$  Portrait: JustAGunk, Reimu\_needs\_$$$, ◥θ┴θ◤
+0724  Sprites: Audino, Reimu\_needs\_$$$  Portrait: baronessfaron, Top_Kec
+0725  Sprites: Top_Kec  Portrait: Caitemis, Emmuffin, Top_Kec, Waffluffe
+0726  Sprites: baronessfaron, Kawaiitron, ◥θ┴θ◤  Portrait: baronessfaron
+0727  Sprites: avalancheman, G〜, JFain, mixy:3  Portrait: baronessfaron
+0728  Sprites: JFain, ◥θ┴θ◤  Portrait: Emmuffin, Fable, ◥θ┴θ◤
+0729  Sprites: baronessfaron, ◥θ┴θ◤  Portrait: baronessfaron, Top_Kec
+0730  Sprites: baronessfaron, JFain, ◥θ┴θ◤  Portrait: <@!225139021079117824>, baronessfaron, Emboarger, ◥θ┴θ◤
+0810  Sprites: bwappi, JFain  Portrait: EzerArt, G〜, JustAGunk
+0811  Sprites: baronessfaron  Portrait: Emmuffin, JustAGunk
+0812  Sprites: baronessfaron  Portrait: G〜, JustAGunk
+0813  Sprites: Emmuffin, NeroIntruder  Portrait: Emmuffin, NeroIntruder
+0814  Sprites: Emmuffin  Portrait: Emmuffin, NeroIntruder
+0815  Sprites: NeroIntruder  Portrait: Emmuffin, NeroIntruder
+0816  Sprites: baronessfaron, G〜, JFain  Portrait: Emmuffin, G〜
+0817  Sprites: JFain  Portrait: Emmuffin
+0818  Sprites: TawnySoup  Portrait: Emmuffin, TawnySoup
+
+SpriteCollab Kanto additions (noncommercial use with credit)
+0010  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, Frostdrop1
+0011  Sprites: CHUNSOFT  Portrait: baronessfaron, Blanky, CHUNSOFT, Emboarger
+0012  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0013  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Novie
+0014  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0015  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Fable
+0016  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, JFain
+0017  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Tainted#3886
+0018  Sprites: CHUNSOFT  Portrait: CHUNSOFT, FalafelPorpoise
+0019  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Frostdrop1
+0020  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, G〜
+0021  Sprites: CHUNSOFT  Portrait: Blanky, CHUNSOFT, Cloudy
+0022  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0023  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, drawsstuff, Fearless-Quit, TawnySoup
+0024  Sprites: CHUNSOFT  Portrait: CHUNSOFT, drawsstuff, Emmuffin, Noo
+0025  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0026  Sprites: CHUNSOFT, Grimlin, Top_Kec  Portrait: 3Monika4, C_Pariah, CHUNSOFT, G〜
+0027  Sprites: 3P1C, CHUNSOFT, Emboarger  Portrait: CHUNSOFT, ShyStarryRain, Vex
+0028  Sprites: CHUNSOFT, Emmuffin, XModxGodX  Portrait: CHUNSOFT, Okami, XModxGodX
+0029  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Fearless-Quit, JFain
+0030  Sprites: CHUNSOFT  Portrait: CHUNSOFT, TawnySoup
+0031  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, TawnySoup
+0032  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0033  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JustAGunk
+0034  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, JFain
+0035  Sprites: CHUNSOFT  Portrait: CHUNSOFT, estelstarlight
+0036  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Gust, jackolanternjackalope
+0037  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0038  Sprites: baronessfaron, CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0039  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Emboarger, Mojo
+0040  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, Gayschlatt, gromchurch, Gust
+0041  Sprites: CHUNSOFT  Portrait: CHUNSOFT, fledermaus
+0042  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0043  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Felis-Licht, ShyStarryRain
+0044  Sprites: CHUNSOFT  Portrait: chikorene, CHUNSOFT
+0045  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0046  Sprites: CHUNSOFT  Portrait: bwappi, CHUNSOFT, G〜, jackolanternjackalope
+0047  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0048  Sprites: anomalocaris, CHUNSOFT  Portrait: Blanky, CHUNSOFT
+0049  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Mooncaller, skygummi
+0050  Sprites: Audino, CHUNSOFT  Portrait: CHUNSOFT, FlowerSnek, Gust
+0051  Sprites: Audino, CHUNSOFT  Portrait: CHUNSOFT, Gust
+0052  Sprites: CHUNSOFT  Portrait: CHUNSOFT, PhillipsYoung
+0053  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, Emmuffin
+0054  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Felis-Licht, Morei
+0055  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT, JFain
+0056  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0057  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0058  Sprites: CHUNSOFT, Emmuffin, JustAGunk  Portrait: CHUNSOFT, Deltex12, LT
+0059  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0060  Sprites: CHUNSOFT  Portrait: Axcel, CHUNSOFT
+0061  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0062  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JustAGunk, Magu
+0063  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, cosmosully, JFain
+0064  Sprites: CHUNSOFT  Portrait: 0palite, baronessfaron, CHUNSOFT
+0065  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Gust
+0066  Sprites: CHUNSOFT, Emboarger  Portrait: CHUNSOFT, Felis-Licht, Morei
+0067  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0068  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0069  Sprites: CHUNSOFT  Portrait: <@!436940337865293834>, baronessfaron, CHUNSOFT
+0070  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0071  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0072  Sprites: CHUNSOFT  Portrait: brookriver, Caitemis, CHUNSOFT
+0073  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0074  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JustAGunk
+0075  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Tainted#3886
+0076  Sprites: CHUNSOFT, Emmuffin  Portrait: baronessfaron, CHUNSOFT
+0077  Sprites: CHUNSOFT, JFain  Portrait: baronessfaron, CHUNSOFT, deltaflare
+0078  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, deltaflare
+0079  Sprites: CHUNSOFT  Portrait: <@!136619914512433152>, CHUNSOFT, Morei
+0080  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0081  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, Fearless-Quit
+0082  Sprites: CHUNSOFT  Portrait: CHUNSOFT, SirViolet
+0083  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Noo
+0084  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Ray2064
+0085  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0086  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0087  Sprites: CHUNSOFT  Portrait: Blanca, CHUNSOFT
+0088  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0089  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0090  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0091  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0092  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0093  Sprites: CHUNSOFT  Portrait: CHUNSOFT, PhillipsYoung
+0094  Sprites: CHUNSOFT, Emboarger  Portrait: baronessfaron, CHUNSOFT, PhillipsYoung, Some_Shinx
+0095  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, radpeepo
+0096  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT, drawsstuff, G〜
+0097  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0098  Sprites: CHUNSOFT  Portrait: <@!967585139485999154>, CHUNSOFT
+0099  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0100  Sprites: CHUNSOFT, Emboarger  Portrait: CHUNSOFT, JFain
+0101  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜, PhillipsYoung
+0102  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0103  Sprites: CHUNSOFT  Portrait: bwappi, CHUNSOFT
+0104  Sprites: CHUNSOFT, Emmuffin, Sceptile, Some_Shinx  Portrait: CHUNSOFT, Emmuffin, Felis-Licht, Morei
+0105  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin, JFain
+0106  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜, Tainted#3886
+0107  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0108  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Shitpost_Sunkern
+0109  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0110  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0111  Sprites: CHUNSOFT  Portrait: chikorene, CHUNSOFT
+0112  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, PhillipsYoung
+0113  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Mojo
+0114  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, Morei
+0115  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0116  Sprites: CHUNSOFT  Portrait: Blanky, CHUNSOFT, frostibirb
+0117  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0118  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0119  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0120  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JustAGunk
+0121  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0122  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0123  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜, Noo
+0124  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0125  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Coksi
+0126  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0127  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0128  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0129  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JemDragons
+0130  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT, G〜
+0131  Sprites: CHUNSOFT  Portrait: C_Pariah, CHUNSOFT, silverfox88
+0132  Sprites: Caitemis, CHUNSOFT  Portrait: <@!787048769883602956>, CHUNSOFT
+0133  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0134  Sprites: CHUNSOFT  Portrait: baronessfaron, CHUNSOFT
+0135  Sprites: CHUNSOFT, dmDash  Portrait: "motherhenna(Helen)", baronessfaron, CHUNSOFT, Morei, ShyStarryRain, Vynnyal
+0136  Sprites: CHUNSOFT, Ginnie, JFain  Portrait: baronessfaron, CHUNSOFT, LegendaryPhoenix, ShyStarryRain, Vynnyal
+0137  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin, Mojo
+0138  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Frostdrop1
+0139  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0140  Sprites: anomalocaris, CHUNSOFT  Portrait: CHUNSOFT, Frostdrop1, G〜
+0141  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0142  Sprites: CHUNSOFT  Portrait: Caitemis, CHUNSOFT
+0143  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, NOLASMOR
+0144  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0145  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0146  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0147  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, frostibirb, Gust
+0148  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0149  Sprites: CHUNSOFT, Deeshura, SethY  Portrait: "motherhenna(Helen)", AlexGroeger, CHUNSOFT, Emboarger
+0150  Sprites: CHUNSOFT, JFain  Portrait: baronessfaron, CHUNSOFT
+0151  Sprites: CHUNSOFT, JFain  Portrait: baronessfaron, CHUNSOFT, G〜, Mojo
+
+### SpriteCollab Johto additions (#0161–0251)
+Source: PMDCollab Sprite Repository; SpriteCollab commit 1fb4c043e20511a6bd863ffe8b88cff59c744ebb. This project uses selected action clips and Normal portraits from the per-species source records. Converted output was resized, cropped/repositioned into transparent 128x128 cells, and timing was normalized for the project's 8x8 idle atlas and action atlases. Per-item source license tags are retained below; see the archived source LICENSE.md, license_history/, and sprite/portrait credits.txt for full license text and history. License terms vary by contributor; do not infer one license for all assets. CC_BY-NC_4 refers to Creative Commons Attribution-NonCommercial 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). PMDCollab_1 and PMDCollab_2 are upstream license markers; their exact terms are preserved in the pinned SpriteCollab commit's license history.
+
+0161 尾立 | Actions: CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_2]; <@!181900575934382081> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]; <@!273958644788363265> [PMDCollab_1]
+0162 大尾立 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!739304144552198285> [PMDCollab_1]
+0163 咕咕 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0164 猫头夜鹰 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0165 芭瓢虫 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0166 安瓢虫 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0167 圆丝蛛 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0168 阿利多斯 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0170 灯笼鱼 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0171 电灯怪 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]
+0172 皮丘 | Actions: CHUNSOFT [Unspecified]; <@!454421330058805251> [PMDCollab_1]; <@!454421330058805251> [PMDCollab_2]; <@!454421330058805251> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!322382592202637322> [PMDCollab_1]
+0173 皮宝宝 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]; <@!273958644788363265> [PMDCollab_1]
+0174 宝宝丁 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0175 波克比 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0176 波克基古 | Actions: CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]; <@!356635814668664832> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]
+0177 天然雀 | Actions: CHUNSOFT [Unspecified]; <@!178669005538721792> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0178 天然鸟 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!104090628937220096> [PMDCollab_1]
+0179 咩利羊 | Actions: CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!273594331577974785> [PMDCollab_1]
+0180 茸茸羊 | Actions: CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!436940337865293834> [PMDCollab_1]
+0181 电龙 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
+0183 玛力露 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]
+0184 玛力露丽 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]
+0185 树才怪 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!589906152708505648> [PMDCollab_1]
+0187 毽子草 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0188 毽子花 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0189 毽子棉 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0190 长尾怪手 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]; <@!544245909639397378> [PMDCollab_1]
+0191 向日种子 | Actions: CHUNSOFT [Unspecified]; <@!237286997645983744> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]; <@!251760205082263552> [PMDCollab_1]
+0192 向日花怪 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0193 蜻蜻蜓 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0194 乌波 | Actions: CHUNSOFT [Unspecified]; <@!330751862590406656> [PMDCollab_2]; <@!555919605265203232> [PMDCollab_2]; <@!402958234371227648> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!273594331577974785> [PMDCollab_1]
+0195 沼王 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
+0198 黑暗鸦 | Actions: CHUNSOFT [Unspecified]; <@!177074597315870720> [PMDCollab_1]; <@!330751862590406656> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]; <@!544245909639397378> [PMDCollab_1]
+0200 梦妖 | Actions: CHUNSOFT [Unspecified]; <@!237286997645983744> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!388709039678423040> [PMDCollab_1]
+0201 未知图腾 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0202 果然翁 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!283571466891427841> [PMDCollab_1]
+0203 麒麟奇 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!449065061428887562> [PMDCollab_1]; <@!356635814668664832> [PMDCollab_1]; <@!237286997645983744> [PMDCollab_1]
+0204 榛果球 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0205 佛烈托斯 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0206 土龙弟弟 | Actions: CHUNSOFT [Unspecified]; <@!350050109741858829> [PMDCollab_2]; <@!178669005538721792> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]
+0207 天蝎 | Actions: CHUNSOFT [CC_BY-NC_4]; <@!702275233125630042> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!319945906600411179> [PMDCollab_1]
+0209 布鲁 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0210 布鲁皇 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0211 千针鱼 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0213 壶壶 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]
+0214 赫拉克罗斯 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0215 狃拉 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]; <@!702275233125630042> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0216 熊宝宝 | Actions: CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
+0217 圈圈熊 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!544245909639397378> [PMDCollab_1]
+0218 熔岩虫 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0219 熔岩蜗牛 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0220 小山猪 | Actions: CHUNSOFT [Unspecified]; <@!330751862590406656> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0221 长毛猪 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0222 太阳珊瑚 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]
+0223 铁炮鱼 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0224 章鱼桶 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0225 信使鸟 | Actions: CHUNSOFT [Unspecified]; <@!228595807132057600> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!322382592202637322> [PMDCollab_1]
+0226 巨翅飞鱼 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0227 盔甲鸟 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!217899432652308480> [PMDCollab_1]
+0228 戴鲁比 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0229 黑鲁加 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0231 小小象 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0232 顿甲 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!237286997645983744> [PMDCollab_1]
+0234 惊角鹿 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0235 图图犬 | Actions: CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!801938240562397194> [PMDCollab_1]
+0236 无畏小子 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0237 战舞郎 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0238 迷唇娃 | Actions: CHUNSOFT [Unspecified]; <@!544245909639397378> [CC_BY-NC_4] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
+0239 电击怪 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; ANGELS_SNACK [PMDCollab_1]
+0240 鸭嘴宝宝 | Actions: CHUNSOFT [Unspecified]; <@!237286997645983744> [PMDCollab_1]; <@!237286997645983744> [PMDCollab_2] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1]
+0241 大奶罐 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!157339721729572864> [PMDCollab_1]; <@!237286997645983744> [PMDCollab_1]
+0243 雷公 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0244 炎帝 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0245 水君 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]
+0246 幼基拉斯 | Actions: CHUNSOFT [Unspecified]; <@!702275233125630042> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!356635814668664832> [PMDCollab_1]
+0247 沙基拉斯 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0248 班基拉斯 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]
+0249 洛奇亚 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
+0250 凤王 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!533406104256905257> [PMDCollab_1]
+0251 时拉比 | Actions: CHUNSOFT [Unspecified]; <@!177074597315870720> [PMDCollab_1]; <@!356635814668664832> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]

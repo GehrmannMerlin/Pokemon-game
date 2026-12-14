@@ -1,0 +1,5057 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0,
+				1
+			],
+			"frames": [
+				{
+					"height": 16,
+					"index": 0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__MauvilleGameCorner/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16
+				},
+				{
+					"height": 16,
+					"index": 1,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__MauvilleGameCorner/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine0",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine0",
+				"type": "sign",
+				"x": 2.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine1",
+				"type": "sign",
+				"x": 2.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "background_2",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine2",
+				"type": "sign",
+				"x": 2.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "3",
+			"id": "background_3",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine3",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine3",
+				"type": "sign",
+				"x": 3.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "4",
+			"id": "background_4",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine4",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine4",
+				"type": "sign",
+				"x": 3.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "5",
+			"id": "background_5",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine5",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine5",
+				"type": "sign",
+				"x": 3.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "6",
+			"id": "background_6",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine6",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine6",
+				"type": "sign",
+				"x": 7.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "7",
+			"id": "background_7",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine7",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine7",
+				"type": "sign",
+				"x": 7.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "8",
+			"id": "background_8",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine8",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine8",
+				"type": "sign",
+				"x": 7.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "9",
+			"id": "background_9",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine9",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine9",
+				"type": "sign",
+				"x": 8.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "10",
+			"id": "background_10",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine10",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine10",
+				"type": "sign",
+				"x": 8.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "11",
+			"id": "background_11",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine11",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine11",
+				"type": "sign",
+				"x": 8.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "12",
+			"id": "background_12",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 14.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "13",
+			"id": "background_13",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 15.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "14",
+			"id": "background_14",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 14.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "15",
+			"id": "background_15",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 15.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "16",
+			"id": "background_16",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 14.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "17",
+			"id": "background_17",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 15.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "18",
+			"id": "background_18",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "19",
+			"id": "background_19",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 19.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "20",
+			"id": "background_20",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "21",
+			"id": "background_21",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 19.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "22",
+			"id": "background_22",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "23",
+			"id": "background_23",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 19.0,
+				"y": 8.0
+			},
+			"type": "background"
+		}
+	],
+	"border_grid": [
+		[
+			1,
+			1
+		],
+		[
+			1,
+			1
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "not_present_in_source_map_data",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 12,
+				"y": 7
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Woman2",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_Woman2",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 12.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 16,
+				"y": 5
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Gentleman",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_Gentleman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 16.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 11,
+				"y": 2
+			},
+			"elevation": 3,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_CoinsClerk",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_CoinsClerk",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 14,
+				"y": 2
+			},
+			"elevation": 3,
+			"event_index": "3",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_PrizeCornerDolls",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_PrizeCornerDolls",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 14.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7,
+				"y": 3
+			},
+			"elevation": 3,
+			"event_index": "4",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Girl",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_Girl",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 19,
+				"y": 4
+			},
+			"elevation": 3,
+			"event_index": "5",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_PokefanM",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_PokefanM",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 19.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 20,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "6",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_OldMan",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_GameCorner_EventScript_OldMan",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 20.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "7",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_COOK",
+			"id": "npc_7",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Cook",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_COOK",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "MauvilleCity_GameCorner_EventScript_Cook",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 13,
+				"y": 2
+			},
+			"elevation": 3,
+			"event_index": "8",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"id": "npc_8",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_PrizeCornerTMs",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_PrizeCornerTMs",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 13.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1,
+				"y": 7
+			},
+			"elevation": 3,
+			"event_index": "9",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+			"id": "npc_9",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Man",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "MauvilleCity_GameCorner_EventScript_Man",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "10",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+			"id": "npc_10",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Maniac",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_GameCorner_EventScript_Maniac",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 4,
+				"y": 6
+			},
+			"elevation": 3,
+			"event_index": "11",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+			"id": "npc_11",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Woman",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_GameCorner_EventScript_Woman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 4.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 11,
+				"y": 10
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "5",
+				"elevation": 3.0,
+				"x": 11.0,
+				"y": 10.0
+			},
+			"target_map": "MAP_MAUVILLE_CITY",
+			"target_warp_id": "5",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 12,
+				"y": 10
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "5",
+				"elevation": 3.0,
+				"x": 12.0,
+				"y": 10.0
+			},
+			"target_map": "MAP_MAUVILLE_CITY",
+			"target_warp_id": "5",
+			"type": "warp"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine0",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine0",
+				"type": "sign",
+				"x": 2.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine1",
+				"type": "sign",
+				"x": 2.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "2",
+			"id": "background_2",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine2",
+				"type": "sign",
+				"x": 2.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "3",
+			"id": "background_3",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine3",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine3",
+				"type": "sign",
+				"x": 3.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "4",
+			"id": "background_4",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine4",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine4",
+				"type": "sign",
+				"x": 3.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "5",
+			"id": "background_5",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine5",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine5",
+				"type": "sign",
+				"x": 3.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "6",
+			"id": "background_6",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine6",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine6",
+				"type": "sign",
+				"x": 7.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "7",
+			"id": "background_7",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine7",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine7",
+				"type": "sign",
+				"x": 7.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 7,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "8",
+			"id": "background_8",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine8",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine8",
+				"type": "sign",
+				"x": 7.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "9",
+			"id": "background_9",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine9",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine9",
+				"type": "sign",
+				"x": 8.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "10",
+			"id": "background_10",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine10",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine10",
+				"type": "sign",
+				"x": 8.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8,
+				"y": 9
+			},
+			"elevation": 0,
+			"event_index": "11",
+			"id": "background_11",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_SlotMachine11",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+				"script": "MauvilleCity_GameCorner_EventScript_SlotMachine11",
+				"type": "sign",
+				"x": 8.0,
+				"y": 9.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "12",
+			"id": "background_12",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 14.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "13",
+			"id": "background_13",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 15.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "14",
+			"id": "background_14",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 14.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "15",
+			"id": "background_15",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 15.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "16",
+			"id": "background_16",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 14.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "17",
+			"id": "background_17",
+			"script_ref": "Roulette_EventScript_Table1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table1",
+				"type": "sign",
+				"x": 15.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "18",
+			"id": "background_18",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19,
+				"y": 6
+			},
+			"elevation": 0,
+			"event_index": "19",
+			"id": "background_19",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 19.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "20",
+			"id": "background_20",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19,
+				"y": 7
+			},
+			"elevation": 0,
+			"event_index": "21",
+			"id": "background_21",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 19.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "22",
+			"id": "background_22",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 8.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19,
+				"y": 8
+			},
+			"elevation": 0,
+			"event_index": "23",
+			"id": "background_23",
+			"script_ref": "Roulette_EventScript_Table2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "Roulette_EventScript_Table2",
+				"type": "sign",
+				"x": 19.0,
+				"y": 8.0
+			},
+			"type": "background"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 60,
+				"metatile_id": 572,
+				"raw": 1596,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 61,
+				"metatile_id": 573,
+				"raw": 1597,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 1598,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 1598,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 1598,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 62,
+				"metatile_id": 574,
+				"raw": 1598,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 63,
+				"metatile_id": 575,
+				"raw": 1599,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 9,
+				"metatile_id": 521,
+				"raw": 1545,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 10,
+				"metatile_id": 522,
+				"raw": 1546,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 10,
+				"metatile_id": 522,
+				"raw": 1546,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 11,
+				"metatile_id": 523,
+				"raw": 1547,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 14,
+				"metatile_id": 526,
+				"raw": 1550,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 15,
+				"metatile_id": 527,
+				"raw": 1551,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 47,
+				"metatile_id": 559,
+				"raw": 1583,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 47,
+				"metatile_id": 559,
+				"raw": 1583,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 47,
+				"metatile_id": 559,
+				"raw": 1583,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 68,
+				"metatile_id": 580,
+				"raw": 1604,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 70,
+				"metatile_id": 582,
+				"raw": 1606,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 69,
+				"metatile_id": 581,
+				"raw": 1605,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 70,
+				"metatile_id": 582,
+				"raw": 1606,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 70,
+				"metatile_id": 582,
+				"raw": 1606,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 70,
+				"metatile_id": 582,
+				"raw": 1606,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 71,
+				"metatile_id": 583,
+				"raw": 1607,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 17,
+				"metatile_id": 529,
+				"raw": 1553,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 18,
+				"metatile_id": 530,
+				"raw": 1554,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 19,
+				"metatile_id": 531,
+				"raw": 1555,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 22,
+				"metatile_id": 534,
+				"raw": 1558,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 23,
+				"metatile_id": 535,
+				"raw": 1559,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 228,
+				"behavior_name": "MB_TRASH_CAN",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 46,
+				"metatile_id": 558,
+				"raw": 1582,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 55,
+				"metatile_id": 567,
+				"raw": 1591,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 55,
+				"metatile_id": 567,
+				"raw": 1591,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 55,
+				"metatile_id": 567,
+				"raw": 1591,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 76,
+				"metatile_id": 588,
+				"raw": 1612,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 67,
+				"metatile_id": 579,
+				"raw": 12867,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 77,
+				"metatile_id": 589,
+				"raw": 12877,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 78,
+				"metatile_id": 590,
+				"raw": 12878,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 77,
+				"metatile_id": 589,
+				"raw": 12877,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 77,
+				"metatile_id": 589,
+				"raw": 12877,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 79,
+				"metatile_id": 591,
+				"raw": 1615,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 5,
+				"metatile_id": 517,
+				"raw": 12805,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 25,
+				"metatile_id": 537,
+				"raw": 1561,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 26,
+				"metatile_id": 538,
+				"raw": 1562,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 0,
+				"local_metatile_id": 27,
+				"metatile_id": 539,
+				"raw": 1563,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 21,
+				"metatile_id": 533,
+				"raw": 12821,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 84,
+				"metatile_id": 596,
+				"raw": 1620,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 86,
+				"metatile_id": 598,
+				"raw": 1622,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 85,
+				"metatile_id": 597,
+				"raw": 1621,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 86,
+				"metatile_id": 598,
+				"raw": 1622,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 85,
+				"metatile_id": 597,
+				"raw": 1621,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 85,
+				"metatile_id": 597,
+				"raw": 1621,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 87,
+				"metatile_id": 599,
+				"raw": 1623,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 12812,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 30,
+				"metatile_id": 542,
+				"raw": 12830,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 31,
+				"metatile_id": 543,
+				"raw": 12831,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 30,
+				"metatile_id": 542,
+				"raw": 12830,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 31,
+				"metatile_id": 543,
+				"raw": 12831,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 92,
+				"metatile_id": 604,
+				"raw": 12892,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 93,
+				"metatile_id": 605,
+				"raw": 12893,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 94,
+				"metatile_id": 606,
+				"raw": 12894,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 94,
+				"metatile_id": 606,
+				"raw": 12894,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 94,
+				"metatile_id": 606,
+				"raw": 12894,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 93,
+				"metatile_id": 605,
+				"raw": 12893,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 95,
+				"metatile_id": 607,
+				"raw": 12895,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 12812,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 20,
+				"metatile_id": 532,
+				"raw": 12820,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 228,
+				"behavior_name": "MB_TRASH_CAN",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 54,
+				"metatile_id": 566,
+				"raw": 1590,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 36,
+				"metatile_id": 548,
+				"raw": 12836,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 37,
+				"metatile_id": 549,
+				"raw": 12837,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 36,
+				"metatile_id": 548,
+				"raw": 12836,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 37,
+				"metatile_id": 549,
+				"raw": 12837,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 34,
+				"metatile_id": 546,
+				"raw": 1570,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 35,
+				"metatile_id": 547,
+				"raw": 1571,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 13,
+				"metatile_id": 525,
+				"raw": 12813,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 34,
+				"metatile_id": 546,
+				"raw": 1570,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 35,
+				"metatile_id": 547,
+				"raw": 1571,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 13,
+				"metatile_id": 525,
+				"raw": 12813,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 42,
+				"metatile_id": 554,
+				"raw": 1578,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 43,
+				"metatile_id": 555,
+				"raw": 1579,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 12812,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 42,
+				"metatile_id": 554,
+				"raw": 1578,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 43,
+				"metatile_id": 555,
+				"raw": 1579,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 12812,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 44,
+				"metatile_id": 556,
+				"raw": 1580,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 45,
+				"metatile_id": 557,
+				"raw": 1581,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 50,
+				"metatile_id": 562,
+				"raw": 1586,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 51,
+				"metatile_id": 563,
+				"raw": 1587,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 12812,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 50,
+				"metatile_id": 562,
+				"raw": 1586,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 138,
+				"behavior_name": "MB_ROULETTE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 51,
+				"metatile_id": 563,
+				"raw": 1587,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 12,
+				"metatile_id": 524,
+				"raw": 12812,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 52,
+				"metatile_id": 564,
+				"raw": 1588,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 53,
+				"metatile_id": 565,
+				"raw": 1589,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 38,
+				"metatile_id": 550,
+				"raw": 12838,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 52,
+				"metatile_id": 564,
+				"raw": 1588,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 137,
+				"behavior_name": "MB_SLOT_MACHINE",
+				"collision": 1,
+				"collision_blocked": true,
+				"elevation": 0,
+				"layer_type": 1,
+				"local_metatile_id": 53,
+				"metatile_id": 565,
+				"raw": 1589,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 1,
+				"local_metatile_id": 39,
+				"metatile_id": 551,
+				"raw": 12839,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 20,
+				"metatile_id": 532,
+				"raw": 12820,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 21,
+				"metatile_id": 533,
+				"raw": 12821,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 20,
+				"metatile_id": 532,
+				"raw": 12820,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 21,
+				"metatile_id": 533,
+				"raw": 12821,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 3,
+				"metatile_id": 515,
+				"raw": 12803,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 20,
+				"metatile_id": 532,
+				"raw": 12820,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 21,
+				"metatile_id": 533,
+				"raw": 12821,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 20,
+				"metatile_id": 532,
+				"raw": 12820,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 4,
+				"metatile_id": 516,
+				"raw": 12804,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 21,
+				"metatile_id": 533,
+				"raw": 12821,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 6,
+				"metatile_id": 518,
+				"raw": 12806,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 7,
+				"metatile_id": 519,
+				"raw": 12807,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0,
+				"collision_blocked": false,
+				"elevation": 3,
+				"layer_type": 0,
+				"local_metatile_id": 2,
+				"metatile_id": 514,
+				"raw": 12802,
+				"source_tileset": "gTileset_MauvilleGameCorner",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 11,
+	"id": "MauvilleCity_GameCorner",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_MAUVILLE_CITY_GAME_CORNER",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16,
+	"music": "MUS_GAME_CORNER",
+	"name": "MauvilleCity_GameCorner",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 12,
+				"y": 7
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Woman2",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_Woman2",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 12.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 16,
+				"y": 5
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Gentleman",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_Gentleman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 16.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 11,
+				"y": 2
+			},
+			"elevation": 3,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_CoinsClerk",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_CoinsClerk",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 14,
+				"y": 2
+			},
+			"elevation": 3,
+			"event_index": "3",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_PrizeCornerDolls",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_PrizeCornerDolls",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 14.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 7,
+				"y": 3
+			},
+			"elevation": 3,
+			"event_index": "4",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Girl",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_Girl",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 19,
+				"y": 4
+			},
+			"elevation": 3,
+			"event_index": "5",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_PokefanM",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_PokefanM",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 19.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 20,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "6",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_OldMan",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_GameCorner_EventScript_OldMan",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 20.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "7",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_COOK",
+			"id": "npc_7",
+			"movement_range": {
+				"x": 0,
+				"y": 0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Cook",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_COOK",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "MauvilleCity_GameCorner_EventScript_Cook",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 13,
+				"y": 2
+			},
+			"elevation": 3,
+			"event_index": "8",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+			"id": "npc_8",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_PrizeCornerTMs",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "MauvilleCity_GameCorner_EventScript_PrizeCornerTMs",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 13.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1,
+				"y": 7
+			},
+			"elevation": 3,
+			"event_index": "9",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+			"id": "npc_9",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Man",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "MauvilleCity_GameCorner_EventScript_Man",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9,
+				"y": 8
+			},
+			"elevation": 3,
+			"event_index": "10",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+			"id": "npc_10",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Maniac",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MANIAC",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_GameCorner_EventScript_Maniac",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 4,
+				"y": 6
+			},
+			"elevation": 3,
+			"event_index": "11",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+			"id": "npc_11",
+			"movement_range": {
+				"x": 1,
+				"y": 1
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "MauvilleCity_GameCorner_EventScript_Woman",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "MauvilleCity_GameCorner_EventScript_Woman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 4.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		}
+	],
+	"resource_path": "source_maps/MauvilleCity_GameCorner.json",
+	"schema_version": 1,
+	"source_files": {
+		"border_bin": "data/layouts/MauvilleCity_GameCorner/border.bin",
+		"layout_id": "LAYOUT_MAUVILLE_CITY_GAME_CORNER",
+		"map_bin": "data/layouts/MauvilleCity_GameCorner/map.bin",
+		"map_json": "data/maps/MauvilleCity_GameCorner/map.json"
+	},
+	"source_id": "MAP_MAUVILLE_CITY_GAME_CORNER",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 11,
+				"y": 5
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__MauvilleGameCorner/behind_entities.png",
+			"foreground": "tilesets/Building__MauvilleGameCorner/foreground.png",
+			"ground": "tilesets/Building__MauvilleGameCorner/ground.png"
+		},
+		"bundle_id": "Building__MauvilleGameCorner",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_MauvilleGameCorner",
+		"tile_id_map": "tilesets/Building__MauvilleGameCorner/tile_id_map.json",
+		"tile_set": "tilesets/Building__MauvilleGameCorner/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 11,
+				"y": 10
+			},
+			"elevation": 3,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "5",
+				"elevation": 3.0,
+				"x": 11.0,
+				"y": 10.0
+			},
+			"target_map": "MAP_MAUVILLE_CITY",
+			"target_warp_id": "5",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 12,
+				"y": 10
+			},
+			"elevation": 3,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_MAUVILLE_CITY",
+				"dest_warp_id": "5",
+				"elevation": 3.0,
+				"x": 12.0,
+				"y": 10.0
+			},
+			"target_map": "MAP_MAUVILLE_CITY",
+			"target_warp_id": "5",
+			"type": "warp"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 22
+}
