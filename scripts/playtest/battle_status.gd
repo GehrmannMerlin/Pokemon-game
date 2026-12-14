@@ -199,7 +199,8 @@ static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary) -> void:
 		key = ""
 	chance = Abilities.secondary_chance(s.ability_id,m,chance)
 	if not blocked_secondary and key != "" and rng.randi_range(1,100) <= chance:
-		b._pending_markers.append({"fighter":t,"source":s,"marker":key,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx","")})
+		b._pending_markers.append({"fighter":t,"source":s,"marker":key,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx",""),
+			"close_vfx":m.get("close_vfx","")})
 	var flinch := int(meta.get("flinch_chance",C.FLINCH.get(id,0)))
 	if m.category == "status": return
 	if flinch == 0 and s.ability_id == 1: flinch = 10
@@ -207,7 +208,8 @@ static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary) -> void:
 	if not blocked_secondary and flinch > 0 and not cast.has("rolled_flinch"):
 		cast.rolled_flinch = true
 		if rng.randi_range(1,100) <= flinch:
-			b._pending_markers.append({"fighter":t,"source":s,"marker":"畏缩","charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx","")})
+			b._pending_markers.append({"fighter":t,"source":s,"marker":"畏缩","charged_fx":m.get("charged_fx",m.get("martial_fx","")),
+				"volley_fx":m.get("volley_fx",""),"close_vfx":m.get("close_vfx","")})
 	if t.ability_id == 130 and b.fighters.has(s) and not m.get("struggle",false) and name != "" and rng.randi_range(1,100) <= 30:
 		b._pending_markers.append({"fighter":s,"source":t,"marker":"定身法","disable_name":name,"passive":t})
 	if not Rules.contact(s.ability_id,m): return

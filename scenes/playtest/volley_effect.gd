@@ -13,9 +13,10 @@ const Arcane = preload("res://scenes/playtest/arcane_effect.gd")
 const Wind = preload("res://scenes/playtest/wind_effect.gd")
 const SludgeArt = preload("res://scenes/playtest/sludge_volley_art.gd")
 const ResonanceArt = preload("res://scenes/playtest/resonance_volley_art.gd")
-const SHOWCASE_KEYS := ["sludge_bomb", "sludge_wave", "bug_buzz", "psybeam"]
+const PsychoCutArt = preload("res://scenes/playtest/psycho_cut_art.gd")
+const SHOWCASE_KEYS := ["sludge_bomb", "sludge_wave", "bug_buzz", "psybeam", "psycho_cut"]
 const VOLUMES := ["shadow_ball","focus_blast","psychic","heat_wave","hurricane","twister","gust","icy_wind","air_slash"]
-const LIFE := {"sludge_bomb":16,"sludge_wave":18,"bug_buzz":16,"psybeam":16,"shadow_ball":23,"focus_blast":22,"power_gem":20,"flash_cannon":16,"psychic":25,"gust":15,"twister":20,"icy_wind":24,"air_slash":15,"ember":16,"heat_wave":22,"brine":21,"bubble_beam":23,"bullet_seed":10,"razor_leaf":16,"hurricane":31}
+const LIFE := {"sludge_bomb":16,"sludge_wave":18,"bug_buzz":16,"psybeam":16,"psycho_cut":16,"shadow_ball":23,"focus_blast":22,"power_gem":20,"flash_cannon":16,"psychic":25,"gust":15,"twister":20,"icy_wind":24,"air_slash":15,"ember":16,"heat_wave":22,"brine":21,"bubble_beam":23,"bullet_seed":10,"razor_leaf":16,"hurricane":31}
 const HOT := Color("#ff7734")
 const GOLD := Color("#ffdf72")
 const ICE := Color("#a2fff9")
@@ -26,7 +27,7 @@ const WIND := Color("#69efdc")
 
 
 
-# These four styles use the same geometry for battle drawing and the trace replay.
+# These styles use the same geometry for battle drawing and the trace replay.
 static func showcase_cast(view: Arena, f, key: String, age: int, t: float, target) -> Array:
 	var h: float = f.height + 32.0 * f.sprite_scale
 	var aim: Vector2 = f.facing
@@ -70,7 +71,10 @@ static func showcase_event(view: Arena, b: Dictionary) -> Array:
 			var retract := smoothstep(0.24, 1.0, t)
 			return ResonanceArt.stream(start, p.lerp(start, retract), view.screen_scale(origin), age,
 				1.0 - smoothstep(0.08, 1.0, t), lerpf(1.0, 0.40, retract))
-		"volley_hit": return _showcase(key).impact(key, p, d, k, t, age)
+		"volley_hit":
+			if key == "psycho_cut":
+				return PsychoCutArt.impact(key, p, d, k, t, age, b.get("critical", false))
+			return _showcase(key).impact(key, p, d, k, t, age)
 		"volley_showcase_fade": return _showcase(key).fade(key, p, d, k, t, age)
 		"volley_showcase_status":
 			var victim = b.get("victim")
@@ -83,6 +87,7 @@ static func showcase_event(view: Arena, b: Dictionary) -> Array:
 
 
 static func _showcase(key: String) -> GDScript:
+	if key == "psycho_cut": return PsychoCutArt
 	return SludgeArt if key in ["sludge_bomb", "sludge_wave"] else ResonanceArt
 
 

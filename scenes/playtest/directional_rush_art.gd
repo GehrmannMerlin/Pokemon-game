@@ -7,13 +7,31 @@ const Dragon = preload("res://scenes/playtest/dragon_rush_art.gd")
 const CELL := 128.0
 const CONTACT_LIFE := 18
 const LAUNCH_LIFE := 9
+# Custom rushes share one artist for caster, true swept path and close finish.
+const ShadowToxin = preload("res://scenes/playtest/shadow_toxin_rush_art.gd")
+const WaterfallHeadbutt = preload("res://scenes/playtest/waterfall_headbutt_rush_art.gd")
+const Flail = preload("res://scenes/playtest/flail_rush_art.gd")
+const ARTISTS := {"sucker_punch": ShadowToxin, "cross_poison": ShadowToxin,
+	"waterfall": WaterfallHeadbutt, "headbutt": WaterfallHeadbutt, "flail": Flail}
+const CLOSE_FINISH := ["poison_jab", "aqua_tail", "sucker_punch", "cross_poison", "waterfall", "headbutt", "flail"]
 const TINT := {"aqua_jet":Color("#5feeff"), "drill_run":Color("#ffbc71"),
-	"flame_wheel":Color("#ff8a41"), "dragon_rush":Color("#bf80ff")}
+	"flame_wheel":Color("#ff8a41"), "dragon_rush":Color("#bf80ff"),
+	"poison_jab":Color("#ef5bcc"), "aqua_tail":Color("#54eedf"),
+	"sucker_punch":ShadowToxin.SCARLET, "cross_poison":ShadowToxin.PINK,
+	"waterfall":WaterfallHeadbutt.SKY, "headbutt":WaterfallHeadbutt.HONEY, "flail":Flail.AMBER}
 const INK := {"aqua_jet":Color("#287fa5"), "drill_run":Color("#88533e"),
-	"flame_wheel":Color("#ac3b48"), "dragon_rush":Color("#54238a")}
+	"flame_wheel":Color("#ac3b48"), "dragon_rush":Color("#54238a"),
+	"poison_jab":Color("#541273"), "aqua_tail":Color("#1364ac"),
+	"sucker_punch":ShadowToxin.BLACK, "cross_poison":ShadowToxin.PLUM,
+	"waterfall":WaterfallHeadbutt.DEPTH, "headbutt":WaterfallHeadbutt.OCHRE, "flail":Flail.INK}
 const LIGHT := {"aqua_jet":Color("#e4ffff"), "drill_run":Color("#ffedb8"),
-	"flame_wheel":Color("#fff0a9"), "dragon_rush":Color("#edddff")}
-const WAKE_LIFE := {"aqua_jet":16, "drill_run":13, "flame_wheel":14, "dragon_rush":18}
+	"flame_wheel":Color("#fff0a9"), "dragon_rush":Color("#edddff"),
+	"poison_jab":Color("#ffc4ff"), "aqua_tail":Color("#f5ffff"),
+	"sucker_punch":ShadowToxin.ICE, "cross_poison":ShadowToxin.PETAL,
+	"waterfall":WaterfallHeadbutt.FOAM, "headbutt":WaterfallHeadbutt.IVORY, "flail":Flail.FLASH}
+const WAKE_LIFE := {"aqua_jet":16, "drill_run":13, "flame_wheel":14, "dragon_rush":18,
+	"poison_jab":9, "aqua_tail":15, "sucker_punch":9, "cross_poison":14,
+	"waterfall":16, "headbutt":9, "flail":11}
 const ART_ROOT := "res://assets/pokemon/vfx/dash4_%s_impact.png"
 static var _textures: Dictionary = {}
 
@@ -39,7 +57,12 @@ static func oval(p: Vector2, rx: float, ry: float, a: float) -> Vector2:
 	return p+Vector2(cos(a)*rx,sin(a)*ry)
 
 
-static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase: float, span := 11.0) -> Array:
+static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase: float,
+		span := 11.0, power := 20.0) -> Array:
+	if key == "flail":
+		return Flail.wake(key,p,q,k,t,phase,span,power)
+	if ARTISTS.has(key):
+		return ARTISTS[key].wake(key,p,q,k,t,phase,span)
 	var out: Array = []
 	var axis := p.direction_to(q)
 	if axis.is_zero_approx():
@@ -50,6 +73,38 @@ static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase:
 	var ink: Color = INK[key]
 	var pale: Color = LIGHT[key]
 	match key:
+		"poison_jab":
+			# A short, tapered ink seam. Leave the actual stab for the strike frame.
+			var l := p - axis*k*2.0
+			var r := q + axis*k
+			var edge := n*k*(2.5+5.0*keep)
+			out.append(shape([l-edge*.65,l+edge*.65,r+edge,r-edge],Color(ink,keep*.94)))
+			out.append(line(l,r,Color(tint,keep),maxf(1.0,k*7*keep)))
+			out.append(line(l,r,Color(pale,keep*.94),maxf(1.0,k*2.4*keep)))
+			for side: float in [-1.0,1.0]:
+				var spike := p+n*side*k*(12+11*t)
+				var tip := spike-axis*k*(8+19*keep)
+				var root := q+n*side*k*8
+				out.append(shape([tip,spike+n*side*k*3.0,root],Color(ink,keep*.82)))
+				out.append(line(spike,root,Color(tint,keep*.90),maxf(1.0,k*2.5*keep)))
+				if int(phase/30.0)%2 == int(side > 0.0):
+					out.append(fleck(spike+n*side*k*(4+10*t),axis,k*4,Color(pale,keep)))
+		"aqua_tail":
+			# Asymmetric, undulating ribbon. Its wave phase depends on cumulative
+			# travel, not the current aim, so a turn cannot reset the ripples.
+			var a := phase*.029
+			var b := (phase+span)*.029
+			var l := p+n*k*sin(a)*12.0-axis*k
+			var r := q+n*k*sin(b)*12.0+axis*k
+			var width := k*(3.0+10.0*keep)
+			out.append(line(l,r,Color(ink,keep*.88),width*2.12))
+			out.append(line(l+n*width*.20,r+n*width*.20,Color(Color("#05c6cf"),keep*.93),width*1.55))
+			out.append(line(l+n*width*.47,r+n*width*.47,Color(tint,keep),width*.89))
+			out.append(line(l+n*width*.82,r+n*width*.82,Color(pale,keep*.96),maxf(1.0,k*3.25*keep)))
+			var side := 1.0 if cos(a) > 0.0 else -1.0
+			var foam := l+n*side*k*(13+25*t)-axis*k*9*t
+			out.append(fleck(foam,axis-n*side*.44,k*(3+3*keep),Color(pale,keep*.91)))
+			out.append(fleck(foam+n*side*k*7-axis*k*5,axis,k*2.8,Color(tint,keep)))
 		"aqua_jet":
 			# Older tail sections open outward but never follow the target.
 			for side: float in [-1.0,1.0]:
@@ -114,7 +169,13 @@ static func launch(key: String, p: Vector2, d: Vector2, k: float, t: float) -> A
 	return out
 
 
-static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: float) -> Array:
+static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: float,
+		close := 0.0, power := 20.0, ground := Vector2.INF) -> Array:
+	if ARTISTS.has(key) and run >= 0.0:
+		return ARTISTS[key].geometry({"style":key, "phase":"rush", "origin":p, "target":p,
+			"ground":ground if ground.is_finite() else p + Vector2.DOWN * (24.0*k),
+			"forward":d, "scale":k, "progress":fposmod(run / 120.0, 1.0),
+			"run":run, "close":close, "power":power})
 	var out: Array = []
 	var n := d.orthogonal()
 	var tint: Color = TINT[key]
@@ -130,6 +191,23 @@ static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: f
 			out.append(fleck(at,d,k*(2.5+w*3.0),Color(tint,w*.82)))
 		return out
 	match key:
+		"poison_jab":
+			for side: float in [-1.0,1.0]:
+				var point := p+n*side*k*12.0+Vector2.UP*k*11.0
+				var tail := point-d*k*(23.0+sin(run*.052)*4.0)+n*side*k*5.0
+				out.append(shape([tail,point+n*side*k*3,point+d*k*6,point-n*side*k*3],Color(INK[key],.88)))
+				out.append(line(tail,point,Color(pale,.94),maxf(1.0,k*2.5)))
+		"aqua_tail":
+			# The crest stays behind the hip until the real tail swing takes over.
+			var base := p-d*k*10.0+Vector2.UP*k*5.0
+			for i in 6:
+				var u := float(i)/6.0
+				var v := float(i+1)/6.0
+				var l := base-d*k*37*u+n*k*(sin(run*.029-u*1.2)*13.0+u*u*12)
+				var r := base-d*k*37*v+n*k*(sin(run*.029-v*1.2)*13.0+v*v*12)
+				out.append(line(l,r,Color(INK[key],.90),k*(12.0-5.0*u)))
+				out.append(line(l,r,Color(tint,.96),k*(8.0-4.0*u)))
+				out.append(line(l+n*k*3,r+n*k*3,Color(pale,.97),maxf(1.0,k*2.25)))
 		"flame_wheel":
 			# Open segmented ring in the vertical plane of travel, not a solid ball.
 			var pivot := p+Vector2.UP*k*18.0
@@ -163,6 +241,8 @@ static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: f
 
 static func impact(key: String, p: Vector2, d: Vector2, k: float, age: int, critical: bool) -> Array:
 	var out: Array = []
+	if key in CLOSE_FINISH:
+		return out
 	var t := float(age)/CONTACT_LIFE
 	var keep := maxf(0.0,1.0-t)
 	var mirror := d.x < 0.0
@@ -198,9 +278,10 @@ static func event_geometry(v: Arena, b: Dictionary) -> Array:
 		"directional_rush_launch": return launch(style,p,d,k,t)
 		"directional_rush_wake":
 			var q := v.screen_point(b.position+b.direction*float(b.span),float(b.end_height))
-			if style == "dragon_rush":
-				p = v.screen_point(b.position,b.height + 24.0)
-				q = v.screen_point(b.position+b.direction*float(b.span),float(b.end_height)+24.0)
+			if style == "dragon_rush" or style in CLOSE_FINISH:
+				var lift := 14.0 if style == "aqua_tail" else 24.0
+				p = v.screen_point(b.position,b.height + lift)
+				q = v.screen_point(b.position+b.direction*float(b.span),float(b.end_height)+lift)
 			# Sample faster dashes densely enough to keep both helix strands connected.
 			var count := maxi(1, ceili(float(b.span) / 12.0)) if style == "drill_run" else 1
 			var segment := float(b.span) / count
@@ -208,7 +289,7 @@ static func event_geometry(v: Arena, b: Dictionary) -> Array:
 			for i in count:
 				var start := p.lerp(q, float(i) / count)
 				var end := p.lerp(q, float(i + 1) / count)
-				ops.append_array(wake(style,start,end,k,t,float(b.phase)+i*segment,segment))
+				ops.append_array(wake(style,start,end,k,t,float(b.phase)+i*segment,segment,b.get("power",20.0)))
 			return ops
 		"directional_rush_hit": return impact(style,p,d,k,int(b.max)-int(b.left),bool(b.critical))
 	return []
@@ -245,7 +326,7 @@ static func pose_geometry(v: Arena, f: Fighter, frame: int, target: Fighter = nu
 	var age := frame-f.action_started
 	var w := clampf(float(age+1)/float(maxi(1,age+f.windup_left)),0,1)
 	var run := float(f.pending_cast.get("rush_distance", -1.0))
-	var lift := f.height + 9.0
+	var lift := f.height + (24.0 * f.sprite_scale if ARTISTS.has(key) else 9.0)
 	var p := v.screen_point(f.position, lift)
 	var axis := project_axis(v, f.position, lift, f.facing)
 	var close := 0.0
@@ -270,8 +351,10 @@ static func pose_geometry(v: Arena, f: Fighter, frame: int, target: Fighter = nu
 	if key == "dragon_rush":
 		ops.append_array(Dragon.pose(p,axis,k,age,f.dragon_rush_lift,close,
 			f.dragon_rush_morph,f.lock_dash_pose == Fighter.LockDashPose.WINDUP))
-	else:
-		ops.append_array(pose(key, p, axis, k, w, run))
+	elif run >= 0.0 or not ARTISTS.has(key):
+		# Custom windups are already drawn once by CloseTechnique.
+		ops.append_array(pose(key, p, axis, k, w, run, close, f.pending_cast.get("power",20.0),
+			v.screen_point(f.position)))
 	return ops
 
 

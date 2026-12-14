@@ -496,9 +496,12 @@ const MOVES := {
 		"windup": 0.34, "recovery": 0.17, "stamina": 15.0,
 	},
 	"aqua_tail": {
+		"close_vfx": "aqua_tail",
 		"name": "水流尾", "type": "water", "category": "physical", "power": 90, "accuracy": 90, "pp": 10,
-		"official_move_id": 401,
-		"kind": "melee", "reach": 65.0, "width": 44.0,
+		"official_move_id": 401, "kind": "dash", "locked_dash": true, "dash_style": "aqua_tail",
+		"requires_height_contact": true,
+		"directional_rush_fx": "aqua_tail", "dash_speed": LEAF_BLADE_DASH_SPEED,
+		"reach": 65.0, "width": 44.0,
 		"windup": 0.0, "recovery": 0.0, "stamina": 16.0,
 	},
 	"surf": {
@@ -514,9 +517,10 @@ const MOVES := {
 		"windup": 0.38, "recovery": 0.20, "stamina": 15.0,
 	},
 	"bulldoze": {
+		"close_vfx": "bulldoze",
 		"name": "重踏", "type": "ground", "category": "physical", "power": 60, "accuracy": 100, "pp": 20,
-		"target_stages": {"speed": -1},
-		"kind": "ground", "reach": 88.0,
+		"official_move_id": 523, "target_stages": {"speed": -1},
+		"kind": "ground", "reach": 340.0,
 		"windup": 0.25, "recovery": 0.19, "stamina": 13.0,
 	},
 	"liquidation": {

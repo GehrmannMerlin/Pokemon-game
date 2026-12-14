@@ -636,7 +636,7 @@ func _starter_action_role(slot: int) -> String:
 	var move_id: String = species.moves[slot]
 	if move_id in ["low_sweep", "blaze_kick", "double_kick"]:
 		return "kick"
-	if move_id in ["vine_whip", "power_whip", "leaf_blade", "night_slash", "x_scissor", "metal_claw", "aerial_ace"]:
+	if move_id in ["vine_whip", "power_whip", "leaf_blade", "night_slash", "x_scissor", "metal_claw", "aerial_ace", "aqua_tail", "cross_poison", "flail"]:
 		return "swing"
 	return "melee"
 
@@ -960,7 +960,9 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 				index = 5
 				shadow = lock_dash_style == "ambush"
 				pose_squash = 0.76 if shadow else 0.87
-				if lock_dash_style in ["leaf_blade", "x_scissor", "liquidation", "slash", "cut", "dragon_claw", "shadow_claw"]:
+				if lock_dash_style in ["leaf_blade", "x_scissor", "liquidation", "slash", "cut", "dragon_claw",
+						"shadow_claw", "poison_jab", "aqua_tail", "sucker_punch", "cross_poison",
+						"waterfall", "headbutt", "flail"]:
 					art = walk
 					columns = 4
 					mirror = false
@@ -1007,6 +1009,54 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 	if (art == walk and attack_flash > 0 and lock_dash_style not in ["high_horsepower", "flare_blitz", "metal_claw"]
 			and hydro_recoil_left == 0 and rock_slide_pose_left == 0):
 		pose_offset = attack_direction * minf(attack_flash, 10 - attack_flash) * 1.3
+	# Pose-only anticipation and follow-through. No fighting position or height changes.
+	if hp > 0 and hit_pose_clock < 0 and break_left == 0 and dodge_clock < 0 and not holding_clash:
+		var pose_slot := action_slot if action_slot >= 0 else (released_slot if attack_flash > 0 else -1)
+		if pose_slot >= 0:
+			var technique: String = move_at(pose_slot).get("close_vfx", "")
+			var age := maxf(0.0, float(frame_number - action_started))
+			var prepare := age / maxf(1.0, age + windup_left)
+			var strike := float(attack_flash) / 9.0
+			match technique:
+				"sucker_punch":
+					shadow = lock_dash_pose == LockDashPose.DASH
+					pose_squash *= 1.0 - .12 * prepare if action_slot >= 0 else 1.0
+					if action_slot < 0: pose_offset += attack_direction * 7.0 * strike
+				"cross_poison":
+					var bank := 1.0 if action_slot >= 0 else -cos(PI * (1.0 - strike)) * strike
+					pose_offset += facing.orthogonal() * 5.0 * bank
+				"waterfall":
+					# Ride up the crest; never raise fighter.height or change grounded/air contact.
+					var crest := strike
+					if lock_dash_pose == LockDashPose.DASH: crest = .42
+					elif lock_dash_pose == LockDashPose.CLOSE:
+						crest = lerpf(.42, 1.0, smoothstep(12.0, 0.0, float(lock_dash_strike_frame-frame_number)))
+					pose_offset -= ArenaArt.visual_lift(crest * 15.0)
+					pose_squash *= 1.0 + crest * .11
+				"headbutt":
+					pose_squash *= 1.0 - .13 * prepare if action_slot >= 0 else 1.0
+					var lean := -5.0 * prepare if action_slot >= 0 else 11.0 * strike
+					pose_offset += facing * (6.0 if lock_dash_pose == LockDashPose.DASH else lean)
+				"flail":
+					var intensity := float(pending_cast.get("power", last_release_cast.get("power", 20.0))) / 200.0
+					var wobble := sin(age * (.65 + .5 * intensity)) * (1.0 if action_slot >= 0 else strike)
+					pose_offset += facing.orthogonal() * wobble * (4.0 + 5.0 * intensity)
+					pose_squash *= 1.0 + .13 * wobble
+				"poison_jab":
+					if lock_dash_pose == LockDashPose.DASH:
+						pose_offset += facing * 4.0
+					else:
+						pose_offset += facing * (-5.0 * prepare if action_slot >= 0 else 9.0 * strike)
+				"aqua_tail":
+					pose_squash *= 1.0 - strike * 0.10
+					pose_offset += attack_direction.orthogonal() * (strike * 6.0)
+				"bulldoze":
+					if action_slot >= 0:
+						var rising := sin(prepare * PI)
+						pose_offset -= ArenaArt.visual_lift(rising * 7.0)
+						pose_squash *= 1.0 + rising * 0.09
+					else:
+						pose_squash *= 1.0 - strike * 0.24
 	var pose_scale := sprite_scale
 	if art == hit_break_atlas:
 		pose_scale *= float(species.get("hit_break_visual_scale", 1.0))

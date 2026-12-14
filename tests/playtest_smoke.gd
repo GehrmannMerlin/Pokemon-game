@@ -2129,6 +2129,10 @@ func _check_computer_ground_attack(game: Node) -> void:
 
 
 func _check_computer_whiff_response(game: Node) -> void:
+	# Fixed-range fixture for AI timing; real Bulldoze is tested separately.
+	var short_stomp := Roster.get_move("bulldoze").duplicate()
+	short_stomp.erase("close_vfx")
+	short_stomp["reach"] = 88.0
 	game.player_id = 254
 	game.opponent_id = 255
 	game._show_battle()
@@ -2137,7 +2141,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 	battle.player.position = Vector2(600, 560)
 	battle.enemy.position = Vector2(725, 560)
 	battle.frame_number = 100
-	battle.player.moves[3] = Roster.get_move("bulldoze")
+	battle.player.moves[3] = short_stomp
 	battle.enemy.cooldowns[0] = 600 # Scratch is now a full-court dash.
 	battle.enemy.cooldowns[3] = 600
 	_check(battle._computer_input().slot == 2, "The opponent normally pressures with a ranged move.")
@@ -2150,7 +2154,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 	for tick in range(8):
 		battle.advance(Vector2.ZERO, false, [])
 	_check(battle._computer_input().slot == 1,
-		"After seeing a Bulldoze whiff nearby, the opponent prefers the faster Flame Charge.")
+		"After seeing a short ground attack whiff nearby, the opponent prefers the faster Flame Charge.")
 
 	game._show_battle()
 	battle = game.get_node("Battle")
@@ -2158,7 +2162,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 	battle.player.position = Vector2(500, 560)
 	battle.enemy.position = Vector2(725, 560)
 	battle.frame_number = 100
-	battle.player.moves[3] = Roster.get_move("bulldoze")
+	battle.player.moves[3] = short_stomp
 	battle.enemy.cooldowns[0] = 600 # Scratch is now a full-court dash.
 	battle.enemy.cooldowns[3] = 600
 	battle.advance(Vector2.ZERO, false, [3])
@@ -2169,7 +2173,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 	for tick in range(8):
 		battle.advance(Vector2.RIGHT, false, [])
 	_check(battle.enemy.position.distance_to(battle.player.position) < 220.0,
-		"The player closes into counter range only after a distant Bulldoze whiff.")
+		"The player closes into counter range only after a distant short ground attack whiff.")
 	_check(battle._computer_input().slot == 2,
 		"A distant whiff does not trigger a punish if the player only approaches afterward.")
 

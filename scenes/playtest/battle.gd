@@ -5,6 +5,8 @@ signal rematch_requested
 signal launcher_requested
 
 const Roster = preload("res://scripts/playtest/roster.gd")
+const BulldozeArea = preload("res://scenes/playtest/bulldoze_area.gd")
+const CloseTechnique = preload("res://scenes/playtest/close_technique_effect.gd")
 const Fighter = preload("res://scenes/playtest/fighter.gd")
 const Volley = preload("res://scenes/playtest/volley_effect.gd")
 const Blade = preload("res://scenes/playtest/blade_effect.gd")
@@ -1071,6 +1073,9 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if fighter.action_slot < 0:
 			continue
 		var move := fighter.move_at(fighter.action_slot)
+		if move.get("flail_power", false):
+			# Sample each tick, before either side takes that tick's damage. Keep old wakes immutable.
+			fighter.pending_cast["power"] = _move_power(fighter, fighters[1 - index], move, fighter.hp)
 		var old_lift := fighter.dragon_rush_lift
 		if not movement_locked and move.get("directional_rush_fx") == "dragon_rush":
 			var remaining := fighter.position.distance_to(fighters[1 - index].position) - float(move.reach)
@@ -1085,6 +1090,8 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			# dash_left measures only the straight leg. Keep the trail continuous through correction.
 			bursts.back().merge({"style": style, "end_height": fighter.height + fighter.dragon_rush_lift,
 				"phase": fighter.pending_cast.rush_distance})
+			if style == "flail":
+				bursts.back()["power"] = fighter.pending_cast.power
 			fighter.pending_cast.rush_distance += distance
 		elif move.get("electric_fx") == "spark" and fighter.windup_left == 0 and fighter.position != old_positions[index]:
 			var step := fighter.position - old_positions[index]
@@ -1417,7 +1424,7 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	fighter.windup_left = ceili(windup * (1.0 - 0.25 * fighter.speed_bias) * 60.0)
 	# 通过起手检查后利用前摇播放，释放时将同一标识交给弹体和命中事件。
 	fighter.pending_cast = {}
-	# These four voices start with the first dash frame, not during target acquisition.
+	# Rush voices start with the first dash frame, not during target acquisition.
 	if move.has("directional_rush_fx"):
 		fighter.pending_cast["rush_target"] = target
 		if move.directional_rush_fx == "dragon_rush":
@@ -1822,7 +1829,9 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				fighter.position, target.position, direction, move)
 			var hits_target := connects and _height_contact(fighter, target)
 			if move.get("locked_dash", false):
-				hits_target = target.hp > 0
+				# A lock guarantees pursuit, not vertical reach for ground-level strikes.
+				hits_target = target.hp > 0 and (
+					not move.get("requires_height_contact", false) or _height_contact(fighter, target))
 				if cast.has("rush_target"):
 					hits_target = hits_target and cast.rush_target == target and not _absent(fighters.find(target))
 				if hits_target and not fighter.position.is_equal_approx(target.position):
@@ -1843,7 +1852,18 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				hits.append({"source": fighter, "target": target, "move": move, "intermediate":strikes > 1,
 					"power_multiplier": fighter.action_power_multiplier, "toward_impact": -direction})
 			var evaded_offset := target.facing * 34.0 if hits_target and target.dodge_invulnerable() else Vector2.ZERO
-			if move.has("martial_fx"):
+			if move.has("directional_rush_fx"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				if not hits_target:
+					_move_audio.contact(cast)
+				# Hybrid rushes end with the original close-range swing, not a generic impact.
+				if move.has("close_vfx"):
+					var phase := "fail" if move.close_vfx == "sucker_punch" and not hits_target else "cast"
+					var swing := CloseTechnique.event(move.close_vfx, phase, fighter, direction, float(move.reach))
+					if move.get("flail_power", false):
+						swing["power"] = _move_power(fighter, target, move, fighter.hp)
+					bursts.append(swing)
+			elif move.has("martial_fx"):
 				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
 			elif move.has("blade_fx"):
 				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
@@ -1903,10 +1923,6 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 					forward = clampf(contact - SLASH_CONTACT_INSET, SLASH_NEAR_FORWARD, SLASH_FORWARD)
 				var pivot := fighter.position + direction * forward - ArenaArt.visual_lift(SLASH_HEIGHT + fighter.height)
 				_burst(pivot, color, "slash_frames", direction, SLASH_FRAME_COUNT, 0.0, move.slash_frames)
-			elif move.has("directional_rush_fx"):
-				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
-				if not hits_target:
-					_move_audio.contact(cast)
 			elif not move.has("impact_frames") and not move.has("electric_fx") and not move.has("ram_fx"):
 				_burst(fighter.position + direction * 19.0, color, "slash", direction, 12, float(move.reach) * 0.75)
 		"projectile", "homing":
@@ -1941,6 +1957,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				if move.get("counts_for_gold", false):
 					fighter.shuriken_uses = mini(GOLD_UNLOCK_USES, fighter.shuriken_uses + 1)
 		"ground":
+			var ground_reach := BulldozeArea.reach(move, fighter.position)
 			var covers_court: bool = move.get("arena_wide", false)
 			if move.has("wave_speed"):
 				var wave := SurfWave.new(fighter, target, move, frame_number)
@@ -1952,10 +1969,12 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				_burst(fighter.position, color, "earthquake_impact", Vector2.RIGHT, EarthquakeEffect.IMPACT_FRAMES, 0.0)
 				bursts.back()["earthquake"] = EarthquakeEffect.prepare(fighter.position)
 				fighter.earthquake_pose_left = 9
+			elif move.get("close_vfx") == "bulldoze":
+				bursts.append(CloseTechnique.event("bulldoze", "cast", fighter, direction, ground_reach))
 			else:
 				_burst(fighter.position, color, "ring", Vector2.RIGHT, 23, float(move.reach))
 			if not move.has("wave_speed") and target.grounded() and (
-					covers_court or fighter.position.distance_to(target.position) <= float(move.reach)):
+					covers_court or fighter.position.distance_to(target.position) <= ground_reach):
 				hits.append({"source": fighter, "target": target, "move": move})
 	for index in range(hits_before, hits.size()):
 		hits[index]["cast"] = cast
@@ -2952,7 +2971,13 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		target.ace_return_clock = -1
 	var splash: Texture2D = move.get("splash_frames")
 	var impact: Texture2D = move.get("impact_frames")
-	if move.has("directional_rush_fx"):
+	if move.has("close_vfx"):
+		if hp_lost > 0:
+			var contact := CloseTechnique.event(move.close_vfx, "hit", target, -toward_impact)
+			contact["critical"] = hit.get("cast", {}).get("critical", false)
+			contact["power"] = power
+			bursts.append(contact)
+	elif move.has("directional_rush_fx"):
 		var style: String = move.directional_rush_fx
 		_burst(target.position, Rush.TINT[style], "directional_rush_hit", -toward_impact.normalized(),
 			Rush.CONTACT_LIFE, 0.0, null, target.height + 25.0 * target.sprite_scale)
@@ -2970,7 +2995,8 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	elif move.has("volley_fx"):
 		_burst(target.position, Color.WHITE, "volley_hit", -toward_impact.normalized(),
 			Volley.LIFE[move.volley_fx], 0.0, null, target.height+32.0*target.sprite_scale)
-		bursts.back().merge({"style":move.volley_fx,"victim":target,"strong":strong_brine,"weather":_active_weather()})
+		bursts.back().merge({"style":move.volley_fx,"victim":target,"strong":strong_brine,"weather":_active_weather(),
+			"critical":hit.get("cast", {}).get("critical", false)})
 	elif move.has("blade_fx"):
 		for swing in bursts:
 			if swing.kind == "blade_swing" and is_same(swing.swing_cast, hit.get("cast")):
@@ -3149,6 +3175,8 @@ func _present_hit_contact(hit: Dictionary, direction: Vector2) -> void:
 	hit["impact_height"] = lift
 	var strength := ImpactBeat.Strength.HEAVY if heavy else ImpactBeat.Strength.NORMAL
 	impact_beat.queue_impact(frame_number, strength, point, lift, direction)
+	if move.get("close_vfx") == "bulldoze":
+		return  # The compact stomp does not shake the entire camera.
 	if heavy:
 		_start_camera_shake(direction, 10, 18.0, SHAKE_HEAVY)
 	else:
@@ -3196,7 +3224,7 @@ func _computer_input() -> Dictionary:
 			if threat.has("wave_speed"):
 				until_contact += distance * 60.0 / float(threat.wave_speed)
 			else:
-				in_range = threat.get("arena_wide", false) or distance < float(threat.reach)
+				in_range = threat.get("arena_wide", false) or distance <= BulldozeArea.reach(threat, player.position)
 			if in_range and until_contact > Fighter.JUMP_TAKEOFF_FRAMES and until_contact <= 14.0:
 				ai_ground_action_seen = player.action_started
 				input.jump = true
@@ -3292,7 +3320,7 @@ func _computer_movement(offset: Vector2, distance: float, has_ranged: bool) -> V
 		var contact_distance := 0.0
 		for move in enemy.moves:
 			if move.kind in ["melee", "ground"] and move.has("reach"):
-				contact_distance = maxf(contact_distance, float(move.reach) - 6.0)
+				contact_distance = maxf(contact_distance, BulldozeArea.reach(move, enemy.position) - 6.0)
 		if contact_distance == 0.0:
 			contact_distance = 75.0
 		if ai_attack_pause > 0 and distance < contact_distance + 23.0:
@@ -3335,6 +3363,8 @@ func _computer_contact_in_range(move: Dictionary, distance: float, offset: Vecto
 		var travel := _distance_to_boundary(enemy.position, enemy.facing, FLOOR)
 		var approach := clampf(offset.dot(enemy.facing) - float(move.reach) * 0.5, 0.0, travel)
 		return _direction_contact(enemy.position + enemy.facing * approach, player.position, enemy.facing, move)
+	if move.get("close_vfx") == "bulldoze":
+		return distance <= BulldozeArea.reach(move, enemy.position)
 	var dash_margin := float(move.get("dash_distance", 57.0)) * 0.80 if move.kind == "dash" else 0.0
 	return distance <= (float(move.reach) + dash_margin) * 0.94
 
@@ -3389,7 +3419,8 @@ func _queue_hit_stages(hit: Dictionary) -> void:
 	if not target_changes.is_empty():
 		_pending_stages.append({"fighter": hit.target, "changes": target_changes, "opponent": hit.source != hit.target,"defense_id":defense_id,
 			"icy_wind":move.get("volley_fx")=="icy_wind" or move.get("martial_fx")=="low_sweep","arcane":move.get("volley_fx",""),
-			"bubble":move.get("volley_fx")=="bubble_beam","crunch":move.get("charged_fx") == "crunch"})
+			"bubble":move.get("volley_fx")=="bubble_beam","crunch":move.get("charged_fx") == "crunch",
+			"close_vfx":move.get("close_vfx","")})
 
 
 func _apply_attack_stage_changes(fighter: Fighter, changes: Dictionary, opponent := false, defense_id := -1) -> void:
@@ -3477,6 +3508,8 @@ func _apply_frame_effects() -> void:
 		if event.get("arcane","") in Volley.Arcane.KEYS and event.fighter.stages.special_defense<previous_spd:
 			_charged_feedback(event.fighter,"special_guard",29)
 			bursts.back()["style"]=event.arcane
+		if event.get("close_vfx") == "bulldoze" and int(event.fighter.stages.speed) < previous_speed:
+			bursts.append(CloseTechnique.event("bulldoze", "status", event.fighter, Vector2.DOWN))
 		if event.get("icy_wind",false) and int(event.fighter.stages.speed)<previous_speed:
 			_charged_feedback(event.fighter,"wind_slow",32)
 		if event.get("bubble",false) and int(event.fighter.stages.speed)<previous_speed:
@@ -3495,6 +3528,10 @@ func _apply_frame_effects() -> void:
 			Status.clear(self,holder,"冰冻")
 		else:
 			if Status.apply(self,holder,event.marker,event.source,0,false,event.get("disable_name","")):
+				var style: String = event.get("close_vfx", "")
+				if (event.marker == "中毒" and style in ["poison_jab", "cross_poison"]) or (
+						event.marker == "畏缩" and style in ["waterfall", "headbutt"]):
+					bursts.append(CloseTechnique.event(style, "status", holder, holder.facing))
 				if event.marker == "中毒" and event.get("volley_fx") in ["sludge_bomb", "sludge_wave"]:
 					_showcase_status(holder, event.volley_fx)
 				if event.has("passive"):
@@ -4106,6 +4143,16 @@ func _draw_volley_warp() -> void:
 
 
 func _draw_orb_effects() -> void:
+	for index in fighters.size():
+		var fighter := fighters[index]
+		if _absent(index) or fighter.hp <= 0 or fighter.action_slot < 0 or fighter.windup_left <= 0:
+			continue
+		var cue := CloseTechnique.windup(fighter, fighter.move_at(fighter.action_slot), frame_number)
+		if not cue.is_empty():
+			CloseTechnique.draw_event(orb_effects, world_view, cue)
+	for burst in bursts:
+		if burst.kind == CloseTechnique.KIND:
+			CloseTechnique.draw_event(orb_effects, world_view, burst)
 	for f in fighters:
 		if f.action_slot >= 0 and f.move_at(f.action_slot).has("directional_rush_fx"):
 			Rush.frame_pose(orb_effects, world_view, f, frame_number)
@@ -4568,6 +4615,8 @@ func _draw_ground_effects() -> void:
 			var progress := age / maxf(1.0, age + fighter.windup_left)
 			EarthquakeEffect.draw_warning(ground_effects, fighter.position, progress)
 			continue
+		if move.get("close_vfx") == "bulldoze":
+			continue  # The projected perimeter is drawn by the dedicated windup.
 		ground_effects.draw_circle(fighter.position, float(move.reach), Color(color, 0.13))
 		ground_effects.draw_arc(fighter.position, float(move.reach), 0.0, TAU, 48, color, 2)
 	for wave in surf_waves:
@@ -4591,6 +4640,8 @@ func _draw_ground_effects() -> void:
 		ground_effects.draw_circle(pos, 8.0, color)
 		ground_effects.draw_circle(pos, 4.0, Color("#ffffed"))
 	for burst in bursts:
+		if burst.kind == CloseTechnique.KIND:
+			continue  # Screen-space techniques are painted by _draw_orb_effects.
 		var progress := 1.0 - float(burst.left) / float(burst.max)
 		var pos: Vector2 = burst.position
 		var color := Color(burst.color, lerpf(1.0, 0.15, progress))
@@ -4749,9 +4800,10 @@ func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, ca
 			_queue_passive(source, {"attack": 1, "special_attack": 1, "speed": 1})
 		return
 	var changes := Conditions.reactive_stages(target.ability_id, move, condition_rng)
-	if move.get("martial_fx") == "cross_chop" and target.ability_id == 83 and not changes.is_empty():
-		cast["critical"] = true
 	if target.ability_id == 83 and not changes.is_empty():
+		if move.get("martial_fx") == "cross_chop" or move.get("close_vfx") == "cross_poison" or (
+				move.get("volley_fx") == "psycho_cut"):
+			cast["critical"] = true
 		changes.attack = 6 - int(target.stages.attack)
 	_queue_passive(target, changes)
 
