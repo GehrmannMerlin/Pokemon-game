@@ -1327,9 +1327,10 @@ const MOVES := {
 	},
 	"aqua_jet": {
 		"name": "水流喷射", "type": "water", "category": "physical", "power": 40, "accuracy": 100, "pp": 20,
-		"official_move_id": 453, "kind": "dash", "directional_rush_fx": "aqua_jet", "windup": 0.11, "recovery": 0.16, "stamina": 11.0,
+		"official_move_id": 453, "kind": "dash", "locked_dash": true, "dash_style": "aqua_jet",
+		"directional_rush_fx": "aqua_jet", "dash_speed": 2050.0,
+		"windup": 0.11, "recovery": 0.16, "stamina": 11.0,
 		"reach": 50.0, "width": 34.0,
-		"dash_distance": 100.0,
 	},
 	"aurora_beam": {
 		"name": "极光束", "type": "ice", "category": "special", "power": 65, "accuracy": 100, "pp": 20,
@@ -1385,6 +1386,7 @@ const MOVES := {
 		"reach": 52.0, "width": 34.0,
 	},
 	"bug_buzz": {
+		"volley_fx": "bug_buzz",
 		"name": "虫鸣", "type": "bug", "category": "special", "power": 90, "accuracy": 100, "pp": 10,
 		"target_stages": {"special_defense": -1}, "stage_chance": 10,
 		"official_move_id": 405, "kind": "projectile", "windup": 0.30, "recovery": 0.27, "stamina": 18.0,
@@ -1474,10 +1476,11 @@ const MOVES := {
 	},
 	"dragon_rush": {
 		"name": "龙之俯冲", "type": "dragon", "category": "physical", "power": 100, "accuracy": 75, "pp": 10,
-		"official_move_id": 407, "kind": "dash", "directional_rush_fx": "dragon_rush", "windup": 0.33, "recovery": 0.30, "stamina": 20.0,
+		"official_move_id": 407, "kind": "dash", "locked_dash": true, "dash_style": "dragon_rush",
+		"directional_rush_fx": "dragon_rush", "dash_speed": 2050.0,
+		"windup": 0.33, "recovery": 0.30, "stamina": 20.0,
 		"official_secondary": {"flinch_chance": 20},
 		"reach": 56.0, "width": 34.0,
-		"dash_distance": 100.0,
 	},
 	"drain_punch": {
 		"name": "吸取拳", "type": "fighting", "category": "physical", "power": 75, "accuracy": 100, "pp": 10,
@@ -1493,10 +1496,11 @@ const MOVES := {
 	},
 	"drill_run": {
 		"name": "直冲钻", "type": "ground", "category": "physical", "power": 80, "accuracy": 95, "pp": 10,
-		"official_move_id": 529, "kind": "dash", "directional_rush_fx": "drill_run", "windup": 0.28, "recovery": 0.25, "stamina": 17.0,
+		"official_move_id": 529, "kind": "dash", "locked_dash": true, "dash_style": "drill_run",
+		"directional_rush_fx": "drill_run", "dash_speed": 2050.0,
+		"windup": 0.28, "recovery": 0.25, "stamina": 17.0,
 		"official_secondary": {"crit_rate": 1},
 		"reach": 54.0, "width": 34.0,
-		"dash_distance": 100.0,
 	},
 	"ember": {
 		"volley_fx": "ember",
@@ -1529,10 +1533,11 @@ const MOVES := {
 	},
 	"flame_wheel": {
 		"name": "火焰轮", "type": "fire", "category": "physical", "power": 60, "accuracy": 100, "pp": 25,
-		"official_move_id": 172, "kind": "dash", "directional_rush_fx": "flame_wheel", "windup": 0.23, "recovery": 0.21, "stamina": 14.0,
+		"official_move_id": 172, "kind": "dash", "locked_dash": true, "dash_style": "flame_wheel",
+		"directional_rush_fx": "flame_wheel", "dash_speed": 2050.0,
+		"windup": 0.23, "recovery": 0.21, "stamina": 14.0,
 		"official_secondary": {"ailment_chance": 10, "meta_ailment_id": 4},
 		"reach": 52.0, "width": 34.0,
-		"dash_distance": 100.0,
 	},
 	"flash_cannon": {
 		"volley_fx": "flash_cannon",
@@ -1712,6 +1717,7 @@ const MOVES := {
 		"speed": 2500.0, "width": 25.0, "aerial": true,
 	},
 	"psybeam": {
+		"volley_fx": "psybeam",
 		"name": "幻象光线", "type": "psychic", "category": "special", "power": 65, "accuracy": 100, "pp": 20,
 		"official_move_id": 60, "kind": "projectile", "windup": 0.24, "recovery": 0.22, "stamina": 14.0,
 		"official_secondary": {"ailment_chance": 10, "meta_ailment_id": 6},
@@ -1814,12 +1820,14 @@ const MOVES := {
 		"speed": 2500.0, "width": 25.0, "aerial": true,
 	},
 	"sludge_bomb": {
+		"volley_fx": "sludge_bomb",
 		"name": "污泥炸弹", "type": "poison", "category": "special", "power": 90, "accuracy": 100, "pp": 10,
 		"official_move_id": 188, "kind": "projectile", "windup": 0.30, "recovery": 0.27, "stamina": 18.0,
 		"official_secondary": {"ailment_chance": 30, "meta_ailment_id": 5},
 		"speed": 2500.0, "width": 25.0, "aerial": true,
 	},
 	"sludge_wave": {
+		"volley_fx": "sludge_wave",
 		"name": "污泥波", "type": "poison", "category": "special", "power": 95, "accuracy": 100, "pp": 10,
 		"official_move_id": 482, "kind": "projectile", "windup": 0.32, "recovery": 0.29, "stamina": 19.0,
 		"official_secondary": {"ailment_chance": 10, "meta_ailment_id": 5},

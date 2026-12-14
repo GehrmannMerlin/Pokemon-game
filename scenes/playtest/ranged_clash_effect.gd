@@ -107,6 +107,9 @@ static func _draw_participant(canvas: CanvasItem, view: Arena, shot: Dictionary,
 	if move.get("volley_fx") in Volley.Arcane.KEYS:
 		Volley.Arcane.held(canvas,view,shot,center,-outward,scale,age)
 		return
+	if move.get("volley_fx") == "psybeam" and shot.has("psybeam_origin"):
+		Volley.paint_showcase(canvas, Volley.showcase_psybeam(view, shot, center - outward * 3.0 * scale, age))
+		return
 	if move.has("volley_fx"):
 		Volley.body(canvas,center,-outward,scale,move.volley_fx,age,true,shot.get("volley_weather",""))
 		return

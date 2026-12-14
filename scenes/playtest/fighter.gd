@@ -18,6 +18,7 @@ const ARENA_SPRITE_SCALE := 1.35
 const JUMP_FRAMES := 40
 const JUMP_TAKEOFF_FRAMES := 8
 const JUMP_PEAK_HEIGHT := 38.0
+const DRAGON_RUSH_PEAK := 132.0
 const HEIGHT_ACTION_STAMINA := 12.0
 const FLIGHT_TAKEOFF_FRAMES := 8
 const FLIGHT_HEIGHT := 38.0
@@ -194,6 +195,19 @@ var unburden_active := false
 var bond_triggered := false
 var last_release_frame := -10000
 var pending_cast: Dictionary = {}
+# Presentation altitude belongs to the cast. Release/cancel clears it without touching jump,
+# flight, groundedness, stamina, or the height used by hit detection.
+var dragon_rush_lift: float:
+	get: return float(pending_cast.get("dragon_lift", 0.0))
+var dragon_rush_dive: float:
+	get: return float(pending_cast.get("dragon_dive", 0.0))
+var dragon_rush_morph: float:
+	get:
+		if not pending_cast.has("dragon_lift"):
+			return 0.0
+		if lock_dash_pose == LockDashPose.WINDUP:
+			return smoothstep(0.42, 0.80, dragon_rush_lift / DRAGON_RUSH_PEAK)
+		return 1.0 - smoothstep(0.75, 1.0, dragon_rush_dive)
 var last_release_cast: Dictionary = {}
 var active_passive := false
 var visual := Sprite2D.new()
@@ -489,6 +503,24 @@ func tick_status(movement_locked := false) -> void:
 		cooldowns[slot] = maxi(0, cooldowns[slot] - 1)
 	recovery_left = maxi(0, recovery_left - 1)
 	recovery_delay = maxi(0, recovery_delay - 1)
+
+
+func update_dragon_rush_lift(frame_number: int, remaining: float, close_frames: int) -> void:
+	match lock_dash_pose:
+		LockDashPose.WINDUP:
+			var progress := 1.0 - float(windup_left) / maxi(1, int(pending_cast.dragon_windup))
+			pending_cast["dragon_lift"] = DRAGON_RUSH_PEAK * smoothstep(0.07, 0.85, progress)
+		LockDashPose.DASH:
+			# Cap descent speed so an adjacent target still gets a full-height plunge.
+			var glide := lerpf(92.0, DRAGON_RUSH_PEAK, smoothstep(0.0, 300.0, remaining))
+			pending_cast["dragon_lift"] = move_toward(dragon_rush_lift, glide, 6.0)
+		LockDashPose.CLOSE:
+			if not pending_cast.has("dive_start"):
+				pending_cast["dive_start"] = dragon_rush_lift
+			var left := float(lock_dash_strike_frame - frame_number) / maxi(1, close_frames)
+			var dive := 1.0 - clampf(left, 0.0, 1.0)
+			pending_cast["dragon_dive"] = dive
+			pending_cast["dragon_lift"] = float(pending_cast.dive_start) * (1.0 - dive * dive)
 
 
 func update_height(frame_number: int) -> void:
@@ -1001,7 +1033,7 @@ func metal_claw_dashing() -> bool:
 func draw_ground_shadow(canvas: CanvasItem, opacity := 1.0) -> void:
 	if metal_claw_dashing():
 		return
-	var spread := 1.0 - minf(height / 90.0, 0.28)
+	var spread := 1.0 - minf((height + dragon_rush_lift) / 90.0, 0.28)
 	canvas.draw_set_transform(position + Vector2(0, 2), 0.0, Vector2(spread, spread * 0.38))
 	canvas.draw_circle(Vector2.ZERO, 25.0, Color(0.027, 0.08, 0.08, 0.56 * opacity))
 	canvas.draw_arc(Vector2.ZERO, 29.0, 0.0, TAU, 24, Color(accent, 0.82 * opacity), 2.5)

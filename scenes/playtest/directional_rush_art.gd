@@ -1,17 +1,18 @@
 extends RefCounted
-## Original directional rush VFX: projection and paint only, no collision/aim changes.
+## Elemental lock-on rushes: screen-space projection and paint only.
 
 const Arena = preload("res://scenes/playtest/arena_perspective.gd")
 const Fighter = preload("res://scenes/playtest/fighter.gd")
+const Dragon = preload("res://scenes/playtest/dragon_rush_art.gd")
 const CELL := 128.0
 const CONTACT_LIFE := 18
 const LAUNCH_LIFE := 9
 const TINT := {"aqua_jet":Color("#5feeff"), "drill_run":Color("#ffbc71"),
-	"flame_wheel":Color("#ff8a41"), "dragon_rush":Color("#a08bf3")}
+	"flame_wheel":Color("#ff8a41"), "dragon_rush":Color("#bf80ff")}
 const INK := {"aqua_jet":Color("#287fa5"), "drill_run":Color("#88533e"),
-	"flame_wheel":Color("#ac3b48"), "dragon_rush":Color("#504480")}
+	"flame_wheel":Color("#ac3b48"), "dragon_rush":Color("#54238a")}
 const LIGHT := {"aqua_jet":Color("#e4ffff"), "drill_run":Color("#ffedb8"),
-	"flame_wheel":Color("#fff0a9"), "dragon_rush":Color("#cef5ff")}
+	"flame_wheel":Color("#fff0a9"), "dragon_rush":Color("#edddff")}
 const WAKE_LIFE := {"aqua_jet":16, "drill_run":13, "flame_wheel":14, "dragon_rush":18}
 const ART_ROOT := "res://assets/pokemon/vfx/dash4_%s_impact.png"
 static var _textures: Dictionary = {}
@@ -38,7 +39,7 @@ static func oval(p: Vector2, rx: float, ry: float, a: float) -> Vector2:
 	return p+Vector2(cos(a)*rx,sin(a)*ry)
 
 
-static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase: float) -> Array:
+static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase: float, span := 11.0) -> Array:
 	var out: Array = []
 	var axis := p.direction_to(q)
 	if axis.is_zero_approx():
@@ -67,7 +68,7 @@ static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase:
 			out.append(line(p+Vector2.DOWN*k*2,q+Vector2.DOWN*k*2,Color(tint,keep*.50),maxf(1.0,k*2)))
 			for side: float in [-1.0,1.0]:
 				var spin := sin(phase*0.137)*side
-				var next_spin := sin((phase+11)*0.137)*side
+				var next_spin := sin((phase+span)*0.137)*side
 				var l := p+n*(spin*(12+10*t)*k)
 				var r := q+n*(next_spin*(12+10*t)*k)
 				out.append(line(l,r,Color(tint if spin>0 else ink,keep*.90),maxf(1.0,k*(4.4 if spin>0 else 2.7))))
@@ -84,15 +85,21 @@ static func wake(key: String, p: Vector2, q: Vector2, k: float, t: float, phase:
 				out.append(shape([u-axis*k*9.0,u+n*s*k*7.0,u+axis*k*5.0,u+n*s*k*2.0,u-axis*k*5.0],Color(tint,keep*(0.94-i*0.19))))
 				out.append(fleck(u+n*s*k*3.0,axis,k*3.0,Color(pale,keep*.85)))
 		"dragon_rush":
+			# Wake events paint after the caster. Leave the front clear for its wings.
+			var alpha := smoothstep(0.0,.21,t)*keep
+			if alpha < .01:
+				return out
 			for side: float in [-1.0,1.0]:
-				var spread := n*side*k*(17.0+14.0*t)
-				var l := p+spread+Vector2.UP*k*(14+23*t)
-				var r := q+spread*(1.0-t*.45)+Vector2.UP*k*(11+15*t)
-				out.append(shape([l-axis*k*13,r+n*side*k*10,r-n*side*k*3,l+n*side*k*5],Color(ink,keep*.84)))
-				out.append(shape([l-axis*k*7,r+n*side*k*7,r+n*side*k*1,l+n*side*k*1],Color(tint,keep*.77)))
-				out.append(line(l+n*side*k*2,r+n*side*k*4,Color(pale,keep*.74),maxf(1.0,k*2.3)))
-				if int(phase/5.0)%2==0:
-					out.append(fleck(l+n*side*k*(9+5*t),axis-n*side*.42,k*6.5,Color(tint,keep*.83)))
+				var wing := n*side*k
+				var edge := (1.0-t)*39.0
+				var l := p+wing*(edge+sin(phase*.026)*4.0)-axis*k*4.0
+				var r := q+wing*(edge+sin((phase+span)*.026)*4.0+2.0)
+				out.append(line(l,r,Color(Dragon.PLUM,alpha*.73),maxf(1.0,18.0*k*keep)))
+				out.append(line(l,r,Color(tint,alpha),maxf(1.0,8.0*k*keep)))
+				out.append(line(l,r,Color(pale,alpha),maxf(1.0,2.6*k*keep)))
+				if int(phase/6.0)%2==0:
+					out.append(fleck(l+wing*(6.0+16.0*t),axis-n*side*.32,k*7.5,Color(tint,alpha)))
+
 	return out
 
 
@@ -112,12 +119,14 @@ static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: f
 	var n := d.orthogonal()
 	var tint: Color = TINT[key]
 	var pale: Color = LIGHT[key]
+	if key == "dragon_rush":
+		var lift := Fighter.DRAGON_RUSH_PEAK * (w if run < 0.0 else 1.0)
+		return Dragon.pose(p,d,k,roundi(w*20.0+maxf(run,0.0)/31.0),lift,0.0,
+			smoothstep(.42,.8,lift/Fighter.DRAGON_RUSH_PEAK),run < 0.0)
 	if run < 0.0:
 		for i in 4:
 			var signum := -1.0 if i%2==0 else 1.0
 			var at := p-d*k*(6+(1-w)*(16+i*4))+n*signum*k*(7+(1-w)*(9+i*3))
-			if key == "dragon_rush":
-				at += Vector2.UP*k*(19+i*5)
 			out.append(fleck(at,d,k*(2.5+w*3.0),Color(tint,w*.82)))
 		return out
 	match key:
@@ -148,14 +157,7 @@ static func pose(key: String, p: Vector2, d: Vector2, k: float, w: float, run: f
 				var ph := run*.135+i*.57
 				var l := p+d*(i-7)*k*4+n*sin(ph)*k*14+Vector2.UP*(8+cos(ph)*7)*k
 				out.append(fleck(l,d+n*cos(ph)*.56,k*(6+cos(ph)*2.5),Color(pale if cos(ph)>.28 else tint,.82)))
-		"dragon_rush":
-			for side: float in [-1.0,1.0]:
-				var root := p-n*side*k*4+Vector2.UP*k*23
-				var high := p-d*k*29+n*side*k*24+Vector2.UP*k*35
-				var tip := p-d*k*46+n*side*k*34+Vector2.UP*k*17
-				out.append(shape([root,high,tip,high-n*side*k*12],Color(INK[key],.82)))
-				out.append(line(root,high,Color(tint,.87),maxf(1.0,k*5)))
-				out.append(line(high,tip,Color(pale,.80),maxf(1.0,k*2.5)))
+
 	return out
 
 
@@ -165,7 +167,7 @@ static func impact(key: String, p: Vector2, d: Vector2, k: float, age: int, crit
 	var keep := maxf(0.0,1.0-t)
 	var mirror := d.x < 0.0
 	var angle := atan2(d.y, absf(d.x))*.35*(-1.0 if mirror else 1.0)
-	var scale := k*(2.26 if key=="dragon_rush" else 2.0)
+	var scale := k*(1.60 if key=="dragon_rush" else 2.0)
 	out.append({"kind":"sprite","p":p,"frame":mini(age/2,7),"path":ART_ROOT%key,"scale":scale,
 		"angle":angle,"mirror":mirror,"alpha":1.0 if age<12 else keep*3.0})
 	if key in ["drill_run","dragon_rush"] and age<10:
@@ -196,12 +198,44 @@ static func event_geometry(v: Arena, b: Dictionary) -> Array:
 		"directional_rush_launch": return launch(style,p,d,k,t)
 		"directional_rush_wake":
 			var q := v.screen_point(b.position+b.direction*float(b.span),float(b.end_height))
-			return wake(style,p,q,k,t,float(b.phase))
+			if style == "dragon_rush":
+				p = v.screen_point(b.position,b.height + 24.0)
+				q = v.screen_point(b.position+b.direction*float(b.span),float(b.end_height)+24.0)
+			# Sample faster dashes densely enough to keep both helix strands connected.
+			var count := maxi(1, ceili(float(b.span) / 12.0)) if style == "drill_run" else 1
+			var segment := float(b.span) / count
+			var ops: Array = []
+			for i in count:
+				var start := p.lerp(q, float(i) / count)
+				var end := p.lerp(q, float(i + 1) / count)
+				ops.append_array(wake(style,start,end,k,t,float(b.phase)+i*segment,segment))
+			return ops
 		"directional_rush_hit": return impact(style,p,d,k,int(b.max)-int(b.left),bool(b.critical))
 	return []
 
 
-static func pose_geometry(v: Arena, f: Fighter, frame: int) -> Array:
+# Broken, inward-closing brackets sit under the selected opponent, not on the old aim point.
+static func lock_cue(key: String, center: Vector2, k: float, age: int, close: float) -> Array:
+	var ops: Array = []
+	var pull := smoothstep(0.0, 7.0, float(age + 1))
+	var radius := k * (lerpf(63.0, 42.0, pull) - 11.0 * close)
+	var alpha := lerpf(0.53, 0.94, pull)
+	for sector in 4:
+		var angle := sector * PI / 2.0 + 0.32 * (1.0 - pull)
+		for j in 6:
+			var a := angle - 0.49 + j * 0.16
+			var left := oval(center, radius, radius * 0.39, a)
+			var right := oval(center, radius, radius * 0.39, a + 0.17)
+			ops.append(line(left, right, Color(INK[key], alpha * 0.84), maxf(1.5, 5.0 * k)))
+			ops.append(line(left, right, Color(TINT[key], alpha), maxf(1.0, 2.5 * k)))
+		var tip := oval(center, radius * 0.85, radius * 0.33, angle)
+		var base := oval(center, radius * 1.16, radius * 0.45, angle)
+		var side := Vector2.from_angle(angle).orthogonal() * (5.0 + 3.0 * close) * k
+		ops.append(shape([tip, base + side, base - side], Color(LIGHT[key], alpha)))
+	return ops
+
+
+static func pose_geometry(v: Arena, f: Fighter, frame: int, target: Fighter = null) -> Array:
 	if f.action_slot < 0 or not f.visible:
 		return []
 	var move := f.move_at(f.action_slot)
@@ -210,9 +244,35 @@ static func pose_geometry(v: Arena, f: Fighter, frame: int) -> Array:
 	var k := v.screen_scale(f.position)
 	var age := frame-f.action_started
 	var w := clampf(float(age+1)/float(maxi(1,age+f.windup_left)),0,1)
-	var run := float(move.dash_distance)-f.dash_left if f.pending_cast.has("rush_launch_frame") else -1.0
-	var lift := f.height+9.0
-	return pose(key,v.screen_point(f.position,lift),project_axis(v,f.position,lift,f.facing),k,w,run)
+	var run := float(f.pending_cast.get("rush_distance", -1.0))
+	var lift := f.height + 9.0
+	var p := v.screen_point(f.position, lift)
+	var axis := project_axis(v, f.position, lift, f.facing)
+	var close := 0.0
+	if key == "dragon_rush":
+		close = f.dragon_rush_dive
+		lift = f.height + f.dragon_rush_lift + 24.0
+		p = v.screen_point(f.position, lift)
+		axis = project_axis(v, f.position, lift, f.facing)
+		# Bank toward the ground when vertical descent replaces ground travel.
+		axis = axis.rotated(axis.angle_to(Vector2.DOWN)*smoothstep(.0,.83,close)*.76)
+	elif f.lock_dash_pose == Fighter.LockDashPose.CLOSE:
+		close = 1.0 - clampf(float(f.lock_dash_strike_frame - frame) / 12.0, 0.0, 1.0)
+		# Keep the rotating wheel and drill alive even when both fighters stand still.
+		run += close * 112.0
+		p += axis * k * close * 9.0
+		k *= 1.0 + 0.22 * sin(close * PI)
+	var ops: Array = []
+	if target == null:
+		target = f.pending_cast.get("rush_target")
+	if target != null and target.visible and target.hp > 0 and target == f.pending_cast.get("rush_target"):
+		ops.append_array(lock_cue(key, v.screen_point(target.position), v.screen_scale(target.position), age, close))
+	if key == "dragon_rush":
+		ops.append_array(Dragon.pose(p,axis,k,age,f.dragon_rush_lift,close,
+			f.dragon_rush_morph,f.lock_dash_pose == Fighter.LockDashPose.WINDUP))
+	else:
+		ops.append_array(pose(key, p, axis, k, w, run))
+	return ops
 
 
 static func paint(c: CanvasItem, ops: Array) -> void:

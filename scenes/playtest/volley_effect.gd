@@ -11,8 +11,11 @@ const DROPS = preload("res://assets/pokemon/vfx/water-gun-frames.png")
 const WARP = preload("res://scenes/playtest/volley_warp.gdshader")
 const Arcane = preload("res://scenes/playtest/arcane_effect.gd")
 const Wind = preload("res://scenes/playtest/wind_effect.gd")
+const SludgeArt = preload("res://scenes/playtest/sludge_volley_art.gd")
+const ResonanceArt = preload("res://scenes/playtest/resonance_volley_art.gd")
+const SHOWCASE_KEYS := ["sludge_bomb", "sludge_wave", "bug_buzz", "psybeam"]
 const VOLUMES := ["shadow_ball","focus_blast","psychic","heat_wave","hurricane","twister","gust","icy_wind","air_slash"]
-const LIFE := {"shadow_ball":23,"focus_blast":22,"power_gem":20,"flash_cannon":16,"psychic":25,"gust":15,"twister":20,"icy_wind":24,"air_slash":15,"ember":16,"heat_wave":22,"brine":21,"bubble_beam":23,"bullet_seed":10,"razor_leaf":16,"hurricane":31}
+const LIFE := {"sludge_bomb":16,"sludge_wave":18,"bug_buzz":16,"psybeam":16,"shadow_ball":23,"focus_blast":22,"power_gem":20,"flash_cannon":16,"psychic":25,"gust":15,"twister":20,"icy_wind":24,"air_slash":15,"ember":16,"heat_wave":22,"brine":21,"bubble_beam":23,"bullet_seed":10,"razor_leaf":16,"hurricane":31}
 const HOT := Color("#ff7734")
 const GOLD := Color("#ffdf72")
 const ICE := Color("#a2fff9")
@@ -20,6 +23,99 @@ const FOAM := Color("#f4ffff")
 const WAVE := Color("#349df2")
 const GRASS := Color("#aefa50")
 const WIND := Color("#69efdc")
+
+
+
+# These four styles use the same geometry for battle drawing and the trace replay.
+static func showcase_cast(view: Arena, f, key: String, age: int, t: float, target) -> Array:
+	var h: float = f.height + 32.0 * f.sprite_scale
+	var aim: Vector2 = f.facing
+	if is_instance_valid(target) and not f.position.is_equal_approx(target.position):
+		aim = f.position.direction_to(target.position)
+	return _showcase(key).cast(key, view.screen_point(f.position, h), axis(view, f.position, h, aim),
+		view.screen_scale(f.position), clampf(t, 0.0, 1.0), age)
+
+
+static func showcase_flight(view: Arena, shot: Dictionary, age: int) -> Array:
+	var key: String = shot.move.volley_fx
+	var point: Vector2 = shot.position
+	var h := float(shot.height) + 34.0
+	var p := view.screen_point(point, h)
+	if key == "psybeam" and shot.has("psybeam_origin"):
+		return showcase_psybeam(view, shot, p, age)
+	var heading: Vector2 = shot.direction
+	var k := view.screen_scale(point)
+	var tail_world := clampf(float(shot.get("showcase_travel", 0.0)), 0.0, 220.0)
+	var tail := p.distance_to(view.screen_point(point - heading * tail_world, h))
+	return _showcase(key).flight(key, p, axis(view, point, h, heading), k, age, tail)
+
+
+static func showcase_psybeam(view: Arena, shot: Dictionary, tip: Vector2, age: int) -> Array:
+	var origin: Vector2 = shot.psybeam_origin
+	var start := view.screen_point(origin, float(shot.psybeam_lift))
+	return ResonanceArt.stream(start, tip, view.screen_scale(origin), age)
+
+
+static func showcase_event(view: Arena, b: Dictionary) -> Array:
+	var key: String = b.style
+	var age := int(b.max) - int(b.left)
+	var t := clampf(float(age) / maxf(1.0, float(b.max)), 0.0, 1.0)
+	var p := view.screen_point(b.position, b.height)
+	var d := axis(view, b.position, b.height, b.direction)
+	var k := view.screen_scale(b.position)
+	match b.kind:
+		"psybeam_stream_end":
+			var origin: Vector2 = b.psybeam_origin
+			var start := view.screen_point(origin, float(b.psybeam_lift))
+			var retract := smoothstep(0.24, 1.0, t)
+			return ResonanceArt.stream(start, p.lerp(start, retract), view.screen_scale(origin), age,
+				1.0 - smoothstep(0.08, 1.0, t), lerpf(1.0, 0.40, retract))
+		"volley_hit": return _showcase(key).impact(key, p, d, k, t, age)
+		"volley_showcase_fade": return _showcase(key).fade(key, p, d, k, t, age)
+		"volley_showcase_status":
+			var victim = b.get("victim")
+			if not is_instance_valid(victim) or not victim.visible or victim.hp <= 0:
+				return []
+			var point: Vector2 = victim.position
+			return _showcase_status(key, view.screen_point(point, victim.height + 31.0 * victim.sprite_scale),
+				view.screen_scale(point), t)
+	return []
+
+
+static func _showcase(key: String) -> GDScript:
+	return SludgeArt if key in ["sludge_bomb", "sludge_wave"] else ResonanceArt
+
+
+static func _showcase_status(key: String, p: Vector2, k: float, t: float) -> Array:
+	var ops: Array = []
+	var a := sin(PI * t)
+	if key == "bug_buzz":
+		for i in 2:
+			var at := p + Vector2((i * 2 - 1) * 26.0, -26.0 + 47.0 * t) * k
+			var c := Color(0.44, 0.80, 0.30, a)
+			for side: float in [-1.0, 1.0]:
+				ops.append({"kind": "line", "a": at + Vector2(9.0 * side, -7.0) * k,
+					"b": at + Vector2.DOWN * 3.0 * k, "color": c, "width": maxf(1.0, 3.0 * k)})
+	elif key in ["sludge_bomb", "sludge_wave"]:
+		for i in 6:
+			var r := (4.0 + float(i % 3) * 1.8) * k * a
+			if r < 0.55: continue
+			var at := p + Vector2((i - 2.5) * 11.0 + sin(t * 7.0 + i) * 6.0,
+				7.0 - t * (43.0 + (i % 3) * 12.0)) * k
+			var pts := PackedVector2Array()
+			for n in 8: pts.append(at + Vector2.from_angle(float(n) * TAU / 8.0) * r)
+			ops.append({"kind": "poly", "points": pts, "color": Color(0.64, 0.22, 0.77, a * 0.88)})
+			ops.append({"kind": "line", "a": at + Vector2(-0.55, -0.40) * r, "b": at + Vector2(0.2, -0.70) * r,
+				"color": Color(0.92, 0.71, 1.0, a * 0.83), "width": maxf(1.0, 2.0 * k)})
+	return ops
+
+
+static func paint_showcase(c: CanvasItem, ops: Array) -> void:
+	for op in ops:
+		if op.kind == "poly":
+			c.draw_colored_polygon(op.points, op.color)
+		elif op.kind == "line":
+			c.draw_line(op.a, op.b, op.color, op.width, false)
 
 
 static func noise(i: int) -> float:
@@ -68,6 +164,9 @@ static func leaf(c: CanvasItem, p: Vector2, angle: float, r: float, a: float) ->
 
 
 static func cast(c: CanvasItem, view: Arena, f, key: String, age: int, t: float, target) -> void:
+	if key in SHOWCASE_KEYS:
+		paint_showcase(c, showcase_cast(view, f, key, age, t, target))
+		return
 	if key in Arcane.KEYS:
 		Arcane.charge(c,view,f,target,key,age,t)
 		return
@@ -108,6 +207,9 @@ static func cast(c: CanvasItem, view: Arena, f, key: String, age: int, t: float,
 
 
 static func flight(c: CanvasItem, view: Arena, shot: Dictionary, age: int, weather: String) -> void:
+	if shot.move.volley_fx in SHOWCASE_KEYS:
+		paint_showcase(c, showcase_flight(view, shot, age))
+		return
 	var h := float(shot.height)+34
 	var k := view.screen_scale(shot.position)
 	var p := view.screen_point(shot.position,h)
@@ -138,6 +240,10 @@ static func flight(c: CanvasItem, view: Arena, shot: Dictionary, age: int, weath
 
 static func body(c: CanvasItem, p: Vector2, d: Vector2, k: float, key: String, age: int,
 		held: bool, weather: String, spread:=1.0) -> void:
+	if key in SHOWCASE_KEYS:
+		# Held clash fronts stay local rather than projecting a beam through the opponent.
+		paint_showcase(c, _showcase(key).flight(key, p - d * 9.0 * k, d, k * 0.77, age, (30.0 if held else 0.0) * k))
+		return
 	var n := d.orthogonal()
 	var phase := age*0.32
 	if key in Wind.KEYS:
@@ -202,6 +308,9 @@ static func body(c: CanvasItem, p: Vector2, d: Vector2, k: float, key: String, a
 
 
 static func impact(c: CanvasItem, view: Arena, b: Dictionary) -> void:
+	if b.style in SHOWCASE_KEYS:
+		paint_showcase(c, showcase_event(view, b))
+		return
 	var age := int(b.max)-int(b.left)
 	var t := age/float(b.max)
 	var a := 1-smoothstep(0.35,1,t)

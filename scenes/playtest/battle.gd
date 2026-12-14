@@ -993,6 +993,15 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			continue
 		if not movement_locked or fighter.flight_active():
 			fighter.update_height(frame_number)
+		# Do not transfer a rush to a replacement when the selected opponent leaves play.
+		if fighter.pending_cast.has("rush_target"):
+			var target := fighters[1 - index]
+			if target != fighter.pending_cast.rush_target or target.hp <= 0 or _absent(1 - index):
+				if fighter.pending_cast.has("rush_launch_frame"):
+					_release(fighter, target, fighter.move_at(fighter.action_slot), false, hits)
+				else:
+					_cancel(fighter)
+				continue
 		releases[index] = _move_fighter(fighter, Vector2.ZERO if _combos.has(fighter) else directions[index], old_positions[1 - index], movement_locked)
 	# Resolve close-in movement against both fighters' positions after their ordinary movement.
 	var positions_after_movement: Array[Vector2] = [player.position, enemy.position]
@@ -1032,9 +1041,6 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		var move := fighter.move_at(fighter.action_slot)
 		if move.kind != "dash":
 			continue
-		# A windup can reach zero on a frame that still has no rush launch.
-		if move.has("directional_rush_fx") and not fighter.pending_cast.has("rush_launch_frame"):
-			continue
 		var target := fighters[1 - index]
 		if move.get("locked_dash", false):
 			if fighter.lock_dash_pose == Fighter.LockDashPose.DASH and target.hp > 0:
@@ -1065,13 +1071,21 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if fighter.action_slot < 0:
 			continue
 		var move := fighter.move_at(fighter.action_slot)
-		if fighter.moving and move.has("directional_rush_fx") and fighter.pending_cast.has("rush_launch_frame"):
-			var motion := fighter.position - old_positions[index]
+		var old_lift := fighter.dragon_rush_lift
+		if not movement_locked and move.get("directional_rush_fx") == "dragon_rush":
+			var remaining := fighter.position.distance_to(fighters[1 - index].position) - float(move.reach)
+			fighter.update_dragon_rush_lift(frame_number, remaining, int(move.get("strike_delay_frames", LOCK_STRIKE_DELAY)))
+		var diving := not is_equal_approx(old_lift, fighter.dragon_rush_lift)
+		if (fighter.moving or diving) and fighter.pending_cast.has("rush_launch_frame"):
+			# The final plunge can be purely vertical, including point-blank casts.
+			var axis := old_positions[index].direction_to(fighter.position) if fighter.moving else fighter.facing
 			var style: String = move.directional_rush_fx
-			_burst(old_positions[index], Rush.TINT[style], "directional_rush_wake", motion.normalized(),
-				Rush.WAKE_LIFE[style], motion.length(), null, old_heights[index])
-			bursts.back().merge({"style": style, "end_height": fighter.height,
-				"phase": float(move.dash_distance) - fighter.dash_left - motion.length()})
+			_burst(old_positions[index], Rush.TINT[style], "directional_rush_wake", axis,
+				Rush.WAKE_LIFE[style], distance, null, old_heights[index] + old_lift)
+			# dash_left measures only the straight leg. Keep the trail continuous through correction.
+			bursts.back().merge({"style": style, "end_height": fighter.height + fighter.dragon_rush_lift,
+				"phase": fighter.pending_cast.rush_distance})
+			fighter.pending_cast.rush_distance += distance
 		elif move.get("electric_fx") == "spark" and fighter.windup_left == 0 and fighter.position != old_positions[index]:
 			var step := fighter.position - old_positions[index]
 			_burst(old_positions[index], Electric.SUN, "spark_wake", step.normalized(), 8, step.length(), null, fighter.height + 33.0)
@@ -1197,6 +1211,8 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			if hit.move.has("aerial_ace_frames"):
 				ace_hits.append(hit)
 			_queue_hit_stages(hit)
+		elif hit.move.get("volley_fx") in Volley.SHOWCASE_KEYS and hit.has("impact_point"):
+			_showcase_fade(hit.move.volley_fx, hit.impact_point, hit.impact_height, -hit.toward_impact)
 		elif hit.move.has("volley_fx") and hit.has("impact_point"):
 			_burst(hit.impact_point,type_color(hit.move.type),"volley_fade",-hit.toward_impact,9,0,null,hit.impact_height)
 			if hit.move.volley_fx in Volley.VOLUMES:
@@ -1366,6 +1382,8 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 		or transform_move or move.has("target_stages"))
 	if needs_target and target.hp <= 0:
 		return false
+	if move.has("directional_rush_fx") and _absent(fighters.find(target)):
+		return false
 
 	if _damp_blocks(fighter,target,move):
 		if fighter == player and frame_number >= _damp_notice:
@@ -1399,8 +1417,12 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	fighter.windup_left = ceili(windup * (1.0 - 0.25 * fighter.speed_bias) * 60.0)
 	# 通过起手检查后利用前摇播放，释放时将同一标识交给弹体和命中事件。
 	fighter.pending_cast = {}
-	# The four directional rush clips describe travel, not a looped windup.
-	if not move.has("directional_rush_fx"):
+	# These four voices start with the first dash frame, not during target acquisition.
+	if move.has("directional_rush_fx"):
+		fighter.pending_cast["rush_target"] = target
+		if move.directional_rush_fx == "dragon_rush":
+			fighter.pending_cast["dragon_windup"] = fighter.windup_left
+	else:
 		_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
 	if move.has("wave_speed"):
 		fighter.facing = SurfWave.aim(fighter, target)
@@ -1473,17 +1495,9 @@ func _move_fighter(fighter: Fighter, direction: Vector2, target_position: Vector
 			return false
 		if active_move.get("locked_dash", false):
 			return _move_locked_dash(fighter, target_position, active_move)
-		# These directional moves must finish windup before moving into the swept contact test.
-		var rush_fx: String = active_move.get("directional_rush_fx", "")
-		if (not rush_fx.is_empty() or active_move.get("official_move_id") == 209 or active_move.has("ram_fx")) and fighter.windup_left > 0:
+		if (active_move.get("official_move_id") == 209 or active_move.has("ram_fx")) and fighter.windup_left > 0:
 			fighter.windup_left -= 1
 			return false
-		if not rush_fx.is_empty() and not fighter.pending_cast.has("rush_launch_frame"):
-			fighter.pending_cast["rush_launch_frame"] = frame_number
-			_move_audio.begin_cast(self, active_move, fighter.pending_cast, frame_number, fighter == player)
-			_burst(fighter.position, Rush.TINT[rush_fx], "directional_rush_launch", fighter.facing,
-				Rush.LAUNCH_LIFE, 0.0, null, fighter.height)
-			bursts.back()["style"] = rush_fx
 		if active_move.has("ram_fx") and is_equal_approx(fighter.dash_left, active_move.dash_distance):
 			_burst(fighter.position, Color.WHITE, "ram_wake", fighter.facing, 16, active_move.ram_fx, null, fighter.height)
 			bursts.back()["actor"] = fighter
@@ -1563,6 +1577,13 @@ func _move_locked_dash(fighter: Fighter, target_position: Vector2, move: Diction
 		return false
 	if starting:
 		fighter.lock_dash_started = frame_number
+		if move.has("directional_rush_fx"):
+			var style: String = move.directional_rush_fx
+			fighter.pending_cast.merge({"rush_launch_frame": frame_number, "rush_distance": 0.0})
+			_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player)
+			_burst(fighter.position, Rush.TINT[style], "directional_rush_launch", fighter.facing,
+				Rush.LAUNCH_LIFE, 0.0, null, fighter.height + fighter.dragon_rush_lift)
+			bursts.back()["style"] = style
 		if not tracking:
 			fighter.dash_left = offset.length()
 			if (fighter.lock_dash_style == "close_combat" or ((move.has("charged_fx") or move.has("blade_fx")) and fighter.grounded())) and offset.length() > float(move.reach):
@@ -1802,6 +1823,8 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			var hits_target := connects and _height_contact(fighter, target)
 			if move.get("locked_dash", false):
 				hits_target = target.hp > 0
+				if cast.has("rush_target"):
+					hits_target = hits_target and cast.rush_target == target and not _absent(fighters.find(target))
 				if hits_target and not fighter.position.is_equal_approx(target.position):
 					direction = fighter.position.direction_to(target.position)
 					fighter.facing = direction
@@ -1881,6 +1904,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				var pivot := fighter.position + direction * forward - ArenaArt.visual_lift(SLASH_HEIGHT + fighter.height)
 				_burst(pivot, color, "slash_frames", direction, SLASH_FRAME_COUNT, 0.0, move.slash_frames)
 			elif move.has("directional_rush_fx"):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
 				if not hits_target:
 					_move_audio.contact(cast)
 			elif not move.has("impact_frames") and not move.has("electric_fx") and not move.has("ram_fx"):
@@ -2160,6 +2184,9 @@ func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
 	var source: Fighter = effect.source
 	var target: Fighter = effect.target
 	var direction: Vector2 = effect.direction
+	if not resumed and move.get("volley_fx") == "psybeam":
+		effect["psybeam_origin"] = source.position + direction * 15.0 * source.sprite_scale
+		effect["psybeam_lift"] = source.height + 32.0 * source.sprite_scale
 	if move.get("power_whip_effect", false):
 		if resumed:
 			effect.path.add(effect.position, effect.height)
@@ -2271,6 +2298,8 @@ func _projectile_step(effect: Dictionary, previous_target: Vector2, allow_hits: 
 
 func _move_projectile(effect: Dictionary, point: Vector2, height: float) -> void:
 	var previous: Vector2 = effect.position
+	if effect.move.get("volley_fx") in Volley.SHOWCASE_KEYS:
+		effect["showcase_travel"] = float(effect.get("showcase_travel", 0.0)) + previous.distance_to(point)
 	if effect.has("trail"):
 		var trail: PackedVector2Array = effect.trail
 		trail.append(previous - ArenaArt.visual_lift(PROJECTILE_EFFECT_HEIGHT + float(effect.height)))
@@ -2374,6 +2403,10 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 				effect.gleam_radius += float(plan.growth)
 			var expired := float(effect.gleam_radius) > FLOOR.size.length() + 40.0 if effect.has("gleam_radius") else not FLOOR.grow(6.0).has_point(effect.position)
 			if (target.hp <= 0 and allow_hits) or expired:
+				if effect.move.get("volley_fx") in Volley.SHOWCASE_KEYS:
+					_move_audio.contact(effect.get("cast"))
+					_showcase_fade(effect.move.volley_fx, effect.position, float(effect.height) + 34.0, effect.direction)
+				_end_psybeam_stream(effect)
 				if effect.has("ice_effect"):
 					effect.ice_effect.stop(frame_number)
 				if effect.move.get("power_whip_effect", false):
@@ -2388,7 +2421,26 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 		_resolve_ranged_clashes()
 
 
+func _showcase_fade(style: String, point: Vector2, height: float, direction: Vector2) -> void:
+	_burst(point, Color.WHITE, "volley_showcase_fade", direction, 10, 0.0, null, height)
+	bursts.back()["style"] = style
+
+
+func _showcase_status(fighter: Fighter, style: String) -> void:
+	_burst(fighter.position, Color.WHITE, "volley_showcase_status", fighter.facing, 20, 0.0, null,
+		fighter.height + 31.0 * fighter.sprite_scale)
+	bursts.back().merge({"style": style, "victim": fighter})
+
+
+func _end_psybeam_stream(effect: Dictionary) -> void:
+	if not effect.has("psybeam_origin"): return
+	_burst(effect.position, Color.WHITE, "psybeam_stream_end", effect.direction, 10, 0.0, null,
+		float(effect.height) + 34.0)
+	bursts.back().merge({"style": "psybeam", "psybeam_origin": effect.psybeam_origin, "psybeam_lift": effect.psybeam_lift})
+
+
 func _finish_projectile_contact(effect: Dictionary, hits: Array[Dictionary]) -> bool:
+	_end_psybeam_stream(effect)
 	var target: Fighter = effect.target
 	var hit := {"source": effect.source, "target": target, "move": effect.move,
 		"toward_impact": -Vector2(effect.direction), "segments": effect.segments, "intermediate":effect.get("intermediate",false), "cast": effect.get("cast", {})}
@@ -2676,6 +2728,12 @@ func _resolve_ranged_clashes() -> void:
 		var sides: Array = [clash.first, clash.second]
 		for side in range(sides.size()):
 			var shot: Dictionary = sides[side]
+			if shot.move.get("volley_fx") in Volley.SHOWCASE_KEYS:
+				if side != int(clash.winner) or shot.target.hp <= 0:
+					_showcase_fade(shot.move.volley_fx, shot.position, float(shot.height) + 34.0, shot.direction)
+					_end_psybeam_stream(shot)
+				else:
+					shot["showcase_travel"] = 0.0
 			if shot.move.get("charged_fx") == "charge_beam" and side != int(clash.winner):
 				_burst(clash.position, Electric.ICE, "beam_retract", shot.direction, 7, 0.0, null, clash.height + 32.0)
 				bursts.back()["origin"] = shot.source.position
@@ -2754,7 +2812,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var target: Fighter = hit.target
 	var move: Dictionary = hit.move
 	var locked_dash: bool = move.get("locked_dash", false)
-	if target_dodge_protected and (locked_dash or move.has("directional_rush_fx") or hit.get("followup",false) or move.kind in RANGED_KINDS):
+	if target_dodge_protected and (locked_dash or hit.get("followup",false) or move.kind in RANGED_KINDS):
 		if hit.get("intermediate",false) and locked_dash: _combos.erase(source)
 		if locked_dash:
 			if source == enemy:
@@ -3414,6 +3472,8 @@ func _apply_frame_effects() -> void:
 		var previous_def := int(event.fighter.stages.defense)
 		var previous_spa := int(event.fighter.stages.get("special_attack", 0))
 		_apply_attack_stage_changes(event.fighter, event.changes, event.get("opponent", false),event.get("defense_id",-1))
+		if event.get("arcane", "") == "bug_buzz" and int(event.fighter.stages.special_defense) < previous_spd:
+			_showcase_status(event.fighter, "bug_buzz")
 		if event.get("arcane","") in Volley.Arcane.KEYS and event.fighter.stages.special_defense<previous_spd:
 			_charged_feedback(event.fighter,"special_guard",29)
 			bursts.back()["style"]=event.arcane
@@ -3435,6 +3495,8 @@ func _apply_frame_effects() -> void:
 			Status.clear(self,holder,"冰冻")
 		else:
 			if Status.apply(self,holder,event.marker,event.source,0,false,event.get("disable_name","")):
+				if event.marker == "中毒" and event.get("volley_fx") in ["sludge_bomb", "sludge_wave"]:
+					_showcase_status(holder, event.volley_fx)
 				if event.has("passive"):
 					_announce_passive(event.passive)
 				if event.marker == "灼伤" and (event.get("charged_fx") in ["fire_punch", "fire_fang"] or event.get("volley_fx") in ["ember","heat_wave"]):
@@ -3767,7 +3829,7 @@ func _draw_foreground_effects() -> void:
 		if fighter.lock_dash_pose == Fighter.LockDashPose.CLOSE:
 			if fighter.lock_dash_style == "close_combat":
 				_draw_close_combat_cue(fighter)
-			elif fighter.lock_dash_style not in ["flare_blitz", "brick_break"] and not fighter.move_at(fighter.action_slot).has("charged_fx") and not fighter.move_at(fighter.action_slot).has("blade_fx"):
+			elif fighter.lock_dash_style not in ["flare_blitz", "brick_break"] and not Rush.TINT.has(fighter.lock_dash_style) and not fighter.move_at(fighter.action_slot).has("charged_fx") and not fighter.move_at(fighter.action_slot).has("blade_fx"):
 				_draw_close_strike_cue(fighter)
 	for effect in projectiles:
 		if effect.frame > frame_number:
@@ -4068,6 +4130,8 @@ func _draw_orb_effects() -> void:
 			Volley.slow(orb_effects,world_view,burst)
 		elif burst.kind == "volley_hit":
 			Volley.impact(orb_effects,world_view,burst)
+		elif burst.kind in ["volley_showcase_fade", "volley_showcase_status", "psybeam_stream_end"]:
+			Volley.paint_showcase(orb_effects, Volley.showcase_event(world_view, burst))
 		elif burst.kind == "volley_fade":
 			var t := float(burst.left)/float(burst.max)
 			var pos := world_view.screen_point(burst.position,burst.height)

@@ -185,7 +185,7 @@ func sync_fighter(fighter: Fighter) -> void:
 	var size := pose.scale * Layout.GROUND_PROJECTION
 	var shift := pose.transform * Fighter.ANCHOR + Layout.visual_lift(fighter.height)
 	var screen_shift := shift * Layout.GROUND_PROJECTION
-	var origin := world_point(fighter.position, fighter.height)
+	var origin := world_point(fighter.position, fighter.height + fighter.dragon_rush_lift)
 	origin += _camera.basis.x * screen_shift.x - _camera.basis.y * screen_shift.y
 	# Lift the full quad along its viewing rays so even pixels below the anchor stay visible.
 	var bottom := origin.y - (Fighter.CELL - Fighter.ANCHOR.y) * size.y * _camera.basis.y.y
@@ -201,6 +201,14 @@ func sync_fighter(fighter: Fighter) -> void:
 	proxy.cast_shadow = (GeometryInstance3D.SHADOW_CASTING_SETTING_ON if fighter.casts_shadow
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	proxy.modulate = Color("#311b53") if pose.material != null else pose.modulate
+	var morph := fighter.dragon_rush_morph
+	# Scissoring makes a gradual crossfade pop. Restore pixel cutout outside the transition.
+	var blending := morph > 0.0 and morph < 1.0
+	proxy.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if blending else SpriteBase3D.ALPHA_CUT_DISCARD
+	if morph > 0.0:
+		proxy.modulate.a *= 1.0 - morph
+		if morph >= 1.0:
+			proxy.hide()
 
 
 func _projected_bounds() -> Rect2:
