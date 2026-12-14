@@ -1,0 +1,6258 @@
+{
+  "source": "https://sprites.pmdcollab.org/",
+  "commit": "eef37adbcb7ce8a2f649551a6c7d440a4679afa1",
+  "entries": [
+    {
+      "id": "0001",
+      "name": "Bulbasaur",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0002",
+      "name": "Ivysaur",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0003",
+      "name": "Venusaur",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "<@!276175146304405514>",
+        "CHUNSOFT",
+        "G〜"
+      ]
+    },
+    {
+      "id": "0004",
+      "name": "Charmander",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "CHUNSOFT",
+        "Emboarger"
+      ]
+    },
+    {
+      "id": "0005",
+      "name": "Charmeleon",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "<@!199989579682414592>",
+        "bwappi",
+        "CHUNSOFT",
+        "Grimlin"
+      ],
+      "portrait_credits": [
+        "0palite",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0006",
+      "name": "Charizard",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "Faint"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT",
+        "Emboarger"
+      ],
+      "portrait_credits": [
+        "0palite",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0007",
+      "name": "Squirtle",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0008",
+      "name": "Wartortle",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Ricochet"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0009",
+      "name": "Blastoise",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Ricochet"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emmuffin",
+        "Top_Kec"
+      ]
+    },
+    {
+      "id": "0152",
+      "name": "Chikorita",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Slam"
+        },
+        {
+          "name": "Slam"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0153",
+      "name": "Bayleef",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "C_Pariah",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0154",
+      "name": "Meganium",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "0palite",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0155",
+      "name": "Cyndaquil",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0156",
+      "name": "Quilava",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT",
+        "JFain"
+      ],
+      "portrait_credits": [
+        "C_Pariah",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0157",
+      "name": "Typhlosion",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ],
+      "portrait_credits": [
+        "0palite",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0158",
+      "name": "Totodile",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0159",
+      "name": "Croconaw",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "C_Pariah",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0160",
+      "name": "Feraligatr",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Noo"
+      ]
+    },
+    {
+      "id": "0252",
+      "name": "Treecko",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Appeal"
+        },
+        {
+          "name": "Appeal"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0253",
+      "name": "Grovyle",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT",
+        "Deeshura",
+        "JFain"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "CHUNSOFT",
+        "Davilos"
+      ]
+    },
+    {
+      "id": "0254",
+      "name": "Sceptile",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "0palite",
+        "baronessfaron",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0255",
+      "name": "Torchic",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0256",
+      "name": "Combusken",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "Blanky",
+        "CHUNSOFT",
+        "JFain"
+      ]
+    },
+    {
+      "id": "0257",
+      "name": "Blaziken",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Slam"
+        },
+        {
+          "name": "Slam"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Noo"
+      ]
+    },
+    {
+      "id": "0258",
+      "name": "Mudkip",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0259",
+      "name": "Marshtomp",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "Withdraw"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Withdraw"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "C_Pariah",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0260",
+      "name": "Swampert",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "RearUp"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "RearUp"
+        },
+        {
+          "name": "RearUp"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0387",
+      "name": "Turtwig",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "Withdraw"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0388",
+      "name": "Grotle",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "Withdraw"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "Cringe"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Caitemis",
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emboarger"
+      ]
+    },
+    {
+      "id": "0389",
+      "name": "Torterra",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "Withdraw"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "JFain"
+      ]
+    },
+    {
+      "id": "0390",
+      "name": "Chimchar",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "MultiStrike"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0391",
+      "name": "Monferno",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "MultiStrike"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "CHUNSOFT",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0392",
+      "name": "Infernape",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "MultiStrike"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Cringe"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Caitemis",
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0393",
+      "name": "Piplup",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Appeal",
+          "alias": "Hover"
+        },
+        {
+          "name": "Hover"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0394",
+      "name": "Prinplup",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Appeal",
+          "alias": "Hover"
+        },
+        {
+          "name": "Hover"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "CHUNSOFT",
+        "Emboarger",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0395",
+      "name": "Empoleon",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Appeal",
+          "alias": "Hover"
+        },
+        {
+          "name": "Hover"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "CHUNSOFT"
+      ],
+      "portrait_credits": [
+        "0palite",
+        "CHUNSOFT"
+      ]
+    },
+    {
+      "id": "0495",
+      "name": "Snivy",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Appeal"
+        },
+        {
+          "name": "Appeal"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "G〜",
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0496",
+      "name": "Servine",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Slice"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "Blanca",
+        "Deeshura",
+        "NeroIntruder",
+        "ShyStarryRain"
+      ]
+    },
+    {
+      "id": "0497",
+      "name": "Serperior",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "Emboarger",
+        "Emmuffin",
+        "NeroIntruder"
+      ]
+    },
+    {
+      "id": "0498",
+      "name": "Tepig",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "3P1C",
+        "Emboarger",
+        "NeroIntruder",
+        "NikolaP"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "mucrush",
+        "Noivern"
+      ]
+    },
+    {
+      "id": "0499",
+      "name": "Pignite",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Punch"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emboarger",
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "Gust",
+        "mucrush"
+      ]
+    },
+    {
+      "id": "0500",
+      "name": "Emboar",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emboarger",
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "Emboarger",
+        "G〜",
+        "mucrush"
+      ]
+    },
+    {
+      "id": "0501",
+      "name": "Oshawott",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "mucrush"
+      ]
+    },
+    {
+      "id": "0502",
+      "name": "Dewott",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "JFain"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "JFain",
+        "mucrush"
+      ]
+    },
+    {
+      "id": "0503",
+      "name": "Samurott",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Top_Kec"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "mucrush"
+      ]
+    },
+    {
+      "id": "0650",
+      "name": "Chespin",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin",
+        "G〜"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "Noo"
+      ]
+    },
+    {
+      "id": "0651",
+      "name": "Quilladin",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "SpAttack"
+        },
+        {
+          "name": "SpAttack"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron",
+        "Soulja",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "JustAGunk"
+      ]
+    },
+    {
+      "id": "0652",
+      "name": "Chesnaught",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "Withdraw"
+        },
+        {
+          "name": "Withdraw"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Soulja"
+      ],
+      "portrait_credits": [
+        "Soulja"
+      ]
+    },
+    {
+      "id": "0653",
+      "name": "Fennekin",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin",
+        "Smalusion",
+        "XModxGodX"
+      ],
+      "portrait_credits": [
+        "Deeshura",
+        "G〜",
+        "Smalusion"
+      ]
+    },
+    {
+      "id": "0654",
+      "name": "Braixen",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "Appeal"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron",
+        "Emmuffin"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "Waffluffe"
+      ]
+    },
+    {
+      "id": "0655",
+      "name": "Delphox",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin",
+        "Jhony-Rex"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0656",
+      "name": "Froakie",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "C_Pariah",
+        "Cloudy",
+        "Emmuffin",
+        "G〜",
+        "◥θ┴θ◤"
+      ]
+    },
+    {
+      "id": "0657",
+      "name": "Frogadier",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Caitemis",
+        "Keldaan"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "JustAGunk",
+        "NOLASMOR",
+        "◥θ┴θ◤"
+      ]
+    },
+    {
+      "id": "0658",
+      "name": "Greninja",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "QuickStrike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Rumble",
+          "alias": "RearUp"
+        },
+        {
+          "name": "RearUp"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Jhony-Rex",
+        "Soulja",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0722",
+      "name": "Rowlet",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin",
+        "Reimu\\_needs\\_$$$"
+      ],
+      "portrait_credits": [
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0723",
+      "name": "Dartrix",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Reimu\\_needs\\_$$$"
+      ],
+      "portrait_credits": [
+        "JustAGunk",
+        "Reimu\\_needs\\_$$$",
+        "◥θ┴θ◤"
+      ]
+    },
+    {
+      "id": "0724",
+      "name": "Decidueye",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Dance",
+          "alias": "Shake"
+        },
+        {
+          "name": "Shake"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Audino",
+        "Reimu\\_needs\\_$$$"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "Top_Kec"
+      ]
+    },
+    {
+      "id": "0725",
+      "name": "Litten",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "MultiScratch"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Top_Kec"
+      ],
+      "portrait_credits": [
+        "Caitemis",
+        "Emmuffin",
+        "Top_Kec",
+        "Waffluffe"
+      ]
+    },
+    {
+      "id": "0726",
+      "name": "Torracat",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "MultiScratch"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Emit"
+        },
+        {
+          "name": "Sound",
+          "alias": "Emit"
+        },
+        {
+          "name": "Emit"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "Laying"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron",
+        "Kawaiitron",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "baronessfaron"
+      ]
+    },
+    {
+      "id": "0727",
+      "name": "Incineroar",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Punch"
+        },
+        {
+          "name": "Ricochet"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "avalancheman",
+        "G〜",
+        "JFain",
+        "mixy:3"
+      ],
+      "portrait_credits": [
+        "baronessfaron"
+      ]
+    },
+    {
+      "id": "0728",
+      "name": "Popplio",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "JFain",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "Fable",
+        "◥θ┴θ◤"
+      ]
+    },
+    {
+      "id": "0729",
+      "name": "Brionne",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "baronessfaron",
+        "Top_Kec"
+      ]
+    },
+    {
+      "id": "0730",
+      "name": "Primarina",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron",
+        "JFain",
+        "◥θ┴θ◤"
+      ],
+      "portrait_credits": [
+        "<@!225139021079117824>",
+        "baronessfaron",
+        "Emboarger",
+        "◥θ┴θ◤"
+      ]
+    },
+    {
+      "id": "0810",
+      "name": "Grookey",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "bwappi",
+        "JFain"
+      ],
+      "portrait_credits": [
+        "EzerArt",
+        "G〜",
+        "JustAGunk"
+      ]
+    },
+    {
+      "id": "0811",
+      "name": "Thwackey",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "MultiScratch"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Sing"
+        },
+        {
+          "name": "Sound",
+          "alias": "Sing"
+        },
+        {
+          "name": "Sing"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "JustAGunk"
+      ]
+    },
+    {
+      "id": "0812",
+      "name": "Rillaboom",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sing"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron"
+      ],
+      "portrait_credits": [
+        "G〜",
+        "JustAGunk"
+      ]
+    },
+    {
+      "id": "0813",
+      "name": "Scorbunny",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin",
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "NeroIntruder"
+      ]
+    },
+    {
+      "id": "0814",
+      "name": "Raboot",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Shoot",
+          "alias": "Charge"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "Emmuffin"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "NeroIntruder"
+      ]
+    },
+    {
+      "id": "0815",
+      "name": "Cinderace",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Slam"
+        },
+        {
+          "name": "Slam"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "NeroIntruder"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "NeroIntruder"
+      ]
+    },
+    {
+      "id": "0816",
+      "name": "Sobble",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "SpAttack",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Appeal",
+          "alias": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        },
+        {
+          "name": "EventSleep"
+        },
+        {
+          "name": "Wake"
+        },
+        {
+          "name": "Eat"
+        },
+        {
+          "name": "Tumble"
+        },
+        {
+          "name": "Pose"
+        },
+        {
+          "name": "Pull"
+        },
+        {
+          "name": "Pain"
+        },
+        {
+          "name": "Float"
+        },
+        {
+          "name": "DeepBreath"
+        },
+        {
+          "name": "Nod"
+        },
+        {
+          "name": "Sit"
+        },
+        {
+          "name": "LookUp"
+        },
+        {
+          "name": "Sink"
+        },
+        {
+          "name": "Trip"
+        },
+        {
+          "name": "Laying"
+        },
+        {
+          "name": "LeapForth"
+        },
+        {
+          "name": "Head"
+        },
+        {
+          "name": "Cringe"
+        },
+        {
+          "name": "LostBalance"
+        },
+        {
+          "name": "TumbleBack"
+        },
+        {
+          "name": "Faint"
+        },
+        {
+          "name": "HitGround"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "baronessfaron",
+        "G〜",
+        "JFain"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "G〜"
+      ]
+    },
+    {
+      "id": "0817",
+      "name": "Drizzile",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike",
+          "alias": "Attack"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Twirl",
+          "alias": "Rotate"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "JFain"
+      ],
+      "portrait_credits": [
+        "Emmuffin"
+      ]
+    },
+    {
+      "id": "0818",
+      "name": "Inteleon",
+      "actions": [
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Attack"
+        },
+        {
+          "name": "Strike"
+        },
+        {
+          "name": "Shoot"
+        },
+        {
+          "name": "Sleep"
+        },
+        {
+          "name": "Hurt"
+        },
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Swing"
+        },
+        {
+          "name": "Double"
+        },
+        {
+          "name": "Hop"
+        },
+        {
+          "name": "Charge"
+        },
+        {
+          "name": "Rotate"
+        }
+      ],
+      "missing": [],
+      "invalid": [],
+      "sprite_credits": [
+        "TawnySoup"
+      ],
+      "portrait_credits": [
+        "Emmuffin",
+        "TawnySoup"
+      ]
+    }
+  ]
+}
