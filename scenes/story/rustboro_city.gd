@@ -47,7 +47,7 @@ func _collect_trees() -> void:
 			trees.append(Vector2i(x, -1))
 	# Margins never cross Route 104 at the south edge. Leave both the
 	# northern track and the Route 116 exit at the east free of trunks.
-	for y in range(-20, map_height, 2):
+	for y in range(0 if clip_north else -20, map_height, 2):
 		for x in range(-18, map_width + 18, 2):
 			if y < 0:
 				if x < 12 or (x >= 18 and x < 24) or (y == -2 and x >= 12 and x < 38):
@@ -334,7 +334,7 @@ func _streets() -> void:
 	var boulders: Array[Vector2i] = []
 	var cliffs: Array[Vector2i] = []
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for y in range(-20, map_height):
+	for y in range(0 if clip_north else -20, map_height):
 		var edge_x := map_width if y >= clip_east_rows.x and y < clip_east_rows.y else map_width + 18
 		for x in range(-18, edge_x):
 			var cell := Vector2i(x, y)

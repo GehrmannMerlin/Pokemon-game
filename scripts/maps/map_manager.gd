@@ -30,18 +30,31 @@ const RUSTURF_VIEW := "res://scenes/story/rusturf_view.gd"
 const ROUTE_116_INTERIOR := "res://scenes/story/route_116_interior.gd"
 const DAYCARE_INTERIOR := "res://scenes/story/daycare_interior.gd"
 const VERDANTURF_ROOMS := "res://scenes/story/verdanturf_rooms.gd"
+const TENT_ROOM_PREVIEWS := [&"verdanturf_battle_tent_corridor", &"verdanturf_battle_tent_room"]
+const TENT_PREVIEW_VIEW := "res://scenes/story/verdanturf_tent_rooms.gd"
+const ROUTE_111_INTERIOR := "res://scenes/story/route_111_interior.gd"
+const SLATEPORT_ROOMS := "res://scenes/story/slateport_interior.gd"
 const MAUVILLE_ROOMS := "res://scenes/story/mauville_interior.gd"
 # map ID -> renderer and link slot on the one continuous overworld stage
 const EASTERN_OUTDOORS := {
+	&"route_115": ["res://scenes/story/route_115_view.gd", &"linked_route_115"],
 	&"route_116": ["res://scenes/story/route_116_view.gd", &"linked_route_116"],
 	&"verdanturf_town": ["res://scenes/story/verdanturf_town.gd", &"linked_verdanturf"],
 	&"route_117": ["res://scenes/story/route_117.gd", &"linked_route_117"],
 	&"mauville_city": ["res://scenes/story/mauville_city.gd", &"linked_mauville"],
+	&"route_118": ["res://scenes/story/route_118_view.gd", &"linked_route_118"],
+	&"route_110": ["res://scenes/story/route_110_view.gd", &"linked_route_110"],
+	&"route_111_south": ["res://scenes/story/route_111_view.gd", &"linked_route_111"],
+	&"slateport_city": ["res://scenes/story/slateport_city.gd", &"linked_slateport"],
 }
 const VERDANTURF_INTERIORS := [&"verdanturf_battle_tent_lobby", &"verdanturf_center", &"verdanturf_center_2f",
 	&"verdanturf_wanda_house", &"verdanturf_friendship_house", &"verdanturf_house", &"verdanturf_mart"]
 const MAUVILLE_INTERIORS := [&"mauville_center", &"mauville_center_2f", &"mauville_house_1", &"mauville_house_2",
 	&"mauville_mart", &"mauville_bike_shop", &"mauville_game_corner", &"mauville_gym"]
+const SLATEPORT_INTERIORS := [&"slateport_center", &"slateport_center_2f", &"slateport_mart",
+	&"slateport_house", &"slateport_name_rater", &"slateport_fan_club", &"slateport_battle_tent_lobby",
+	&"slateport_museum_1f", &"slateport_museum_2f", &"slateport_shipyard_1f", &"slateport_shipyard_2f",
+	&"slateport_harbor", &"route_110_cycling_north", &"route_110_cycling_south"]
 const STORY_OUTDOORS := [&"starter_town", &"route_01", &"market_town", &"route_102", &"route_103", &"petalburg_city",
 	&"route_104", &"rustboro_city"]
 const RUSTBORO_PUBLIC := [&"rustboro_school", &"rustboro_gym", &"rustboro_devon_1f", &"rustboro_devon_2f", &"rustboro_devon_3f"]
@@ -124,8 +137,14 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		new_view = _optional_visual_view(DAYCARE_INTERIOR)
 	elif id in VERDANTURF_INTERIORS:
 		new_view = _optional_visual_view(VERDANTURF_ROOMS)
+	elif id in TENT_ROOM_PREVIEWS:
+		new_view = _optional_visual_view(TENT_PREVIEW_VIEW)
 	elif id in MAUVILLE_INTERIORS:
 		new_view = _optional_visual_view(MAUVILLE_ROOMS)
+	elif id == &"route_111_winstrate_house":
+		new_view = _optional_visual_view(ROUTE_111_INTERIOR)
+	elif id in SLATEPORT_INTERIORS:
+		new_view = _optional_visual_view(SLATEPORT_ROOMS)
 	elif old_view is TownView and old_view.linked_route != null and old_view.actors.has(player) and old_view.presents_map(id):
 		# A live edge step retains the viewport, camera and actor proxy.
 		return
@@ -165,6 +184,21 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 				if neighbor != null:
 					neighbor.town = _views[id_east]
 					new_view.set(entry[1],neighbor)
+			if new_view.linked_rustboro != null and new_view.linked_route_115 != null:
+				new_view.linked_rustboro.clip_north = true
+			if new_view.linked_mauville != null and new_view.linked_route_118 != null:
+				new_view.linked_mauville.clip_east = true
+			if new_view.linked_mauville != null and new_view.linked_route_111 != null:
+				new_view.linked_mauville.clip_north = true
+			if new_view.linked_route_110 != null:
+				# Route 103 borders Route 110 visually but is not a walkable
+				# connection here. Trim only its decorative eastern spill.
+				if new_view.linked_route_103 != null:
+					new_view.linked_route_103.clip_east_apron = true
+				if new_view.linked_mauville != null:
+					new_view.linked_mauville.clip_south = true
+				if new_view.linked_slateport != null:
+					new_view.linked_slateport.clip_north = true
 			if new_view.linked_rustboro != null and new_view.linked_route_116 != null:
 				var offset: Vector2 = (new_view.linked_route_116.town.position - new_view.linked_rustboro.town.position) / DataMap.CELL_SIZE
 				var rows: int = new_view.linked_route_116.town.map_size_pixels.y / DataMap.CELL_SIZE
@@ -562,6 +596,9 @@ func _open_menu_entry(index: int) -> void:
 
 
 func _save_position() -> void:
+	if current_map_data.get("debug_preview", false):
+		_hud.show_page(5, "模型预览不会覆盖故事存档。按 F3 再按 F5 可切换地图。")
+		return
 	var config := ConfigFile.new()
 	config.set_value("map", "id", current_map_id)
 	config.set_value("map", "cell", player.cell)
@@ -594,6 +631,15 @@ func _cycle_debug_map() -> void:
 	var map_ids := MapCatalog.list_map_ids()
 	if map_ids.is_empty():
 		return
+	# These two source rooms have no story warp before Frontier rules
+	# are implemented. F5 exposes geometry without enabling the event.
+	var lobby_index := map_ids.find("verdanturf_battle_tent_lobby")
+	if lobby_index >= 0 and ResourceLoader.exists(TENT_PREVIEW_VIEW):
+		var next_slot := lobby_index + 1
+		for id: StringName in TENT_ROOM_PREVIEWS:
+			if FileAccess.file_exists(MapCatalog.MAP_ROOT.path_join(String(id) + ".json")):
+				map_ids.insert(next_slot, String(id))
+				next_slot += 1
 	var current_index := map_ids.find(String(current_map_id))
 	var next_index := (current_index + 1) % map_ids.size()
 	open_map(StringName(map_ids[next_index]), &"", Vector2i.DOWN)
@@ -873,7 +919,9 @@ static func is_legal_spawn(map_data: Dictionary, map_cell: Vector2i) -> bool:
 	if map_cell.y >= grid.size() or map_cell.x >= grid[map_cell.y].size():
 		return false
 	var cell_data: Dictionary = grid[map_cell.y][map_cell.x]
-	return int(cell_data.get("collision", 1)) == 0 and not GridActor.is_water_behavior(String(cell_data.get("behavior_name", "")))
+	return int(cell_data.get("collision", 1)) == 0 \
+		and not GridActor.is_water_behavior(String(cell_data.get("behavior_name", ""))) \
+		and not GridActor.pedestrian_access_blocked(map_data, cell_data, map_cell)
 
 
 static func connection_target_cell(direction: String, source_cell: Vector2i, target_size: Vector2i, offset: int) -> Vector2i:

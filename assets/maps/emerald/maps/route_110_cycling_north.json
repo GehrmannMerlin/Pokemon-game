@@ -1,0 +1,1530 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__Shop/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__Shop/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [],
+	"border_grid": [
+		[
+			1.0,
+			1.0
+		],
+		[
+			1.0,
+			1.0
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "no_wild_encounters_interior",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 2.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_Clerk",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_Clerk",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_ROUTE110",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 1.0,
+				"y": 5.0
+			},
+			"target_map": "MAP_ROUTE110",
+			"target_warp_id": "2",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_ROUTE110",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 2.0,
+				"y": 5.0
+			},
+			"target_map": "MAP_ROUTE110",
+			"target_warp_id": "2",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 12.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"id": "warp_2",
+			"source": {
+				"dest_map": "MAP_ROUTE110",
+				"dest_warp_id": "3",
+				"elevation": 0.0,
+				"x": 12.0,
+				"y": 5.0
+			},
+			"target_map": "MAP_ROUTE110",
+			"target_warp_id": "3",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 13.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "3",
+			"id": "warp_3",
+			"source": {
+				"dest_map": "MAP_ROUTE110",
+				"dest_warp_id": "3",
+				"elevation": 0.0,
+				"x": 13.0,
+				"y": 5.0
+			},
+			"target_map": "MAP_ROUTE110",
+			"target_warp_id": "3",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 4.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"id": "coord_0",
+			"script_ref": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_BikeCheck",
+			"source": {
+				"elevation": 3.0,
+				"script": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_BikeCheck",
+				"type": "trigger",
+				"var": "VAR_TEMP_1",
+				"var_value": "0",
+				"x": 7.0,
+				"y": 4.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 4.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"id": "coord_1",
+			"script_ref": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_ClearCyclingRoad",
+			"source": {
+				"elevation": 3.0,
+				"script": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_ClearCyclingRoad",
+				"type": "trigger",
+				"var": "VAR_TEMP_1",
+				"var_value": "1",
+				"x": 5.0,
+				"y": 4.0
+			},
+			"trigger_variable": "",
+			"type": "coord"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 141.0,
+				"metatile_id": 653.0,
+				"raw": 1677.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 139.0,
+				"metatile_id": 651.0,
+				"raw": 1675.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 136.0,
+				"metatile_id": 648.0,
+				"raw": 1672.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 156.0,
+				"metatile_id": 668.0,
+				"raw": 1692.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 149.0,
+				"metatile_id": 661.0,
+				"raw": 1685.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 147.0,
+				"metatile_id": 659.0,
+				"raw": 1683.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 156.0,
+				"metatile_id": 668.0,
+				"raw": 1692.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 144.0,
+				"metatile_id": 656.0,
+				"raw": 1680.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 120.0,
+				"metatile_id": 632.0,
+				"raw": 12920.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 168.0,
+				"metatile_id": 680.0,
+				"raw": 13992.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 153.0,
+				"metatile_id": 665.0,
+				"raw": 12953.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 152.0,
+				"metatile_id": 664.0,
+				"raw": 12952.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 153.0,
+				"metatile_id": 665.0,
+				"raw": 12953.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 153.0,
+				"metatile_id": 665.0,
+				"raw": 12953.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 169.0,
+				"metatile_id": 681.0,
+				"raw": 13993.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 120.0,
+				"metatile_id": 632.0,
+				"raw": 12920.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 128.0,
+				"metatile_id": 640.0,
+				"raw": 12928.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 176.0,
+				"metatile_id": 688.0,
+				"raw": 14000.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 161.0,
+				"metatile_id": 673.0,
+				"raw": 13985.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 160.0,
+				"metatile_id": 672.0,
+				"raw": 13984.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 161.0,
+				"metatile_id": 673.0,
+				"raw": 13985.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 161.0,
+				"metatile_id": 673.0,
+				"raw": 13985.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 177.0,
+				"metatile_id": 689.0,
+				"raw": 14001.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 128.0,
+				"metatile_id": 640.0,
+				"raw": 12928.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 92.0,
+				"metatile_id": 604.0,
+				"raw": 12892.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 89.0,
+				"metatile_id": 601.0,
+				"raw": 12889.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 90.0,
+				"metatile_id": 602.0,
+				"raw": 12890.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 89.0,
+				"metatile_id": 601.0,
+				"raw": 12889.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 90.0,
+				"metatile_id": 602.0,
+				"raw": 12890.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 112.0,
+				"metatile_id": 624.0,
+				"raw": 12912.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 121.0,
+				"metatile_id": 633.0,
+				"raw": 12921.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 108.0,
+				"metatile_id": 620.0,
+				"raw": 12908.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 100.0,
+				"metatile_id": 612.0,
+				"raw": 13924.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 22.0,
+				"metatile_id": 534.0,
+				"raw": 534.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 23.0,
+				"metatile_id": 535.0,
+				"raw": 535.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 97.0,
+				"metatile_id": 609.0,
+				"raw": 13921.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 98.0,
+				"metatile_id": 610.0,
+				"raw": 13922.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 97.0,
+				"metatile_id": 609.0,
+				"raw": 13921.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 98.0,
+				"metatile_id": 610.0,
+				"raw": 13922.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 104.0,
+				"metatile_id": 616.0,
+				"raw": 12904.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 22.0,
+				"metatile_id": 534.0,
+				"raw": 534.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 23.0,
+				"metatile_id": 535.0,
+				"raw": 535.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 116.0,
+				"metatile_id": 628.0,
+				"raw": 13940.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			}
+		]
+	],
+	"height": 6.0,
+	"id": "route_110_cycling_north",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_ROUTE110_SEASIDE_CYCLING_ROAD_ENTRANCE",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16.0,
+	"music": "MUS_SLATEPORT",
+	"name": "110公路 · 海滨自行车道北站",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 2.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_Clerk",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "Route110_SeasideCyclingRoadNorthEntrance_EventScript_Clerk",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 7.0,
+				"y": 2.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"自行车道上不能步行。请从左侧出口回到公路。"
+			]
+		}
+	],
+	"resource_path": "maps/route_110_cycling_north.json",
+	"schema_version": 1.0,
+	"source_files": {
+		"border_bin": "data/layouts/Route110_SeasideCyclingRoadEntrance/border.bin",
+		"layout_id": "LAYOUT_ROUTE110_SEASIDE_CYCLING_ROAD_ENTRANCE",
+		"map_bin": "data/layouts/Route110_SeasideCyclingRoadEntrance/map.bin",
+		"map_json": "data/maps/Route110_SeasideCyclingRoadNorthEntrance/map.json",
+		"derived_from_imported_map": "Route110_SeasideCyclingRoadNorthEntrance"
+	},
+	"source_id": "MAP_ROUTE110_SEASIDE_CYCLING_ROAD_NORTH_ENTRANCE",
+	"spawn_points": [
+		{
+			"id": "walking_side",
+			"cell": {
+				"x": 1,
+				"y": 4
+			},
+			"facing": "up"
+		}
+	],
+	"tile_size": 8.0,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__Shop/behind_entities.png",
+			"foreground": "tilesets/Building__Shop/foreground.png",
+			"ground": "tilesets/Building__Shop/ground.png"
+		},
+		"bundle_id": "Building__Shop",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_Shop",
+		"tile_id_map": "tilesets/Building__Shop/tile_id_map.json",
+		"tile_set": "tilesets/Building__Shop/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_ROUTE110",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 1.0,
+				"y": 5.0
+			},
+			"target_map": "route_110",
+			"target_warp_id": "2",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 1,
+				"y": 4
+			},
+			"facing": "up"
+		},
+		{
+			"cell": {
+				"x": 2.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_ROUTE110",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 2.0,
+				"y": 5.0
+			},
+			"target_map": "route_110",
+			"target_warp_id": "2",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 2,
+				"y": 4
+			},
+			"facing": "up"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 15.0,
+	"playable": true,
+	"map_role": "interior",
+	"wild_encounters": [],
+	"pedestrian_blocked_cells": [
+		{
+			"x": 7,
+			"y": 4
+		}
+	]
+}

@@ -1,6 +1,7 @@
 extends "res://scenes/story/oldale_town.gd"
 ## Emerald's Mauville, from the local General__Mauville map atlas.
 ## The source cutouts only supply paint; walls, overhangs and bikes have volume.
+const CoastalWater := preload("res://scenes/story/early_route.gd")
 const SHOPS := {
 	"mauville_gym": Rect2i(5, 1, 6, 5),
 	"mauville_center": Rect2i(21, 2, 4, 4),
@@ -15,6 +16,8 @@ const HEDGE := [14, 22, 198, 199]
 const FENCE := [627, 640, 642, 648, 650, 656, 657, 658, 689, 690, 698]
 const BIKES := [664, 665, 666]
 const POND := [368, 392, 393, 400]
+var clip_east := false
+var clip_south := false
 
 func _collect_trees() -> void:
 	trees.clear()
@@ -40,6 +43,8 @@ func _build_environment() -> void:
 				footprint[Vector2i(x, y)] = true
 		_source = Vector2(box.position * 16)
 		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		if label not in ["mauville_center","mauville_mart"]:
+			surface.set_smooth_group(-1)
 		match label:
 			"mauville_center", "mauville_mart": _public_building(label == "mauville_center")
 			"mauville_gym": _gym_block(box.size)
@@ -80,37 +85,170 @@ func _roofed_block(size: Vector2i, label: String) -> void:
 			for x in [2.55, 4.44]:
 				_block(Vector3(x,1.13,3.55),Vector3(.16,1.73,.20),_uv(41,39,3,23),trim)
 			_block(Vector3(3.5, 1.74, 3.56), Vector3(1.93,.20,.18), _uv(40,34,32,4), trim)
-	# Break each pitch at the little upper eave in the original. The two
-	# courses close over a solid rear plane, so rear trim doesn't peek through.
-	var crown := Vector2(eaves + 1.21, 1.22)
-	var shoulder := Vector2(eaves + .86, 1.67)
-	var nose := Vector2(eaves + .07, 3.57)
-	var rear := Vector2(eaves + .01, .02)
-	var ranges := [[crown, shoulder, 0, 10], [shoulder, nose, 10, split - 10]]
-	for section in ranges:
-		var a: Vector2 = section[0]
-		var b: Vector2 = section[1]
-		for k in 4:
-			var p := a.lerp(b,k/4.)
-			var q := a.lerp(b,(k+1)/4.)
-			var v: float = section[2] + section[3]*k/4.
-			var dh: float = section[3]/4.
-			var width := 4 if annex else 8
-			for i in range(0, px, width):
-				var x0 := float(i)/16
-				var x1 := float(i+width)/16
-				var paint := _uv(i + .12, v+.06, width-.24, dh-.12)
-				_patch(paint, Vector3(x0,p.x+.02,p.y),Vector3(x1,p.x+.02,p.y),
-					Vector3(x1,q.x+.069,q.y+.025),Vector3(x0,q.x+.069,q.y+.025))
-				_patch(_uv(i+.22,v+dh-.55,width-.45,.5),Vector3(x0,q.x+.069,q.y+.025),
-					Vector3(x1,q.x+.069,q.y+.025),Vector3(x1,q.x-.019,q.y+.025),Vector3(x0,q.x-.019,q.y+.025))
-	_patch(_uv(2,12,px-4,split-12),Vector3(w,crown.x,crown.y),Vector3(0,crown.x,crown.y),
-		Vector3(0,rear.x,rear.y),Vector3(w,rear.x,rear.y))
-	for x in [0., w]:
-		_patch(wall,Vector3(x,crown.x,crown.y),Vector3(x,nose.x,nose.y),Vector3(x,eaves,nose.y),Vector3(x,eaves,crown.y))
-		_patch(wall,Vector3(x,rear.x,rear.y),Vector3(x,crown.x,crown.y),Vector3(x,eaves,crown.y),Vector3(x,eaves,rear.y))
-	_block(Vector3(w*.5,nose.x,3.542),Vector3(w+.035,.15,.15),_uv(2,split-2,px-4,2),trim)
-	_block(Vector3(w*.5,crown.x+.03,crown.y),Vector3(w+.025,.10,.155),_uv(1,1,px-2,2),trim)
+	if annex:
+		_annex_parapet(w,eaves)
+	elif games:
+		_game_corner_roof(w,eaves,wall,trim)
+	else:
+		_mauville_clay_roof(w,eaves,wall,trim)
+
+func _mauville_clay_roof(w: float,eaves: float,wall: Rect2,trim: Rect2) -> void:
+	# Three buildings share this pink source motif (8 px per rib/pan).
+	# Keep the lighter upper band of the Emerald sprite on the front,
+	# and close the short, steep rear slope so its lip is properly occluded.
+	var ridge := Vector2(eaves+1.50,1.185)
+	var chin := Vector2(eaves+.05,3.655)
+	var rear := Vector2(eaves+.05,-.105)
+	var knee := ridge.lerp(chin,.226)+Vector2(.045,0)
+	var wood := _uv(9,39)
+	var tint := _uv(11,19)
+	_mauville_roof_shell(w,eaves,ridge,knee,chin,rear,wall,tint,trim)
+	# Start at the eave: the next course casts a distinct lip and
+	# extends DOWNHILL over the previous one, including at the back.
+	for row in 8:
+		var u := float(8-row)/8.
+		var v := float(7-row)/8.
+		_mauville_tiles(w,_profile_pos(ridge,knee,chin,v),_profile_pos(ridge,knee,chin,u),v<.23,false,row)
+	for row in 6:
+		var u := float(6-row)/6.
+		var v := float(5-row)/6.
+		_mauville_tiles(w,ridge.lerp(rear,v),ridge.lerp(rear,u),v<.20,true,row)
+	# Separate front hanging edge, rear fascia and two rake closures.
+	for edge: Vector2 in [chin,rear]:
+		_block(Vector3(w*.5,edge.x-.046,edge.y),Vector3(w+.16,.133,.125),wood,trim)
+	# Terra-cotta ridge cover, pitched both ways and broken into
+	# individual ridge cap sections. No sheet extends through the crown.
+	var count := roundi(w*2)
+	for i in count:
+		var a := float(i)*(w+.18)/count-.09
+		var span := (w+.18)/count-.008
+		var crown := ridge+Vector2(.139,0)
+		for sign in [-1.,1.]:
+			var side := ridge+Vector2(.041,float(sign)*.134)
+			var paint := _uv(4,9) if i%4!=0 else _uv(5,8)
+			_strip(paint,a,span,crown,side)
+			_strip(_uv(6,9),a,span,side,side-Vector2(.069,0))
+		_block(Vector3(a+span*.50,ridge.x+.019,ridge.y),Vector3(span,.04,.23),_uv(6,11),tint)
+
+func _profile_pos(ridge: Vector2,knee: Vector2,edge: Vector2,t: float) -> Vector2:
+	return ridge.lerp(knee,t/.226) if t<.226 else knee.lerp(edge,(t-.226)/.774)
+
+func _mauville_roof_shell(w: float,base: float,ridge: Vector2,knee: Vector2,front: Vector2,
+		back: Vector2,wall: Rect2,paint: Rect2,trim: Rect2) -> void:
+	# Opaque supporting substrate under the courses. Give the ends
+	# full gables, plus soffits under both overhangs.
+	for pair: Array in [[ridge,knee],[knee,front],[back,ridge]]:
+		var a: Vector2 = pair[0]
+		var b: Vector2 = pair[1]
+		_strip(paint,-.077,w+.154,a-Vector2(.035,0),b-Vector2(.035,0))
+		for x: float in [-.078,w+.078]:
+			_patch(trim,Vector3(x,a.x-.026,a.y),Vector3(x,b.x-.026,b.y),
+				Vector3(x,b.x-.105,b.y),Vector3(x,a.x-.105,a.y))
+		for x: float in [.12,w-.12]:
+			_patch(wall,Vector3(x,a.x-.085,a.y),Vector3(x,b.x-.085,b.y),
+				Vector3(x,base,b.y),Vector3(x,base,a.y),Color(.70,.75,.86))
+	var body_front := 3.515
+	var body_back := .045
+	for eave in [front,back]:
+		var end: Vector2 = eave
+		var z0 := body_front if end.y>2. else body_back
+		_patch(trim,Vector3(-.08,end.x-.105,end.y),Vector3(w+.08,end.x-.105,end.y),
+			Vector3(w+.08,base-.023,z0),Vector3(-.08,base-.023,z0))
+
+func _mauville_tiles(w: float,a: Vector2,b: Vector2,lighter: bool,back: bool,row: int) -> void:
+	const CROSS := [Vector2(0,.012),Vector2(.10,.012),Vector2(.18,.078),
+		Vector2(.31,.078),Vector2(.40,.022),Vector2(.78,.007),Vector2(1,.012)]
+	var overlap := (b-a).normalized()*(.026 if row==0 else .067)
+	var count := roundi(w*2)
+	var size := (w+.155)/count
+	var top := a+Vector2(.017,0)
+	var tip := b+overlap+Vector2(.082,0)
+	var tone := Color(.94,.91,.93) if back else Color.WHITE
+	var colors: Array[Rect2] = [
+		_uv(6,7 if lighter else 16),
+		_uv(7,7 if lighter else 16),
+		_uv(4,6 if lighter else 16),
+		_uv(7,8 if lighter else 16),
+		_uv(3,6 if lighter else 26),
+		_uv(3,6 if lighter else 26)]
+	var nose := _uv(3,10 if lighter else 34)
+	var seam := _uv(6,11 if lighter else 35)
+	for column in count:
+		var x := column*size-.0775
+		for i in CROSS.size()-1:
+			var ca: Vector2 = CROSS[i]
+			var cb: Vector2 = CROSS[i+1]
+			var p := Vector3(x+size*ca.x,top.x+ca.y*.82,top.y)
+			var q := Vector3(x+size*cb.x,top.x+cb.y*.82,top.y)
+			var r := Vector3(q.x,tip.x+cb.y,tip.y)
+			var s := Vector3(p.x,tip.x+ca.y,tip.y)
+			var fall := Vector3.DOWN*.086
+			var h := r+fall
+			var j := s+fall
+			var ink: Rect2 = colors[i]
+			# Two slightly different panel tones from the same RGB ramp.
+			var glaze := tone if column%6!=3 else tone*Color(.985,.974,.989)
+			if back:
+				_patch(ink,q,p,s,r,glaze)
+				_patch(nose if i>=2 else seam,s,r,h,j,glaze)
+			else:
+				_patch(ink,p,q,r,s,glaze)
+				_patch(nose if i>=2 else seam,r,s,j,h,glaze)
+			if (column==0 and i==0) or (column==count-1 and i==CROSS.size()-2):
+				var outside := p if column==0 else q
+				var outer_end := s if column==0 else r
+				_patch(seam,outside,outer_end,outer_end+fall,outside+fall,glaze)
+
+func _game_corner_roof(w: float,eaves: float,wall: Rect2,trim: Rect2) -> void:
+	# A pressed metal arcade canopy. Reuse the closed ridge/sturdy
+	# gables, but retain the twelve long light slots rather than clay ribs.
+	var ridge := Vector2(eaves+1.48,1.23)
+	var front := Vector2(eaves+.045,3.67)
+	var back := Vector2(eaves+.045,-.09)
+	var knee := ridge.lerp(front,.235)
+	var px := w*16.
+	var pink := _uv(9,11)
+	var steel := _uv(28,30)
+	_mauville_roof_shell(w,eaves,ridge,knee,front,back,wall,pink,steel)
+	_strip(_uv(4,4,px-8,27),-.079,w+.158,ridge+Vector2(.02,0),front+Vector2(.045,0))
+	# Relief touches only the original one-pixel left bezel, so the
+	# windows printed on this panel do not appear doubled or moved.
+	for slot in 12:
+		var origin := 10.0 + slot*8.0
+		var x := (origin-4.)*(w+.158)/(px-8.)-.079
+		var a := ridge.lerp(front,.066)+Vector2(.052,0)
+		var b := ridge.lerp(front,.704)+Vector2(.069,0)
+		_strip(_uv(origin,9),x,.049,a,b)
+		_strip(_uv(origin,9),x,.049,b,b-Vector2(.021,0))
+	for row in 6:
+		var a := ridge.lerp(back,row/6.)
+		var b := ridge.lerp(back,(row+1)/6.)
+		_strip(pink,-.08,w+.16,b+Vector2(.061,-.038),a+Vector2(.014,0))
+		_strip(_uv(6,19),-.08,w+.16,b+Vector2(.061,-.038),b-Vector2(.023,.038))
+	for edge: Vector2 in [front,back]:
+		_block(Vector3(w*.5,edge.x-.037,edge.y),Vector3(w+.184,.147,.138),steel,trim)
+	_block(Vector3(w*.5,ridge.x+.064,ridge.y),Vector3(w+.162,.132,.173),pink,steel)
+	_strip(_uv(4,26,px-8,6),-.084,w+.168,front+Vector2(.043,-.006),front-Vector2(.143,-.002))
+
+func _annex_parapet(w: float,base: float) -> void:
+	# The non-enterable yellow annex has a grey square coping around
+	# a flat roof in the source. No added ridge or sloped clay tiles.
+	var outer := _uv(4,5)
+	var edge := _uv(5,34)
+	var lip := _uv(2,9)
+	_block(Vector3(w*.5,base+.13,1.76),Vector3(w-.17,.27,3.50),edge,outer)
+	_block(Vector3(w*.5,base+.245,1.76),Vector3(w+.078,.17,3.70),_uv(3,35,58,4),edge)
+	_patch(_uv(8,9,48,23),Vector3(.04,base+.335,-.028),Vector3(w-.04,base+.335,-.028),
+		Vector3(w-.04,base+.337,3.548),Vector3(.04,base+.337,3.548))
+	for x: float in [.048,w-.048]:
+		_block(Vector3(x,base+.435,1.76),Vector3(.223,.39,3.685),edge,outer)
+	for z: float in [-.045,3.574]:
+		_block(Vector3(w*.5,base+.435,z),Vector3(w+.08,.39,.223),_uv(3,31,58,6),outer)
+		for i in 8:
+			_block(Vector3((i+.5)*w*.125,base+.575,z),Vector3(.29,.16,.267),outer,lip)
+	for x: float in [.046,w-.046]:
+		for i in 6:
+			_block(Vector3(x,base+.575,lerpf(.09,3.45,(i+.5)/6.)),Vector3(.267,.16,.26),outer,lip)
 
 func _gym_block(size: Vector2i) -> void:
 	var w := float(size.x)
@@ -148,8 +286,9 @@ func _tile_rect(cell: Vector2i) -> Rect2:
 func _ground(mask: Dictionary) -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var turf := Rect2(art_margin_x+.16,.16,15.68,15.68)
-	for y in range(-7, map_height+7):
-		for x in range(0, map_width+7):
+	var east := map_width if clip_east else map_width + 7
+	for y in range(0 if clip_north else -7, map_height if clip_south else map_height + 7):
+		for x in range(0, east):
 			var cell := Vector2i(x,y)
 			var inside := x < map_width and y >= 0 and y < map_height
 			var tile := int(town.map_data.grid[y][x].metatile_id) if inside else -1
@@ -260,12 +399,28 @@ func _rod(a: Vector3, b: Vector3, radius: float, paint: Rect2) -> void:
 
 func _pond() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for y in range(18, map_height+7):
-		for x in range(36, map_width+7):
+	var east := map_width if clip_east else map_width + 7
+	var atlas := Vector2(art.get_size())
+	var continuous := clip_east or clip_south
+	for y in range(18, map_height if clip_south else map_height + 7):
+		for x in range(36, east):
 			if x < map_width and y < map_height and not POND.has(int(town.map_data.grid[y][x].metatile_id)):
 				continue
 			var p := Vector3(x,-.093,y)
-			_patch(_tile_rect(Vector2i(clampi(x,36,39),clampi(y,18,19))),p,p+Vector3.RIGHT,p+Vector3(1,0,1),p+Vector3.BACK)
-			if y == 18:
-				_strip(Rect2(38*16+.14,18*16+.12,15.72,2.5),x,1.,Vector2(.02,y),Vector2(-.09,y+.058))
-	_finish().name = "MauvillePond"
+			if continuous:
+				# The harbor extends into Route 118: don't render an artificial
+				# shore at x=40. The two sides use one phase and the same ink.
+				var edges := Color(float(x == 36), 0, float(y == 18), 0)
+				_patch(Rect2(Vector2.ZERO, atlas),p,p+Vector3.RIGHT,p+Vector3(1,0,1),p+Vector3.BACK,edges)
+			else:
+				_patch(_tile_rect(Vector2i(clampi(x,36,39),clampi(y,18,19))),p,p+Vector3.RIGHT,p+Vector3(1,0,1),p+Vector3.BACK)
+	var pool := _finish()
+	pool.name = "MauvillePond"
+	if continuous:
+		pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pool.material_override = CoastalWater._wave_material(material.albedo_texture,
+			(Vector2(37,19)*16+Vector2(.5,.5))/atlas, true)
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for x in range(36, east):
+		_strip(Rect2(38*16+.14,18*16+.12,15.72,2.5),x,1.,Vector2(.02,18),Vector2(-.09,18.058))
+	_finish().name = "MauvillePondLip"

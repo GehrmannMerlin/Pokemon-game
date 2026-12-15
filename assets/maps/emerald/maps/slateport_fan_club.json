@@ -1,0 +1,2807 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__PokemonFanClub/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__PokemonFanClub/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [],
+	"border_grid": [
+		[
+			1.0,
+			1.0
+		],
+		[
+			1.0,
+			1.0
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "no_wild_encounters_interior",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 11.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_1",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Man",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_1",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Man",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 4.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_TWIN",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Twin",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_TWIN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Twin",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 11.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Reporter",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Reporter",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 2.0
+			},
+			"elevation": 3.0,
+			"event_index": "3",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_SootheBellWoman",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_SootheBellWoman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 5.0
+			},
+			"elevation": 4.0,
+			"event_index": "4",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Chairman",
+			"source": {
+				"elevation": 4.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Chairman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 3.0,
+				"y": 9.0
+			},
+			"elevation": 3.0,
+			"event_index": "5",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_2",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Zigzagoon",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_2",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Zigzagoon",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 3.0,
+				"y": 9.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 8.0,
+				"y": 3.0
+			},
+			"elevation": 3.0,
+			"event_index": "6",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_SKITTY",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Skitty",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_SKITTY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Skitty",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 8.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 10.0,
+				"y": 8.0
+			},
+			"elevation": 3.0,
+			"event_index": "7",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_AZUMARILL",
+			"id": "npc_7",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Azumarill",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_AZUMARILL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Azumarill",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 10.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 11.0,
+				"y": 8.0
+			},
+			"elevation": 0.0,
+			"event_index": "8",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_4",
+			"id": "npc_8",
+			"movement_range": {
+				"x": 0.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_SwaggerTutor",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_4",
+				"movement_range_x": 0.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "SlateportCity_PokemonFanClub_EventScript_SwaggerTutor",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 8.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 10.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "4",
+				"elevation": 0.0,
+				"x": 6.0,
+				"y": 10.0
+			},
+			"target_map": "MAP_SLATEPORT_CITY",
+			"target_warp_id": "4",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 10.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "4",
+				"elevation": 0.0,
+				"x": 7.0,
+				"y": 10.0
+			},
+			"target_map": "MAP_SLATEPORT_CITY",
+			"target_warp_id": "4",
+			"type": "warp"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 20.0,
+				"metatile_id": 532.0,
+				"raw": 1556.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 18.0,
+				"metatile_id": 530.0,
+				"raw": 1554.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 18.0,
+				"metatile_id": 530.0,
+				"raw": 1554.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 18.0,
+				"metatile_id": 530.0,
+				"raw": 1554.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 20.0,
+				"metatile_id": 532.0,
+				"raw": 1556.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 64.0,
+				"metatile_id": 576.0,
+				"raw": 1600.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 65.0,
+				"metatile_id": 577.0,
+				"raw": 1601.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 28.0,
+				"metatile_id": 540.0,
+				"raw": 1564.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 68.0,
+				"metatile_id": 580.0,
+				"raw": 1604.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 29.0,
+				"metatile_id": 541.0,
+				"raw": 1565.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 29.0,
+				"metatile_id": 541.0,
+				"raw": 1565.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 25.0,
+				"metatile_id": 537.0,
+				"raw": 1561.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 26.0,
+				"metatile_id": 538.0,
+				"raw": 1562.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 29.0,
+				"metatile_id": 541.0,
+				"raw": 1565.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 29.0,
+				"metatile_id": 541.0,
+				"raw": 1565.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 69.0,
+				"metatile_id": 581.0,
+				"raw": 1605.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 28.0,
+				"metatile_id": 540.0,
+				"raw": 1564.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 66.0,
+				"metatile_id": 578.0,
+				"raw": 1602.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 1603.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 225.0,
+				"behavior_name": "MB_BOOKSHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 72.0,
+				"metatile_id": 584.0,
+				"raw": 1608.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 225.0,
+				"behavior_name": "MB_BOOKSHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 73.0,
+				"metatile_id": 585.0,
+				"raw": 1609.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 36.0,
+				"metatile_id": 548.0,
+				"raw": 1572.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 76.0,
+				"metatile_id": 588.0,
+				"raw": 1612.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 34.0,
+				"metatile_id": 546.0,
+				"raw": 12834.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 12833.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 34.0,
+				"metatile_id": 546.0,
+				"raw": 12834.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 12833.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 34.0,
+				"metatile_id": 546.0,
+				"raw": 12834.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 12833.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 77.0,
+				"metatile_id": 589.0,
+				"raw": 1613.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 37.0,
+				"metatile_id": 549.0,
+				"raw": 1573.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 224.0,
+				"behavior_name": "MB_PICTURE_BOOK_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 74.0,
+				"metatile_id": 586.0,
+				"raw": 1610.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 224.0,
+				"behavior_name": "MB_PICTURE_BOOK_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 1611.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 518.0,
+				"raw": 12806.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 5.0,
+				"metatile_id": 517.0,
+				"raw": 12805.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 518.0,
+				"raw": 12806.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 12840.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 12841.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 12841.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 80.0,
+				"metatile_id": 592.0,
+				"raw": 12880.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 81.0,
+				"metatile_id": 593.0,
+				"raw": 12881.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 81.0,
+				"metatile_id": 593.0,
+				"raw": 12881.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 82.0,
+				"metatile_id": 594.0,
+				"raw": 12882.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 83.0,
+				"metatile_id": 595.0,
+				"raw": 12883.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 12841.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 42.0,
+				"metatile_id": 554.0,
+				"raw": 12842.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 48.0,
+				"metatile_id": 560.0,
+				"raw": 12848.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 49.0,
+				"metatile_id": 561.0,
+				"raw": 561.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 49.0,
+				"metatile_id": 561.0,
+				"raw": 561.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 88.0,
+				"metatile_id": 600.0,
+				"raw": 16984.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 89.0,
+				"metatile_id": 601.0,
+				"raw": 16985.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 89.0,
+				"metatile_id": 601.0,
+				"raw": 16985.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 90.0,
+				"metatile_id": 602.0,
+				"raw": 16986.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 91.0,
+				"metatile_id": 603.0,
+				"raw": 603.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 49.0,
+				"metatile_id": 561.0,
+				"raw": 561.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 50.0,
+				"metatile_id": 562.0,
+				"raw": 12850.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 48.0,
+				"metatile_id": 560.0,
+				"raw": 12848.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 46.0,
+				"metatile_id": 558.0,
+				"raw": 16942.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 55.0,
+				"metatile_id": 567.0,
+				"raw": 567.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 96.0,
+				"metatile_id": 608.0,
+				"raw": 1632.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 97.0,
+				"metatile_id": 609.0,
+				"raw": 1633.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 97.0,
+				"metatile_id": 609.0,
+				"raw": 1633.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 98.0,
+				"metatile_id": 610.0,
+				"raw": 1634.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 564.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 45.0,
+				"metatile_id": 557.0,
+				"raw": 16941.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 63.0,
+				"metatile_id": 575.0,
+				"raw": 12863.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 48.0,
+				"metatile_id": 560.0,
+				"raw": 12848.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 54.0,
+				"metatile_id": 566.0,
+				"raw": 16950.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 564.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 92.0,
+				"metatile_id": 604.0,
+				"raw": 1628.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 93.0,
+				"metatile_id": 605.0,
+				"raw": 1629.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 94.0,
+				"metatile_id": 606.0,
+				"raw": 1630.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 95.0,
+				"metatile_id": 607.0,
+				"raw": 1631.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 564.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 4.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 53.0,
+				"metatile_id": 565.0,
+				"raw": 16949.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 59.0,
+				"metatile_id": 571.0,
+				"raw": 12859.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 56.0,
+				"metatile_id": 568.0,
+				"raw": 12856.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 62.0,
+				"metatile_id": 574.0,
+				"raw": 574.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 60.0,
+				"metatile_id": 572.0,
+				"raw": 12860.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 100.0,
+				"metatile_id": 612.0,
+				"raw": 12900.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 102.0,
+				"metatile_id": 614.0,
+				"raw": 12902.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 103.0,
+				"metatile_id": 615.0,
+				"raw": 12903.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 60.0,
+				"metatile_id": 572.0,
+				"raw": 12860.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 61.0,
+				"metatile_id": 573.0,
+				"raw": 573.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 58.0,
+				"metatile_id": 570.0,
+				"raw": 12858.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 70.0,
+				"metatile_id": 582.0,
+				"raw": 12870.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 71.0,
+				"metatile_id": 583.0,
+				"raw": 12871.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 78.0,
+				"metatile_id": 590.0,
+				"raw": 1614.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 6.0,
+				"raw": 6.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 7.0,
+				"metatile_id": 7.0,
+				"raw": 7.0,
+				"source_tileset": "gTileset_Building",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 1615.0,
+				"source_tileset": "gTileset_PokemonFanClub",
+				"upper_layer": "behind_entities"
+			}
+		]
+	],
+	"height": 11.0,
+	"id": "slateport_fan_club",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16.0,
+	"music": "MUS_SLATEPORT",
+	"name": "凯那市 · 宝可梦发烧友俱乐部",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 11.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_1",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Man",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_1",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Man",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 4.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_TWIN",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Twin",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_TWIN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Twin",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 5.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 11.0,
+				"y": 5.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Reporter",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Reporter",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 5.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 2.0
+			},
+			"elevation": 3.0,
+			"event_index": "3",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_SootheBellWoman",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_SootheBellWoman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 2.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 5.0
+			},
+			"elevation": 4.0,
+			"event_index": "4",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Chairman",
+			"source": {
+				"elevation": 4.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Chairman",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 5.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 3.0,
+				"y": 9.0
+			},
+			"elevation": 3.0,
+			"event_index": "5",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_2",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Zigzagoon",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_2",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Zigzagoon",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 3.0,
+				"y": 9.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 8.0,
+				"y": 3.0
+			},
+			"elevation": 3.0,
+			"event_index": "6",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_SKITTY",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Skitty",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_SKITTY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Skitty",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 8.0,
+				"y": 3.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 10.0,
+				"y": 8.0
+			},
+			"elevation": 3.0,
+			"event_index": "7",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_AZUMARILL",
+			"id": "npc_7",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_Azumarill",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_AZUMARILL",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_PokemonFanClub_EventScript_Azumarill",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 10.0,
+				"y": 8.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 11.0,
+				"y": 8.0
+			},
+			"elevation": 0.0,
+			"event_index": "8",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_4",
+			"id": "npc_8",
+			"movement_range": {
+				"x": 0.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+			"script_ref": "SlateportCity_PokemonFanClub_EventScript_SwaggerTutor",
+			"source": {
+				"elevation": 0.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_4",
+				"movement_range_x": 0.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+				"script": "SlateportCity_PokemonFanClub_EventScript_SwaggerTutor",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 11.0,
+				"y": 8.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 宝可梦发烧友俱乐部，慢慢探索周围吧。"
+			]
+		}
+	],
+	"resource_path": "maps/slateport_fan_club.json",
+	"schema_version": 1.0,
+	"source_files": {
+		"border_bin": "data/layouts/SlateportCity_PokemonFanClub/border.bin",
+		"layout_id": "LAYOUT_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+		"map_bin": "data/layouts/SlateportCity_PokemonFanClub/map.bin",
+		"map_json": "data/maps/SlateportCity_PokemonFanClub/map.json",
+		"derived_from_imported_map": "SlateportCity_PokemonFanClub"
+	},
+	"source_id": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 5.0
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8.0,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__PokemonFanClub/behind_entities.png",
+			"foreground": "tilesets/Building__PokemonFanClub/foreground.png",
+			"ground": "tilesets/Building__PokemonFanClub/ground.png"
+		},
+		"bundle_id": "Building__PokemonFanClub",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_PokemonFanClub",
+		"tile_id_map": "tilesets/Building__PokemonFanClub/tile_id_map.json",
+		"tile_set": "tilesets/Building__PokemonFanClub/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 10.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "4",
+				"elevation": 0.0,
+				"x": 6.0,
+				"y": 10.0
+			},
+			"target_map": "slateport_city",
+			"target_warp_id": "4",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 6,
+				"y": 9
+			},
+			"facing": "up"
+		},
+		{
+			"cell": {
+				"x": 7.0,
+				"y": 10.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "4",
+				"elevation": 0.0,
+				"x": 7.0,
+				"y": 10.0
+			},
+			"target_map": "slateport_city",
+			"target_warp_id": "4",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 7,
+				"y": 9
+			},
+			"facing": "up"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 14.0,
+	"playable": true,
+	"map_role": "interior",
+	"wild_encounters": []
+}

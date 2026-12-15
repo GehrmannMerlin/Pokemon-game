@@ -16,10 +16,15 @@ var linked_route_103: CanvasLayer
 var linked_petalburg: CanvasLayer
 var linked_route_104: CanvasLayer
 var linked_rustboro: CanvasLayer
+var linked_route_115: CanvasLayer
 var linked_route_116: CanvasLayer
 var linked_verdanturf: CanvasLayer
 var linked_route_117: CanvasLayer
 var linked_mauville: CanvasLayer
+var linked_route_118: CanvasLayer
+var linked_route_110: CanvasLayer
+var linked_route_111: CanvasLayer
+var linked_slateport: CanvasLayer
 var town: Node2D
 var actors := {}
 var art_margin_x := 320
@@ -66,7 +71,8 @@ func _ready() -> void:
 
 func _outdoor_neighbors() -> Array[CanvasLayer]:
 	return [linked_route, linked_oldale, linked_route_102, linked_route_103, linked_petalburg,
-		linked_route_104, linked_rustboro, linked_route_116, linked_verdanturf, linked_route_117, linked_mauville]
+		linked_route_104, linked_rustboro, linked_route_115, linked_route_116, linked_verdanturf, linked_route_117, linked_mauville, linked_route_118,
+		linked_route_110, linked_route_111, linked_slateport]
 
 
 func presents_map(id: StringName) -> bool:

@@ -11,6 +11,7 @@ const CLEARING := [464, 465, 466, 472, 473, 474, 480, 481, 482, 625, 626, 633]
 const ROCK_LEDGE := [111, 134, 141, 255, 635]
 static var _wave_shader: Shader
 var _coast := false
+var clip_east_apron := false
 var _sources := {}
 
 func _prepare_art() -> void:
@@ -41,7 +42,7 @@ func _padded_rows() -> Vector2i:
 
 func _columns(y: int) -> Vector2i:
 	if _coast:
-		return Vector2i(26 if y >= map_height else 0, map_width + 18)
+		return Vector2i(26 if y >= map_height else 0, map_width if clip_east_apron else map_width + 18)
 	# The 18-column left apron of Route 101 owns the southeast corner.
 	return Vector2i(32 if y < -30 else 0, map_width - 18 if y >= map_height else map_width)
 
@@ -225,7 +226,8 @@ uniform sampler2D atlas : source_color, filter_nearest;
 uniform vec2 sample_uv;
 uniform bool ocean;
 varying vec2 pos;
-void vertex() { pos = VERTEX.xz; }
+uniform vec2 wave_origin = vec2(0.0);
+void vertex() { pos = VERTEX.xz + wave_origin; }
 void fragment() {
 	// Pixel-quantised glints run over the full surface, never per cell.
 	vec2 p = (floor(pos * 16.0) + 0.5) / 16.0;

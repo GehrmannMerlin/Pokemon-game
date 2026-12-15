@@ -787,6 +787,11 @@
 	],
 	"connections": [
 		{
+			"direction": "up",
+			"map": "route_115",
+			"offset": 0.0
+		},
+		{
 			"direction": "down",
 			"map": "route_104",
 			"offset": 0.0

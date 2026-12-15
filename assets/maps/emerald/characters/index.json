@@ -347,6 +347,42 @@
 				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
 			}
 		},
+		"OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M": {
+			"graphics_id": "OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_CyclingTriathleteM",
+			"picture_table_symbol": "sPicTable_CyclingTriathleteM",
+			"picture_symbol": "gObjectEventPic_CyclingTriathleteM",
+			"source": "graphics/object_events/pics/people/cycling_triathlete_m.png",
+			"output": "characters/objects/people/cycling_triathlete_m.png",
+			"width": 288,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "d55ae8e2646dfa0b318319488d79cf288aa01b4400d1caaf99d9cdce3db45ec5",
+			"actor_idle": "characters/actors/obj_event_gfx_cycling_triathlete_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_cycling_triathlete_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "f7ddaf3b319db2b6a9e6c6d58734fed2584c8e4b3600fb4aaf7e221624a0ab0b",
+				"walk": "b7f57d94033852262773fc1e139e7e19054e868e779806b6ad8318788d5cac5d"
+			}
+		},
+		"OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F": {
+			"graphics_id": "OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_CyclingTriathleteF",
+			"picture_table_symbol": "sPicTable_CyclingTriathleteF",
+			"picture_symbol": "gObjectEventPic_CyclingTriathleteF",
+			"source": "graphics/object_events/pics/people/cycling_triathlete_f.png",
+			"output": "characters/objects/people/cycling_triathlete_f.png",
+			"width": 288,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "269c15fcd89fc29c16f3115175dbbdb9d1998828f73136d2ee7ef448bc3d3e4b",
+			"actor_idle": "characters/actors/obj_event_gfx_cycling_triathlete_f_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_cycling_triathlete_f_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "0a4c9cf95d0ed74931b3333e243dc11d6a09a210ebacd4889596da76ae8f4e6d",
+				"walk": "ba97e8b05c8fd89e1b4f61030f82f8c08f0f94e53dc4a2016d769546a9d74402"
+			}
+		},
 		"OBJ_EVENT_GFX_DEVON_EMPLOYEE": {
 			"graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
 			"graphics_info_symbol": "gObjectEventGraphicsInfo_DevonEmployee",
@@ -941,6 +977,24 @@
 				"walk": "44296e4bb43c3edc6142098e1334d415fc81ebe89a6590aec9717870e8e2ab9b"
 			}
 		},
+		"OBJ_EVENT_GFX_PICNICKER": {
+			"graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Picnicker",
+			"picture_table_symbol": "sPicTable_Picnicker",
+			"picture_symbol": "gObjectEventPic_Picnicker",
+			"source": "graphics/object_events/pics/people/picnicker.png",
+			"output": "characters/objects/people/picnicker.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "d2a6737e87461640f18170d7bb96ec592a9d4bdc664a49ac9ed304001fef34a9",
+			"actor_idle": "characters/actors/obj_event_gfx_picnicker_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_picnicker_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "8ab45e30831b130c16fc59a869251dbf90aa9291f421eca98f2c8d3c394836ab",
+				"walk": "ae1159a33313016c5e8a6a6d87867053427348c8e2fbbabac55d6b942e5dc757"
+			}
+		},
 		"OBJ_EVENT_GFX_PIKACHU": {
 			"graphics_id": "OBJ_EVENT_GFX_PIKACHU",
 			"graphics_info_symbol": "gObjectEventGraphicsInfo_Pikachu",
@@ -1029,6 +1083,42 @@
 			"actor_atlas_sha256": {
 				"idle": "f64482b6a4611c6c739b26ceff1d5c9a37322466fdcc56c74b9893ca2563f79d",
 				"walk": "c10d031ea72b0753c380534609f3d687e7c2d98dd3d95ca419133b443fdec502"
+			}
+		},
+		"OBJ_EVENT_GFX_PSYCHIC_M": {
+			"graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_PsychicM",
+			"picture_table_symbol": "sPicTable_PsychicM",
+			"picture_symbol": "gObjectEventPic_PsychicM",
+			"source": "graphics/object_events/pics/people/psychic_m.png",
+			"output": "characters/objects/people/psychic_m.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "760ac646f1fc50af8aa9ea6115c2f4c80882ce11a750a40ab4eb8e6dd90f1eb2",
+			"actor_idle": "characters/actors/obj_event_gfx_psychic_m_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_psychic_m_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "7662af30291383aaeaec84fb9436a5299530b9e59798038b7757896d887a36e8",
+				"walk": "6352f7bc4e507c298933806c3aea6e5562b109663b405bccaa8499e082a8209f"
+			}
+		},
+		"OBJ_EVENT_GFX_REPORTER_F": {
+			"graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_ReporterF",
+			"picture_table_symbol": "sPicTable_ReporterF",
+			"picture_symbol": "gObjectEventPic_ReporterF",
+			"source": "graphics/object_events/pics/people/reporter_f.png",
+			"output": "characters/objects/people/reporter_f.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "e9ddb126c4938a7f817d9a2d2fba59dc1d3549977bbf20a81e6be6d724dadac5",
+			"actor_idle": "characters/actors/obj_event_gfx_reporter_f_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_reporter_f_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "cdae7eaca106be5fac5887a8176dad72f48d7c9feaaed9601ab1873b8d0bacff",
+				"walk": "a67fcd8409cea9d2f59816c7d65fe27a7690e75eb290ce0820c713e95a522924"
 			}
 		},
 		"OBJ_EVENT_GFX_RICH_BOY": {
@@ -1137,6 +1227,24 @@
 			"actor_atlas_sha256": {
 				"idle": "ab50e544db037f89a5b4d6c20e9053a89802ba0b949aca647a661b4548cfc948",
 				"walk": "92d054a455b9594696764e59d7bd9dfceb59b16f0010294d659b240e9b84248a"
+			}
+		},
+		"OBJ_EVENT_GFX_SAILOR": {
+			"graphics_id": "OBJ_EVENT_GFX_SAILOR",
+			"graphics_info_symbol": "gObjectEventGraphicsInfo_Sailor",
+			"picture_table_symbol": "sPicTable_Sailor",
+			"picture_symbol": "gObjectEventPic_Sailor",
+			"source": "graphics/object_events/pics/people/sailor.png",
+			"output": "characters/objects/people/sailor.png",
+			"width": 144,
+			"height": 32,
+			"has_transparency": true,
+			"sha256": "47d0986c7caed44d54fc226d2ee79c0d9b20490e311cf7fdd22599236b11dd36",
+			"actor_idle": "characters/actors/obj_event_gfx_sailor_idle.png",
+			"actor_walk": "characters/actors/obj_event_gfx_sailor_walk.png",
+			"actor_atlas_sha256": {
+				"idle": "2be1f8f936c864fe126d313ecb00b3ac4532485b9184d205c34a08d3bafa1506",
+				"walk": "10d9399ed43d8da96d358fdbf77bd47bb4b5ebdc1f1f867db89edd906da63e5a"
 			}
 		},
 		"OBJ_EVENT_GFX_SCHOOL_KID_M": {

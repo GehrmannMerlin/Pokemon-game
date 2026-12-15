@@ -42,6 +42,7 @@ var facing := Vector2i.DOWN
 var is_moving := false
 var is_jumping := false
 var can_surf := false
+var uses_pedestrian_limits := true
 var walk_speed := WALK_SPEED
 var run_speed := RUN_SPEED
 var hero_id: StringName = &"male"
@@ -74,6 +75,8 @@ func configure(source_map: Dictionary, spawn_cell: Vector2i, initial_facing: Vec
 	var spawn_data := _cell_data(source_map, spawn_cell)
 	if int(spawn_data.get("collision", 1)) != 0 or _is_water(spawn_data) and not can_surf:
 		return false
+	if uses_pedestrian_limits and pedestrian_access_blocked(source_map, spawn_data, spawn_cell):
+		return false
 	map_data = source_map
 	cell = spawn_cell
 	target_cell = spawn_cell
@@ -94,6 +97,8 @@ func configure(source_map: Dictionary, spawn_cell: Vector2i, initial_facing: Vec
 func configure_entity(source_map: Dictionary, spawn_cell: Vector2i, initial_facing: Vector2i, idle_texture: Texture2D, walk_texture: Texture2D, run_texture: Texture2D = null) -> bool:
 	if idle_texture == null or walk_texture == null:
 		return false
+	# Authored NPCs may be cyclists even where the player cannot ride yet.
+	uses_pedestrian_limits = false
 	if not configure(source_map, spawn_cell, initial_facing, &"male"):
 		return false
 	_idle = idle_texture
@@ -204,6 +209,8 @@ func can_enter(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 				return false
 	if _is_water(destination) and not can_surf:
 		return false
+	if uses_pedestrian_limits and pedestrian_access_blocked(map_data, destination, to_cell):
+		return false
 	if _is_directionally_blocked(_behavior_name(destination), direction):
 		return false
 	if terrain_jump:
@@ -216,6 +223,24 @@ func can_enter(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 	if from_elevation not in [0, 15] and to_elevation not in [0, 15] and from_elevation != to_elevation:
 		return false
 	return true
+
+
+# Dual-elevation bridges expose a ground crossing beneath the raised
+# deck. The original grid stays intact; the map can opt out of landing on
+# the deck and submerged easements until the player's field abilities exist.
+static func pedestrian_access_blocked(source_map: Dictionary, terrain: Dictionary, cell: Vector2i) -> bool:
+	var blocked: Variant = source_map.get("pedestrian_blocked_elevations")
+	if blocked is Array:
+		var elevation := int(terrain.get("elevation", 3))
+		for level: Variant in blocked:
+			if (level is int or level is float) and int(level) == elevation:
+				return true
+	var cells: Variant = source_map.get("pedestrian_blocked_cells")
+	if cells is Array:
+		for point: Variant in cells:
+			if point is Dictionary and Vector2i(int(point.get("x", -1)), int(point.get("y", -1))) == cell:
+				return true
+	return false
 
 
 func occupies_cell(map_cell: Vector2i) -> bool:

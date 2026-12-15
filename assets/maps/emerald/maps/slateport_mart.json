@@ -1,0 +1,1555 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__Shop/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__Shop/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [],
+	"border_grid": [
+		[
+			1.0,
+			1.0
+		],
+		[
+			1.0,
+			1.0
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "no_wild_encounters_interior",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 3.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "SlateportCity_Mart_EventScript_Clerk",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+				"local_id": "LOCALID_SLATEPORT_MART_CLERK",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "SlateportCity_Mart_EventScript_Clerk",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 2.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "SlateportCity_Mart_EventScript_BlackBelt",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "SlateportCity_Mart_EventScript_BlackBelt",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 4.0,
+				"y": 2.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 5.0
+			},
+			"elevation": 3.0,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_Mart_EventScript_Man",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_Mart_EventScript_Man",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 5.0,
+				"y": 5.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 3.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "1",
+				"elevation": 0.0,
+				"x": 3.0,
+				"y": 7.0
+			},
+			"target_map": "MAP_SLATEPORT_CITY",
+			"target_warp_id": "1",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "1",
+				"elevation": 0.0,
+				"x": 4.0,
+				"y": 7.0
+			},
+			"target_map": "MAP_SLATEPORT_CITY",
+			"target_warp_id": "1",
+			"type": "warp"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 1552.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 34.0,
+				"metatile_id": 546.0,
+				"raw": 1570.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 18.0,
+				"metatile_id": 530.0,
+				"raw": 1554.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 19.0,
+				"metatile_id": 531.0,
+				"raw": 1555.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 35.0,
+				"metatile_id": 547.0,
+				"raw": 1571.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 36.0,
+				"metatile_id": 548.0,
+				"raw": 1572.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 35.0,
+				"metatile_id": 547.0,
+				"raw": 1571.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 36.0,
+				"metatile_id": 548.0,
+				"raw": 1572.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 21.0,
+				"metatile_id": 533.0,
+				"raw": 1557.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 1560.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 68.0,
+				"metatile_id": 580.0,
+				"raw": 1604.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 42.0,
+				"metatile_id": 554.0,
+				"raw": 1578.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 27.0,
+				"metatile_id": 539.0,
+				"raw": 1563.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 27.0,
+				"metatile_id": 539.0,
+				"raw": 1563.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 27.0,
+				"metatile_id": 539.0,
+				"raw": 1563.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 1577.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 41.0,
+				"metatile_id": 553.0,
+				"raw": 1577.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 29.0,
+				"metatile_id": 541.0,
+				"raw": 1565.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 32.0,
+				"metatile_id": 544.0,
+				"raw": 12832.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 12808.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 50.0,
+				"metatile_id": 562.0,
+				"raw": 1586.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 11.0,
+				"metatile_id": 523.0,
+				"raw": 12811.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 12808.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 12808.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 48.0,
+				"metatile_id": 560.0,
+				"raw": 12848.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 49.0,
+				"metatile_id": 561.0,
+				"raw": 12849.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 33.0,
+				"metatile_id": 545.0,
+				"raw": 12833.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 49.0,
+				"metatile_id": 561.0,
+				"raw": 12849.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 37.0,
+				"metatile_id": 549.0,
+				"raw": 12837.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 280.0,
+				"metatile_id": 792.0,
+				"raw": 792.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 57.0,
+				"metatile_id": 569.0,
+				"raw": 12857.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 58.0,
+				"metatile_id": 570.0,
+				"raw": 1594.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 518.0,
+				"raw": 12806.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 45.0,
+				"metatile_id": 557.0,
+				"raw": 1581.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 143.0,
+				"behavior_name": "MB_QUESTIONNAIRE",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 288.0,
+				"metatile_id": 800.0,
+				"raw": 1824.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 65.0,
+				"metatile_id": 577.0,
+				"raw": 1601.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 66.0,
+				"metatile_id": 578.0,
+				"raw": 1602.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 518.0,
+				"raw": 12806.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 43.0,
+				"metatile_id": 555.0,
+				"raw": 1579.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 44.0,
+				"metatile_id": 556.0,
+				"raw": 1580.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 12804.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 43.0,
+				"metatile_id": 555.0,
+				"raw": 1579.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 12810.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 12808.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 12808.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 1587.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 1588.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 518.0,
+				"raw": 12806.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 1587.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 10.0,
+				"metatile_id": 522.0,
+				"raw": 12810.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 59.0,
+				"metatile_id": 571.0,
+				"raw": 1595.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 60.0,
+				"metatile_id": 572.0,
+				"raw": 1596.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 6.0,
+				"metatile_id": 518.0,
+				"raw": 12806.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 229.0,
+				"behavior_name": "MB_SHOP_SHELF",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 59.0,
+				"metatile_id": 571.0,
+				"raw": 1595.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 20.0,
+				"metatile_id": 532.0,
+				"raw": 12820.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 22.0,
+				"metatile_id": 534.0,
+				"raw": 534.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 101.0,
+				"behavior_name": "MB_SOUTH_ARROW_WARP",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 23.0,
+				"metatile_id": 535.0,
+				"raw": 535.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 12815.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 12808.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 28.0,
+				"metatile_id": 540.0,
+				"raw": 12828.0,
+				"source_tileset": "gTileset_Shop",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 8.0,
+	"id": "slateport_mart",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_MART",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16.0,
+	"music": "MUS_POKE_MART",
+	"name": "凯那市 · 友好商店",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 3.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "SlateportCity_Mart_EventScript_Clerk",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
+				"local_id": "LOCALID_SLATEPORT_MART_CLERK",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "SlateportCity_Mart_EventScript_Clerk",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 3.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"欢迎光临。"
+			]
+		},
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 2.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_UP",
+			"script_ref": "SlateportCity_Mart_EventScript_BlackBelt",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_UP",
+				"script": "SlateportCity_Mart_EventScript_BlackBelt",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 4.0,
+				"y": 2.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 友好商店，慢慢探索周围吧。"
+			]
+		},
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 5.0
+			},
+			"elevation": 3.0,
+			"event_index": "2",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_Mart_EventScript_Man",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_MAN_3",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_Mart_EventScript_Man",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 5.0,
+				"y": 5.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"这里是凯那市 · 友好商店，慢慢探索周围吧。"
+			]
+		}
+	],
+	"resource_path": "maps/slateport_mart.json",
+	"schema_version": 1.0,
+	"source_files": {
+		"border_bin": "data/layouts/Mart/border.bin",
+		"layout_id": "LAYOUT_MART",
+		"map_bin": "data/layouts/Mart/map.bin",
+		"map_json": "data/maps/SlateportCity_Mart/map.json",
+		"derived_from_imported_map": "SlateportCity_Mart"
+	},
+	"source_id": "MAP_SLATEPORT_CITY_MART",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 5.0,
+				"y": 4.0
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8.0,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__Shop/behind_entities.png",
+			"foreground": "tilesets/Building__Shop/foreground.png",
+			"ground": "tilesets/Building__Shop/ground.png"
+		},
+		"bundle_id": "Building__Shop",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_Shop",
+		"tile_id_map": "tilesets/Building__Shop/tile_id_map.json",
+		"tile_set": "tilesets/Building__Shop/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 3.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "1",
+				"elevation": 0.0,
+				"x": 3.0,
+				"y": 7.0
+			},
+			"target_map": "slateport_city",
+			"target_warp_id": "1",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 3,
+				"y": 6
+			},
+			"facing": "up"
+		},
+		{
+			"cell": {
+				"x": 4.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY",
+				"dest_warp_id": "1",
+				"elevation": 0.0,
+				"x": 4.0,
+				"y": 7.0
+			},
+			"target_map": "slateport_city",
+			"target_warp_id": "1",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 4,
+				"y": 6
+			},
+			"facing": "up"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 11.0,
+	"playable": true,
+	"map_role": "interior",
+	"wild_encounters": []
+}

@@ -19,11 +19,16 @@ const OUTDOORS := {
 	"Route104": ["route_104", "104公路"],
 	"PetalburgWoods": ["forest_or_cave", "橙华森林"],
 	"RustboroCity": ["rustboro_city", "卡那兹市"],
+	"Route115": ["route_115", "115公路"],
 	"Route116": ["route_116", "116公路"],
 	"RusturfTunnel": ["rusturf_tunnel", "卡绿隧道"],
 	"VerdanturfTown": ["verdanturf_town", "哈吉镇"],
 	"Route117": ["route_117", "117公路"],
 	"MauvilleCity": ["mauville_city", "紫堇市"],
+	"Route118": ["route_118", "118公路"],
+	"Route110": ["route_110", "110公路"],
+	"Route111": ["route_111_south", "111公路 · 南段"],
+	"SlateportCity": ["slateport_city", "凯那市"],
 }
 
 const INTERIORS := {
@@ -80,6 +85,21 @@ const INTERIORS := {
 	"MauvilleCity_Mart": ["mauville_mart", "紫堇市 · 友好商店", "mart"],
 	"MauvilleCity_PokemonCenter_1F": ["mauville_center", "紫堇市 · 宝可梦中心", "center"],
 	"MauvilleCity_PokemonCenter_2F": ["mauville_center_2f", "紫堇市 · 宝可梦中心 2F", "center_floor"],
+	"SlateportCity_PokemonCenter_1F": ["slateport_center", "凯那市 · 宝可梦中心", "center"],
+	"SlateportCity_PokemonCenter_2F": ["slateport_center_2f", "凯那市 · 宝可梦中心 2F", "center_floor"],
+	"SlateportCity_Mart": ["slateport_mart", "凯那市 · 友好商店", "mart"],
+	"SlateportCity_NameRatersHouse": ["slateport_name_rater", "凯那市 · 姓名鉴定师之家", "home"],
+	"SlateportCity_House": ["slateport_house", "凯那市 · 民宅", "home"],
+	"SlateportCity_PokemonFanClub": ["slateport_fan_club", "凯那市 · 宝可梦发烧友俱乐部", "facility"],
+	"SlateportCity_BattleTentLobby": ["slateport_battle_tent_lobby", "凯那市 · 对战帐篷大厅", "facility"],
+	"SlateportCity_Harbor": ["slateport_harbor", "凯那市 · 码头", "facility"],
+	"SlateportCity_OceanicMuseum_1F": ["slateport_museum_1f", "凯那市 · 海洋科学博物馆 1F", "facility"],
+	"SlateportCity_OceanicMuseum_2F": ["slateport_museum_2f", "凯那市 · 海洋科学博物馆 2F", "facility"],
+	"SlateportCity_SternsShipyard_1F": ["slateport_shipyard_1f", "凯那市 · 造船厂 1F", "facility"],
+	"SlateportCity_SternsShipyard_2F": ["slateport_shipyard_2f", "凯那市 · 造船厂 2F", "facility"],
+	"Route110_SeasideCyclingRoadNorthEntrance": ["route_110_cycling_north", "110公路 · 海滨自行车道北站", "facility"],
+	"Route110_SeasideCyclingRoadSouthEntrance": ["route_110_cycling_south", "110公路 · 海滨自行车道南站", "facility"],
+	"Route111_WinstrateFamilysHouse": ["route_111_winstrate_house", "111公路 · 连胜之家", "home"],
 }
 
 
@@ -111,6 +131,8 @@ func _initialize() -> void:
 		var id := String(OUTDOORS[key][0])
 		map.id = id
 		map.name = OUTDOORS[key][1]
+		if id == "route_111_south":
+			_crop_route_111(map)
 		outdoor[id] = map
 		playable_maps[id] = map
 	var wild_path := "res://third_party/pokeemerald_source/src/data/wild_encounters.json"
@@ -124,6 +146,8 @@ func _initialize() -> void:
 		var interior := _build_interior(source, String(definition[0]), String(definition[1]), String(definition[2]), runtime_ids_by_source)
 		playable_maps[interior.id] = interior
 	_configure_towns(outdoor)
+	_configure_south_coast(playable_maps)
+	_configure_route_111(playable_maps)
 	if _issues.is_empty():
 		for map: Dictionary in playable_maps.values():
 			_write_map(map, map.id)
@@ -210,7 +234,10 @@ func _remap_warp_targets(warps: Array, ids: Dictionary) -> Array[Dictionary]:
 func _add_source_item_pickups(map: Dictionary) -> void:
 	var names := {"GreatBall": "超级球", "XAttack": "力量强化", "Ether": "ＰＰ单项小补剂",
 		"ParalyzeHeal": "解麻药", "PPUp": "ＰＰ提升剂", "PokeBall": "精灵球", "XAccuracy": "命中强化",
-		"Potion": "伤药", "GuardSpec": "能力防守", "MaxRevive": "活力块"}
+		"Potion": "伤药", "SuperPotion": "好伤药", "HyperPotion": "厉害伤药", "Iron": "防御增强剂",
+		"TMFocusPunch": "招式学习器01（真气拳）", "HealPowder": "万能粉", "GuardSpec": "能力防守", "MaxRevive": "活力块",
+		"DireHit": "要害攻击", "RareCandy": "神奇糖果", "Elixir": "ＰＰ多项小补剂",
+		"HPUp": "体力增强剂", "TMSandstorm": "招式学习器37（沙暴）"}
 	for npc: Dictionary in map.get("npc_events", []):
 		if String(npc.get("graphics_id", "")) != "OBJ_EVENT_GFX_ITEM_BALL":
 			continue
@@ -249,10 +276,18 @@ func _localize_source_signs(map: Dictionary) -> void:
 			text = "卡绿隧道"
 		elif script_ref.contains("TunnelersRestHouseSign"):
 			text = "隧道工人休息处"
+		elif script_ref == "Route115_EventScript_RouteSignRustboro":
+			text = "115公路\n南　卡那兹市"
+		elif script_ref == "Route115_EventScript_MeteorFallsSign":
+			text = "流星瀑布\n穿过这里可前往秋叶镇"
 		elif script_ref.contains("RouteSignRustboro"):
 			text = "116公路\n西　卡那兹市　东　卡绿隧道"
 		elif script_ref.contains("RouteSignVerdanturf"):
 			text = "117公路\n西　哈吉镇　东　紫堇市"
+		elif script_ref == "Route118_EventScript_RouteSignMauville":
+			text = "118公路\n西　紫堇市"
+		elif script_ref == "Route118_EventScript_RouteSign119":
+			text = "118公路\n北　119公路"
 		elif script_ref.contains("RouteSignMauville"):
 			text = "117公路\n西　哈吉镇　东　紫堇市"
 		elif script_ref.contains("GymSign"):
@@ -294,6 +329,161 @@ func _configure_towns(maps: Dictionary) -> void:
 	_localize_source_signs(maps.route_104)
 	maps.forest_or_cave.spawn_points = [_spawn("forest_arrival", Vector2i(16, 37), "up")]
 	maps.route_104.spawn_points = [_spawn("from_woods", Vector2i(10, 39), "down")]
+	maps.route_115.spawn_points = [_spawn("from_rustboro", Vector2i(21, 78), "up")]
+	# The generated center spawn is across the river. Enter from Mauville without granting Surf.
+	var coast: Dictionary = maps.route_118
+	coast.spawn_points = [_spawn("from_mauville", Vector2i(1, 9), "right")]
+	# Alternate reporter pairs share cells. Leave story-only actors dormant until their scripts run.
+	coast.npc_events = coast.npc_events.filter(func(npc: Dictionary) -> bool:
+		return not String(npc.get("flag", "")).begins_with("FLAG_HIDE_ROUTE_118_")
+	)
+
+
+# Preserve the exact Emerald cells and trigger IDs. The 3D release only
+# opens the land route, bicycle stations' walking-side foyers, and the
+# stable Slateport layouts. Other source connections remain reference data.
+func _configure_south_coast(maps: Dictionary) -> void:
+	var road: Dictionary = maps.route_110
+	var city: Dictionary = maps.slateport_city
+	road.connections = road.connections.filter(func(e: Dictionary) -> bool: return e.map != "route_103")
+	maps.route_103.connections = maps.route_103.connections.filter(func(e: Dictionary) -> bool: return e.map != "route_110")
+	road.spawn_points = [_spawn("from_mauville", Vector2i(15, 1), "down")]
+	city.spawn_points = [_spawn("from_route_110", Vector2i(17, 2), "down")]
+	# Elevation 15 at GBA underpasses is wildcard terrain. The deck and
+	# submerged cells must not become walkable merely by crossing one.
+	road.pedestrian_blocked_elevations = [1, 4]
+	road.warp_events = road.warp_events.filter(func(w: Dictionary) -> bool: return w.event_index in ["2", "4"])
+	city.warp_events = city.warp_events.filter(func(w: Dictionary) -> bool: return w.event_index != "9")
+	maps.slateport_harbor.warp_events = maps.slateport_harbor.warp_events.filter(func(w: Dictionary) -> bool: return w.event_index in ["0", "1"])
+	_configure_warp_landings(road, {"2": Vector2i(15, 17), "4": Vector2i(16, 89)})
+	_configure_warp_landings(city, {"0": Vector2i(19, 20), "1": Vector2i(13, 27), "2": Vector2i(26, 39),
+		"3": Vector2i(10, 13), "4": Vector2i(4, 27), "5": Vector2i(30, 27), "6": Vector2i(5, 20),
+		"7": Vector2i(31, 27), "8": Vector2i(28, 13), "10": Vector2i(21, 45)})
+	var rooms := {
+		"slateport_center": {"0": Vector2i(7, 7), "1": Vector2i(6, 7), "2": Vector2i(1, 7)},
+		"slateport_center_2f": {"0": Vector2i(1, 7)},
+		"slateport_mart": {"0": Vector2i(3, 6), "1": Vector2i(4, 6)},
+		"slateport_name_rater": {"0": Vector2i(3, 6), "1": Vector2i(4, 6)},
+		"slateport_house": {"0": Vector2i(3, 6), "1": Vector2i(4, 6)},
+		"slateport_battle_tent_lobby": {"0": Vector2i(6, 8), "1": Vector2i(7, 8)},
+		"slateport_harbor": {"0": Vector2i(11, 13), "1": Vector2i(12, 13)},
+		"slateport_fan_club": {"0": Vector2i(6, 9), "1": Vector2i(7, 9)},
+		"slateport_museum_1f": {"0": Vector2i(9, 7), "1": Vector2i(10, 7), "2": Vector2i(6, 2)},
+		"slateport_museum_2f": {"0": Vector2i(6, 2)},
+		"slateport_shipyard_1f": {"0": Vector2i(2, 13), "1": Vector2i(3, 13), "2": Vector2i(3, 2)},
+		"slateport_shipyard_2f": {"0": Vector2i(3, 2)},
+		"route_110_cycling_north": {"0": Vector2i(1, 4), "1": Vector2i(2, 4)},
+		"route_110_cycling_south": {"0": Vector2i(1, 4), "1": Vector2i(2, 4)},
+	}
+	for id: String in ["route_110_cycling_north", "route_110_cycling_south"]:
+		var station: Dictionary = maps[id]
+		station.warp_events = station.warp_events.filter(func(w: Dictionary) -> bool: return w.event_index in ["0", "1"])
+		station.spawn_points = [_spawn("walking_side", Vector2i(1, 4), "up")]
+		# The original no-bike attendant prevents passing the central lane.
+		# One explicit player-only barrier on its sole traversal cell; source
+		# collision remains untouched and the opposite doors stay closed.
+		station.pedestrian_blocked_cells = [{"x": 7, "y": 4}]
+		for npc: Dictionary in station.npc_events:
+			npc.dialogue = ["自行车道上不能步行。请从左侧出口回到公路。"]
+	for id: String in rooms:
+		_configure_warp_landings(maps[id], rooms[id], true)
+	var coast_signs := {
+		"Route110_EventScript_MauvilleCitySign": "110公路\n北　紫堇市",
+		"Route110_EventScript_SlateportCitySign": "110公路\n南　凯那市",
+		"Route110_EventScript_Route103Sign": "110公路\n西　103公路",
+		"Route110_EventScript_SeasideParkingSign": "海滨停车区",
+		"Route110_EventScript_CyclingRoadSign": "海滨自行车道",
+		"Route110_EventScript_TrickHouseSign": "机关屋\n往东三步，再往北两步。",
+		"SlateportCity_EventScript_CitySign": "凯那市\n人与宝可梦相遇的港口。",
+		"SlateportCity_EventScript_MarketSign": "凯那市场",
+		"SlateportCity_EventScript_HarborSign": "凯那市码头",
+		"SlateportCity_EventScript_OceanicMuseumSign": "海洋科学博物馆",
+		"SlateportCity_EventScript_SternsShipyardSign": "斯特恩造船厂",
+		"SlateportCity_EventScript_BattleTentSign": "凯那市对战帐篷",
+		"SlateportCity_EventScript_PokemonFanClubSign": "宝可梦发烧友俱乐部",
+		"SlateportCity_EventScript_NameRatersHouseSign": "姓名鉴定师之家",
+	}
+	for map: Dictionary in [road, city]:
+		for sign_event: Dictionary in map.bg_events:
+			var script_ref: String = sign_event.get("script_ref", "")
+			if coast_signs.has(script_ref):
+				sign_event.text = coast_signs[script_ref]
+	var coast_maps := [road, city]
+	for id: String in rooms:
+		coast_maps.append(maps[id])
+	for map: Dictionary in coast_maps:
+		# Only persistent residents. Keep exact conditional events in the
+		# source import (Aqua, rival, ship stories) until their flags exist.
+		map.npc_events = map.npc_events.filter(func(npc: Dictionary) -> bool:
+			return not String(npc.get("flag", "")).begins_with("FLAG_HIDE_")
+		)
+		map.coord_events = map.coord_events.filter(func(event: Dictionary) -> bool: return event.get("type", "") == "pickup")
+
+
+func _configure_warp_landings(map: Dictionary, cells: Dictionary, indoor: bool = false) -> void:
+	for w: Dictionary in map.warp_events:
+		if cells.has(w.event_index):
+			var p: Vector2i = cells[w.event_index]
+			w.arrival_cell = {"x": p.x, "y": p.y}
+			w.facing = "up" if indoor and p.y < int(w.cell.y) else "down"
+
+
+# The full 40 × 140 original remains in source_maps. Start four short
+# rows beyond the Rock Smash gate, so the scene includes the narrow pass
+# but not Trainer Hill's interiors, the desert, or the western roads.
+func _crop_route_111(map: Dictionary) -> void:
+	const FIRST_ROW := 96
+	var rows := int(map.height) - FIRST_ROW
+	map.source_window = {"x": 0, "y": FIRST_ROW, "width": int(map.width), "height": rows}
+	map.grid = map.grid.slice(FIRST_ROW)
+	map.height = rows
+	# The nested source event coordinates remain intact.
+	for key: String in ["npc_events", "warp_events", "bg_events", "coord_events", "events"]:
+		var kept: Array[Dictionary] = []
+		for event: Dictionary in map.get(key, []):
+			var cell: Dictionary = event.get("cell", {})
+			if int(cell.get("y", -1)) >= FIRST_ROW:
+				var mapped := event.duplicate(true)
+				mapped.cell.y = int(cell.y) - FIRST_ROW
+				kept.append(mapped)
+		map[key] = kept
+	map.spawn_points = [_spawn("from_mauville", Vector2i(16, rows - 2), "up")]
+
+
+func _configure_route_111(maps: Dictionary) -> void:
+	var road: Dictionary = maps.route_111_south
+	var house: Dictionary = maps.route_111_winstrate_house
+	# Both original boulders remain in place and are not removable until
+	# field moves are implemented. Metadata also prevents a direct spawn
+	# on one even though the ROM grid relies on a solid object there.
+	road.pedestrian_blocked_cells = [{"x": 18, "y": 5}, {"x": 19, "y": 4}]
+	road.npc_events = road.npc_events.filter(func(npc: Dictionary) -> bool:
+		return not String(npc.get("flag", "")).begins_with("FLAG_HIDE_ROUTE_111_")
+	)
+	for npc: Dictionary in road.npc_events:
+		if npc.get("script_ref", "") == "EventScript_RockSmash":
+			npc.dialogue = ["这块岩石挡住了去路。"]
+			npc.display_name = "岩石"
+	# The original post-challenge positions are all inside the house.
+	# No victory flags, prize or trainer sequence is fabricated here.
+	_configure_warp_landings(road, {"0": Vector2i(13, 18)})
+	_configure_warp_landings(house, {"0": Vector2i(3, 6), "1": Vector2i(4, 6)}, true)
+	var household := {
+		"Route111_WinstrateFamilysHouse_EventScript_Victor": ["父亲", "我们一家都喜欢宝可梦对战。我的儿子正在挑战宝可梦联盟。"],
+		"Route111_WinstrateFamilysHouse_EventScript_Victoria": ["母亲", "说到宝可梦对战，我们一家都很热情。"],
+		"Route111_WinstrateFamilysHouse_EventScript_Vivi": ["女孩", "奶奶可厉害了。不过我的哥哥比奶奶还强呢！"],
+		"Route111_WinstrateFamilysHouse_EventScript_Vicky": ["奶奶", "我孙子这会儿说不定正在挑战宝可梦联盟冠军呢。"],
+	}
+	for npc: Dictionary in house.npc_events:
+		var line: Array = household.get(npc.get("script_ref", ""), [])
+		if not line.is_empty():
+			npc.display_name = line[0]
+			npc.dialogue = [line[1]]
+	for sign_event: Dictionary in road.bg_events:
+		match sign_event.get("script_ref", ""):
+			"Route111_EventScript_WinstrateHouseSign": sign_event.text = "连胜之家"
+			"Route111_EventScript_RouteSignMauville": sign_event.text = "111公路\n南　紫堇市"
+			"Route111_EventScript_TrainerHillSign": sign_event.text = "训练家之丘（暂未开放）"
 
 
 func _build_interior(template: Dictionary, map_id: String, title: String, kind: String, ids: Dictionary) -> Dictionary:

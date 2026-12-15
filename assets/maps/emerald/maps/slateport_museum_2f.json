@@ -1,0 +1,3595 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__OceanicMuseum/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__OceanicMuseum/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		}
+	],
+	"bg_events": [
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1",
+				"type": "sign",
+				"x": 18.0,
+				"y": 4.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 7.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 3.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"id": "background_2",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 3.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "3",
+			"id": "background_3",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 4.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 3.0
+			},
+			"elevation": 0.0,
+			"event_index": "4",
+			"id": "background_4",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 3.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2.0,
+				"y": 3.0
+			},
+			"elevation": 0.0,
+			"event_index": "5",
+			"id": "background_5",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+				"type": "sign",
+				"x": 2.0,
+				"y": 3.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "6",
+			"id": "background_6",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 4.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 6.0
+			},
+			"elevation": 0.0,
+			"event_index": "7",
+			"id": "background_7",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 6.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 6.0
+			},
+			"elevation": 0.0,
+			"event_index": "8",
+			"id": "background_8",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 6.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 13.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "9",
+			"id": "background_9",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+				"type": "sign",
+				"x": 13.0,
+				"y": 7.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14.0,
+				"y": 7.0
+			},
+			"elevation": 3.0,
+			"event_index": "10",
+			"id": "background_10",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+			"source": {
+				"elevation": 3.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+				"type": "sign",
+				"x": 14.0,
+				"y": 7.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "11",
+			"id": "background_11",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+				"type": "sign",
+				"x": 18.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "12",
+			"id": "background_12",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+				"type": "sign",
+				"x": 19.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "13",
+			"id": "background_13",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+				"type": "sign",
+				"x": 15.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 16.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "14",
+			"id": "background_14",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+				"type": "sign",
+				"x": 16.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "15",
+			"id": "background_15",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+				"type": "sign",
+				"x": 8.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 9.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "16",
+			"id": "background_16",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+				"type": "sign",
+				"x": 9.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 12.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "17",
+			"id": "background_17",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+				"type": "sign",
+				"x": 12.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 13.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "18",
+			"id": "background_18",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+				"type": "sign",
+				"x": 13.0,
+				"y": 1.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "19",
+			"id": "background_19",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 7.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "20",
+			"id": "background_20",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 7.0
+			},
+			"type": "background",
+			"text": "凯那市 · 海洋科学博物馆 2F"
+		}
+	],
+	"border_grid": [
+		[
+			1.0,
+			1.0
+		],
+		[
+			1.0,
+			1.0
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "no_wild_encounters_interior",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 13.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN",
+			"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_CaptStern",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN",
+				"graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+				"local_id": "LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_CaptStern",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 13.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 1.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_ARCHIE",
+			"graphics_id": "OBJ_EVENT_GFX_ARCHIE",
+			"id": "npc_1",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_ARCHIE",
+				"graphics_id": "OBJ_EVENT_GFX_ARCHIE",
+				"local_id": "LOCALID_OCEANIC_MUSEUM_2F_ARCHIE",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 1.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 1.0
+			},
+			"elevation": 3.0,
+			"event_index": "2",
+			"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_1",
+			"graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+			"id": "npc_2",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_1",
+				"graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+				"local_id": "LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 1.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 1.0
+			},
+			"elevation": 3.0,
+			"event_index": "3",
+			"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_2",
+			"graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+			"id": "npc_3",
+			"movement_range": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "0x0",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_2",
+				"graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+				"local_id": "LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2",
+				"movement_range_x": 0.0,
+				"movement_range_y": 0.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "0x0",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 6.0,
+				"y": 1.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 12.0,
+				"y": 7.0
+			},
+			"elevation": 3.0,
+			"event_index": "4",
+			"flag": "FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION",
+			"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+			"id": "npc_4",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION",
+				"graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 12.0,
+				"y": 7.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 9.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "5",
+			"flag": "FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION",
+			"graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+			"id": "npc_5",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION",
+				"graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 9.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 3.0
+			},
+			"elevation": 3.0,
+			"event_index": "6",
+			"flag": "FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION",
+			"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+			"id": "npc_6",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3",
+			"source": {
+				"elevation": 3.0,
+				"flag": "FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION",
+				"graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 1.0,
+				"y": 3.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 6.0,
+				"y": 1.0
+			},
+			"target_map": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
+			"target_warp_id": "2",
+			"type": "warp"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "background_0",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1",
+				"type": "sign",
+				"x": 18.0,
+				"y": 4.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "1",
+			"id": "background_1",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2",
+				"type": "sign",
+				"x": 18.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 3.0
+			},
+			"elevation": 0.0,
+			"event_index": "2",
+			"id": "background_2",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 3.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "3",
+			"id": "background_3",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 4.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 3.0
+			},
+			"elevation": 0.0,
+			"event_index": "4",
+			"id": "background_4",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 3.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 2.0,
+				"y": 3.0
+			},
+			"elevation": 0.0,
+			"event_index": "5",
+			"id": "background_5",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+				"type": "sign",
+				"x": 2.0,
+				"y": 3.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 4.0
+			},
+			"elevation": 0.0,
+			"event_index": "6",
+			"id": "background_6",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 4.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 6.0
+			},
+			"elevation": 0.0,
+			"event_index": "7",
+			"id": "background_7",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 6.0
+			},
+			"elevation": 0.0,
+			"event_index": "8",
+			"id": "background_8",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 6.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 13.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "9",
+			"id": "background_9",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+				"type": "sign",
+				"x": 13.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 14.0,
+				"y": 7.0
+			},
+			"elevation": 3.0,
+			"event_index": "10",
+			"id": "background_10",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+			"source": {
+				"elevation": 3.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica",
+				"type": "sign",
+				"x": 14.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 18.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "11",
+			"id": "background_11",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+				"type": "sign",
+				"x": 18.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 19.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "12",
+			"id": "background_12",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay",
+				"type": "sign",
+				"x": 19.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 15.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "13",
+			"id": "background_13",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+				"type": "sign",
+				"x": 15.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 16.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "14",
+			"id": "background_14",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay",
+				"type": "sign",
+				"x": 16.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 8.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "15",
+			"id": "background_15",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+				"type": "sign",
+				"x": 8.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 9.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "16",
+			"id": "background_16",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_HoennModel",
+				"type": "sign",
+				"x": 9.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 12.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "17",
+			"id": "background_17",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+				"type": "sign",
+				"x": 12.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 13.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "18",
+			"id": "background_18",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment",
+				"type": "sign",
+				"x": 13.0,
+				"y": 1.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 3.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "19",
+			"id": "background_19",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 3.0,
+				"y": 7.0
+			},
+			"type": "background"
+		},
+		{
+			"background_type": "sign",
+			"cell": {
+				"x": 4.0,
+				"y": 7.0
+			},
+			"elevation": 0.0,
+			"event_index": "20",
+			"id": "background_20",
+			"script_ref": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+			"source": {
+				"elevation": 0.0,
+				"player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+				"script": "SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica",
+				"type": "sign",
+				"x": 4.0,
+				"y": 7.0
+			},
+			"type": "background"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 97.0,
+				"metatile_id": 609.0,
+				"raw": 1633.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 7.0,
+				"metatile_id": 519.0,
+				"raw": 1543.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 99.0,
+				"metatile_id": 611.0,
+				"raw": 1635.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 1544.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 9.0,
+				"metatile_id": 521.0,
+				"raw": 1545.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 37.0,
+				"metatile_id": 549.0,
+				"raw": 1573.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 22.0,
+				"metatile_id": 534.0,
+				"raw": 1558.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 23.0,
+				"metatile_id": 535.0,
+				"raw": 1559.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 1544.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 9.0,
+				"metatile_id": 521.0,
+				"raw": 1545.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 4.0,
+				"metatile_id": 516.0,
+				"raw": 1540.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 8.0,
+				"metatile_id": 520.0,
+				"raw": 1544.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 9.0,
+				"metatile_id": 521.0,
+				"raw": 1545.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 98.0,
+				"metatile_id": 610.0,
+				"raw": 1634.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 96.0,
+				"behavior_name": "MB_NON_ANIMATED_DOOR",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 15.0,
+				"metatile_id": 527.0,
+				"raw": 527.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 100.0,
+				"metatile_id": 612.0,
+				"raw": 1636.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 1552.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 37.0,
+				"metatile_id": 549.0,
+				"raw": 1573.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 30.0,
+				"metatile_id": 542.0,
+				"raw": 1566.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 31.0,
+				"metatile_id": 543.0,
+				"raw": 1567.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 1552.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 12.0,
+				"metatile_id": 524.0,
+				"raw": 1548.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 16.0,
+				"metatile_id": 528.0,
+				"raw": 1552.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 17.0,
+				"metatile_id": 529.0,
+				"raw": 1553.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 77.0,
+				"metatile_id": 589.0,
+				"raw": 12877.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 78.0,
+				"metatile_id": 590.0,
+				"raw": 12878.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 78.0,
+				"metatile_id": 590.0,
+				"raw": 12878.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 12879.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 12824.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 25.0,
+				"metatile_id": 537.0,
+				"raw": 12825.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 45.0,
+				"metatile_id": 557.0,
+				"raw": 1581.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 12824.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 25.0,
+				"metatile_id": 537.0,
+				"raw": 12825.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 2.0,
+				"metatile_id": 514.0,
+				"raw": 12802.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 24.0,
+				"metatile_id": 536.0,
+				"raw": 12824.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 25.0,
+				"metatile_id": 537.0,
+				"raw": 12825.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 56.0,
+				"metatile_id": 568.0,
+				"raw": 1592.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 57.0,
+				"metatile_id": 569.0,
+				"raw": 1593.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 64.0,
+				"metatile_id": 576.0,
+				"raw": 1600.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 44.0,
+				"metatile_id": 556.0,
+				"raw": 1580.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 53.0,
+				"metatile_id": 565.0,
+				"raw": 1589.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 83.0,
+				"metatile_id": 595.0,
+				"raw": 12883.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 84.0,
+				"metatile_id": 596.0,
+				"raw": 12884.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 83.0,
+				"metatile_id": 595.0,
+				"raw": 12883.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 84.0,
+				"metatile_id": 596.0,
+				"raw": 12884.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 32.0,
+				"metatile_id": 544.0,
+				"raw": 12832.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 50.0,
+				"metatile_id": 562.0,
+				"raw": 1586.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 1587.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 1587.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 1588.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 12875.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 91.0,
+				"metatile_id": 603.0,
+				"raw": 1627.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 92.0,
+				"metatile_id": 604.0,
+				"raw": 1628.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 91.0,
+				"metatile_id": 603.0,
+				"raw": 1627.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 92.0,
+				"metatile_id": 604.0,
+				"raw": 1628.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 69.0,
+				"metatile_id": 581.0,
+				"raw": 12869.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 70.0,
+				"metatile_id": 582.0,
+				"raw": 12870.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 70.0,
+				"metatile_id": 582.0,
+				"raw": 12870.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 71.0,
+				"metatile_id": 583.0,
+				"raw": 12871.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 12875.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 12875.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 42.0,
+				"metatile_id": 554.0,
+				"raw": 1578.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 48.0,
+				"metatile_id": 560.0,
+				"raw": 1584.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 49.0,
+				"metatile_id": 561.0,
+				"raw": 1585.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 44.0,
+				"metatile_id": 556.0,
+				"raw": 1580.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 81.0,
+				"metatile_id": 593.0,
+				"raw": 12881.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 82.0,
+				"metatile_id": 594.0,
+				"raw": 12882.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 32.0,
+				"metatile_id": 544.0,
+				"raw": 12832.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 50.0,
+				"metatile_id": 562.0,
+				"raw": 1586.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 1587.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 128.0,
+				"behavior_name": "MB_COUNTER",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 51.0,
+				"metatile_id": 563.0,
+				"raw": 1587.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 52.0,
+				"metatile_id": 564.0,
+				"raw": 1588.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 89.0,
+				"metatile_id": 601.0,
+				"raw": 1625.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 90.0,
+				"metatile_id": 602.0,
+				"raw": 1626.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 40.0,
+				"metatile_id": 552.0,
+				"raw": 1576.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 67.0,
+				"metatile_id": 579.0,
+				"raw": 12867.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 12875.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 12875.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 1.0,
+				"metatile_id": 513.0,
+				"raw": 12801.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 3.0,
+				"metatile_id": 515.0,
+				"raw": 12803.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 75.0,
+				"metatile_id": 587.0,
+				"raw": 12875.0,
+				"source_tileset": "gTileset_OceanicMuseum",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 9.0,
+	"id": "slateport_museum_2f",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_SLATEPORT_CITY_OCEANIC_MUSEUM_2F",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16.0,
+	"music": "MUS_OCEANIC_MUSEUM",
+	"name": "凯那市 · 海洋科学博物馆 2F",
+	"npc_events": [],
+	"resource_path": "maps/slateport_museum_2f.json",
+	"schema_version": 1.0,
+	"source_files": {
+		"border_bin": "data/layouts/SlateportCity_OceanicMuseum_2F/border.bin",
+		"layout_id": "LAYOUT_SLATEPORT_CITY_OCEANIC_MUSEUM_2F",
+		"map_bin": "data/layouts/SlateportCity_OceanicMuseum_2F/map.bin",
+		"map_json": "data/maps/SlateportCity_OceanicMuseum_2F/map.json",
+		"derived_from_imported_map": "SlateportCity_OceanicMuseum_2F"
+	},
+	"source_id": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_2F",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 10.0,
+				"y": 4.0
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8.0,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__OceanicMuseum/behind_entities.png",
+			"foreground": "tilesets/Building__OceanicMuseum/foreground.png",
+			"ground": "tilesets/Building__OceanicMuseum/ground.png"
+		},
+		"bundle_id": "Building__OceanicMuseum",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_OceanicMuseum",
+		"tile_id_map": "tilesets/Building__OceanicMuseum/tile_id_map.json",
+		"tile_set": "tilesets/Building__OceanicMuseum/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 6.0,
+				"y": 1.0
+			},
+			"elevation": 0.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
+				"dest_warp_id": "2",
+				"elevation": 0.0,
+				"x": 6.0,
+				"y": 1.0
+			},
+			"target_map": "slateport_museum_1f",
+			"target_warp_id": "2",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 6,
+				"y": 2
+			},
+			"facing": "down"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 20.0,
+	"playable": true,
+	"map_role": "interior",
+	"wild_encounters": []
+}
