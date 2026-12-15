@@ -5,6 +5,8 @@ const Data = preload("res://assets/pokemon/data/starter_animations.gd")
 const KantoData = preload("res://assets/pokemon/data/kanto_animations.gd")
 const EvolutionData = preload("res://assets/pokemon/data/evolution_animations.gd")
 const JohtoData = preload("res://assets/pokemon/data/johto_animations.gd")
+const HoennData = preload("res://assets/pokemon/data/hoenn_animations.gd")
+const SinnohData = preload("res://assets/pokemon/data/sinnoh_animations.gd")
 const TEXTURE_PATH := "res://assets/pokemon/sprites/%s/%s/%s.png"
 
 class Clip:
@@ -48,6 +50,10 @@ static func from_stem(stem: String) -> RefCounted:
 		return new("evolutions", stem, EvolutionData.CLIPS[stem])
 	if JohtoData.CLIPS.has(stem):
 		return new("johto", stem, JohtoData.CLIPS[stem])
+	if HoennData.CLIPS.has(stem):
+		return new("hoenn", stem, HoennData.CLIPS[stem])
+	if SinnohData.CLIPS.has(stem):
+		return new("sinnoh", stem, SinnohData.CLIPS[stem])
 	return null
 
 

@@ -315,3 +315,222 @@ Source: PMDCollab Sprite Repository; SpriteCollab commit 1fb4c043e20511a6bd863ff
 0249 洛奇亚 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
 0250 凤王 | Actions: CHUNSOFT [Unspecified] | Portrait (Normal): CHUNSOFT [Unspecified]; <@!533406104256905257> [PMDCollab_1]
 0251 时拉比 | Actions: CHUNSOFT [Unspecified]; <@!177074597315870720> [PMDCollab_1]; <@!356635814668664832> [PMDCollab_1] | Portrait (Normal): CHUNSOFT [CC_BY-NC_4]
+0261  Sprites: CHUNSOFT, Smalusion  Portrait: CHUNSOFT, Emmuffin
+0262  Sprites: CHUNSOFT, KCN015  Portrait: CHUNSOFT, deltaflare, Estelarists
+0263  Sprites: CHUNSOFT, Caitemis, Emmuffin  Portrait: CHUNSOFT, DasK, G〜
+0264  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0265  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Novie
+0266  Sprites: CHUNSOFT  Portrait: CHUNSOFT, FlowerSnek
+0267  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0268  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0269  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0270  Sprites: CHUNSOFT  Portrait: CHUNSOFT, smartini, Morei
+0271  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Estelarists
+0272  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0273  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT
+0274  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Emmuffin
+0275  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Tainted#3886, Estelarists
+0276  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0277  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Caitemis
+0278  Sprites: CHUNSOFT  Portrait: CHUNSOFT, snarbs
+0279  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Caitemis
+0283  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, Fearless-Quit
+0284  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0285  Sprites: CHUNSOFT  Portrait: CHUNSOFT, drawsstuff
+0286  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Noo, G〜
+0287  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis, radpeepo
+0288  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0289  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0290  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0291  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0292  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Novie
+0293  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Blanky
+0294  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Estelarists
+0295  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0296  Sprites: CHUNSOFT, anomalocaris  Portrait: CHUNSOFT, baronessfaron
+0297  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0298  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Fable
+0299  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0300  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0301  Sprites: CHUNSOFT, Ginnie  Portrait: CHUNSOFT, baronessfaron
+0302  Sprites: CHUNSOFT  Portrait: CHUNSOFT, PhillipsYoung
+0303  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Emmuffin
+0304  Sprites: CHUNSOFT, Emboarger  Portrait: CHUNSOFT, Morei
+0305  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Magu
+0306  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0307  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0308  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Estelarists
+0309  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Caitemis, baronessfaron
+0310  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, Estelarists
+0311  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, C_Pariah
+0312  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, C_Pariah
+0313  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, NOLASMOR
+0314  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0315  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, G〜
+0316  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0317  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0318  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0319  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0320  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Noo, Caitemis
+0321  Sprites: CHUNSOFT  Portrait: CHUNSOFT, FalafelPorpoise
+0322  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0323  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0324  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Estelarists
+0325  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0326  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0327  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Estelarists
+0328  Sprites: CHUNSOFT, Caitemis, Emmuffin  Portrait: CHUNSOFT, JFain, Caitemis
+0329  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Frostdrop1
+0330  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0331  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger
+0332  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Noo
+0333  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Emmuffin
+0334  Sprites: CHUNSOFT, TawnySoup  Portrait: CHUNSOFT, gromchurch, TawnySoup
+0335  Sprites: CHUNSOFT, KCN015  Portrait: CHUNSOFT, Emmuffin
+0336  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Tainted#3886, Emmuffin
+0337  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Okami
+0338  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0339  Sprites: CHUNSOFT  Portrait: CHUNSOFT, chikorene
+0340  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin, baronessfaron
+0341  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, Estelarists
+0342  Sprites: CHUNSOFT  Portrait: CHUNSOFT, 0palite, Top_Kec
+0343  Sprites: CHUNSOFT  Portrait: CHUNSOFT, lumiscosity, JustAGunk
+0344  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0345  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Aviivix, NOLASMOR
+0346  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, baronessfaron
+0347  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Frostdrop1
+0348  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Morei, Noo
+0349  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0350  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0351  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, bwappi
+0352  Sprites: CHUNSOFT, Top_Kec  Portrait: CHUNSOFT, G〜
+0353  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, baronessfaron
+0354  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0355  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, baronessfaron, Emmuffin
+0356  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, G〜
+0357  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Emmuffin
+0358  Sprites: CHUNSOFT  Portrait: CHUNSOFT, chime, baronessfaron
+0359  Sprites: CHUNSOFT, Deeshura, Top_Kec  Portrait: CHUNSOFT, Emmuffin, baronessfaron
+0360  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Emmuffin
+0361  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Caitemis
+0362  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0363  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Emmuffin
+0364  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0365  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0366  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron, Magu
+0367  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0368  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0369  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0370  Sprites: CHUNSOFT  Portrait: CHUNSOFT, FlowerSnek
+0371  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, C_Pariah
+0372  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0373  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Emmuffin
+0374  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0375  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, <ElGian>
+0376  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0377  Sprites: CHUNSOFT  Portrait: CHUNSOFT, CamusZekeSirius
+0378  Sprites: CHUNSOFT  Portrait: CHUNSOFT, CamusZekeSirius
+0379  Sprites: CHUNSOFT  Portrait: CHUNSOFT, CamusZekeSirius
+0380  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Sharpen, Emmuffin
+0381  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0382  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0383  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0384  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0385  Sprites: CHUNSOFT, Grimlin  Portrait: CHUNSOFT, Emmuffin
+0386  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Noo
+0396  Sprites: CHUNSOFT, Emboarger, JFain  Portrait: CHUNSOFT, CamusZekeSirius
+0397  Sprites: CHUNSOFT  Portrait: CHUNSOFT, CamusZekeSirius
+0398  Sprites: CHUNSOFT, Audino  Portrait: CHUNSOFT, ShyStarryRain, G〜
+0399  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Estelarists, Emmuffin
+0400  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0401  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0402  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0403  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0404  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, C_Pariah
+0405  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Soulja
+0406  Sprites: CHUNSOFT, Uni  Portrait: CHUNSOFT, Deeshura
+0407  Sprites: CHUNSOFT, JFain, G〜  Portrait: CHUNSOFT, baronessfaron, G〜
+0408  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0409  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Noo, NikolaP
+0410  Sprites: CHUNSOFT  Portrait: CHUNSOFT, A_Lettuce
+0411  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0412  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, snarbs
+0413  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0414  Sprites: CHUNSOFT  Portrait: CHUNSOFT, FlowerSnek
+0415  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Morei
+0416  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0417  Sprites: CHUNSOFT, JFain, baronessfaron  Portrait: CHUNSOFT, baronessfaron
+0418  Sprites: CHUNSOFT, Reimu\_needs\_$$$  Portrait: CHUNSOFT, C_Pariah
+0419  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0420  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0421  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0422  Sprites: CHUNSOFT  Portrait: CHUNSOFT, chikorene
+0423  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0424  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0425  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Deleca7755, Fearless-Quit
+0426  Sprites: CHUNSOFT  Portrait: CHUNSOFT, NOLASMOR
+0427  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Estelarists
+0428  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0429  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0430  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, baronessfaron
+0431  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, JFain, ShyStarryRain
+0432  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0433  Sprites: CHUNSOFT, anomalocaris  Portrait: CHUNSOFT, chime
+0434  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, C_Pariah, Jarleypeño
+0435  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Gayschlatt, G〜
+0436  Sprites: CHUNSOFT  Portrait: CHUNSOFT, chime
+0437  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0438  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Caitemis
+0439  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, G〜
+0440  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Mojo
+0441  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Estelarists
+0442  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0443  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain, G〜
+0444  Sprites: CHUNSOFT  Portrait: CHUNSOFT, dmDash
+0445  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec, G〜
+0446  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0449  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0450  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0451  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Sunny, Cloudy
+0452  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0453  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, Noo, Estelarists
+0454  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0455  Sprites: CHUNSOFT  Portrait: CHUNSOFT, JFain
+0456  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, JFain, Morei
+0457  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger
+0458  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Estelarists
+0459  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Jarleypeño
+0460  Sprites: CHUNSOFT  Portrait: CHUNSOFT, SingingMudkip
+0461  Sprites: CHUNSOFT  Portrait: CHUNSOFT, PhillipsYoung, ShyStarryRain
+0462  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0463  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0464  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0465  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0466  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emboarger, JustAGunk
+0467  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0468  Sprites: CHUNSOFT  Portrait: CHUNSOFT
+0469  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Top_Kec
+0470  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, baronessfaron
+0471  Sprites: CHUNSOFT, JFain, baronessfaron  Portrait: CHUNSOFT, PhillipsYoung
+0472  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Emmuffin
+0473  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0474  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, Fable, G〜
+0475  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0476  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0477  Sprites: CHUNSOFT, Caitemis  Portrait: CHUNSOFT, G〜
+0478  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0479  Sprites: CHUNSOFT  Portrait: CHUNSOFT, Orange
+0480  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0481  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, baronessfaron
+0482  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0483  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0484  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0485  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0486  Sprites: CHUNSOFT  Portrait: CHUNSOFT, baronessfaron
+0487  Sprites: CHUNSOFT  Portrait: CHUNSOFT, G〜
+0488  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, baronessfaron, Emmuffin
+0489  Sprites: CHUNSOFT, Emmuffin  Portrait: CHUNSOFT, Emmuffin
+0490  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Emmuffin
+0491  Sprites: CHUNSOFT, baronessfaron  Portrait: CHUNSOFT, baronessfaron
+0492  Sprites: CHUNSOFT, JFain  Portrait: CHUNSOFT, Mojo
+0493  Sprites: baronessfaron, JFain  Portrait: baronessfaron

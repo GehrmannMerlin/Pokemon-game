@@ -51,7 +51,7 @@ var _from_cell := Vector2i.ZERO
 var _running := false
 var _elapsed := 0.0
 var _duration := 0.0
-var _phase := 0.0
+var _stride_start := 0
 var _sprite: Sprite2D
 var _grass_cover: ShaderMaterial
 var _cutout := AtlasTexture.new()
@@ -225,14 +225,14 @@ func occupies_cell(map_cell: Vector2i) -> bool:
 func advance(delta: float) -> void:
 	if not is_moving:
 		return
-	var old_position := position
 	_elapsed = minf(_elapsed + maxf(delta, 0.0), _duration)
 	var t := 1.0 if _duration <= 0.0 else _elapsed / _duration
 	position = cell_to_world(_from_cell).lerp(cell_to_world(target_cell), t)
 	if is_jumping and _sprite != null:
 		_sprite.position.y = -sin(t * PI) * 8.0
-	_animate(old_position.distance_to(position))
+	_animate(t)
 	if t >= 1.0:
+		_stride_start = 2 - _stride_start
 		var previous_cell := _from_cell
 		cell = target_cell
 		is_moving = false
@@ -262,16 +262,16 @@ func _ensure_sprite() -> void:
 	add_child(_sprite)
 
 
-func _animate(distance: float) -> void:
+func _animate(progress: float) -> void:
 	if _sprite == null or _walk == null:
 		return
-	_phase = fposmod(_phase + distance / (13.0 if _running else 11.0), 4.0)
+	# One tile is one footfall. The next step starts on the opposite foot.
+	var column := _stride_start + int(progress >= .55)
 	var texture := _run if _running else _walk
-	_show_frame(texture, floori(_phase))
+	_show_frame(texture, column)
 
 
 func _show_idle() -> void:
-	_phase = 0.0
 	if _idle != null:
 		_show_frame(_idle, 0)
 

@@ -1,0 +1,672 @@
+[
+ {
+  "map_id": "center",
+  "objects": 8,
+  "grass": 0,
+  "clear_cells": 46,
+  "sheet": [
+   304,
+   64
+  ]
+ },
+ {
+  "map_id": "forest_or_cave",
+  "objects": 113,
+  "grass": 325,
+  "clear_cells": 1673,
+  "sheet": [
+   2048,
+   208
+  ]
+ },
+ {
+  "map_id": "lab",
+  "objects": 10,
+  "grass": 0,
+  "clear_cells": 58,
+  "sheet": [
+   432,
+   64
+  ]
+ },
+ {
+  "map_id": "market_town",
+  "objects": 17,
+  "grass": 0,
+  "clear_cells": 183,
+  "sheet": [
+   784,
+   160
+  ]
+ },
+ {
+  "map_id": "mart",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   224,
+   80
+  ]
+ },
+ {
+  "map_id": "mauville_bike_shop",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 57,
+  "sheet": [
+   240,
+   144
+  ]
+ },
+ {
+  "map_id": "mauville_center",
+  "objects": 8,
+  "grass": 0,
+  "clear_cells": 46,
+  "sheet": [
+   304,
+   64
+  ]
+ },
+ {
+  "map_id": "mauville_center_2f",
+  "objects": 11,
+  "grass": 0,
+  "clear_cells": 53,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "mauville_city",
+  "objects": 53,
+  "grass": 0,
+  "clear_cells": 383,
+  "sheet": [
+   2016,
+   96
+  ]
+ },
+ {
+  "map_id": "mauville_game_corner",
+  "objects": 13,
+  "grass": 0,
+  "clear_cells": 92,
+  "sheet": [
+   528,
+   64
+  ]
+ },
+ {
+  "map_id": "mauville_gym",
+  "objects": 15,
+  "grass": 0,
+  "clear_cells": 107,
+  "sheet": [
+   688,
+   64
+  ]
+ },
+ {
+  "map_id": "mauville_house_1",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "mauville_house_2",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 25,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "mauville_mart",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   224,
+   80
+  ]
+ },
+ {
+  "map_id": "may_house",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   256,
+   48
+  ]
+ },
+ {
+  "map_id": "may_house_2f",
+  "objects": 2,
+  "grass": 0,
+  "clear_cells": 18,
+  "sheet": [
+   160,
+   32
+  ]
+ },
+ {
+  "map_id": "oldale_center_2f",
+  "objects": 11,
+  "grass": 0,
+  "clear_cells": 53,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "oldale_house_1",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 25,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "oldale_house_2",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "petalburg_center",
+  "objects": 8,
+  "grass": 0,
+  "clear_cells": 46,
+  "sheet": [
+   304,
+   64
+  ]
+ },
+ {
+  "map_id": "petalburg_center_2f",
+  "objects": 11,
+  "grass": 0,
+  "clear_cells": 53,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "petalburg_city",
+  "objects": 51,
+  "grass": 0,
+  "clear_cells": 469,
+  "sheet": [
+   2032,
+   128
+  ]
+ },
+ {
+  "map_id": "petalburg_gym",
+  "objects": 11,
+  "grass": 0,
+  "clear_cells": 528,
+  "sheet": [
+   1328,
+   112
+  ]
+ },
+ {
+  "map_id": "petalburg_house_1",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 25,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "petalburg_house_2",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   224,
+   32
+  ]
+ },
+ {
+  "map_id": "petalburg_mart",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   224,
+   80
+  ]
+ },
+ {
+  "map_id": "petalburg_wally_house",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "player_home",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   256,
+   48
+  ]
+ },
+ {
+  "map_id": "player_home_2f",
+  "objects": 2,
+  "grass": 0,
+  "clear_cells": 18,
+  "sheet": [
+   160,
+   32
+  ]
+ },
+ {
+  "map_id": "route_01",
+  "objects": 11,
+  "grass": 91,
+  "clear_cells": 254,
+  "sheet": [
+   960,
+   128
+  ]
+ },
+ {
+  "map_id": "route_102",
+  "objects": 52,
+  "grass": 143,
+  "clear_cells": 631,
+  "sheet": [
+   2000,
+   160
+  ]
+ },
+ {
+  "map_id": "route_103",
+  "objects": 98,
+  "grass": 92,
+  "clear_cells": 1112,
+  "sheet": [
+   2032,
+   208
+  ]
+ },
+ {
+  "map_id": "route_104",
+  "objects": 180,
+  "grass": 126,
+  "clear_cells": 1750,
+  "sheet": [
+   2048,
+   336
+  ]
+ },
+ {
+  "map_id": "route_104_briney_house",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 31,
+  "sheet": [
+   256,
+   32
+  ]
+ },
+ {
+  "map_id": "route_104_flower_shop",
+  "objects": 8,
+  "grass": 0,
+  "clear_cells": 64,
+  "sheet": [
+   400,
+   64
+  ]
+ },
+ {
+  "map_id": "route_116",
+  "objects": 120,
+  "grass": 138,
+  "clear_cells": 1522,
+  "sheet": [
+   2048,
+   288
+  ]
+ },
+ {
+  "map_id": "route_116_rest_house",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   224,
+   32
+  ]
+ },
+ {
+  "map_id": "route_117",
+  "objects": 63,
+  "grass": 65,
+  "clear_cells": 507,
+  "sheet": [
+   2048,
+   128
+  ]
+ },
+ {
+  "map_id": "route_117_daycare",
+  "objects": 5,
+  "grass": 0,
+  "clear_cells": 44,
+  "sheet": [
+   352,
+   64
+  ]
+ },
+ {
+  "map_id": "rustboro_center",
+  "objects": 8,
+  "grass": 0,
+  "clear_cells": 46,
+  "sheet": [
+   304,
+   64
+  ]
+ },
+ {
+  "map_id": "rustboro_center_2f",
+  "objects": 11,
+  "grass": 0,
+  "clear_cells": 53,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "rustboro_city",
+  "objects": 165,
+  "grass": 0,
+  "clear_cells": 1187,
+  "sheet": [
+   2016,
+   256
+  ]
+ },
+ {
+  "map_id": "rustboro_cutters_house",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "rustboro_devon_1f",
+  "objects": 9,
+  "grass": 0,
+  "clear_cells": 73,
+  "sheet": [
+   480,
+   80
+  ]
+ },
+ {
+  "map_id": "rustboro_devon_2f",
+  "objects": 12,
+  "grass": 0,
+  "clear_cells": 56,
+  "sheet": [
+   544,
+   48
+  ]
+ },
+ {
+  "map_id": "rustboro_devon_3f",
+  "objects": 9,
+  "grass": 0,
+  "clear_cells": 60,
+  "sheet": [
+   448,
+   48
+  ]
+ },
+ {
+  "map_id": "rustboro_flat_1_1f",
+  "objects": 7,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   320,
+   32
+  ]
+ },
+ {
+  "map_id": "rustboro_flat_1_2f",
+  "objects": 7,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   320,
+   32
+  ]
+ },
+ {
+  "map_id": "rustboro_flat_2_1f",
+  "objects": 7,
+  "grass": 0,
+  "clear_cells": 49,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "rustboro_flat_2_2f",
+  "objects": 7,
+  "grass": 0,
+  "clear_cells": 50,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "rustboro_flat_2_3f",
+  "objects": 6,
+  "grass": 0,
+  "clear_cells": 45,
+  "sheet": [
+   336,
+   64
+  ]
+ },
+ {
+  "map_id": "rustboro_gym",
+  "objects": 9,
+  "grass": 0,
+  "clear_cells": 95,
+  "sheet": [
+   512,
+   160
+  ]
+ },
+ {
+  "map_id": "rustboro_house_1",
+  "objects": 7,
+  "grass": 0,
+  "clear_cells": 36,
+  "sheet": [
+   288,
+   48
+  ]
+ },
+ {
+  "map_id": "rustboro_house_2",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 30,
+  "sheet": [
+   256,
+   32
+  ]
+ },
+ {
+  "map_id": "rustboro_house_3",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 30,
+  "sheet": [
+   256,
+   32
+  ]
+ },
+ {
+  "map_id": "rustboro_mart",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   224,
+   80
+  ]
+ },
+ {
+  "map_id": "rustboro_school",
+  "objects": 15,
+  "grass": 0,
+  "clear_cells": 42,
+  "sheet": [
+   448,
+   48
+  ]
+ },
+ {
+  "map_id": "rusturf_tunnel",
+  "objects": 54,
+  "grass": 0,
+  "clear_cells": 687,
+  "sheet": [
+   2000,
+   128
+  ]
+ },
+ {
+  "map_id": "starter_town",
+  "objects": 20,
+  "grass": 0,
+  "clear_cells": 192,
+  "sheet": [
+   1072,
+   96
+  ]
+ },
+ {
+  "map_id": "verdanturf_battle_tent_lobby",
+  "objects": 10,
+  "grass": 0,
+  "clear_cells": 62,
+  "sheet": [
+   480,
+   64
+  ]
+ },
+ {
+  "map_id": "verdanturf_center",
+  "objects": 8,
+  "grass": 0,
+  "clear_cells": 46,
+  "sheet": [
+   304,
+   64
+  ]
+ },
+ {
+  "map_id": "verdanturf_center_2f",
+  "objects": 11,
+  "grass": 0,
+  "clear_cells": 53,
+  "sheet": [
+   368,
+   64
+  ]
+ },
+ {
+  "map_id": "verdanturf_friendship_house",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 28,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "verdanturf_house",
+  "objects": 4,
+  "grass": 0,
+  "clear_cells": 25,
+  "sheet": [
+   240,
+   32
+  ]
+ },
+ {
+  "map_id": "verdanturf_mart",
+  "objects": 3,
+  "grass": 0,
+  "clear_cells": 37,
+  "sheet": [
+   224,
+   80
+  ]
+ },
+ {
+  "map_id": "verdanturf_town",
+  "objects": 24,
+  "grass": 0,
+  "clear_cells": 203,
+  "sheet": [
+   1296,
+   96
+  ]
+ },
+ {
+  "map_id": "verdanturf_wanda_house",
+  "objects": 10,
+  "grass": 0,
+  "clear_cells": 45,
+  "sheet": [
+   368,
+   64
+  ]
+ }
+]

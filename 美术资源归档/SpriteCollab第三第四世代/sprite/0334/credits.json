@@ -1,0 +1,57 @@
+{
+  "pokedex": 334,
+  "name": "Altaria",
+  "form": "Altaria",
+  "sprites": {
+    "source": "PMD Sprite Repository",
+    "url": "https://sprites.pmdcollab.org/#/0334",
+    "anim_data": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0334/AnimData.xml",
+    "credit_primary": {
+      "name": "CHUNSOFT",
+      "contact": "https://www.spike-chunsoft.com/"
+    },
+    "credit_secondary": [
+      {
+        "name": "TawnySoup",
+        "contact": "https://linktr.ee/tawnysoup"
+      }
+    ]
+  },
+  "portrait": {
+    "source": "PMD Sprite Repository",
+    "credit_primary": {
+      "name": "CHUNSOFT",
+      "contact": "https://www.spike-chunsoft.com/"
+    },
+    "credit_secondary": [
+      {
+        "name": "gromchurch",
+        "contact": "https://twitter.com/poongis2"
+      },
+      {
+        "name": "TawnySoup",
+        "contact": "https://linktr.ee/tawnysoup"
+      }
+    ]
+  },
+  "license": "CC BY-NC 4.0 for custom community material; retain upstream attribution. Official Chunsoft assets remain subject to their original rights.",
+  "actions": [
+    "Idle",
+    "Walk",
+    "Hop",
+    "Hurt",
+    "Faint",
+    "Charge",
+    "Rotate",
+    "Double",
+    "Attack",
+    "Swing",
+    "Shoot",
+    "Hover",
+    "DeepBreath",
+    "LookUp",
+    "Nod",
+    "Pain",
+    "Cringe"
+  ]
+}

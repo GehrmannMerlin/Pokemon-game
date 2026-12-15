@@ -1,0 +1,54 @@
+{
+  "pokedex": 373,
+  "name": "Salamence",
+  "form": "Salamence",
+  "sprites": {
+    "source": "PMD Sprite Repository",
+    "url": "https://sprites.pmdcollab.org/#/0373",
+    "anim_data": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0373/AnimData.xml",
+    "credit_primary": {
+      "name": "CHUNSOFT",
+      "contact": "https://www.spike-chunsoft.com/"
+    },
+    "credit_secondary": [
+      {
+        "name": "Emmuffin",
+        "contact": "https://twitter.com/Ernmuffin"
+      }
+    ]
+  },
+  "portrait": {
+    "source": "PMD Sprite Repository",
+    "credit_primary": {
+      "name": "CHUNSOFT",
+      "contact": "https://www.spike-chunsoft.com/"
+    },
+    "credit_secondary": [
+      {
+        "name": "Emmuffin",
+        "contact": "https://twitter.com/Ernmuffin"
+      }
+    ]
+  },
+  "license": "CC BY-NC 4.0 for custom community material; retain upstream attribution. Official Chunsoft assets remain subject to their original rights.",
+  "actions": [
+    "Idle",
+    "Walk",
+    "Hop",
+    "Hurt",
+    "Faint",
+    "Charge",
+    "Rotate",
+    "Double",
+    "Attack",
+    "Swing",
+    "Shoot",
+    "Emit",
+    "Float",
+    "DeepBreath",
+    "LookUp",
+    "Nod",
+    "Pain",
+    "Cringe"
+  ]
+}

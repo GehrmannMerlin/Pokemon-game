@@ -47,7 +47,74 @@ var _debug_enabled := false
 var _debug_layer_index := -1
 
 
+var _town_scene: CanvasLayer
+var _view_hold_layer: CanvasLayer
+var _view_hold_rect: TextureRect
+var _view_hold_generation := 0
+var _frame_rendered := false
+
+func _sync_town(id: StringName, _data: Dictionary) -> void:
+	var old_view := _town_scene
+	if DisplayServer.get_name() == "headless":
+		if is_instance_valid(old_view):
+			remove_child(old_view)
+			old_view.queue_free()
+		_town_scene = null
+		return
+	var new_view: CanvasLayer
+	if id == &"lab":
+		new_view = preload("res://scenes/story/lab_interior.gd").new()
+	elif id in [&"player_home", &"may_house", &"player_home_2f", &"may_house_2f"]:
+		new_view = preload("res://scenes/story/home_interior.gd").new()
+	elif id == &"starter_town":
+		new_view = preload("res://scenes/story/sunlit_town.gd").new()
+	elif id == &"route_01":
+		new_view = preload("res://scenes/story/route_01.gd").new()
+	var hold_image: Image
+	if _frame_rendered and is_visible_in_tree() and (is_instance_valid(old_view) or new_view != null):
+		# A newly attached SubViewport needs one rendered frame. Hold the last
+		# presented frame across the hand-off so the native 2D map never flashes.
+		var frame := get_viewport().get_texture().get_image()
+		if frame != null and not frame.is_empty():
+			hold_image = frame
+	if is_instance_valid(old_view):
+		remove_child(old_view)
+		old_view.queue_free()
+	_town_scene = new_view
+	if new_view != null:
+		add_child(new_view)
+	if hold_image != null:
+		_hold_view_frame(hold_image)
+
+func _process(_delta: float) -> void:
+	_frame_rendered = true
+
+func _hold_view_frame(image: Image) -> void:
+	_view_hold_generation += 1
+	var generation := _view_hold_generation
+	if _view_hold_layer == null:
+		_view_hold_layer = CanvasLayer.new()
+		_view_hold_layer.name = "MapViewHold"
+		_view_hold_layer.layer = 5
+		add_child(_view_hold_layer)
+		_view_hold_rect = TextureRect.new()
+		_view_hold_rect.name = "Frame"
+		_view_hold_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_view_hold_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_view_hold_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_view_hold_rect.stretch_mode = TextureRect.STRETCH_SCALE
+		_view_hold_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_view_hold_layer.add_child(_view_hold_rect)
+	_view_hold_rect.texture = ImageTexture.create_from_image(image)
+	_view_hold_layer.visible = true
+	await get_tree().process_frame
+	if generation != _view_hold_generation:
+		return
+	_view_hold_layer.visible = false
+	_view_hold_rect.texture = null
+
 func _ready() -> void:
+	map_changed.connect(_sync_town)
 	_ensure_map_backdrop()
 
 
@@ -165,6 +232,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var axes := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := _direction_from_axes(axes)
+	if is_instance_valid(_town_scene) and _town_scene.has_method("hold_pose") and _town_scene.hold_pose(direction):
+		return
 	if direction != Vector2i.ZERO:
 		player.try_move(direction, Input.is_physical_key_pressed(KEY_SHIFT))
 
@@ -301,6 +370,8 @@ func _on_player_blocked_cell_attempted(map_cell: Vector2i, _terrain: Dictionary)
 	if _transitioning or _event_runtime == null:
 		return
 	# 门口触发格也走「阻挡行走」这条路径：走过去是开门，不是撞墙。
+	if is_instance_valid(_town_scene) and _town_scene.has_method("try_rest") and _town_scene.try_rest(map_cell):
+		return
 	if not _event_runtime.try_warp_at_cell(map_cell):
 		Sfx.play(self, Sfx.WALL_HIT, -14.0)
 
@@ -718,4 +789,3 @@ static func _facing_from_name(name: String) -> Vector2i:
 		"left", "west": return Vector2i.LEFT
 		"right", "east": return Vector2i.RIGHT
 		_: return Vector2i.DOWN
-

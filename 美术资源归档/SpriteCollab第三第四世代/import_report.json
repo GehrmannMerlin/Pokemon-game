@@ -1,0 +1,1220 @@
+{
+  "source": "https://sprites.pmdcollab.org/",
+  "api": "https://spriteserver.pmdcollab.org/graphql",
+  "range": [
+    252,
+    493
+  ],
+  "species": [
+    {
+      "id": 252,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 253,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 254,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 255,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 256,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 257,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 258,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 259,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 260,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 261,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 262,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 263,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 264,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 265,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 266,
+      "files": 18,
+      "issues": []
+    },
+    {
+      "id": 267,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 268,
+      "files": 18,
+      "issues": []
+    },
+    {
+      "id": 269,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 270,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 271,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 272,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 273,
+      "files": 28,
+      "issues": []
+    },
+    {
+      "id": 274,
+      "files": 38,
+      "issues": []
+    },
+    {
+      "id": 275,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 276,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 277,
+      "files": 28,
+      "issues": []
+    },
+    {
+      "id": 278,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 279,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 280,
+      "files": 32,
+      "issues": []
+    },
+    {
+      "id": 281,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 282,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 283,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 284,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 285,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 286,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 287,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 288,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 289,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 290,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 291,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 292,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 293,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 294,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 295,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 296,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 297,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 298,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 299,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 300,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 301,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 302,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 303,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 304,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 305,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 306,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 307,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 308,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 309,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 310,
+      "files": 28,
+      "issues": []
+    },
+    {
+      "id": 311,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 312,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 313,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 314,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 315,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 316,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 317,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 318,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 319,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 320,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 321,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 322,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 323,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 324,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 325,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 326,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 327,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 328,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 329,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 330,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 331,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 332,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 333,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 334,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 335,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 336,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 337,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 338,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 339,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 340,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 341,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 342,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 343,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 344,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 345,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 346,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 347,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 348,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 349,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 350,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 351,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 352,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 353,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 354,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 355,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 356,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 357,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 358,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 359,
+      "files": 38,
+      "issues": []
+    },
+    {
+      "id": 360,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 361,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 362,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 363,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 364,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 365,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 366,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 367,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 368,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 369,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 370,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 371,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 372,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 373,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 374,
+      "files": 20,
+      "issues": []
+    },
+    {
+      "id": 375,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 376,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 377,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 378,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 379,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 380,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 381,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 382,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 383,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 384,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 385,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 386,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 387,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 388,
+      "files": 30,
+      "issues": []
+    },
+    {
+      "id": 389,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 390,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 391,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 392,
+      "files": 32,
+      "issues": []
+    },
+    {
+      "id": 393,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 394,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 395,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 396,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 397,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 398,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 399,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 400,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 401,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 402,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 403,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 404,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 405,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 406,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 407,
+      "files": 32,
+      "issues": []
+    },
+    {
+      "id": 408,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 409,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 410,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 411,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 412,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 413,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 414,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 415,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 416,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 417,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 418,
+      "files": 38,
+      "issues": []
+    },
+    {
+      "id": 419,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 420,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 421,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 422,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 423,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 424,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 425,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 426,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 427,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 428,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 429,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 430,
+      "files": 32,
+      "issues": []
+    },
+    {
+      "id": 431,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 432,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 433,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 434,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 435,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 436,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 437,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 438,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 439,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 440,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 441,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 442,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 443,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 444,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 445,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 446,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 447,
+      "files": 38,
+      "issues": []
+    },
+    {
+      "id": 448,
+      "files": 38,
+      "issues": []
+    },
+    {
+      "id": 449,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 450,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 451,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 452,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 453,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 454,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 455,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 456,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 457,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 458,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 459,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 460,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 461,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 462,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 463,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 464,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 465,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 466,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 467,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 468,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 469,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 470,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 471,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 472,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 473,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 474,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 475,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 476,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 477,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 478,
+      "files": 22,
+      "issues": []
+    },
+    {
+      "id": 479,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 480,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 481,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 482,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 483,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 484,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 485,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 486,
+      "files": 26,
+      "issues": []
+    },
+    {
+      "id": 487,
+      "files": 24,
+      "issues": []
+    },
+    {
+      "id": 488,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 489,
+      "files": 34,
+      "issues": []
+    },
+    {
+      "id": 490,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 491,
+      "files": 38,
+      "issues": []
+    },
+    {
+      "id": 492,
+      "files": 36,
+      "issues": []
+    },
+    {
+      "id": 493,
+      "files": 34,
+      "issues": []
+    }
+  ]
+}
