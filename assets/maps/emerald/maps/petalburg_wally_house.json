@@ -113,12 +113,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -127,17 +132,22 @@
 				"x": 3.0,
 				"y": 7.0
 			},
-			"target_map": "MAP_PETALBURG_CITY",
+			"target_map": "petalburg_city",
 			"target_warp_id": "1",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -146,7 +156,7 @@
 				"x": 4.0,
 				"y": 7.0
 			},
-			"target_map": "MAP_PETALBURG_CITY",
+			"target_map": "petalburg_city",
 			"target_warp_id": "1",
 			"type": "warp"
 		}
@@ -1434,12 +1444,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -1453,12 +1468,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",

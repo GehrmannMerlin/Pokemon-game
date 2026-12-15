@@ -187,12 +187,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_DEVON_CORP_2F",
@@ -201,7 +206,7 @@
 				"x": 2.0,
 				"y": 1.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY_DEVON_CORP_2F",
+			"target_map": "rustboro_devon_2f",
 			"target_warp_id": "1",
 			"type": "warp"
 		},
@@ -2644,12 +2649,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_DEVON_CORP_2F",

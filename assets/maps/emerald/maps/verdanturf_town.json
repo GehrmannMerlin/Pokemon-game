@@ -887,12 +887,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 8.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY",
@@ -906,12 +911,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 12.0,
+				"y": 4.0
+			},
 			"cell": {
 				"x": 12.0,
 				"y": 3.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_MART",
@@ -925,12 +935,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 16.0,
+				"y": 4.0
+			},
 			"cell": {
 				"x": 16.0,
 				"y": 3.0
 			},
 			"elevation": 0.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_POKEMON_CENTER_1F",
@@ -944,12 +959,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 10.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 10.0,
 				"y": 14.0
 			},
 			"elevation": 0.0,
 			"event_index": "3",
+			"facing": "down",
 			"id": "warp_3",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_WANDAS_HOUSE",
@@ -963,12 +983,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 8.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 8.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "4",
+			"facing": "down",
 			"id": "warp_4",
 			"source": {
 				"dest_map": "MAP_RUSTURF_TUNNEL",
@@ -982,12 +1007,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 14.0
 			},
 			"elevation": 0.0,
 			"event_index": "5",
+			"facing": "down",
 			"id": "warp_5",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_FRIENDSHIP_RATERS_HOUSE",
@@ -1001,12 +1031,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 17.0,
+				"y": 16.0
+			},
 			"cell": {
 				"x": 17.0,
 				"y": 15.0
 			},
 			"elevation": 0.0,
 			"event_index": "6",
+			"facing": "down",
 			"id": "warp_6",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_HOUSE",
@@ -6610,12 +6645,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 8.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY",
@@ -6629,12 +6669,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 12.0,
+				"y": 4.0
+			},
 			"cell": {
 				"x": 12.0,
 				"y": 3.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_MART",
@@ -6648,12 +6693,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 16.0,
+				"y": 4.0
+			},
 			"cell": {
 				"x": 16.0,
 				"y": 3.0
 			},
 			"elevation": 0.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_POKEMON_CENTER_1F",
@@ -6667,12 +6717,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 10.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 10.0,
 				"y": 14.0
 			},
 			"elevation": 0.0,
 			"event_index": "3",
+			"facing": "down",
 			"id": "warp_3",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_WANDAS_HOUSE",
@@ -6686,12 +6741,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 8.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 8.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "4",
+			"facing": "down",
 			"id": "warp_4",
 			"source": {
 				"dest_map": "MAP_RUSTURF_TUNNEL",
@@ -6705,12 +6765,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 14.0
 			},
 			"elevation": 0.0,
 			"event_index": "5",
+			"facing": "down",
 			"id": "warp_5",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_FRIENDSHIP_RATERS_HOUSE",
@@ -6724,12 +6789,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 17.0,
+				"y": 16.0
+			},
 			"cell": {
 				"x": 17.0,
 				"y": 15.0
 			},
 			"elevation": 0.0,
 			"event_index": "6",
+			"facing": "down",
 			"id": "warp_6",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN_HOUSE",

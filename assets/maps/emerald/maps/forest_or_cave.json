@@ -1202,12 +1202,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 14.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 14.0,
 				"y": 5.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -1216,17 +1221,22 @@
 				"x": 14.0,
 				"y": 5.0
 			},
-			"target_map": "MAP_ROUTE104",
+			"target_map": "route_104",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 15.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 15.0,
 				"y": 5.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -1235,17 +1245,22 @@
 				"x": 15.0,
 				"y": 5.0
 			},
-			"target_map": "MAP_ROUTE104",
+			"target_map": "route_104",
 			"target_warp_id": "3",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 16.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 16.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "2",
+			"facing": "up",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -1254,17 +1269,22 @@
 				"x": 16.0,
 				"y": 38.0
 			},
-			"target_map": "MAP_ROUTE104",
+			"target_map": "route_104",
 			"target_warp_id": "4",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 17.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 17.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "3",
+			"facing": "up",
 			"id": "warp_3",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -1273,17 +1293,22 @@
 				"x": 17.0,
 				"y": 38.0
 			},
-			"target_map": "MAP_ROUTE104",
+			"target_map": "route_104",
 			"target_warp_id": "5",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 36.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 36.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "4",
+			"facing": "up",
 			"id": "warp_4",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -1292,17 +1317,22 @@
 				"x": 36.0,
 				"y": 38.0
 			},
-			"target_map": "MAP_ROUTE104",
+			"target_map": "route_104",
 			"target_warp_id": "6",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 37.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 37.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "5",
+			"facing": "up",
 			"id": "warp_5",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -1311,7 +1341,7 @@
 				"x": 37.0,
 				"y": 38.0
 			},
-			"target_map": "MAP_ROUTE104",
+			"target_map": "route_104",
 			"target_warp_id": "7",
 			"type": "warp"
 		},
@@ -29506,12 +29536,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 14.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 14.0,
 				"y": 5.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -29525,12 +29560,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 15.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 15.0,
 				"y": 5.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -29544,12 +29584,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 16.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 16.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "2",
+			"facing": "up",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -29563,12 +29608,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 17.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 17.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "3",
+			"facing": "up",
 			"id": "warp_3",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -29582,12 +29632,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 36.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 36.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "4",
+			"facing": "up",
 			"id": "warp_4",
 			"source": {
 				"dest_map": "MAP_ROUTE104",
@@ -29601,12 +29656,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 37.0,
+				"y": 37.0
+			},
 			"cell": {
 				"x": 37.0,
 				"y": 38.0
 			},
 			"elevation": 0.0,
 			"event_index": "5",
+			"facing": "up",
 			"id": "warp_5",
 			"source": {
 				"dest_map": "MAP_ROUTE104",

@@ -175,12 +175,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN",
@@ -194,12 +199,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN",
@@ -1564,12 +1574,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN",
@@ -1583,12 +1598,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 7.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN",

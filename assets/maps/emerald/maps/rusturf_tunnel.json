@@ -869,12 +869,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 10.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_ROUTE116",
@@ -888,12 +893,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 29.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 29.0,
 				"y": 16.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN",
@@ -907,12 +917,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 18.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 18.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "2",
+			"facing": "up",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_ROUTE116",
@@ -12703,12 +12718,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 10.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_ROUTE116",
@@ -12722,12 +12742,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 29.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 29.0,
 				"y": 16.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_VERDANTURF_TOWN",
@@ -12741,12 +12766,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 18.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 18.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "2",
+			"facing": "up",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_ROUTE116",

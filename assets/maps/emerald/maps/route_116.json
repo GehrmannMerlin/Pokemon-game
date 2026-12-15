@@ -1725,12 +1725,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 47.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 47.0,
 				"y": 8.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTURF_TUNNEL",
@@ -1744,12 +1749,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 37.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 38.0,
 				"y": 8.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_ROUTE116_TUNNELERS_REST_HOUSE",
@@ -1763,12 +1773,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 65.0,
+				"y": 11.0
+			},
 			"cell": {
 				"x": 65.0,
 				"y": 10.0
 			},
 			"elevation": 0.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_RUSTURF_TUNNEL",
@@ -29089,12 +29104,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 47.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 47.0,
 				"y": 8.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTURF_TUNNEL",
@@ -29108,12 +29128,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 37.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 38.0,
 				"y": 8.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_ROUTE116_TUNNELERS_REST_HOUSE",
@@ -29127,12 +29152,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 65.0,
+				"y": 11.0
+			},
 			"cell": {
 				"x": 65.0,
 				"y": 10.0
 			},
 			"elevation": 0.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_RUSTURF_TUNNEL",

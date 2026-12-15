@@ -1433,12 +1433,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 51.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 51.0,
 				"y": 5.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_ROUTE117_POKEMON_DAY_CARE",
@@ -18036,12 +18041,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 51.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 51.0,
 				"y": 5.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_ROUTE117_POKEMON_DAY_CARE",

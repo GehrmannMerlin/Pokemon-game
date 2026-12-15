@@ -299,12 +299,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_FLAT1_1F",
@@ -313,7 +318,7 @@
 				"x": 2.0,
 				"y": 1.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY_FLAT1_1F",
+			"target_map": "rustboro_flat_1_1f",
 			"target_warp_id": "2",
 			"type": "warp"
 		}
@@ -2117,12 +2122,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_FLAT1_1F",

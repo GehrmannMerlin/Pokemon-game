@@ -175,12 +175,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 8.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY",
@@ -189,17 +194,22 @@
 				"x": 7.0,
 				"y": 8.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY",
+			"target_map": "rustboro_city",
 			"target_warp_id": "3",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 8.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY",
@@ -208,17 +218,22 @@
 				"x": 6.0,
 				"y": 8.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY",
+			"target_map": "rustboro_city",
 			"target_warp_id": "3",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 6.0
 			},
 			"elevation": 4.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_POKEMON_CENTER_2F",
@@ -227,7 +242,7 @@
 				"x": 1.0,
 				"y": 6.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY_POKEMON_CENTER_2F",
+			"target_map": "rustboro_center_2f",
 			"target_warp_id": "0",
 			"type": "warp"
 		}
@@ -2079,12 +2094,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 8.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY",
@@ -2098,12 +2118,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 8.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY",
@@ -2117,12 +2142,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 6.0
 			},
 			"elevation": 4.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_POKEMON_CENTER_2F",

@@ -1,19 +1,52 @@
 extends CanvasLayer
 ## One world unit per DataMap cell. All interaction stays in GridActor.
-var world := SubViewport.new()
-var camera := Camera3D.new()
+
+const MAY_HOUSE_V3 := preload("res://assets/maps/emerald/models/may-house-v3.glb")
+const BIRCH_LAB := preload("res://assets/maps/emerald/models/birch-lab.glb")
+const V3_DOOR_PLANE := Vector3(-1.0725, 0.0, 1.96)
+static var _house_gameplay_mesh: ArrayMesh
+static var _lab_gameplay_mesh: ArrayMesh
+var world: SubViewport
+var camera: Camera3D
+var terrain := Node3D.new()
+var linked_route: CanvasLayer
+var linked_oldale: CanvasLayer
+var linked_route_102: CanvasLayer
+var linked_route_103: CanvasLayer
+var linked_petalburg: CanvasLayer
+var linked_route_104: CanvasLayer
+var linked_rustboro: CanvasLayer
+var linked_route_116: CanvasLayer
+var linked_verdanturf: CanvasLayer
+var linked_route_117: CanvasLayer
+var linked_mauville: CanvasLayer
 var town: Node2D
 var actors := {}
+var art_margin_x := 320
 var art := Image.create(384,320,false,Image.FORMAT_RGBA8)
 var surface := SurfaceTool.new()
 var occluders := {}
+var _east_building: MeshInstance3D
+var _west_building: MeshInstance3D
+var _house_faded: StandardMaterial3D
+var _lab_building: MeshInstance3D
+var _lab_faded: StandardMaterial3D
 var leaves: ShaderMaterial
 var faded: StandardMaterial3D
 var material := StandardMaterial3D.new()
 
 func _ready() -> void:
+	if world != null:
+		# The adjacent map supplies its own atlas and geometry, not another
+		# viewport, light rig, camera or frame loop.
+		set_process(false)
+		_prepare_terrain()
+		return
 	layer = 1
-	town = get_parent().current_map_view
+	if town == null:
+		town = get_parent().current_map_view
+	world = SubViewport.new()
+	camera = Camera3D.new()
 	var panel := SubViewportContainer.new()
 	panel.stretch = true
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -25,21 +58,38 @@ func _ready() -> void:
 	world.add_child(camera)
 	camera.fov = 28
 	camera.rotation_degrees.x = -44
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("bee6eb")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("d6e3ff")
-	env.ambient_light_energy = 0.82
-	camera.environment = env
-	var sun := DirectionalLight3D.new()
-	world.add_child(sun)
-	sun.rotation_degrees = Vector3(-50,-112,0)
-	sun.light_color = Color("fff1d4")
-	sun.light_energy = 0.22
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 42
-	sun.shadow_bias = 0.12
+	_configure_daylight()
+	_prepare_terrain()
+	for adjacent: CanvasLayer in _outdoor_neighbors():
+		_attach_neighbor(adjacent)
+	_process(0)
+
+func _outdoor_neighbors() -> Array[CanvasLayer]:
+	return [linked_route, linked_oldale, linked_route_102, linked_route_103, linked_petalburg,
+		linked_route_104, linked_rustboro, linked_route_116, linked_verdanturf, linked_route_117, linked_mauville]
+
+
+func presents_map(id: StringName) -> bool:
+	if town != null and town.map_id == id:
+		return true
+	for adjacent: CanvasLayer in _outdoor_neighbors():
+		if adjacent != null and adjacent.town.map_id == id:
+			return true
+	return false
+
+func _attach_neighbor(view: CanvasLayer) -> void:
+	if view == null:
+		return
+	view.world = world
+	view.camera = camera
+	view.actors = actors
+	var offset: Vector2 = (view.town.position - town.position) / 16.0
+	view.terrain.position = Vector3(offset.x, 0, offset.y)
+	add_child(view)
+
+func _prepare_terrain() -> void:
+	terrain.name = town.map_id
+	world.add_child(terrain)
 	material.roughness = 1.0
 	material.metallic_specular = 0.0
 	material.vertex_color_use_as_albedo = true
@@ -53,27 +103,73 @@ func _ready() -> void:
 	faded.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	faded.albedo_color.a = .16
 	_build_environment()
-	_process(0)
+
+# A bright sky fills the shade, while the slightly warm sun still models
+# roofs, foliage and the ground. Only one light casts shadows.
+func _configure_daylight() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("bee6eb")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("edf2f5")
+	env.ambient_light_energy = 0.72
+	camera.environment = env
+	var sun := DirectionalLight3D.new()
+	sun.name = "TownSun"
+	sun.rotation_degrees = Vector3(-58, -112, 0)
+	sun.light_color = Color("fff5e2")
+	sun.light_energy = .19
+	sun.light_specular = 0.0
+	sun.shadow_enabled = true
+	sun.shadow_opacity = .69
+	sun.shadow_blur = 2.2
+	sun.directional_shadow_max_distance = 42
+	sun.shadow_bias = .12
+	world.add_child(sun)
+	var bounce := DirectionalLight3D.new()
+	bounce.name = "TownSkyBounce"
+	bounce.rotation_degrees = Vector3(-25, 60, 0)
+	bounce.light_color = Color("f3f6ff")
+	bounce.light_energy = .045
+	bounce.light_specular = 0.0
+	bounce.shadow_enabled = false
+	world.add_child(bounce)
+
 
 func _build_environment() -> void:
 	_landscape()
-	_house(2,4,5)
-	_east_house()
-	_house(3,12,7)
+	_west_building = _v3_house(&"PlayerHomeV3", 5.5, true, Rect2(1.75, 1.2, 5.5, 3.82))
+	_east_building = _v3_house(&"MayHouseV3", 14.5, false, Rect2(12.36, 1.0, 5.89, 4.02))
+	_birch_lab()
 
 func _position_camera(focus: Vector2) -> void:
-	camera.position = Vector3(focus.x,0,minf(focus.y - 0.75,15.4)) + camera.basis.z * 29.9
+	camera.position = Vector3(focus.x, 0, focus.y - 0.75) + camera.basis.z * 29.9
 
 func _process(_delta: float) -> void:
 	var manager := get_parent()
 	visible = manager.is_visible_in_tree() and not manager.is_debug_enabled()
 	if not visible or not is_instance_valid(manager.player): return
-	var focus: Vector2 = manager.player.position / 16.0
+	# Keep a stable origin even when GridActor is reparented on the last
+	# substep. The camera, canopy shader and actor bodies all use this space.
+	var focus: Vector2 = (manager.player.position + manager.current_map_view.position - town.position) / 16.0
 	_position_camera(focus)
+	_sync_terrain(focus)
+	for adjacent: CanvasLayer in _outdoor_neighbors():
+		if adjacent != null:
+			adjacent._sync_terrain(focus)
+
+func _sync_terrain(focus: Vector2) -> void:
 	if leaves: leaves.set_shader_parameter("player_xz",focus)
+	var local_focus := focus - Vector2(terrain.position.x, terrain.position.z)
 	for house: MeshInstance3D in occluders:
 		var footprint: Rect2 = occluders[house]
-		house.material_override = faded if footprint.has_point(focus) else material
+		var hide_house := footprint.has_point(local_focus)
+		if house == _east_building or house == _west_building:
+			house.material_override = _house_faded if hide_house else null
+		elif house == _lab_building:
+			house.material_override = _lab_faded if hide_house else null
+		else:
+			house.material_override = faded if hide_house else material
 	for actor in town.entities.get_children():
 		var source := actor.get_node_or_null("ActorSprite") as Sprite2D
 		if source == null: continue
@@ -82,6 +178,7 @@ func _process(_delta: float) -> void:
 			world.add_child(body)
 			actors[actor] = body
 		actors[actor].sync_frame(actor,source,camera)
+		actors[actor].position += terrain.position
 
 # Compose the same metatiles as DataMap. Reserve the right strip for reusable
 # ground, foliage and side textures, leaving the source atlases untouched.
@@ -104,26 +201,41 @@ func _map_pixels(size:int,height:int = -1) -> Image:
 	return sheets[0]
 
 func _prepare_art() -> void:
-	var ground_sheet := _map_pixels(20)
+	var w := int(town.map_data.width)
+	var h := int(town.map_data.height)
+	art_margin_x = maxi(320, w * 16)
+	art = Image.create(art_margin_x + 64, maxi(320, h * 16), false, Image.FORMAT_RGBA8)
+	var ground_sheet := _map_pixels(w, h)
 	var grass := Rect2i(16,0,16,16)
-	art.blit_rect(ground_sheet,grass,Vector2i(320,0))
+	art.blit_rect(ground_sheet,grass,Vector2i(art_margin_x,0))
 		# The second grass sample carries a soft contact shadow at the trunk.
 	for y in 32:
 		for x in 32:
-			var base := art.get_pixel(320+x%16,y%16)
+			var base := art.get_pixel(art_margin_x+x%16,y%16)
 			var radius := Vector2((x-16.0)/16,(y-18.0)/14).length()
 			var shade := 1.0-smoothstep(.22,1.0,radius)
-			art.set_pixel(320+x,64+y,base.lerp(Color("164f38"),.76*shade))
+			art.set_pixel(art_margin_x+x,64+y,base.lerp(Color("164f38"),.76*shade))
 	var palette := {}
 	for y in 16:
-		for x in 16: palette[art.get_pixel(320+x,y)] = true
-	for y in 320:
-		for x in 320:
+		for x in 16: palette[art.get_pixel(art_margin_x+x,y)] = true
+	for y in h * 16:
+		for x in w * 16:
 			if palette.has(art.get_pixel(x,y)): art.set_pixel(x,y,Color.TRANSPARENT)
 	# Keep the original front-facing pixel artwork. Its irregular edge and
 	# baked highlights must not be wrapped or stretched around a sphere.
+	var canopy_source := Vector2i.ZERO
+	if w > 20 or h > 20:
+		for y in h - 1:
+			for x in w - 1:
+				var cell: Dictionary = town.map_data.grid[y][x]
+				var below: Dictionary = town.map_data.grid[y + 1][x]
+				if int(cell.metatile_id) in [468, 470] and int(below.metatile_id) in [476, 478, 484, 486]:
+					canopy_source = Vector2i(x, y) * 16
+					break
+			if canopy_source != Vector2i.ZERO:
+				break
 	for variant in 8:
-		var origin := Vector2i(320+(variant%2)*32,100+(variant>>1)*36)
+		var origin := Vector2i(art_margin_x+(variant%2)*32,100+(variant>>1)*36)
 		for y in 33:
 			for x in 32:
 				var edge := sin(x*.87+variant)+.55*sin(x*1.9)
@@ -136,7 +248,7 @@ func _prepare_art() -> void:
 				var sx := clampi(x+dx,0,31)
 				if (variant+tier)%2==1: sx=31-sx
 				var sy := clampi(y-[0,7,10][tier],0,22)
-				var c := art.get_pixel(sx,sy)
+				var c := art.get_pixelv(canopy_source + Vector2i(sx, sy))
 				if c.a<.5 or c.b>c.r*1.2: c=Color("315d22")
 				var light := clampf(.62-.23*u-.4*v-.21*radius,0,1)
 				c *= Color(.69+.4*light,.75+.29*light,.8+.11*light)
@@ -147,7 +259,7 @@ func _prepare_art() -> void:
 	for y in 16:
 		for x in 32:
 			var vein := sin(x*1.77+.4*sin(y*.5+x))
-			art.set_pixel(320+x,268+y,bark[clampi(roundi(1.35+vein+.45*cos(y+x)),0,3)])
+			art.set_pixel(art_margin_x+x,268+y,bark[clampi(roundi(1.35+vein+.45*cos(y+x)),0,3)])
 
 func _finish() -> MeshInstance3D:
 	surface.generate_normals()
@@ -155,7 +267,7 @@ func _finish() -> MeshInstance3D:
 	instance.mesh = surface.commit()
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
-	world.add_child(instance)
+	terrain.add_child(instance)
 	return instance
 
 # Corners in image order, clockwise from top left.
@@ -164,7 +276,7 @@ func _patch(rect: Rect2, a: Vector3,b: Vector3,c: Vector3,d: Vector3, tint := Co
 	var uv := [rect.position, Vector2(rect.end.x,rect.position.y), rect.end, Vector2(rect.position.x,rect.end.y)]
 	surface.set_color(tint)
 	for i in [0,1,2,0,2,3]:
-		surface.set_uv(uv[i]/Vector2(384,320))
+		surface.set_uv(uv[i] / Vector2(art.get_size()))
 		surface.add_vertex(points[i])
 
 func _strip(rect: Rect2,x: float,width: float,top: Vector2,bottom: Vector2) -> void:
@@ -172,43 +284,6 @@ func _strip(rect: Rect2,x: float,width: float,top: Vector2,bottom: Vector2) -> v
 	var d := Vector3(x,bottom.x,bottom.y)
 	var span := Vector3.RIGHT*width
 	_patch(rect,a,a+span,d+span,d)
-
-func _house(x:int,y:int,w:int) -> void:
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var front := float(y+5)
-	var lab := w==7
-	var eave := 52 if lab else 54
-	var px := x*16
-	var py := y*16
-	var width := w*16
-	# Pixel rows at ridge, upper roof, fascia, lower roof and sill.
-	var rows := [0,12,49,52,80] if lab else [0,14,37,44,54,80]
-	var profile := [Vector2(2.8,front-4),Vector2(2.78,front-3.35),Vector2(2.16,front+.08),Vector2(1.98,front+.08),Vector2(0,front)] if lab else [
-		Vector2(2.85,front-4),Vector2(2.85,front-3.23),Vector2(2.36,front-1.18),
-		Vector2(1.96,front-1.18),Vector2(1.8,front+.12),Vector2(0,front)]
-	for i in range(rows.size()-1):
-		_strip(Rect2(px,py+rows[i],width,rows[i+1]-rows[i]),x,w,profile[i],profile[i+1])
-	# Recess the upper storey behind the eight transparent pixels flanking
-	# the ridge. The lower returns start at the first opaque side tiles.
-	var brick := Rect2(px+6,py+eave+7,4,12)
-	var inset := .23 if lab else .14
-	var back := front-4
-	var low := 1.8 if not lab else 1.98
-	var rear := back if lab else front-3.05
-	var wall_width := w-2*inset
-	_strip(brick,x+inset,wall_width,Vector2(low,rear),Vector2(0,rear))
-	for side in [x+inset,x+w-inset]:
-		_patch(brick,Vector3(side,low,rear),Vector3(side,low,front),Vector3(side,0,front),Vector3(side,0,rear),Color(.78,.8,.88))
-	var margin := inset if lab else .57
-	_strip(brick,x+margin,w-2*margin,profile[0],Vector2(0,back))
-	for side in [x+margin,x+w-margin]:
-		for i in 2:
-			var a := Vector3(side,profile[i].x,profile[i].y)
-			var b := Vector3(side,profile[i+1].x,profile[i+1].y)
-			_patch(brick,a,b,Vector3(side,low,b.z),Vector3(side,low,a.z))
-		if not lab:
-			_patch(brick,Vector3(side,low,back),Vector3(side,low,rear),Vector3(side,0,rear),Vector3(side,0,back))
-	occluders[_finish()] = Rect2(x-.25,y-2.8,w+.5,3.82)
 
 # Closed solid with an independent front graphic and shaded edge texels.
 func _block(center:Vector3,size:Vector3,face:Rect2,edge:Rect2) -> void:
@@ -238,7 +313,7 @@ func _sign(x:int,y:int) -> void:
 
 func _crown(variant:int) -> ArrayMesh:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var origin := Vector2(320+(variant%2)*32,100+(variant>>1)*36)
+	var origin := Vector2(art_margin_x+(variant%2)*32,100+(variant>>1)*36)
 	var rings := [0,5,9,10,14,18,19,24,29,33]
 	# Joined folds give the three tiers separate depth without gaps or
 	# intersecting transparent planes. All tiers rotate about the same root.
@@ -277,7 +352,7 @@ func _wood_mesh(shadow_only:bool) -> ArrayMesh:
 		if j>0:
 			for i in 16:
 				var k := (i+1)%16
-				_patch(Rect2(320+i*2,268+(j-1)*3,2,3),previous[i],previous[k],ring[k],ring[i])
+				_patch(Rect2(art_margin_x+i*2,268+(j-1)*3,2,3),previous[i],previous[k],ring[k],ring[i])
 		previous=ring
 	surface.generate_normals()
 	surface.index()
@@ -293,7 +368,7 @@ func _batch(mesh:ArrayMesh,poses:Array,paint:Material,mode:int) -> void:
 	batch.multimesh=multi
 	batch.material_override=paint
 	batch.cast_shadow=mode
-	world.add_child(batch)
+	terrain.add_child(batch)
 
 func _forest() -> void:
 	leaves=ShaderMaterial.new()
@@ -301,7 +376,7 @@ func _forest() -> void:
 	leaves.set_shader_parameter("atlas",material.albedo_texture)
 	var groups := {}
 	var trunks := []
-	for j in range(-9,16):
+	for j in range(0 if linked_route != null else -9, 16):
 		for i in range(-8,18):
 			var x := i*2+1
 			var z := j*2+1
@@ -329,9 +404,10 @@ func _woodland(x:int,z:int) -> bool:
 
 func _landscape() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for y in range(-20,34):
+	# Route 101 owns every row north of the seam, including the side forest.
+	for y in range(0 if linked_route != null else -20, 34):
 		for x in range(-18,38):
-			var ground := Rect2(320.16,.16,15.68,15.68)
+			var ground := Rect2(art_margin_x+.16,.16,15.68,15.68)
 			if _woodland(x|1,y|1):
 				ground.position += Vector2((x&1)*16,64+(y&1)*16)
 			var a := Vector3(x,-.01,y)
@@ -350,63 +426,69 @@ func _landscape() -> void:
 	_finish()
 	_forest()
 
-# Trial for the east house only. Source rectangle (208,64,80,80).
-func _east_house() -> void:
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var plaster := Rect2(249,125,6,14)
-	var trim := Rect2(233,100,8,2)
-	_strip(Rect2(208,118,80,26),13,5,Vector2(1.76,9),Vector2(0,9))
-	for i in 10:
-		_strip(plaster,13.04+i*.492,.492,Vector2(1.76,5),Vector2(0,5))
-	for x in [13.04,17.96]:
-		for i in 8:
-			var z := 5.0+i*.5
-			_patch(plaster,Vector3(x,1.76,z),Vector3(x,1.76,z+.5),Vector3(x,0,z+.5),Vector3(x,0,z),Color(.8,.78,.75))
-		for z in [5.09,8.91]:
-			_block(Vector3(x,.855,z),Vector3(.085,1.71,.16),trim,Rect2(214,120,3,18))
-		for h in [.06,1.58]:
-			_block(Vector3(x,h,7),Vector3(.075,.12,4),trim,trim)
-	# Lower eaves wrap around the second storey. Keep the two narrow
-	# side bands off the main roof, even where they share image rows.
-	for side in 2:
-		var x := 13.0 if side==0 else 17.5
-		var u := 208+72*side
-		_strip(Rect2(u,81,8,8),x,.5,Vector2(1.82,4.88),Vector2(2.29,6.9))
-		_strip(Rect2(u,89,8,7),x,.5,Vector2(2.29,6.9),Vector2(2.29,7.1))
-		_strip(Rect2(u,96,8,13),x,.5,Vector2(2.29,7.1),Vector2(1.99,8.36))
-	_strip(Rect2(216,109,64,7),13.5,4,Vector2(1.82,4.88),Vector2(1.99,5.64))
-	_strip(Rect2(208,109,80,7),13,5,Vector2(1.99,8.36),Vector2(1.82,9.12))
-	for z in [4.88,9.12]:
-		_strip(Rect2(208,116,80,2),13,5,Vector2(1.82,z),Vector2(1.71,z))
-	_strip(trim,13,5,Vector2(1.71,4.88),Vector2(1.71,9.12))
-	for z in [5.48,8.36]:
-		_strip(trim,13.5,4,Vector2(2.4,z),Vector2(2.4,z+.16))
-	for z in [5.64,8.36]:
-		_strip(Rect2(216,102,64,7),13.5,4,Vector2(2.41,z),Vector2(1.99,z))
-	# The far pitch (rows 1..8) is compressed in the original projection.
-	# Restore its run behind the ridge. Only rows 16..35 face the street.
-	_strip(Rect2(216,65,64,8),13.5,4,Vector2(2.52,5.48),Vector2(3.29,6.91))
-	_strip(Rect2(216,80,64,20),13.5,4,Vector2(3.29,7.09),Vector2(2.52,8.52))
-	for z in [5.48,8.52]:
-		_strip(Rect2(216,100,64,2),13.5,4,Vector2(2.52,z),Vector2(2.40,z))
-	_block(Vector3(15.5,3.32,7),Vector3(4.04,.15,.29),Rect2(216,74,64,5),Rect2(216,69,64,3))
-	_gable(13,18,[Vector2(1.82,4.88),Vector2(2.29,6.9),Vector2(2.29,7.1),Vector2(1.99,8.36),Vector2(1.82,9.12)],1.71,Rect2(249,125,6,14))
-	_gable(13.5,17.5,[Vector2(2.52,5.48),Vector2(3.29,6.91),Vector2(3.29,7.09),Vector2(2.52,8.52)],1.99,plaster)
-	# Local oblique projection: hold the door plane at z=9, expose the west
-	# return as the roof recedes and leave the map camera and grid unchanged.
-	var house := _finish()
-	var facade := Vector3(15.5,0,9)
-	var shape := Basis(Vector3.RIGHT,Vector3.UP*1.24,Vector3(.13,0,1))
-	house.transform = Transform3D(shape,facade-shape*facade)
-	occluders[house]=Rect2(12.36,1.0,5.89,4.02)
+# Reuse the same fixed V3 mesh; reflect only the west house so its door
+# stays to the right of the window. Each doorway matches the authored
+# grid exactly rather than moving either warp to fit the visual.
+func _v3_house(node_name: StringName, entrance_x: float, mirrored: bool, footprint: Rect2) -> MeshInstance3D:
+	if _house_gameplay_mesh == null:
+		_house_gameplay_mesh = _batch_building_scene(MAY_HOUSE_V3)
+	if _house_faded == null:
+		var house_material := _house_gameplay_mesh.surface_get_material(0) as StandardMaterial3D
+		_house_faded = house_material.duplicate()
+		_house_faded.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_house_faded.albedo_color.a = .16
+	var house := MeshInstance3D.new()
+	house.name = node_name
+	house.mesh = _house_gameplay_mesh
+	var facing := Basis.from_scale(Vector3(-1, 1, 1)) if mirrored else Basis.IDENTITY
+	var entrance := Vector3(entrance_x, 0.0, 9.0)
+	house.transform = Transform3D(facing, entrance - facing * V3_DOOR_PLANE)
+	house.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	terrain.add_child(house)
+	occluders[house] = footprint
+	return house
 
-func _gable(left:float,right:float,profile:Array,base:float,wall:Rect2) -> void:
-	for x in [left,right]:
-		for i in profile.size()-1:
-			var a:Vector2=profile[i]
-			var b:Vector2=profile[i+1]
-			var p := Vector3(x,a.x,a.y)
-			var q := Vector3(x,b.x,b.y)
-			_patch(wall,p,q,Vector3(x,base,b.y),Vector3(x,base,a.y),Color(.78,.76,.73))
-			var offset := Vector3.RIGHT*(.008 if x==right else -.008)
-			_patch(Rect2(217,81,3,15),p+offset,q+offset,q+offset-Vector3.UP*.1,p+offset-Vector3.UP*.1)
+# Lab doorway sits one cell east of its model pivot and two south of it.
+# The facade at z=17 still meets the original warp; colliders and event
+# data stay entirely in the original map.
+func _birch_lab() -> void:
+	if _lab_gameplay_mesh == null:
+		_lab_gameplay_mesh = _batch_building_scene(BIRCH_LAB)
+	var lab_material := _lab_gameplay_mesh.surface_get_material(0) as StandardMaterial3D
+	_lab_faded = lab_material.duplicate()
+	_lab_faded.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_lab_faded.albedo_color.a = .16
+	_lab_building = MeshInstance3D.new()
+	_lab_building.name = "ProfessorBirchLab"
+	_lab_building.mesh = _lab_gameplay_mesh
+	_lab_building.position = Vector3(6.5, 0.0, 15.0)
+	_lab_building.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	terrain.add_child(_lab_building)
+	occluders[_lab_building] = Rect2(2.75, 9.2, 7.5, 3.82)
+
+static func _batch_building_scene(scene: PackedScene) -> ArrayMesh:
+	var imported := scene.instantiate() as Node3D
+	var batch := SurfaceTool.new()
+	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var original := _batch_house_part(imported, Transform3D.IDENTITY, batch)
+	batch.set_material(original)
+	var mesh := batch.commit()
+	imported.free()
+	return mesh
+
+# Batch the original shared material and authored triangles once. Neither
+# this mesh nor its transform is changed by the follow camera.
+static func _batch_house_part(node: Node3D, parent_transform: Transform3D, batch: SurfaceTool) -> Material:
+	var transform := parent_transform * node.transform
+	var part := node as MeshInstance3D
+	var source_material: Material
+	if part and part.mesh:
+		for i in part.mesh.get_surface_count():
+			batch.append_from(part.mesh, i, transform)
+			source_material = part.mesh.surface_get_material(i)
+	for child in node.get_children():
+		if child is Node3D:
+			var child_material := _batch_house_part(child, transform, batch)
+			if child_material != null:
+				source_material = child_material
+	return source_material

@@ -13,6 +13,44 @@ signal story_triggered(map_id: StringName, trigger_id: StringName, payload: Dict
 const MapCatalog := preload("res://scripts/maps/map_catalog.gd")
 const DataMap := preload("res://scenes/story/data_map.gd")
 const GridActor := preload("res://scenes/story/grid_actor.gd")
+const TownView := preload("res://scenes/story/sunlit_town.gd")
+const RouteView := preload("res://scenes/story/route_01.gd")
+const OldaleView := preload("res://scenes/story/oldale_town.gd")
+const OldaleInterior := preload("res://scenes/story/oldale_interior.gd")
+const EARLY_ROUTE_VIEW := "res://scenes/story/early_route.gd"
+const PETALBURG_VIEW := "res://scenes/story/petalburg_city.gd"
+const PETALBURG_INTERIOR := "res://scenes/story/petalburg_interior.gd"
+const ROUTE_104_VIEW := "res://scenes/story/route_104_view.gd"
+const ROUTE_104_INTERIOR := "res://scenes/story/route_104_interior.gd"
+const WOODS_VIEW := "res://scenes/story/woods_3d_view.gd"
+const RUSTBORO_VIEW := "res://scenes/story/rustboro_city.gd"
+const RUSTBORO_ROOMS := "res://scenes/story/rustboro_rooms.gd"
+const RUSTBORO_INSTITUTIONS := "res://scenes/story/rustboro_institutions.gd"
+const RUSTURF_VIEW := "res://scenes/story/rusturf_view.gd"
+const ROUTE_116_INTERIOR := "res://scenes/story/route_116_interior.gd"
+const DAYCARE_INTERIOR := "res://scenes/story/daycare_interior.gd"
+const VERDANTURF_ROOMS := "res://scenes/story/verdanturf_rooms.gd"
+const MAUVILLE_ROOMS := "res://scenes/story/mauville_interior.gd"
+# map ID -> renderer and link slot on the one continuous overworld stage
+const EASTERN_OUTDOORS := {
+	&"route_116": ["res://scenes/story/route_116_view.gd", &"linked_route_116"],
+	&"verdanturf_town": ["res://scenes/story/verdanturf_town.gd", &"linked_verdanturf"],
+	&"route_117": ["res://scenes/story/route_117.gd", &"linked_route_117"],
+	&"mauville_city": ["res://scenes/story/mauville_city.gd", &"linked_mauville"],
+}
+const VERDANTURF_INTERIORS := [&"verdanturf_battle_tent_lobby", &"verdanturf_center", &"verdanturf_center_2f",
+	&"verdanturf_wanda_house", &"verdanturf_friendship_house", &"verdanturf_house", &"verdanturf_mart"]
+const MAUVILLE_INTERIORS := [&"mauville_center", &"mauville_center_2f", &"mauville_house_1", &"mauville_house_2",
+	&"mauville_mart", &"mauville_bike_shop", &"mauville_game_corner", &"mauville_gym"]
+const STORY_OUTDOORS := [&"starter_town", &"route_01", &"market_town", &"route_102", &"route_103", &"petalburg_city",
+	&"route_104", &"rustboro_city"]
+const RUSTBORO_PUBLIC := [&"rustboro_school", &"rustboro_gym", &"rustboro_devon_1f", &"rustboro_devon_2f", &"rustboro_devon_3f"]
+const RUSTBORO_PRIVATE := [&"rustboro_house_1", &"rustboro_house_2", &"rustboro_house_3", &"rustboro_cutters_house",
+	&"rustboro_flat_1_1f", &"rustboro_flat_1_2f", &"rustboro_flat_2_1f", &"rustboro_flat_2_2f", &"rustboro_flat_2_3f",
+	&"rustboro_mart", &"rustboro_center", &"rustboro_center_2f"]
+const PETALBURG_INTERIORS := [&"petalburg_house_1", &"petalburg_house_2", &"petalburg_wally_house",
+	&"petalburg_center", &"petalburg_center_2f", &"petalburg_mart", &"petalburg_gym"]
+const OLDALE_INTERIORS := [&"oldale_house_1", &"oldale_house_2", &"center", &"oldale_center_2f", &"mart"]
 const TownHud := preload("res://scenes/story/town_hud.gd")
 const MapEvents := preload("res://scripts/maps/map_events.gd")
 const MapDebugOverlay := preload("res://scenes/story/map_debug_overlay.gd")
@@ -66,10 +104,82 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		new_view = preload("res://scenes/story/lab_interior.gd").new()
 	elif id in [&"player_home", &"may_house", &"player_home_2f", &"may_house_2f"]:
 		new_view = preload("res://scenes/story/home_interior.gd").new()
-	elif id == &"starter_town":
-		new_view = preload("res://scenes/story/sunlit_town.gd").new()
-	elif id == &"route_01":
-		new_view = preload("res://scenes/story/route_01.gd").new()
+	elif id in OLDALE_INTERIORS:
+		new_view = OldaleInterior.new()
+	elif id in PETALBURG_INTERIORS:
+		new_view = _new_visual_view(PETALBURG_INTERIOR)
+	elif id in RUSTBORO_PUBLIC:
+		new_view = _new_visual_view(RUSTBORO_INSTITUTIONS)
+	elif id in RUSTBORO_PRIVATE:
+		new_view = _new_visual_view(RUSTBORO_ROOMS)
+	elif id in [&"route_104_briney_house", &"route_104_flower_shop"]:
+		new_view = _new_visual_view(ROUTE_104_INTERIOR)
+	elif id == &"forest_or_cave":
+		new_view = _new_visual_view(WOODS_VIEW)
+	elif id == &"rusturf_tunnel":
+		new_view = _optional_visual_view(RUSTURF_VIEW)
+	elif id == &"route_116_rest_house":
+		new_view = _optional_visual_view(ROUTE_116_INTERIOR)
+	elif id == &"route_117_daycare":
+		new_view = _optional_visual_view(DAYCARE_INTERIOR)
+	elif id in VERDANTURF_INTERIORS:
+		new_view = _optional_visual_view(VERDANTURF_ROOMS)
+	elif id in MAUVILLE_INTERIORS:
+		new_view = _optional_visual_view(MAUVILLE_ROOMS)
+	elif old_view is TownView and old_view.linked_route != null and old_view.actors.has(player) and old_view.presents_map(id):
+		# A live edge step retains the viewport, camera and actor proxy.
+		return
+	elif id in STORY_OUTDOORS or (EASTERN_OUTDOORS.has(id) and ResourceLoader.exists(EASTERN_OUTDOORS[id][0])):
+		# A door warp deliberately gets a separate indoor camera/rig.
+		# If optional art isn't installed, keep the DataMap fallback.
+		if _views.has(&"starter_town") and _views.has(&"route_01"):
+			new_view = TownView.new()
+			new_view.town = _views[&"starter_town"]
+			new_view.linked_route = RouteView.new()
+			new_view.linked_route.town = _views[&"route_01"]
+			if _views.has(&"market_town"):
+				new_view.linked_oldale = OldaleView.new()
+				new_view.linked_oldale.town = _views[&"market_town"]
+				new_view.linked_route.clip_north = true
+				new_view.linked_oldale.clip_north = _views.has(&"route_103")
+				new_view.linked_oldale.clip_west = _views.has(&"route_102")
+			if _views.has(&"route_102"):
+				new_view.linked_route_102 = _new_visual_view(EARLY_ROUTE_VIEW)
+				new_view.linked_route_102.town = _views[&"route_102"]
+			if _views.has(&"route_103"):
+				new_view.linked_route_103 = _new_visual_view(EARLY_ROUTE_VIEW)
+				new_view.linked_route_103.town = _views[&"route_103"]
+			if _views.has(&"petalburg_city"):
+				new_view.linked_petalburg = _new_visual_view(PETALBURG_VIEW)
+				new_view.linked_petalburg.town = _views[&"petalburg_city"]
+				new_view.linked_petalburg.clip_west = _views.has(&"route_104")
+			if _views.has(&"route_104"):
+				new_view.linked_route_104 = _new_visual_view(ROUTE_104_VIEW)
+				new_view.linked_route_104.town = _views[&"route_104"]
+			if _views.has(&"rustboro_city"):
+				new_view.linked_rustboro = _new_visual_view(RUSTBORO_VIEW)
+				new_view.linked_rustboro.town = _views[&"rustboro_city"]
+			for id_east: StringName in EASTERN_OUTDOORS:
+				var entry: Array = EASTERN_OUTDOORS[id_east]
+				var neighbor := _optional_visual_view(entry[0]) if _views.has(id_east) else null
+				if neighbor != null:
+					neighbor.town = _views[id_east]
+					new_view.set(entry[1],neighbor)
+			if new_view.linked_rustboro != null and new_view.linked_route_116 != null:
+				var offset: Vector2 = (new_view.linked_route_116.town.position - new_view.linked_rustboro.town.position) / DataMap.CELL_SIZE
+				var rows: int = new_view.linked_route_116.town.map_size_pixels.y / DataMap.CELL_SIZE
+				new_view.linked_rustboro.clip_east_rows = Vector2i(int(offset.y), int(offset.y) + rows)
+		elif EASTERN_OUTDOORS.has(id):
+			new_view = _optional_visual_view(EASTERN_OUTDOORS[id][0])
+		else:
+			match id:
+				&"market_town": new_view = OldaleView.new()
+				&"route_01": new_view = RouteView.new()
+				&"route_102", &"route_103": new_view = _new_visual_view(EARLY_ROUTE_VIEW)
+				&"petalburg_city": new_view = _new_visual_view(PETALBURG_VIEW)
+				&"route_104": new_view = _new_visual_view(ROUTE_104_VIEW)
+				&"rustboro_city": new_view = _new_visual_view(RUSTBORO_VIEW)
+				_: new_view = TownView.new()
 	var hold_image: Image
 	if _frame_rendered and is_visible_in_tree() and (is_instance_valid(old_view) or new_view != null):
 		# A newly attached SubViewport needs one rendered frame. Hold the last
@@ -85,6 +195,20 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		add_child(new_view)
 	if hold_image != null:
 		_hold_view_frame(hold_image)
+
+# Load the additional art scripts on demand. The logic-only server never
+# needs their shaders/meshes, and avoids cross-preloading sibling renderers.
+func _new_visual_view(path: String) -> CanvasLayer:
+	var script := load(path) as Script
+	return script.new() as CanvasLayer
+
+
+func _optional_visual_view(path: String) -> CanvasLayer:
+	if not ResourceLoader.exists(path):
+		return null
+	var script := load(path) as Script
+	return script.new() as CanvasLayer if script != null and script.can_instantiate() else null
+
 
 func _process(_delta: float) -> void:
 	_frame_rendered = true

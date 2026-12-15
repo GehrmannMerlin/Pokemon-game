@@ -112,12 +112,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_FLAT2_1F",
@@ -126,17 +131,22 @@
 				"x": 3.0,
 				"y": 1.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY_FLAT2_1F",
+			"target_map": "rustboro_flat_2_1f",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_FLAT2_3F",
@@ -145,7 +155,7 @@
 				"x": 1.0,
 				"y": 1.0
 			},
-			"target_map": "MAP_RUSTBORO_CITY_FLAT2_3F",
+			"target_map": "rustboro_flat_2_3f",
 			"target_warp_id": "0",
 			"type": "warp"
 		}
@@ -1928,12 +1938,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 3.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 3.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_FLAT2_1F",
@@ -1947,12 +1962,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 2.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 1.0
 			},
 			"elevation": 0.0,
 			"event_index": "1",
+			"facing": "down",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_RUSTBORO_CITY_FLAT2_3F",

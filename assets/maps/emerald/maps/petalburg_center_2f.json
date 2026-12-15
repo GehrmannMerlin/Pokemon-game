@@ -174,12 +174,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 6.0
 			},
 			"elevation": 4.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_POKEMON_CENTER_1F",
@@ -188,7 +193,7 @@
 				"x": 1.0,
 				"y": 6.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_POKEMON_CENTER_1F",
+			"target_map": "petalburg_center",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
@@ -2261,12 +2266,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 7.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 6.0
 			},
 			"elevation": 4.0,
 			"event_index": "0",
+			"facing": "down",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_POKEMON_CENTER_1F",

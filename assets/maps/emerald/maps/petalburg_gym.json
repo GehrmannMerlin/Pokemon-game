@@ -689,12 +689,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 110.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 111.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -703,17 +708,22 @@
 				"x": 4.0,
 				"y": 111.0
 			},
-			"target_map": "MAP_PETALBURG_CITY",
+			"target_map": "petalburg_city",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 5.0,
+				"y": 110.0
+			},
 			"cell": {
 				"x": 5.0,
 				"y": 111.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -722,17 +732,22 @@
 				"x": 5.0,
 				"y": 111.0
 			},
-			"target_map": "MAP_PETALBURG_CITY",
+			"target_map": "petalburg_city",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 106.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 105.0
 			},
 			"elevation": 3.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -741,17 +756,22 @@
 				"x": 1.0,
 				"y": 105.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "3",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 84.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 85.0
 			},
 			"elevation": 3.0,
 			"event_index": "3",
+			"facing": "up",
 			"id": "warp_3",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -760,17 +780,22 @@
 				"x": 7.0,
 				"y": 85.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 84.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 85.0
 			},
 			"elevation": 3.0,
 			"event_index": "4",
+			"facing": "up",
 			"id": "warp_4",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -779,17 +804,22 @@
 				"x": 6.0,
 				"y": 85.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "2",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 106.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 105.0
 			},
 			"elevation": 3.0,
 			"event_index": "5",
+			"facing": "down",
 			"id": "warp_5",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -798,17 +828,22 @@
 				"x": 7.0,
 				"y": 105.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "6",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 97.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 98.0
 			},
 			"elevation": 3.0,
 			"event_index": "6",
+			"facing": "up",
 			"id": "warp_6",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -817,17 +852,22 @@
 				"x": 1.0,
 				"y": 98.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "5",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 97.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 98.0
 			},
 			"elevation": 3.0,
 			"event_index": "7",
+			"facing": "up",
 			"id": "warp_7",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -836,17 +876,22 @@
 				"x": 2.0,
 				"y": 98.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "5",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 80.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 79.0
 			},
 			"elevation": 3.0,
 			"event_index": "8",
+			"facing": "down",
 			"id": "warp_8",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -855,17 +900,22 @@
 				"x": 1.0,
 				"y": 79.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "10",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 80.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 79.0
 			},
 			"elevation": 3.0,
 			"event_index": "9",
+			"facing": "down",
 			"id": "warp_9",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -874,17 +924,22 @@
 				"x": 7.0,
 				"y": 79.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "12",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 45.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 46.0
 			},
 			"elevation": 3.0,
 			"event_index": "10",
+			"facing": "up",
 			"id": "warp_10",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -893,17 +948,22 @@
 				"x": 7.0,
 				"y": 46.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "8",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 45.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 46.0
 			},
 			"elevation": 3.0,
 			"event_index": "11",
+			"facing": "up",
 			"id": "warp_11",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -912,17 +972,22 @@
 				"x": 6.0,
 				"y": 46.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "8",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "12",
+			"facing": "up",
 			"id": "warp_12",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -931,17 +996,22 @@
 				"x": 1.0,
 				"y": 59.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "9",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "13",
+			"facing": "up",
 			"id": "warp_13",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -950,17 +1020,22 @@
 				"x": 2.0,
 				"y": 59.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "9",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 93.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 92.0
 			},
 			"elevation": 3.0,
 			"event_index": "14",
+			"facing": "down",
 			"id": "warp_14",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -969,17 +1044,22 @@
 				"x": 1.0,
 				"y": 92.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "16",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 93.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 92.0
 			},
 			"elevation": 3.0,
 			"event_index": "15",
+			"facing": "down",
 			"id": "warp_15",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -988,17 +1068,22 @@
 				"x": 7.0,
 				"y": 92.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "18",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "16",
+			"facing": "up",
 			"id": "warp_16",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1007,17 +1092,22 @@
 				"x": 7.0,
 				"y": 59.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "14",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "17",
+			"facing": "up",
 			"id": "warp_17",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1026,17 +1116,22 @@
 				"x": 6.0,
 				"y": 59.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "14",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 71.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 72.0
 			},
 			"elevation": 3.0,
 			"event_index": "18",
+			"facing": "up",
 			"id": "warp_18",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1045,17 +1140,22 @@
 				"x": 1.0,
 				"y": 72.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "15",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 71.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 72.0
 			},
 			"elevation": 3.0,
 			"event_index": "19",
+			"facing": "up",
 			"id": "warp_19",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1064,17 +1164,22 @@
 				"x": 2.0,
 				"y": 72.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "15",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 41.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 40.0
 			},
 			"elevation": 3.0,
 			"event_index": "20",
+			"facing": "down",
 			"id": "warp_20",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1083,17 +1188,22 @@
 				"x": 7.0,
 				"y": 40.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "24",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 54.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 53.0
 			},
 			"elevation": 3.0,
 			"event_index": "21",
+			"facing": "down",
 			"id": "warp_21",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1102,17 +1212,22 @@
 				"x": 1.0,
 				"y": 53.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "26",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 54.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 53.0
 			},
 			"elevation": 3.0,
 			"event_index": "22",
+			"facing": "down",
 			"id": "warp_22",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1121,17 +1236,22 @@
 				"x": 7.0,
 				"y": 53.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "28",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 67.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 66.0
 			},
 			"elevation": 3.0,
 			"event_index": "23",
+			"facing": "down",
 			"id": "warp_23",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1140,17 +1260,22 @@
 				"x": 1.0,
 				"y": 66.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "30",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "24",
+			"facing": "up",
 			"id": "warp_24",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1159,17 +1284,22 @@
 				"x": 1.0,
 				"y": 20.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "20",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "25",
+			"facing": "up",
 			"id": "warp_25",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1178,17 +1308,22 @@
 				"x": 2.0,
 				"y": 20.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "20",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "26",
+			"facing": "up",
 			"id": "warp_26",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1197,17 +1332,22 @@
 				"x": 7.0,
 				"y": 20.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "21",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "27",
+			"facing": "up",
 			"id": "warp_27",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1216,17 +1356,22 @@
 				"x": 6.0,
 				"y": 20.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "21",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "28",
+			"facing": "up",
 			"id": "warp_28",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1235,17 +1380,22 @@
 				"x": 1.0,
 				"y": 33.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "22",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "29",
+			"facing": "up",
 			"id": "warp_29",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1254,17 +1404,22 @@
 				"x": 2.0,
 				"y": 33.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "22",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "30",
+			"facing": "up",
 			"id": "warp_30",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1273,17 +1428,22 @@
 				"x": 7.0,
 				"y": 33.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "23",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "31",
+			"facing": "up",
 			"id": "warp_31",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1292,17 +1452,22 @@
 				"x": 6.0,
 				"y": 33.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "23",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 14.0
 			},
 			"elevation": 3.0,
 			"event_index": "32",
+			"facing": "down",
 			"id": "warp_32",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1311,17 +1476,22 @@
 				"x": 7.0,
 				"y": 14.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "34",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 28.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 27.0
 			},
 			"elevation": 3.0,
 			"event_index": "33",
+			"facing": "down",
 			"id": "warp_33",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1330,17 +1500,22 @@
 				"x": 1.0,
 				"y": 27.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "36",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "34",
+			"facing": "up",
 			"id": "warp_34",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1349,17 +1524,22 @@
 				"x": 1.0,
 				"y": 7.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "32",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "35",
+			"facing": "up",
 			"id": "warp_35",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1368,17 +1548,22 @@
 				"x": 2.0,
 				"y": 7.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "32",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "36",
+			"facing": "up",
 			"id": "warp_36",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1387,17 +1572,22 @@
 				"x": 7.0,
 				"y": 7.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "33",
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "37",
+			"facing": "up",
 			"id": "warp_37",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -1406,7 +1596,7 @@
 				"x": 6.0,
 				"y": 7.0
 			},
-			"target_map": "MAP_PETALBURG_CITY_GYM",
+			"target_map": "petalburg_gym",
 			"target_warp_id": "33",
 			"type": "warp"
 		},
@@ -15450,12 +15640,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 4.0,
+				"y": 110.0
+			},
 			"cell": {
 				"x": 4.0,
 				"y": 111.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -15469,12 +15664,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 5.0,
+				"y": 110.0
+			},
 			"cell": {
 				"x": 5.0,
 				"y": 111.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY",
@@ -15488,12 +15688,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 106.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 105.0
 			},
 			"elevation": 3.0,
 			"event_index": "2",
+			"facing": "down",
 			"id": "warp_2",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15507,12 +15712,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 84.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 85.0
 			},
 			"elevation": 3.0,
 			"event_index": "3",
+			"facing": "up",
 			"id": "warp_3",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15526,12 +15736,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 84.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 85.0
 			},
 			"elevation": 3.0,
 			"event_index": "4",
+			"facing": "up",
 			"id": "warp_4",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15545,12 +15760,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 106.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 105.0
 			},
 			"elevation": 3.0,
 			"event_index": "5",
+			"facing": "down",
 			"id": "warp_5",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15564,12 +15784,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 97.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 98.0
 			},
 			"elevation": 3.0,
 			"event_index": "6",
+			"facing": "up",
 			"id": "warp_6",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15583,12 +15808,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 97.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 98.0
 			},
 			"elevation": 3.0,
 			"event_index": "7",
+			"facing": "up",
 			"id": "warp_7",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15602,12 +15832,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 80.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 79.0
 			},
 			"elevation": 3.0,
 			"event_index": "8",
+			"facing": "down",
 			"id": "warp_8",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15621,12 +15856,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 80.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 79.0
 			},
 			"elevation": 3.0,
 			"event_index": "9",
+			"facing": "down",
 			"id": "warp_9",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15640,12 +15880,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 45.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 46.0
 			},
 			"elevation": 3.0,
 			"event_index": "10",
+			"facing": "up",
 			"id": "warp_10",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15659,12 +15904,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 45.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 46.0
 			},
 			"elevation": 3.0,
 			"event_index": "11",
+			"facing": "up",
 			"id": "warp_11",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15678,12 +15928,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "12",
+			"facing": "up",
 			"id": "warp_12",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15697,12 +15952,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "13",
+			"facing": "up",
 			"id": "warp_13",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15716,12 +15976,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 93.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 92.0
 			},
 			"elevation": 3.0,
 			"event_index": "14",
+			"facing": "down",
 			"id": "warp_14",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15735,12 +16000,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 93.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 92.0
 			},
 			"elevation": 3.0,
 			"event_index": "15",
+			"facing": "down",
 			"id": "warp_15",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15754,12 +16024,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "16",
+			"facing": "up",
 			"id": "warp_16",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15773,12 +16048,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 58.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 59.0
 			},
 			"elevation": 3.0,
 			"event_index": "17",
+			"facing": "up",
 			"id": "warp_17",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15792,12 +16072,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 71.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 72.0
 			},
 			"elevation": 3.0,
 			"event_index": "18",
+			"facing": "up",
 			"id": "warp_18",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15811,12 +16096,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 71.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 72.0
 			},
 			"elevation": 3.0,
 			"event_index": "19",
+			"facing": "up",
 			"id": "warp_19",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15830,12 +16120,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 41.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 40.0
 			},
 			"elevation": 3.0,
 			"event_index": "20",
+			"facing": "down",
 			"id": "warp_20",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15849,12 +16144,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 54.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 53.0
 			},
 			"elevation": 3.0,
 			"event_index": "21",
+			"facing": "down",
 			"id": "warp_21",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15868,12 +16168,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 54.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 53.0
 			},
 			"elevation": 3.0,
 			"event_index": "22",
+			"facing": "down",
 			"id": "warp_22",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15887,12 +16192,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 67.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 66.0
 			},
 			"elevation": 3.0,
 			"event_index": "23",
+			"facing": "down",
 			"id": "warp_23",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15906,12 +16216,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "24",
+			"facing": "up",
 			"id": "warp_24",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15925,12 +16240,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "25",
+			"facing": "up",
 			"id": "warp_25",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15944,12 +16264,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "26",
+			"facing": "up",
 			"id": "warp_26",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15963,12 +16288,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 19.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 20.0
 			},
 			"elevation": 3.0,
 			"event_index": "27",
+			"facing": "up",
 			"id": "warp_27",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -15982,12 +16312,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "28",
+			"facing": "up",
 			"id": "warp_28",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16001,12 +16336,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "29",
+			"facing": "up",
 			"id": "warp_29",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16020,12 +16360,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "30",
+			"facing": "up",
 			"id": "warp_30",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16039,12 +16384,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 32.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 33.0
 			},
 			"elevation": 3.0,
 			"event_index": "31",
+			"facing": "up",
 			"id": "warp_31",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16058,12 +16408,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 15.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 14.0
 			},
 			"elevation": 3.0,
 			"event_index": "32",
+			"facing": "down",
 			"id": "warp_32",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16077,12 +16432,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 28.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 27.0
 			},
 			"elevation": 3.0,
 			"event_index": "33",
+			"facing": "down",
 			"id": "warp_33",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16096,12 +16456,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 1.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "34",
+			"facing": "up",
 			"id": "warp_34",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16115,12 +16480,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 2.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "35",
+			"facing": "up",
 			"id": "warp_35",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16134,12 +16504,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 7.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 7.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "36",
+			"facing": "up",
 			"id": "warp_36",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -16153,12 +16528,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 6.0,
+				"y": 6.0
+			},
 			"cell": {
 				"x": 6.0,
 				"y": 7.0
 			},
 			"elevation": 3.0,
 			"event_index": "37",
+			"facing": "up",
 			"id": "warp_37",
 			"source": {
 				"dest_map": "MAP_PETALBURG_CITY_GYM",

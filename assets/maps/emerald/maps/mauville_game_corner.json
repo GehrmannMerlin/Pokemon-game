@@ -927,12 +927,17 @@
 			"type": "npc"
 		},
 		{
+			"arrival_cell": {
+				"x": 11.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 11.0,
 				"y": 10.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_MAUVILLE_CITY",
@@ -946,12 +951,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 12.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 12.0,
 				"y": 10.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_MAUVILLE_CITY",
@@ -5075,12 +5085,17 @@
 	},
 	"warp_events": [
 		{
+			"arrival_cell": {
+				"x": 11.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 11.0,
 				"y": 10.0
 			},
 			"elevation": 3.0,
 			"event_index": "0",
+			"facing": "up",
 			"id": "warp_0",
 			"source": {
 				"dest_map": "MAP_MAUVILLE_CITY",
@@ -5094,12 +5109,17 @@
 			"type": "warp"
 		},
 		{
+			"arrival_cell": {
+				"x": 12.0,
+				"y": 9.0
+			},
 			"cell": {
 				"x": 12.0,
 				"y": 10.0
 			},
 			"elevation": 3.0,
 			"event_index": "1",
+			"facing": "up",
 			"id": "warp_1",
 			"source": {
 				"dest_map": "MAP_MAUVILLE_CITY",
