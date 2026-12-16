@@ -5,6 +5,7 @@ const STARTERS = preload("res://assets/pokemon/data/starters_sv.gd")
 const KANTO = preload("res://assets/pokemon/data/kanto.gd")
 const EVOLUTION_DESCENDANTS = preload("res://assets/pokemon/data/evolution_descendants.gd")
 const JOHTO = preload("res://assets/pokemon/data/johto.gd")
+const GEN34 = preload("res://assets/pokemon/data/gen34.gd")
 const Training = preload("res://scripts/training_stats.gd")
 const PRESET_IV := 31
 const PRESET_IVS := [PRESET_IV, PRESET_IV, PRESET_IV, PRESET_IV, PRESET_IV, PRESET_IV]
@@ -20,10 +21,25 @@ const TYPE_NAMES := {
 }
 
 
-static var _species: Array[Dictionary] = DATA.SPECIES + STARTERS.SPECIES + KANTO.SPECIES + EVOLUTION_DESCENDANTS.SPECIES + JOHTO.SPECIES
+static var _species: Array[Dictionary] = []
+static var _species_ready := false
 
 
 static func all() -> Array[Dictionary]:
+	if not _species_ready:
+		var seen_gen34: Dictionary = {}
+		var sources: Array = [GEN34.SPECIES, DATA.SPECIES, STARTERS.SPECIES, KANTO.SPECIES, EVOLUTION_DESCENDANTS.SPECIES, JOHTO.SPECIES]
+		for source: Array in sources:
+			for species: Dictionary in source:
+				var dex := int(species.get("id", 0))
+				if dex < 252 or dex > 493 or int(species.get("form", 0)) != 0:
+					_species.append(species)
+					continue
+				if seen_gen34.has(dex):
+					continue
+				seen_gen34[dex] = true
+				_species.append(species)
+		_species_ready = true
 	return _species
 
 
@@ -32,7 +48,7 @@ static func playtest_id(species: Dictionary) -> int:
 
 
 static func get_species(id: int) -> Dictionary:
-	for species in _species:
+	for species in all():
 		if playtest_id(species) == id:
 			return species
 	return {}
@@ -49,7 +65,7 @@ static func stats(species: Dictionary, level: int = PLAYTEST_LEVEL,
 
 
 static func get_move(id: String) -> Dictionary:
-	return DATA.MOVES.get(id, KANTO.MOVES.get(id, JOHTO.MOVES.get(id, {})))
+	return DATA.MOVES.get(id, KANTO.MOVES.get(id, JOHTO.MOVES.get(id, GEN34.MOVES.get(id, {}))))
 
 
 static func loadout(species: Dictionary) -> Array[Dictionary]:

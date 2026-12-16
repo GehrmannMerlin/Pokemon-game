@@ -273,14 +273,19 @@ func field_checks():
 			for i in 140: b.advance(Vector2.ZERO,false,[])
 			check(t.stages.speed<0 if m.name=="吐丝" else t.hp<hp,"range "+m.name)
 	check(wanted.is_empty(),"all range fixtures present")
-	for attacker in [257,447,448]:
+	for kick in [true,false]:
+		var attacker := 256 if kick else 447
 		for dodge in [false,true]:
-			var kick = attacker == 257
 			setup(attacker,254 if kick else 258)
 			f.position=Layout.FLOOR.position if kick else Vector2(300,410)
 			t.position=Layout.FLOOR.end if kick else Vector2(1340,410)
 			var before=t.hp
-			b.advance(Vector2.ZERO,false,[0 if kick else 1])
+			var move_slot := 0
+			for index in f.moves.size():
+				if f.moves[index].name == ("火焰踢" if kick else "金属爪"):
+					move_slot = index
+					break
+			b.advance(Vector2.ZERO,false,[move_slot])
 			for i in 140:
 				if f.action_slot < 0: break
 				b.advance(Vector2.ZERO,false,[],Vector2.UP,[],false,false,dodge and b.frame_number+1==f.lock_dash_strike_frame-4)

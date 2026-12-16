@@ -3947,8 +3947,8 @@ func _check_charizard(game: Node) -> void:
 
 	battle.advance(Vector2.UP, true, [])
 	_check(player.flight_active() and player.jump_clock < 0 and player.frame.atlas == player.flight
-		and not player.grounded() and is_equal_approx(player.stamina, player.max_stamina - 12.0),
-		"Space starts flight with the flight atlas and charges only takeoff that frame.")
+		and not player.grounded() and is_equal_approx(player.stamina, player.max_stamina),
+		"Space starts flight with the flight atlas without a stamina cost.")
 	for row in range(4):
 		var direction: Vector2 = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][row]
 		var wing_frames := {}
@@ -3958,8 +3958,8 @@ func _check_charizard(game: Node) -> void:
 			_check(player.frame.atlas == player.flight and player.frame.region.position.y == row * 128
 				and not player.visual.flip_h, "Flight uses the authored atlas row %d." % row)
 		_check(wing_frames.size() == 8, "Flight plays all eight wing frames in row %d." % row)
-	_check(is_equal_approx(player.stamina, player.max_stamina - 12.0 - 168.0 * 20.0 / 60.0),
-		"Sustained flight drains 20 stamina per second.")
+	_check(is_equal_approx(player.stamina, player.max_stamina),
+		"Sustained flight preserves stamina.")
 	battle.advance(Vector2.ZERO, false, [2])
 	_check(player.action_slot == 2 and player.windup_left > 0, "Flamethrower can start while flying.")
 	var before_landing: float = player.stamina
@@ -3980,7 +3980,7 @@ func _check_charizard(game: Node) -> void:
 	battle.advance(Vector2.ZERO, true, [])
 	for tick in range(8):
 		battle.advance(Vector2.ZERO, false, [])
-	player.stamina = 0.1
+	player.stamina = 0.0
 	battle.advance(Vector2.ZERO, false, [])
 	_check(player.break_left == player.break_total and not player.grounded()
 		and player.frame.atlas == player.flight, "Exhaustion starts break recovery and forces winged descent.")

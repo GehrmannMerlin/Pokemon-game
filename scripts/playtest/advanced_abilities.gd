@@ -85,10 +85,13 @@ static func explosive(move: Dictionary) -> bool:
 static func converted(id: int, move: Dictionary) -> Dictionary:
 	if move.get("struggle",false): return move
 	var fairy: bool = id == 182 and move.type == "normal"
-	if not fairy and not (id == 204 and sound(move)): return move
+	var normalized: bool = id == 96
+	var watery: bool = id == 204 and sound(move)
+	if not fairy and not normalized and not watery: return move
 	var copy := move.duplicate()
-	copy.type = "fairy" if fairy else "water"
-	copy["pixilate"] = fairy
+	copy.type = "fairy" if fairy else ("normal" if normalized else "water")
+	if fairy: copy["pixilate"] = true
+	if normalized: copy["normalize"] = true
 	return copy
 
 
@@ -110,12 +113,14 @@ static func power(id: int, m: Dictionary, single_power: float) -> float:
 		101: return 1.5 if single_power > 0 and single_power <= 60 else 1.0
 		252: return 1.5 if m.type == "steel" else 1.0
 		182: return 1.2 if m.get("pixilate",false) else 1.0
+		96: return 1.2 if m.get("normalize",false) else 1.0
 	return 1.0
 
 
 static func stage_delta(id: int, stat: String, delta: int, opposing: bool) -> int:
 	if id == 126: return -delta
-	if opposing and delta < 0 and (id == 29 or GUARDS.get(id,"") == stat): return 0
+	if opposing and delta < 0 and (id in [29,73] or GUARDS.get(id,"") == stat): return 0
+	if id == 86: return delta * 2
 	return delta
 
 

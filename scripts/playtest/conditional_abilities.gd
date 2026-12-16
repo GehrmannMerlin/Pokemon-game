@@ -2,6 +2,8 @@ extends RefCounted
 ## Conditional passives. The battle owns event ordering and each fighter owns its timers.
 const PERIOD := 600
 const ANALYTIC_WINDOW := 120
+const BAD_DREAMS_PERIOD := 120
+const BAD_DREAMS_FRACTION := 0.05
 const STATS := ["attack", "defense", "special_attack", "special_defense", "speed"]
 const BERRY := "文柚果"
 const DETAILS := {

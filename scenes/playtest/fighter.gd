@@ -22,7 +22,6 @@ const DRAGON_RUSH_PEAK := 132.0
 const HEIGHT_ACTION_STAMINA := 12.0
 const FLIGHT_TAKEOFF_FRAMES := 8
 const FLIGHT_HEIGHT := 38.0
-const FLIGHT_STAMINA_PER_FRAME := 20.0 / 60.0
 const FLIGHT_DESCENT_FRAMES := 15
 const FLIGHT_FRAME_END_TICKS := [6, 10, 14, 17, 23, 29, 36, 42]
 const BATTLE_HP_MULTIPLIER := 3.0
@@ -176,6 +175,8 @@ var battle_types: Array:
 var held_item := ""
 var battle_gender := ""
 var condition_frames := 0
+var bad_dreams_clock := 0
+var item_block_reason := ""
 var major := ""
 var major_age := 0
 var effects := {}
@@ -328,7 +329,7 @@ func _charging_air_cutter() -> bool:
 func effective_attack(stat: String, ignore_stages := false) -> int:
 	var value := staged_stat(stat,ignore_stages)
 	if stat == "attack":
-		if ability_id == 37: return value * 2
+		if ability_id in [37,74]: return value * 2
 		if ability_id == 55: return floori(value * 1.5)
 	return value
 
@@ -338,8 +339,18 @@ func staged_stat(stat: String, ignore_stages := false, bypass_passive := false) 
 	var stage: int = 0 if ignore_stages else stages[stat]
 	var adjusted := base * (2 + stage) / 2.0 if stage >= 0 else base * 2.0 / (2 - stage)
 	var value := maxi(1, floori(adjusted))
-	if not bypass_passive and major != "" and ((ability_id == 62 and stat == "attack") or (ability_id == 63 and stat == "defense")):
-		return floori(value * 1.5)
+	if not bypass_passive and major != "":
+		var multiplier := 1.0
+		if ability_id == 62 and stat == "attack":
+			multiplier = 1.5
+		elif ability_id == 63 and stat == "defense":
+			multiplier = 1.5
+		elif ability_id == 137 and stat == "attack" and major in ["中毒","剧毒"]:
+			multiplier = 1.5
+		elif ability_id == 138 and stat == "special_attack" and major == "灼伤":
+			multiplier = 1.5
+		if multiplier != 1.0:
+			return floori(value * multiplier)
 	return value
 
 
@@ -414,12 +425,16 @@ func is_flight_dashing() -> bool:
 		move_at(action_slot).get("flight_dash", false))
 
 
+func can_start_height_action() -> bool:
+	return not height_action_active() and stamina > (0.0 if species.get("can_fly", false) else HEIGHT_ACTION_STAMINA)
+
+
 func start_height_action(frame_number: int) -> void:
-	spend(HEIGHT_ACTION_STAMINA)
 	if species.get("can_fly", false):
 		flight_state = FlightState.FLYING
 		flight_started = frame_number
 	else:
+		spend(HEIGHT_ACTION_STAMINA)
 		jump_clock = 0
 
 
@@ -527,8 +542,6 @@ func update_height(frame_number: int) -> void:
 	if flight_state == FlightState.FLYING:
 		if not is_flight_dashing():
 			height = move_toward(height, FLIGHT_HEIGHT, FLIGHT_HEIGHT / FLIGHT_TAKEOFF_FRAMES)
-		if frame_number > flight_started:
-			stamina = maxf(0.0, stamina - FLIGHT_STAMINA_PER_FRAME)
 		return
 	if flight_state == FlightState.DESCENDING:
 		var elapsed := frame_number - descent_started
@@ -631,6 +644,8 @@ func _starter_action_role(slot: int) -> String:
 	var move := moves[slot]
 	if move.kind == "ground":
 		return "ground"
+	if move.category == "status":
+		return "special"
 	if move.kind in ["projectile", "homing"] or move.has("wave_speed"):
 		return "special" if move.category == "special" else "ranged"
 	var move_id: String = species.moves[slot]
@@ -682,7 +697,10 @@ func _starter_pose(frame_number: int, holding_clash: bool) -> Dictionary:
 				(9.0 - attack_flash) / 9.0)
 	elif flight_active() and starter_art.clips.has("flight"):
 		role = "flight"
-		fraction = float(posmod(frame_number, int(FLIGHT_FRAME_END_TICKS.back()))) / int(FLIGHT_FRAME_END_TICKS.back())
+		var flight_clip: StarterArt.Clip = starter_art.clips["flight"]
+		var flight_period := flight_clip.end_ticks[-1]
+		var flight_tick := posmod(frame_number - flight_started, flight_period)
+		fraction = float(flight_tick) / float(flight_period)
 	elif jump_clock >= 0:
 		role = "hop"
 		fraction = float(jump_clock) / JUMP_FRAMES

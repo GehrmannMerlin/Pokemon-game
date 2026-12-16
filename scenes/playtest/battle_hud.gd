@@ -254,9 +254,12 @@ func _refresh_party_slots(buttons: Array[Button], party: Array, active: int, blo
 		button.disabled = blocked or slot == active or fighter.hp <= 0
 		var health := button.get_node("HP") as ProgressBar
 		health.value = float(fighter.hp) / float(fighter.panel[0])
+		var held_label: String = fighter.held_item if fighter.held_item != "" else "未携带"
+		if fighter.held_item != "" and not Abilities.item_effects_enabled(fighter.ability_id):
+			held_label += "（失效）"
 		button.tooltip_text = "%s%s  %d/%d HP\n%s · %s" % [fighter.species.name, fighter.battle_gender,
 			fighter.hp, fighter.panel[0], Abilities.label_for(fighter.native_ability) + ("（受压制）" if fighter.gas_suppressed else ""),
-			fighter.held_item if fighter.held_item != "" else "未携带"]
+			held_label]
 		for key in fighter.effects:
 			button.tooltip_text += "\n" + _badge_text(fighter,key)
 

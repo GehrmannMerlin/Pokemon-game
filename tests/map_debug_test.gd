@@ -62,12 +62,15 @@ func _check_manager_controls(failures: Array[String]) -> void:
 	if manager.toggle_debug_view() or manager.is_debug_enabled():
 		failures.append("F3 should hide debug helpers again")
 	manager.toggle_debug_view()
+	var map_ids := MapCatalog.list_map_ids()
+	var current_index := map_ids.find(String(manager.current_map_id))
+	var expected_next := StringName(map_ids[(current_index + 1) % map_ids.size()])
 	manager.call("_cycle_debug_map")
 	for _frame in 180:
-		if manager.current_map_id == &"center" and not manager.is_transitioning():
+		if manager.current_map_id == expected_next and not manager.is_transitioning():
 			break
 		await process_frame
-	if manager.current_map_id != &"center" or manager.debug_layer_view() != "All":
+	if manager.current_map_id != expected_next or manager.debug_layer_view() != "All":
 		failures.append("F5 should load the next playable map and reset render-layer visibility")
 	if manager._debug_overlay == null or not manager._debug_overlay.visible:
 		failures.append("debug mode should persist across a quick map switch")

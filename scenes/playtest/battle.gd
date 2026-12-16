@@ -666,6 +666,8 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	outgoing.flash_fire_active = false
 	outgoing.unburden_active = false
 	outgoing.condition_frames = 0
+	outgoing.bad_dreams_clock = 0
+	outgoing.item_block_reason = ""
 	status_lines[team].clear()
 	if outgoing.hp > 0:
 		if outgoing.ability_id == 30 and outgoing.major != "":
@@ -1346,7 +1348,7 @@ func _take_input(fighter: Fighter, target: Fighter, direction: Vector2, jump: bo
 		fighter.dodge_clock = 0
 		fighter.spend(DODGE_STAMINA)
 		return
-	if not movement_locked and jump and not fighter.height_action_active() and fighter.stamina > Fighter.HEIGHT_ACTION_STAMINA:
+	if not movement_locked and jump and fighter.can_start_height_action():
 		fighter.start_height_action(frame_number)
 		return
 	for slot: int in slots:
@@ -1502,12 +1504,6 @@ func _move_fighter(fighter: Fighter, direction: Vector2, target_position: Vector
 			return false
 		if active_move.get("locked_dash", false):
 			return _move_locked_dash(fighter, target_position, active_move)
-		if (active_move.get("official_move_id") == 209 or active_move.has("ram_fx")) and fighter.windup_left > 0:
-			fighter.windup_left -= 1
-			return false
-		if active_move.has("ram_fx") and is_equal_approx(fighter.dash_left, active_move.dash_distance):
-			_burst(fighter.position, Color.WHITE, "ram_wake", fighter.facing, 16, active_move.ram_fx, null, fighter.height)
-			bursts.back()["actor"] = fighter
 		var step_distance := float(active_move.get("dash_distance", 57.0)) / 9.0
 		if fighter.has_boundary_dash():
 			step_distance = float(active_move.dash_speed) * STEP
@@ -1584,6 +1580,9 @@ func _move_locked_dash(fighter: Fighter, target_position: Vector2, move: Diction
 		return false
 	if starting:
 		fighter.lock_dash_started = frame_number
+		if move.has("ram_fx"):
+			_burst(fighter.position, Color.WHITE, "ram_wake", fighter.facing, 16, move.ram_fx, null, fighter.height)
+			bursts.back()["actor"] = fighter
 		if move.has("directional_rush_fx"):
 			var style: String = move.directional_rush_fx
 			fighter.pending_cast.merge({"rush_launch_frame": frame_number, "rush_distance": 0.0})
@@ -1914,7 +1913,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			elif move.has("flare_blitz_frames"):
 				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
 				flame_charges[fighter].finish_strike(direction, frame_number)
-			elif move.has("aerial_ace_frames") or fighter.lock_dash_style in ["flame_charge", "liquidation"]:
+			elif move.has("aerial_ace_frames") or move.has("ram_fx") or fighter.lock_dash_style in ["flame_charge", "liquidation", "spark"]:
 				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
 			elif move.has("slash_frames"):
 				var forward := SLASH_FORWARD
@@ -2058,6 +2057,8 @@ func _copy_form(fighter: Fighter, target: Fighter) -> void:
 	fighter.changed_type = target.changed_type
 	fighter.flash_fire_active = false
 	fighter.condition_frames = 0
+	fighter.bad_dreams_clock = 0
+	fighter.item_block_reason = ""
 	fighter.active_passive = false
 	fighter.reset_pp(true)
 	fighter.panel.assign(target.panel)
@@ -2857,6 +2858,9 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	if not absorbed and is_zero_approx(type_multiplier):
 		_show_damage(target, "无效", Color("#e5eadf"))
 		return false
+	if defense_id == 25 and move.category != "status" and not struggle and type_multiplier <= 1.0:
+		_show_feedback(target, "神奇守护 · 无效", Color("#c9d6e8"))
+		return false
 	if not _passes_accuracy(hit):
 		_show_feedback(target, "未命中", Color("#e9eef8"))
 		return false
@@ -2877,14 +2881,17 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var physical: bool = move.category == "physical"
 	var attack := float(source.effective_attack("attack" if physical else "special_attack",defense_id == 109))
 	if not physical and ((source.ability_id == 94 and _active_weather() == "sun") or (
-			source.ability_id == 57 and _has_plus_partner(source))):
+			source.ability_id in [57,58] and _has_plus_partner(source))):
 		attack = floorf(attack * 1.5)
 	var reads_physical_defense: bool = physical or move.get("uses_physical_defense", false)
 	var defense := float(target.staged_stat("defense" if reads_physical_defense else "special_defense",source.ability_id == 109,defense_id != target.ability_id))
 	if not _active_weather().is_empty():
 		defense *= weather.defense_multiplier(target.battle_types, reads_physical_defense)
 	attack = Abilities.modify_attack(source.ability_id, move.type, attack, source_hp, source.panel[0])
-	if not struggle and defense_id == 47 and move.type in ["fire","ice"]:
+	var halved_by_ability: bool = not struggle and (
+		(move.type == "fire" and defense_id in [47,85]) or
+		(move.type == "ice" and defense_id == 47))
+	if halved_by_ability:
 		attack = maxf(1.0,floorf(attack * 0.5))
 	var stab := (2.0 if source.ability_id == 91 else 1.5) if not struggle and move.type in source.battle_types else 1.0
 	var segments := float(hit.get("segments", 1))
@@ -2910,7 +2917,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var weather_damage := weather.damage_multiplier(move.type) if not current_weather.is_empty() and not struggle else 1.0
 	var full_hp := target.hp == target.panel[0]
 	var mitigation := Abilities.damage_factor(defense_id,full_hp,type_multiplier)
-	var defensive_trigger: bool = mitigation < 1.0 or (defense_id == 47 and move.type in ["fire","ice"] and not struggle)
+	var defensive_trigger: bool = mitigation < 1.0 or halved_by_ability
 	if defense_id == 87 and move.type == "fire": mitigation *= 1.25
 	if source.ability_id == 110 and type_multiplier < 1.0: mitigation *= 2.0
 	var barriers: Dictionary = _screens[fighters.find(target)]
@@ -2936,6 +2943,11 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	target.hp -= hp_lost
 	if hp_lost > 0:
 		_queue_condition_hit(source, target, move, hit.get("cast",{}))
+		if target.hp > 0 and not hit.get("intermediate", false):
+			_try_color_change(source, target, move)
+		if target.ability_id == 24 and Rules.contact(source.ability_id, move) and source.ability_id != 98:
+			hit["indirect"] = maxi(1, floori(source.panel[0] / 8.0))
+			_announce_passive(target)
 	if hp_lost > 0 and is_same(hit.get("cast"), source.ranged_pose_cast):
 		source.ranged_pose_cast = {}
 	var recoil_fraction := float(move.get("recoil_fraction", 0.0))
@@ -3207,7 +3219,7 @@ func _computer_input() -> Dictionary:
 		return input
 	var waiting := ai_attack_pause > 0
 	ai_attack_pause = maxi(0, ai_attack_pause - 1)
-	var can_rise := not enemy.height_action_active() and enemy.stamina > Fighter.HEIGHT_ACTION_STAMINA
+	var can_rise := enemy.can_start_height_action()
 	if can_rise:
 		for wave in surf_waves:
 			if wave.target == enemy and frame_number - wave.release_frame >= AI_REACTION_FRAMES:
@@ -3556,7 +3568,8 @@ func _apply_frame_effects() -> void:
 				_pending_weather[0].speed == _pending_weather[1].speed and hit_rng.randi_range(0, 1) == 1):
 			_pending_weather.reverse()
 	for event in _pending_weather:
-		if weather.start(event.kind, frame_number, event.fighter.held_item):
+		var weather_item: String = event.fighter.held_item if Abilities.item_effects_enabled(event.fighter.ability_id) else ""
+		if weather.start(event.kind, frame_number, weather_item):
 			_show_feedback(event.fighter, BattleWeather.LABELS[event.kind], Color("#d0eeff"))
 		else:
 			_show_feedback(event.fighter, "天气已生效", Color("#d0eeff"))
@@ -4770,6 +4783,8 @@ func _on_ability_entry(fighter: Fighter, opponent: Fighter) -> void:
 	_update_effective_speed(fighter)
 	_queue_weather(fighter, Abilities.ENTRY_WEATHER.get(fighter.ability_id, ""))
 	fighter.condition_frames = 0
+	fighter.bad_dreams_clock = 0
+	fighter.item_block_reason = ""
 	if fighter.ability_id == 88:
 		var defense := float(opponent.staged_stat("defense"))
 		var special := float(opponent.staged_stat("special_defense"))
@@ -4808,15 +4823,56 @@ func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, ca
 	_queue_passive(target, changes)
 
 
+func _try_color_change(source: Fighter, target: Fighter, move: Dictionary) -> void:
+	if target.ability_id != 16 or target.hp <= 0:
+		return
+	if move.get("struggle", false) or move.category == "status" or not TYPES.has(move.type):
+		return
+	if Rules.forced(source.ability_id, move):
+		return
+	if target.battle_types.has(move.type):
+		return
+	target.changed_type = move.type
+	var side := fighters.find(target)
+	if side >= 0:
+		arena.screens[side].set_fighter(target)
+	_show_feedback(target, "变色 · " + str(Roster.TYPE_NAMES.get(move.type, move.type)), type_color(move.type))
+
+
+func _tick_bad_dreams(fighter: Fighter, other: Fighter, team: int) -> void:
+	var active: bool = fighter.ability_id == 123 and other.hp > 0 and not _absent(1 - team) and other.major == "睡眠"
+	if not active:
+		fighter.bad_dreams_clock = 0
+		return
+	fighter.bad_dreams_clock += 1
+	if fighter.bad_dreams_clock < Conditions.BAD_DREAMS_PERIOD:
+		return
+	fighter.bad_dreams_clock = 0
+	if other.ability_id == 98:
+		return
+	var loss := mini(other.hp, maxi(1, floori(other.panel[0] * Conditions.BAD_DREAMS_FRACTION)))
+	other.hp -= loss
+	_show_damage(other, "%s −%d" % [Abilities.label_for(123), loss], Color("#c7a4ff"))
+
+
 func _tick_conditions() -> void:
 	for team in fighters.size():
 		var fighter := fighters[team]
 		if fighter.hp <= 0 or _absent(team):
 			continue
+		var opponent := fighters[1 - team]
 		var id := fighter.ability_id
-		Status.tick(self,fighter,fighters[1 - team])
+		_tick_bad_dreams(fighter, opponent, team)
+		Status.tick(self,fighter,opponent)
 		if fighter.hp <= 0: continue
-		if not fighter.effects.has("回复封锁") and fighter.held_item == Conditions.BERRY and fighter.hp * 2 <= fighter.panel[0]:
+		var opponent_active: bool = opponent.hp > 0 and not _absent(1 - team)
+		var item_block := ""
+		if not Abilities.item_effects_enabled(id):
+			item_block = "笨拙"
+		elif opponent_active and opponent.ability_id == 127:
+			item_block = "紧张感"
+		var berry_ready: bool = not fighter.effects.has("回复封锁") and fighter.held_item == Conditions.BERRY and fighter.hp * 2 <= fighter.panel[0]
+		if berry_ready and item_block == "":
 			fighter.held_item = ""
 			var heal := maxi(1, floori(fighter.panel[0] / 4.0))
 			fighter.hp = mini(fighter.panel[0], fighter.hp + heal)
@@ -4825,6 +4881,13 @@ func _tick_conditions() -> void:
 				fighter.unburden_active = true
 				_update_effective_speed(fighter)
 				_announce_passive(fighter)
+			fighter.item_block_reason = ""
+		elif berry_ready:
+			if fighter.item_block_reason != item_block:
+				fighter.item_block_reason = item_block
+				_show_feedback(fighter, item_block + " · 无法食用树果", Color("#e8d28f"))
+		else:
+			fighter.item_block_reason = ""
 		if id in [3, 61, 141]:
 			fighter.condition_frames += 1
 			if fighter.condition_frames >= Conditions.PERIOD:
@@ -4836,7 +4899,7 @@ func _tick_conditions() -> void:
 				else:
 					_queue_passive(fighter, {"speed": 1} if id == 3 else Conditions.moody(fighter.stages, condition_rng))
 		var boosted: bool = (Abilities.LOW_HP_BOOSTS.has(id) and fighter.hp * 3 <= fighter.panel[0]) or (
-				id == 57 and _has_plus_partner(fighter)) or (id == 94 and _active_weather() == "sun") or (
+				id in [57,58] and _has_plus_partner(fighter)) or (id == 94 and _active_weather() == "sun") or (
 				Abilities.WEATHER_SPEED.has(id) and Abilities.WEATHER_SPEED[id] == _active_weather())
 		if boosted and not fighter.active_passive:
 			_announce_passive(fighter)
@@ -4912,6 +4975,8 @@ func _sync_gas(resume := true) -> void:
 		if suppress:
 			f.active_passive = false
 			f.condition_frames = 0
+			f.bad_dreams_clock = 0
+			f.item_block_reason = ""
 		elif resume and f.hp > 0 and not _absent(side):
 			if not _deferred_entries.has(f): _deferred_entries.append(f)
 	if changed:

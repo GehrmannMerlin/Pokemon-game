@@ -259,6 +259,9 @@ static func pulse(b,f,other,key: String) -> void:
 		"诅咒": units = 4
 		"盐腌":
 			if "water" in f.battle_types or "steel" in f.battle_types: units = 4
+	if key in ["中毒","剧毒"] and f.ability_id == 90:
+		b._ability_heal(f, 8)
+		return
 	if f.ability_id == 98: return
 	var fraction := units / 16.0
 	if key == "灼伤" and f.ability_id == 85: fraction *= 0.5

@@ -2080,6 +2080,158 @@
     "asset_stem": "0260"
   },
   {
+    "playtest_id": 261,
+    "id": 261,
+    "name": "土狼犬",
+    "spriteid": "poochyena",
+    "dir": "",
+    "asset_stem": "0261"
+  },
+  {
+    "playtest_id": 262,
+    "id": 262,
+    "name": "大狼犬",
+    "spriteid": "mightyena",
+    "dir": "",
+    "asset_stem": "0262"
+  },
+  {
+    "playtest_id": 263,
+    "id": 263,
+    "name": "蛇纹熊",
+    "spriteid": "zigzagoon",
+    "dir": "",
+    "asset_stem": "0263"
+  },
+  {
+    "playtest_id": 264,
+    "id": 264,
+    "name": "直冲熊",
+    "spriteid": "linoone",
+    "dir": "",
+    "asset_stem": "0264"
+  },
+  {
+    "playtest_id": 265,
+    "id": 265,
+    "name": "刺尾虫",
+    "spriteid": "wurmple",
+    "dir": "",
+    "asset_stem": "0265"
+  },
+  {
+    "playtest_id": 266,
+    "id": 266,
+    "name": "甲壳茧",
+    "spriteid": "silcoon",
+    "dir": "",
+    "asset_stem": "0266"
+  },
+  {
+    "playtest_id": 267,
+    "id": 267,
+    "name": "狩猎凤蝶",
+    "spriteid": "beautifly",
+    "dir": "",
+    "asset_stem": "0267"
+  },
+  {
+    "playtest_id": 268,
+    "id": 268,
+    "name": "盾甲茧",
+    "spriteid": "cascoon",
+    "dir": "",
+    "asset_stem": "0268"
+  },
+  {
+    "playtest_id": 269,
+    "id": 269,
+    "name": "毒粉蛾",
+    "spriteid": "dustox",
+    "dir": "",
+    "asset_stem": "0269"
+  },
+  {
+    "playtest_id": 270,
+    "id": 270,
+    "name": "莲叶童子",
+    "spriteid": "lotad",
+    "dir": "",
+    "asset_stem": "0270"
+  },
+  {
+    "playtest_id": 271,
+    "id": 271,
+    "name": "莲帽小童",
+    "spriteid": "lombre",
+    "dir": "",
+    "asset_stem": "0271"
+  },
+  {
+    "playtest_id": 272,
+    "id": 272,
+    "name": "乐天河童",
+    "spriteid": "ludicolo",
+    "dir": "",
+    "asset_stem": "0272"
+  },
+  {
+    "playtest_id": 273,
+    "id": 273,
+    "name": "橡实果",
+    "spriteid": "seedot",
+    "dir": "",
+    "asset_stem": "0273"
+  },
+  {
+    "playtest_id": 274,
+    "id": 274,
+    "name": "长鼻叶",
+    "spriteid": "nuzleaf",
+    "dir": "",
+    "asset_stem": "0274"
+  },
+  {
+    "playtest_id": 275,
+    "id": 275,
+    "name": "狡猾天狗",
+    "spriteid": "shiftry",
+    "dir": "",
+    "asset_stem": "0275"
+  },
+  {
+    "playtest_id": 276,
+    "id": 276,
+    "name": "傲骨燕",
+    "spriteid": "taillow",
+    "dir": "",
+    "asset_stem": "0276"
+  },
+  {
+    "playtest_id": 277,
+    "id": 277,
+    "name": "大王燕",
+    "spriteid": "swellow",
+    "dir": "",
+    "asset_stem": "0277"
+  },
+  {
+    "playtest_id": 278,
+    "id": 278,
+    "name": "长翅鸥",
+    "spriteid": "wingull",
+    "dir": "",
+    "asset_stem": "0278"
+  },
+  {
+    "playtest_id": 279,
+    "id": 279,
+    "name": "大嘴鸥",
+    "spriteid": "pelipper",
+    "dir": "",
+    "asset_stem": "0279"
+  },
+  {
     "playtest_id": 280,
     "id": 280,
     "name": "拉鲁拉丝",
@@ -2102,6 +2254,838 @@
     "spriteid": "gardevoir",
     "dir": "",
     "asset_stem": "0282"
+  },
+  {
+    "playtest_id": 283,
+    "id": 283,
+    "name": "溜溜糖球",
+    "spriteid": "surskit",
+    "dir": "",
+    "asset_stem": "0283"
+  },
+  {
+    "playtest_id": 284,
+    "id": 284,
+    "name": "雨翅蛾",
+    "spriteid": "masquerain",
+    "dir": "",
+    "asset_stem": "0284"
+  },
+  {
+    "playtest_id": 285,
+    "id": 285,
+    "name": "蘑蘑菇",
+    "spriteid": "shroomish",
+    "dir": "",
+    "asset_stem": "0285"
+  },
+  {
+    "playtest_id": 286,
+    "id": 286,
+    "name": "斗笠菇",
+    "spriteid": "breloom",
+    "dir": "",
+    "asset_stem": "0286"
+  },
+  {
+    "playtest_id": 287,
+    "id": 287,
+    "name": "懒人獭",
+    "spriteid": "slakoth",
+    "dir": "",
+    "asset_stem": "0287"
+  },
+  {
+    "playtest_id": 288,
+    "id": 288,
+    "name": "过动猿",
+    "spriteid": "vigoroth",
+    "dir": "",
+    "asset_stem": "0288"
+  },
+  {
+    "playtest_id": 289,
+    "id": 289,
+    "name": "请假王",
+    "spriteid": "slaking",
+    "dir": "",
+    "asset_stem": "0289"
+  },
+  {
+    "playtest_id": 290,
+    "id": 290,
+    "name": "土居忍士",
+    "spriteid": "nincada",
+    "dir": "",
+    "asset_stem": "0290"
+  },
+  {
+    "playtest_id": 291,
+    "id": 291,
+    "name": "铁面忍者",
+    "spriteid": "ninjask",
+    "dir": "",
+    "asset_stem": "0291"
+  },
+  {
+    "playtest_id": 292,
+    "id": 292,
+    "name": "脱壳忍者",
+    "spriteid": "shedinja",
+    "dir": "",
+    "asset_stem": "0292"
+  },
+  {
+    "playtest_id": 293,
+    "id": 293,
+    "name": "咕妞妞",
+    "spriteid": "whismur",
+    "dir": "",
+    "asset_stem": "0293"
+  },
+  {
+    "playtest_id": 294,
+    "id": 294,
+    "name": "吼爆弹",
+    "spriteid": "loudred",
+    "dir": "",
+    "asset_stem": "0294"
+  },
+  {
+    "playtest_id": 295,
+    "id": 295,
+    "name": "爆音怪",
+    "spriteid": "exploud",
+    "dir": "",
+    "asset_stem": "0295"
+  },
+  {
+    "playtest_id": 296,
+    "id": 296,
+    "name": "幕下力士",
+    "spriteid": "makuhita",
+    "dir": "",
+    "asset_stem": "0296"
+  },
+  {
+    "playtest_id": 297,
+    "id": 297,
+    "name": "铁掌力士",
+    "spriteid": "hariyama",
+    "dir": "",
+    "asset_stem": "0297"
+  },
+  {
+    "playtest_id": 298,
+    "id": 298,
+    "name": "露力丽",
+    "spriteid": "azurill",
+    "dir": "",
+    "asset_stem": "0298"
+  },
+  {
+    "playtest_id": 299,
+    "id": 299,
+    "name": "朝北鼻",
+    "spriteid": "nosepass",
+    "dir": "",
+    "asset_stem": "0299"
+  },
+  {
+    "playtest_id": 300,
+    "id": 300,
+    "name": "向尾喵",
+    "spriteid": "skitty",
+    "dir": "",
+    "asset_stem": "0300"
+  },
+  {
+    "playtest_id": 301,
+    "id": 301,
+    "name": "优雅猫",
+    "spriteid": "delcatty",
+    "dir": "",
+    "asset_stem": "0301"
+  },
+  {
+    "playtest_id": 302,
+    "id": 302,
+    "name": "勾魂眼",
+    "spriteid": "sableye",
+    "dir": "",
+    "asset_stem": "0302"
+  },
+  {
+    "playtest_id": 303,
+    "id": 303,
+    "name": "大嘴娃",
+    "spriteid": "mawile",
+    "dir": "",
+    "asset_stem": "0303"
+  },
+  {
+    "playtest_id": 304,
+    "id": 304,
+    "name": "可可多拉",
+    "spriteid": "aron",
+    "dir": "",
+    "asset_stem": "0304"
+  },
+  {
+    "playtest_id": 305,
+    "id": 305,
+    "name": "可多拉",
+    "spriteid": "lairon",
+    "dir": "",
+    "asset_stem": "0305"
+  },
+  {
+    "playtest_id": 306,
+    "id": 306,
+    "name": "波士可多拉",
+    "spriteid": "aggron",
+    "dir": "",
+    "asset_stem": "0306"
+  },
+  {
+    "playtest_id": 307,
+    "id": 307,
+    "name": "玛沙那",
+    "spriteid": "meditite",
+    "dir": "",
+    "asset_stem": "0307"
+  },
+  {
+    "playtest_id": 308,
+    "id": 308,
+    "name": "恰雷姆",
+    "spriteid": "medicham",
+    "dir": "",
+    "asset_stem": "0308"
+  },
+  {
+    "playtest_id": 309,
+    "id": 309,
+    "name": "落雷兽",
+    "spriteid": "electrike",
+    "dir": "",
+    "asset_stem": "0309"
+  },
+  {
+    "playtest_id": 310,
+    "id": 310,
+    "name": "雷电兽",
+    "spriteid": "manectric",
+    "dir": "",
+    "asset_stem": "0310"
+  },
+  {
+    "playtest_id": 311,
+    "id": 311,
+    "name": "正电拍拍",
+    "spriteid": "plusle",
+    "dir": "",
+    "asset_stem": "0311"
+  },
+  {
+    "playtest_id": 312,
+    "id": 312,
+    "name": "负电拍拍",
+    "spriteid": "minun",
+    "dir": "",
+    "asset_stem": "0312"
+  },
+  {
+    "playtest_id": 313,
+    "id": 313,
+    "name": "电萤虫",
+    "spriteid": "volbeat",
+    "dir": "",
+    "asset_stem": "0313"
+  },
+  {
+    "playtest_id": 314,
+    "id": 314,
+    "name": "甜甜萤",
+    "spriteid": "illumise",
+    "dir": "",
+    "asset_stem": "0314"
+  },
+  {
+    "playtest_id": 315,
+    "id": 315,
+    "name": "毒蔷薇",
+    "spriteid": "roselia",
+    "dir": "",
+    "asset_stem": "0315"
+  },
+  {
+    "playtest_id": 316,
+    "id": 316,
+    "name": "溶食兽",
+    "spriteid": "gulpin",
+    "dir": "",
+    "asset_stem": "0316"
+  },
+  {
+    "playtest_id": 317,
+    "id": 317,
+    "name": "吞食兽",
+    "spriteid": "swalot",
+    "dir": "",
+    "asset_stem": "0317"
+  },
+  {
+    "playtest_id": 318,
+    "id": 318,
+    "name": "利牙鱼",
+    "spriteid": "carvanha",
+    "dir": "",
+    "asset_stem": "0318"
+  },
+  {
+    "playtest_id": 319,
+    "id": 319,
+    "name": "巨牙鲨",
+    "spriteid": "sharpedo",
+    "dir": "",
+    "asset_stem": "0319"
+  },
+  {
+    "playtest_id": 320,
+    "id": 320,
+    "name": "吼吼鲸",
+    "spriteid": "wailmer",
+    "dir": "",
+    "asset_stem": "0320"
+  },
+  {
+    "playtest_id": 321,
+    "id": 321,
+    "name": "吼鲸王",
+    "spriteid": "wailord",
+    "dir": "",
+    "asset_stem": "0321"
+  },
+  {
+    "playtest_id": 322,
+    "id": 322,
+    "name": "呆火驼",
+    "spriteid": "numel",
+    "dir": "",
+    "asset_stem": "0322"
+  },
+  {
+    "playtest_id": 323,
+    "id": 323,
+    "name": "喷火驼",
+    "spriteid": "camerupt",
+    "dir": "",
+    "asset_stem": "0323"
+  },
+  {
+    "playtest_id": 324,
+    "id": 324,
+    "name": "煤炭龟",
+    "spriteid": "torkoal",
+    "dir": "",
+    "asset_stem": "0324"
+  },
+  {
+    "playtest_id": 325,
+    "id": 325,
+    "name": "跳跳猪",
+    "spriteid": "spoink",
+    "dir": "",
+    "asset_stem": "0325"
+  },
+  {
+    "playtest_id": 326,
+    "id": 326,
+    "name": "噗噗猪",
+    "spriteid": "grumpig",
+    "dir": "",
+    "asset_stem": "0326"
+  },
+  {
+    "playtest_id": 327,
+    "id": 327,
+    "name": "晃晃斑",
+    "spriteid": "spinda",
+    "dir": "",
+    "asset_stem": "0327"
+  },
+  {
+    "playtest_id": 328,
+    "id": 328,
+    "name": "大颚蚁",
+    "spriteid": "trapinch",
+    "dir": "",
+    "asset_stem": "0328"
+  },
+  {
+    "playtest_id": 329,
+    "id": 329,
+    "name": "超音波幼虫",
+    "spriteid": "vibrava",
+    "dir": "",
+    "asset_stem": "0329"
+  },
+  {
+    "playtest_id": 330,
+    "id": 330,
+    "name": "沙漠蜻蜓",
+    "spriteid": "flygon",
+    "dir": "",
+    "asset_stem": "0330"
+  },
+  {
+    "playtest_id": 331,
+    "id": 331,
+    "name": "刺球仙人掌",
+    "spriteid": "cacnea",
+    "dir": "",
+    "asset_stem": "0331"
+  },
+  {
+    "playtest_id": 332,
+    "id": 332,
+    "name": "梦歌仙人掌",
+    "spriteid": "cacturne",
+    "dir": "",
+    "asset_stem": "0332"
+  },
+  {
+    "playtest_id": 333,
+    "id": 333,
+    "name": "青绵鸟",
+    "spriteid": "swablu",
+    "dir": "",
+    "asset_stem": "0333"
+  },
+  {
+    "playtest_id": 334,
+    "id": 334,
+    "name": "七夕青鸟",
+    "spriteid": "altaria",
+    "dir": "",
+    "asset_stem": "0334"
+  },
+  {
+    "playtest_id": 335,
+    "id": 335,
+    "name": "猫鼬斩",
+    "spriteid": "zangoose",
+    "dir": "",
+    "asset_stem": "0335"
+  },
+  {
+    "playtest_id": 336,
+    "id": 336,
+    "name": "饭匙蛇",
+    "spriteid": "seviper",
+    "dir": "",
+    "asset_stem": "0336"
+  },
+  {
+    "playtest_id": 337,
+    "id": 337,
+    "name": "月石",
+    "spriteid": "lunatone",
+    "dir": "",
+    "asset_stem": "0337"
+  },
+  {
+    "playtest_id": 338,
+    "id": 338,
+    "name": "太阳岩",
+    "spriteid": "solrock",
+    "dir": "",
+    "asset_stem": "0338"
+  },
+  {
+    "playtest_id": 339,
+    "id": 339,
+    "name": "泥泥鳅",
+    "spriteid": "barboach",
+    "dir": "",
+    "asset_stem": "0339"
+  },
+  {
+    "playtest_id": 340,
+    "id": 340,
+    "name": "鲶鱼王",
+    "spriteid": "whiscash",
+    "dir": "",
+    "asset_stem": "0340"
+  },
+  {
+    "playtest_id": 341,
+    "id": 341,
+    "name": "龙虾小兵",
+    "spriteid": "corphish",
+    "dir": "",
+    "asset_stem": "0341"
+  },
+  {
+    "playtest_id": 342,
+    "id": 342,
+    "name": "铁螯龙虾",
+    "spriteid": "crawdaunt",
+    "dir": "",
+    "asset_stem": "0342"
+  },
+  {
+    "playtest_id": 343,
+    "id": 343,
+    "name": "天秤偶",
+    "spriteid": "baltoy",
+    "dir": "",
+    "asset_stem": "0343"
+  },
+  {
+    "playtest_id": 344,
+    "id": 344,
+    "name": "念力土偶",
+    "spriteid": "claydol",
+    "dir": "",
+    "asset_stem": "0344"
+  },
+  {
+    "playtest_id": 345,
+    "id": 345,
+    "name": "触手百合",
+    "spriteid": "lileep",
+    "dir": "",
+    "asset_stem": "0345"
+  },
+  {
+    "playtest_id": 346,
+    "id": 346,
+    "name": "摇篮百合",
+    "spriteid": "cradily",
+    "dir": "",
+    "asset_stem": "0346"
+  },
+  {
+    "playtest_id": 347,
+    "id": 347,
+    "name": "太古羽虫",
+    "spriteid": "anorith",
+    "dir": "",
+    "asset_stem": "0347"
+  },
+  {
+    "playtest_id": 348,
+    "id": 348,
+    "name": "太古盔甲",
+    "spriteid": "armaldo",
+    "dir": "",
+    "asset_stem": "0348"
+  },
+  {
+    "playtest_id": 349,
+    "id": 349,
+    "name": "丑丑鱼",
+    "spriteid": "feebas",
+    "dir": "",
+    "asset_stem": "0349"
+  },
+  {
+    "playtest_id": 350,
+    "id": 350,
+    "name": "美纳斯",
+    "spriteid": "milotic",
+    "dir": "",
+    "asset_stem": "0350"
+  },
+  {
+    "playtest_id": 351,
+    "id": 351,
+    "name": "飘浮泡泡",
+    "spriteid": "castform",
+    "dir": "",
+    "asset_stem": "0351"
+  },
+  {
+    "playtest_id": 352,
+    "id": 352,
+    "name": "变隐龙",
+    "spriteid": "kecleon",
+    "dir": "",
+    "asset_stem": "0352"
+  },
+  {
+    "playtest_id": 353,
+    "id": 353,
+    "name": "怨影娃娃",
+    "spriteid": "shuppet",
+    "dir": "",
+    "asset_stem": "0353"
+  },
+  {
+    "playtest_id": 354,
+    "id": 354,
+    "name": "诅咒娃娃",
+    "spriteid": "banette",
+    "dir": "",
+    "asset_stem": "0354"
+  },
+  {
+    "playtest_id": 355,
+    "id": 355,
+    "name": "夜巡灵",
+    "spriteid": "duskull",
+    "dir": "",
+    "asset_stem": "0355"
+  },
+  {
+    "playtest_id": 356,
+    "id": 356,
+    "name": "彷徨夜灵",
+    "spriteid": "dusclops",
+    "dir": "",
+    "asset_stem": "0356"
+  },
+  {
+    "playtest_id": 357,
+    "id": 357,
+    "name": "热带龙",
+    "spriteid": "tropius",
+    "dir": "",
+    "asset_stem": "0357"
+  },
+  {
+    "playtest_id": 358,
+    "id": 358,
+    "name": "风铃铃",
+    "spriteid": "chimecho",
+    "dir": "",
+    "asset_stem": "0358"
+  },
+  {
+    "playtest_id": 359,
+    "id": 359,
+    "name": "阿勃梭鲁",
+    "spriteid": "absol",
+    "dir": "",
+    "asset_stem": "0359"
+  },
+  {
+    "playtest_id": 360,
+    "id": 360,
+    "name": "小果然",
+    "spriteid": "wynaut",
+    "dir": "",
+    "asset_stem": "0360"
+  },
+  {
+    "playtest_id": 361,
+    "id": 361,
+    "name": "雪童子",
+    "spriteid": "snorunt",
+    "dir": "",
+    "asset_stem": "0361"
+  },
+  {
+    "playtest_id": 362,
+    "id": 362,
+    "name": "冰鬼护",
+    "spriteid": "glalie",
+    "dir": "",
+    "asset_stem": "0362"
+  },
+  {
+    "playtest_id": 363,
+    "id": 363,
+    "name": "海豹球",
+    "spriteid": "spheal",
+    "dir": "",
+    "asset_stem": "0363"
+  },
+  {
+    "playtest_id": 364,
+    "id": 364,
+    "name": "海魔狮",
+    "spriteid": "sealeo",
+    "dir": "",
+    "asset_stem": "0364"
+  },
+  {
+    "playtest_id": 365,
+    "id": 365,
+    "name": "帝牙海狮",
+    "spriteid": "walrein",
+    "dir": "",
+    "asset_stem": "0365"
+  },
+  {
+    "playtest_id": 366,
+    "id": 366,
+    "name": "珍珠贝",
+    "spriteid": "clamperl",
+    "dir": "",
+    "asset_stem": "0366"
+  },
+  {
+    "playtest_id": 367,
+    "id": 367,
+    "name": "猎斑鱼",
+    "spriteid": "huntail",
+    "dir": "",
+    "asset_stem": "0367"
+  },
+  {
+    "playtest_id": 368,
+    "id": 368,
+    "name": "樱花鱼",
+    "spriteid": "gorebyss",
+    "dir": "",
+    "asset_stem": "0368"
+  },
+  {
+    "playtest_id": 369,
+    "id": 369,
+    "name": "古空棘鱼",
+    "spriteid": "relicanth",
+    "dir": "",
+    "asset_stem": "0369"
+  },
+  {
+    "playtest_id": 370,
+    "id": 370,
+    "name": "爱心鱼",
+    "spriteid": "luvdisc",
+    "dir": "",
+    "asset_stem": "0370"
+  },
+  {
+    "playtest_id": 371,
+    "id": 371,
+    "name": "宝贝龙",
+    "spriteid": "bagon",
+    "dir": "",
+    "asset_stem": "0371"
+  },
+  {
+    "playtest_id": 372,
+    "id": 372,
+    "name": "甲壳龙",
+    "spriteid": "shelgon",
+    "dir": "",
+    "asset_stem": "0372"
+  },
+  {
+    "playtest_id": 373,
+    "id": 373,
+    "name": "暴飞龙",
+    "spriteid": "salamence",
+    "dir": "",
+    "asset_stem": "0373"
+  },
+  {
+    "playtest_id": 374,
+    "id": 374,
+    "name": "铁哑铃",
+    "spriteid": "beldum",
+    "dir": "",
+    "asset_stem": "0374"
+  },
+  {
+    "playtest_id": 375,
+    "id": 375,
+    "name": "金属怪",
+    "spriteid": "metang",
+    "dir": "",
+    "asset_stem": "0375"
+  },
+  {
+    "playtest_id": 376,
+    "id": 376,
+    "name": "巨金怪",
+    "spriteid": "metagross",
+    "dir": "",
+    "asset_stem": "0376"
+  },
+  {
+    "playtest_id": 377,
+    "id": 377,
+    "name": "雷吉洛克",
+    "spriteid": "regirock",
+    "dir": "",
+    "asset_stem": "0377"
+  },
+  {
+    "playtest_id": 378,
+    "id": 378,
+    "name": "雷吉艾斯",
+    "spriteid": "regice",
+    "dir": "",
+    "asset_stem": "0378"
+  },
+  {
+    "playtest_id": 379,
+    "id": 379,
+    "name": "雷吉斯奇鲁",
+    "spriteid": "registeel",
+    "dir": "",
+    "asset_stem": "0379"
+  },
+  {
+    "playtest_id": 380,
+    "id": 380,
+    "name": "拉帝亚斯",
+    "spriteid": "latias",
+    "dir": "",
+    "asset_stem": "0380"
+  },
+  {
+    "playtest_id": 381,
+    "id": 381,
+    "name": "拉帝欧斯",
+    "spriteid": "latios",
+    "dir": "",
+    "asset_stem": "0381"
+  },
+  {
+    "playtest_id": 382,
+    "id": 382,
+    "name": "盖欧卡",
+    "spriteid": "kyogre",
+    "dir": "",
+    "asset_stem": "0382"
+  },
+  {
+    "playtest_id": 383,
+    "id": 383,
+    "name": "固拉多",
+    "spriteid": "groudon",
+    "dir": "",
+    "asset_stem": "0383"
+  },
+  {
+    "playtest_id": 384,
+    "id": 384,
+    "name": "烈空坐",
+    "spriteid": "rayquaza",
+    "dir": "",
+    "asset_stem": "0384"
+  },
+  {
+    "playtest_id": 385,
+    "id": 385,
+    "name": "基拉祈",
+    "spriteid": "jirachi",
+    "dir": "",
+    "asset_stem": "0385"
+  },
+  {
+    "playtest_id": 386,
+    "id": 386,
+    "name": "代欧奇希斯",
+    "spriteid": "deoxys",
+    "dir": "",
+    "asset_stem": "0386"
   },
   {
     "playtest_id": 387,
@@ -2176,6 +3160,414 @@
     "asset_stem": "0395"
   },
   {
+    "playtest_id": 396,
+    "id": 396,
+    "name": "姆克儿",
+    "spriteid": "starly",
+    "dir": "",
+    "asset_stem": "0396"
+  },
+  {
+    "playtest_id": 397,
+    "id": 397,
+    "name": "姆克鸟",
+    "spriteid": "staravia",
+    "dir": "",
+    "asset_stem": "0397"
+  },
+  {
+    "playtest_id": 398,
+    "id": 398,
+    "name": "姆克鹰",
+    "spriteid": "staraptor",
+    "dir": "",
+    "asset_stem": "0398"
+  },
+  {
+    "playtest_id": 399,
+    "id": 399,
+    "name": "大牙狸",
+    "spriteid": "bidoof",
+    "dir": "",
+    "asset_stem": "0399"
+  },
+  {
+    "playtest_id": 400,
+    "id": 400,
+    "name": "大尾狸",
+    "spriteid": "bibarel",
+    "dir": "",
+    "asset_stem": "0400"
+  },
+  {
+    "playtest_id": 401,
+    "id": 401,
+    "name": "圆法师",
+    "spriteid": "kricketot",
+    "dir": "",
+    "asset_stem": "0401"
+  },
+  {
+    "playtest_id": 402,
+    "id": 402,
+    "name": "音箱蟀",
+    "spriteid": "kricketune",
+    "dir": "",
+    "asset_stem": "0402"
+  },
+  {
+    "playtest_id": 403,
+    "id": 403,
+    "name": "小猫怪",
+    "spriteid": "shinx",
+    "dir": "",
+    "asset_stem": "0403"
+  },
+  {
+    "playtest_id": 404,
+    "id": 404,
+    "name": "勒克猫",
+    "spriteid": "luxio",
+    "dir": "",
+    "asset_stem": "0404"
+  },
+  {
+    "playtest_id": 405,
+    "id": 405,
+    "name": "伦琴猫",
+    "spriteid": "luxray",
+    "dir": "",
+    "asset_stem": "0405"
+  },
+  {
+    "playtest_id": 406,
+    "id": 406,
+    "name": "含羞苞",
+    "spriteid": "budew",
+    "dir": "",
+    "asset_stem": "0406"
+  },
+  {
+    "playtest_id": 407,
+    "id": 407,
+    "name": "罗丝雷朵",
+    "spriteid": "roserade",
+    "dir": "",
+    "asset_stem": "0407"
+  },
+  {
+    "playtest_id": 408,
+    "id": 408,
+    "name": "头盖龙",
+    "spriteid": "cranidos",
+    "dir": "",
+    "asset_stem": "0408"
+  },
+  {
+    "playtest_id": 409,
+    "id": 409,
+    "name": "战槌龙",
+    "spriteid": "rampardos",
+    "dir": "",
+    "asset_stem": "0409"
+  },
+  {
+    "playtest_id": 410,
+    "id": 410,
+    "name": "盾甲龙",
+    "spriteid": "shieldon",
+    "dir": "",
+    "asset_stem": "0410"
+  },
+  {
+    "playtest_id": 411,
+    "id": 411,
+    "name": "护城龙",
+    "spriteid": "bastiodon",
+    "dir": "",
+    "asset_stem": "0411"
+  },
+  {
+    "playtest_id": 412,
+    "id": 412,
+    "name": "结草儿",
+    "spriteid": "burmy",
+    "dir": "",
+    "asset_stem": "0412"
+  },
+  {
+    "playtest_id": 413,
+    "id": 413,
+    "name": "结草贵妇",
+    "spriteid": "wormadam",
+    "dir": "",
+    "asset_stem": "0413"
+  },
+  {
+    "playtest_id": 414,
+    "id": 414,
+    "name": "绅士蛾",
+    "spriteid": "mothim",
+    "dir": "",
+    "asset_stem": "0414"
+  },
+  {
+    "playtest_id": 415,
+    "id": 415,
+    "name": "三蜜蜂",
+    "spriteid": "combee",
+    "dir": "",
+    "asset_stem": "0415"
+  },
+  {
+    "playtest_id": 416,
+    "id": 416,
+    "name": "蜂女王",
+    "spriteid": "vespiquen",
+    "dir": "",
+    "asset_stem": "0416"
+  },
+  {
+    "playtest_id": 417,
+    "id": 417,
+    "name": "帕奇利兹",
+    "spriteid": "pachirisu",
+    "dir": "",
+    "asset_stem": "0417"
+  },
+  {
+    "playtest_id": 418,
+    "id": 418,
+    "name": "泳圈鼬",
+    "spriteid": "buizel",
+    "dir": "",
+    "asset_stem": "0418"
+  },
+  {
+    "playtest_id": 419,
+    "id": 419,
+    "name": "浮潜鼬",
+    "spriteid": "floatzel",
+    "dir": "",
+    "asset_stem": "0419"
+  },
+  {
+    "playtest_id": 420,
+    "id": 420,
+    "name": "樱花宝",
+    "spriteid": "cherubi",
+    "dir": "",
+    "asset_stem": "0420"
+  },
+  {
+    "playtest_id": 421,
+    "id": 421,
+    "name": "樱花儿",
+    "spriteid": "cherrim",
+    "dir": "",
+    "asset_stem": "0421"
+  },
+  {
+    "playtest_id": 422,
+    "id": 422,
+    "name": "无壳海兔",
+    "spriteid": "shellos",
+    "dir": "",
+    "asset_stem": "0422"
+  },
+  {
+    "playtest_id": 423,
+    "id": 423,
+    "name": "海兔兽",
+    "spriteid": "gastrodon",
+    "dir": "",
+    "asset_stem": "0423"
+  },
+  {
+    "playtest_id": 424,
+    "id": 424,
+    "name": "双尾怪手",
+    "spriteid": "ambipom",
+    "dir": "",
+    "asset_stem": "0424"
+  },
+  {
+    "playtest_id": 425,
+    "id": 425,
+    "name": "飘飘球",
+    "spriteid": "drifloon",
+    "dir": "",
+    "asset_stem": "0425"
+  },
+  {
+    "playtest_id": 426,
+    "id": 426,
+    "name": "随风球",
+    "spriteid": "drifblim",
+    "dir": "",
+    "asset_stem": "0426"
+  },
+  {
+    "playtest_id": 427,
+    "id": 427,
+    "name": "卷卷耳",
+    "spriteid": "buneary",
+    "dir": "",
+    "asset_stem": "0427"
+  },
+  {
+    "playtest_id": 428,
+    "id": 428,
+    "name": "长耳兔",
+    "spriteid": "lopunny",
+    "dir": "",
+    "asset_stem": "0428"
+  },
+  {
+    "playtest_id": 429,
+    "id": 429,
+    "name": "梦妖魔",
+    "spriteid": "mismagius",
+    "dir": "",
+    "asset_stem": "0429"
+  },
+  {
+    "playtest_id": 430,
+    "id": 430,
+    "name": "乌鸦头头",
+    "spriteid": "honchkrow",
+    "dir": "",
+    "asset_stem": "0430"
+  },
+  {
+    "playtest_id": 431,
+    "id": 431,
+    "name": "魅力喵",
+    "spriteid": "glameow",
+    "dir": "",
+    "asset_stem": "0431"
+  },
+  {
+    "playtest_id": 432,
+    "id": 432,
+    "name": "东施喵",
+    "spriteid": "purugly",
+    "dir": "",
+    "asset_stem": "0432"
+  },
+  {
+    "playtest_id": 433,
+    "id": 433,
+    "name": "铃铛响",
+    "spriteid": "chingling",
+    "dir": "",
+    "asset_stem": "0433"
+  },
+  {
+    "playtest_id": 434,
+    "id": 434,
+    "name": "臭鼬噗",
+    "spriteid": "stunky",
+    "dir": "",
+    "asset_stem": "0434"
+  },
+  {
+    "playtest_id": 435,
+    "id": 435,
+    "name": "坦克臭鼬",
+    "spriteid": "skuntank",
+    "dir": "",
+    "asset_stem": "0435"
+  },
+  {
+    "playtest_id": 436,
+    "id": 436,
+    "name": "铜镜怪",
+    "spriteid": "bronzor",
+    "dir": "",
+    "asset_stem": "0436"
+  },
+  {
+    "playtest_id": 437,
+    "id": 437,
+    "name": "青铜钟",
+    "spriteid": "bronzong",
+    "dir": "",
+    "asset_stem": "0437"
+  },
+  {
+    "playtest_id": 438,
+    "id": 438,
+    "name": "盆才怪",
+    "spriteid": "bonsly",
+    "dir": "",
+    "asset_stem": "0438"
+  },
+  {
+    "playtest_id": 439,
+    "id": 439,
+    "name": "魔尼尼",
+    "spriteid": "mimejr",
+    "dir": "",
+    "asset_stem": "0439"
+  },
+  {
+    "playtest_id": 440,
+    "id": 440,
+    "name": "小福蛋",
+    "spriteid": "happiny",
+    "dir": "",
+    "asset_stem": "0440"
+  },
+  {
+    "playtest_id": 441,
+    "id": 441,
+    "name": "聒噪鸟",
+    "spriteid": "chatot",
+    "dir": "",
+    "asset_stem": "0441"
+  },
+  {
+    "playtest_id": 442,
+    "id": 442,
+    "name": "花岩怪",
+    "spriteid": "spiritomb",
+    "dir": "",
+    "asset_stem": "0442"
+  },
+  {
+    "playtest_id": 443,
+    "id": 443,
+    "name": "圆陆鲨",
+    "spriteid": "gible",
+    "dir": "",
+    "asset_stem": "0443"
+  },
+  {
+    "playtest_id": 444,
+    "id": 444,
+    "name": "尖牙陆鲨",
+    "spriteid": "gabite",
+    "dir": "",
+    "asset_stem": "0444"
+  },
+  {
+    "playtest_id": 445,
+    "id": 445,
+    "name": "烈咬陆鲨",
+    "spriteid": "garchomp",
+    "dir": "",
+    "asset_stem": "0445"
+  },
+  {
+    "playtest_id": 446,
+    "id": 446,
+    "name": "小卡比兽",
+    "spriteid": "munchlax",
+    "dir": "",
+    "asset_stem": "0446"
+  },
+  {
     "playtest_id": 447,
     "id": 447,
     "name": "利欧路",
@@ -2190,6 +3582,110 @@
     "spriteid": "lucario",
     "dir": "",
     "asset_stem": "0448"
+  },
+  {
+    "playtest_id": 449,
+    "id": 449,
+    "name": "沙河马",
+    "spriteid": "hippopotas",
+    "dir": "",
+    "asset_stem": "0449"
+  },
+  {
+    "playtest_id": 450,
+    "id": 450,
+    "name": "河马兽",
+    "spriteid": "hippowdon",
+    "dir": "",
+    "asset_stem": "0450"
+  },
+  {
+    "playtest_id": 451,
+    "id": 451,
+    "name": "钳尾蝎",
+    "spriteid": "skorupi",
+    "dir": "",
+    "asset_stem": "0451"
+  },
+  {
+    "playtest_id": 452,
+    "id": 452,
+    "name": "龙王蝎",
+    "spriteid": "drapion",
+    "dir": "",
+    "asset_stem": "0452"
+  },
+  {
+    "playtest_id": 453,
+    "id": 453,
+    "name": "不良蛙",
+    "spriteid": "croagunk",
+    "dir": "",
+    "asset_stem": "0453"
+  },
+  {
+    "playtest_id": 454,
+    "id": 454,
+    "name": "毒骷蛙",
+    "spriteid": "toxicroak",
+    "dir": "",
+    "asset_stem": "0454"
+  },
+  {
+    "playtest_id": 455,
+    "id": 455,
+    "name": "尖牙笼",
+    "spriteid": "carnivine",
+    "dir": "",
+    "asset_stem": "0455"
+  },
+  {
+    "playtest_id": 456,
+    "id": 456,
+    "name": "荧光鱼",
+    "spriteid": "finneon",
+    "dir": "",
+    "asset_stem": "0456"
+  },
+  {
+    "playtest_id": 457,
+    "id": 457,
+    "name": "霓虹鱼",
+    "spriteid": "lumineon",
+    "dir": "",
+    "asset_stem": "0457"
+  },
+  {
+    "playtest_id": 458,
+    "id": 458,
+    "name": "小球飞鱼",
+    "spriteid": "mantyke",
+    "dir": "",
+    "asset_stem": "0458"
+  },
+  {
+    "playtest_id": 459,
+    "id": 459,
+    "name": "雪笠怪",
+    "spriteid": "snover",
+    "dir": "",
+    "asset_stem": "0459"
+  },
+  {
+    "playtest_id": 460,
+    "id": 460,
+    "name": "暴雪王",
+    "spriteid": "abomasnow",
+    "dir": "",
+    "asset_stem": "0460"
+  },
+  {
+    "playtest_id": 461,
+    "id": 461,
+    "name": "玛狃拉",
+    "spriteid": "weavile",
+    "dir": "",
+    "asset_stem": "0461"
   },
   {
     "playtest_id": 462,
@@ -2240,6 +3736,22 @@
     "asset_stem": "0467"
   },
   {
+    "playtest_id": 468,
+    "id": 468,
+    "name": "波克基斯",
+    "spriteid": "togekiss",
+    "dir": "",
+    "asset_stem": "0468"
+  },
+  {
+    "playtest_id": 469,
+    "id": 469,
+    "name": "远古巨蜓",
+    "spriteid": "yanmega",
+    "dir": "",
+    "asset_stem": "0469"
+  },
+  {
     "playtest_id": 470,
     "id": 470,
     "name": "叶伊布",
@@ -2256,12 +3768,180 @@
     "asset_stem": "0471"
   },
   {
+    "playtest_id": 472,
+    "id": 472,
+    "name": "天蝎王",
+    "spriteid": "gliscor",
+    "dir": "",
+    "asset_stem": "0472"
+  },
+  {
+    "playtest_id": 473,
+    "id": 473,
+    "name": "象牙猪",
+    "spriteid": "mamoswine",
+    "dir": "",
+    "asset_stem": "0473"
+  },
+  {
     "playtest_id": 474,
     "id": 474,
     "name": "多边兽Ｚ",
     "spriteid": "porygonz",
     "dir": "",
     "asset_stem": "0474"
+  },
+  {
+    "playtest_id": 475,
+    "id": 475,
+    "name": "艾路雷朵",
+    "spriteid": "gallade",
+    "dir": "",
+    "asset_stem": "0475"
+  },
+  {
+    "playtest_id": 476,
+    "id": 476,
+    "name": "大朝北鼻",
+    "spriteid": "probopass",
+    "dir": "",
+    "asset_stem": "0476"
+  },
+  {
+    "playtest_id": 477,
+    "id": 477,
+    "name": "黑夜魔灵",
+    "spriteid": "dusknoir",
+    "dir": "",
+    "asset_stem": "0477"
+  },
+  {
+    "playtest_id": 478,
+    "id": 478,
+    "name": "雪妖女",
+    "spriteid": "froslass",
+    "dir": "",
+    "asset_stem": "0478"
+  },
+  {
+    "playtest_id": 479,
+    "id": 479,
+    "name": "洛托姆",
+    "spriteid": "rotom",
+    "dir": "",
+    "asset_stem": "0479"
+  },
+  {
+    "playtest_id": 480,
+    "id": 480,
+    "name": "由克希",
+    "spriteid": "uxie",
+    "dir": "",
+    "asset_stem": "0480"
+  },
+  {
+    "playtest_id": 481,
+    "id": 481,
+    "name": "艾姆利多",
+    "spriteid": "mesprit",
+    "dir": "",
+    "asset_stem": "0481"
+  },
+  {
+    "playtest_id": 482,
+    "id": 482,
+    "name": "亚克诺姆",
+    "spriteid": "azelf",
+    "dir": "",
+    "asset_stem": "0482"
+  },
+  {
+    "playtest_id": 483,
+    "id": 483,
+    "name": "帝牙卢卡",
+    "spriteid": "dialga",
+    "dir": "",
+    "asset_stem": "0483"
+  },
+  {
+    "playtest_id": 484,
+    "id": 484,
+    "name": "帕路奇亚",
+    "spriteid": "palkia",
+    "dir": "",
+    "asset_stem": "0484"
+  },
+  {
+    "playtest_id": 485,
+    "id": 485,
+    "name": "席多蓝恩",
+    "spriteid": "heatran",
+    "dir": "",
+    "asset_stem": "0485"
+  },
+  {
+    "playtest_id": 486,
+    "id": 486,
+    "name": "雷吉奇卡斯",
+    "spriteid": "regigigas",
+    "dir": "",
+    "asset_stem": "0486"
+  },
+  {
+    "playtest_id": 487,
+    "id": 487,
+    "name": "骑拉帝纳",
+    "spriteid": "giratina",
+    "dir": "",
+    "asset_stem": "0487"
+  },
+  {
+    "playtest_id": 488,
+    "id": 488,
+    "name": "克雷色利亚",
+    "spriteid": "cresselia",
+    "dir": "",
+    "asset_stem": "0488"
+  },
+  {
+    "playtest_id": 489,
+    "id": 489,
+    "name": "霏欧纳",
+    "spriteid": "phione",
+    "dir": "",
+    "asset_stem": "0489"
+  },
+  {
+    "playtest_id": 490,
+    "id": 490,
+    "name": "玛纳霏",
+    "spriteid": "manaphy",
+    "dir": "",
+    "asset_stem": "0490"
+  },
+  {
+    "playtest_id": 491,
+    "id": 491,
+    "name": "达克莱伊",
+    "spriteid": "darkrai",
+    "dir": "",
+    "asset_stem": "0491"
+  },
+  {
+    "playtest_id": 492,
+    "id": 492,
+    "name": "谢米",
+    "spriteid": "shaymin",
+    "dir": "",
+    "asset_stem": "0492"
+  },
+  {
+    "playtest_id": 493,
+    "id": 493,
+    "name": "阿尔宙斯",
+    "spriteid": "arceus",
+    "dir": "",
+    "asset_stem": "0493"
   },
   {
     "playtest_id": 495,

@@ -477,7 +477,7 @@ const MOVES := {
 	"tackle": {
 		"ram_fx": 0,
 		"name": "撞击", "type": "normal", "category": "physical", "power": 40, "accuracy": 100, "pp": 35,
-		"kind": "dash", "reach": 49.0, "width": 38.0, "dash_distance": 47.0,
+		"kind": "dash", "reach": 49.0, "width": 38.0, "locked_dash": true, "dash_style": "tackle", "dash_speed": LEAF_BLADE_DASH_SPEED,
 		"windup": 0.0, "recovery": 0.0, "stamina": 9.0,
 	},
 	"water_gun": {

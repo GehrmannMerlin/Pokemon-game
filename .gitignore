@@ -8,6 +8,7 @@
 /tmp_emerald_world_preview/
 __pycache__/
 *.pyc
+*.tmp
 .env
 .env.*
 !.env.example

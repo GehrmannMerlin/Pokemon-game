@@ -43,7 +43,7 @@ func _case(item: Array, diagonal: bool) -> void:
 		e.position = b.FLOOR.end - Vector2(24, 24)
 	elif key == "spark":
 		f.position = Vector2(836, 610)
-		e.position = Vector2(966, 610)
+		e.position = Vector2(1430, 430)
 	# 隔离容错测试中的随机命中率，不改变正式数据。
 	if key == "thunder":
 		f.moves[slot] = f.moves[slot].duplicate()
@@ -60,7 +60,7 @@ func _case(item: Array, diagonal: bool) -> void:
 	var end := 268 if clash else 110
 	for tick in end:
 		var fire := tick == 12
-		b.advance(Vector2.RIGHT if fire and key == "spark" else Vector2.ZERO, false, [slot] if fire else [], Vector2.ZERO, [2] if fire and clash else [])
+		b.advance(Vector2.LEFT if fire and key == "spark" else Vector2.ZERO, false, [slot] if fire else [], Vector2.ZERO, [2] if fire and clash else [])
 		flight = flight or not b.projectiles.is_empty()
 		held = held or not b.ranged_clashes.is_empty()
 		for burst in b.bursts:

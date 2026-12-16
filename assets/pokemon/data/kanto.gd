@@ -1452,7 +1452,7 @@ const MOVES := {
 		"name": "舍身冲撞", "type": "normal", "category": "physical", "power": 120, "accuracy": 100, "pp": 15,
 		"official_move_id": 38, "kind": "dash", "windup": 0.38, "recovery": 0.34, "stamina": 22.0,
 		"reach": 58.0, "width": 34.0,
-		"dash_distance": 100.0,
+		"locked_dash": true, "dash_style": "double_edge", "dash_speed": 2050.0,
 		"recoil_fraction": 0.3333333,
 	},
 	"double_hit": {
@@ -1572,7 +1572,7 @@ const MOVES := {
 		"name": "终极冲击", "type": "normal", "category": "physical", "power": 150, "accuracy": 90, "pp": 5,
 		"official_move_id": 416, "kind": "dash", "windup": 0.52, "recovery": 0.62, "stamina": 27.0,
 		"reach": 61.0, "width": 34.0,
-		"dash_distance": 100.0,
+		"locked_dash": true, "dash_style": "giga_impact", "dash_speed": 2050.0,
 	},
 	"gust": {
 		"volley_fx": "gust",
@@ -1858,7 +1858,7 @@ const MOVES := {
 		"official_move_id": 209, "kind": "dash", "windup": 0.24, "recovery": 0.22, "stamina": 14.0,
 		"official_secondary": {"ailment_chance": 30, "meta_ailment_id": 1},
 		"reach": 52.0, "width": 34.0,
-		"dash_distance": 100.0,
+		"locked_dash": true, "dash_style": "spark", "dash_speed": 2050.0,
 	},
 	"splash": {
 		"name": "跃起", "type": "normal", "category": "status", "power": 0, "accuracy": 0, "pp": 40,
@@ -1897,7 +1897,7 @@ const MOVES := {
 		"name": "猛撞", "type": "normal", "category": "physical", "power": 90, "accuracy": 85, "pp": 20,
 		"official_move_id": 36, "kind": "dash", "windup": 0.30, "recovery": 0.27, "stamina": 18.0,
 		"reach": 55.0, "width": 34.0,
-		"dash_distance": 100.0,
+		"locked_dash": true, "dash_style": "take_down", "dash_speed": 2050.0,
 		"recoil_fraction": 0.25,
 	},
 	"thief": {

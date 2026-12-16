@@ -24,17 +24,6 @@ ATLAS_DIR = ROOT / "assets" / "ui" / "showdown" / "ani"
 METADATA_PATH = ROOT / "assets" / "ui" / "showdown" / "dex_sprites.gd"
 SOURCE_URL = "https://play.pokemonshowdown.com/sprites"
 
-EXPECTED_ROSTER_SIZE = 326
-EXPECTED_IMPORT_SIZE = 314
-EXPECTED_JOHTO_IMPORT_SIZE = 80
-RETAIN_EXISTING = {
-    657, 65802, 650, 655, 723, 724, 726, 812, 815, 865, 900, 979,
-}
-JOHTO_ALREADY_PRESENT = {
-    152, 153, 154, 155, 156, 157, 158, 159, 160, 169, 182, 186, 196, 197, 199, 208,
-    212, 230, 233, 242,
-}
-JOHTO_IMPORT_IDS = set(range(152, 252)) - JOHTO_ALREADY_PRESENT
 DEFAULT_WORKERS = 8
 ATLAS_MAX_COLUMNS = 10
 
@@ -45,18 +34,13 @@ class RollbackError(RuntimeError):
 
 def load_roster_entries(path: Path) -> list[dict]:
     entries = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(entries, list) or len(entries) != EXPECTED_ROSTER_SIZE:
-        raise ValueError(f"Expected {EXPECTED_ROSTER_SIZE} roster entries in {path}")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError(f"Expected a non-empty roster in {path}")
 
     playtest_ids = [int(entry["playtest_id"]) for entry in entries]
     if len(set(playtest_ids)) != len(playtest_ids):
         raise ValueError("roster_plan.json contains duplicate playtest_id values")
-    if not RETAIN_EXISTING.issubset(playtest_ids):
-        raise ValueError("roster_plan.json no longer contains the full retained-entry list")
-
-    import_entries = [entry for entry in entries if int(entry["playtest_id"]) not in RETAIN_EXISTING]
-    if len(import_entries) != EXPECTED_IMPORT_SIZE:
-        raise ValueError(f"Expected {EXPECTED_IMPORT_SIZE} importable entries, found {len(import_entries)}")
+    import_entries = [entry for entry in entries if 252 <= int(entry["id"]) <= 493]
 
     for entry in import_entries:
         sprite_id = str(entry["spriteid"])
@@ -65,12 +49,7 @@ def load_roster_entries(path: Path) -> list[dict]:
         if entry.get("dir", "") not in ("", "-shiny"):
             raise ValueError(f"Unexpected sprite directory suffix for {entry['playtest_id']}: {entry['dir']!r}")
 
-    johto_entries = [entry for entry in import_entries if int(entry["id"]) in JOHTO_IMPORT_IDS]
-    if len(johto_entries) != EXPECTED_JOHTO_IMPORT_SIZE:
-        raise ValueError(
-            f"Expected {EXPECTED_JOHTO_IMPORT_SIZE} new Johto entries, found {len(johto_entries)}"
-        )
-    return johto_entries
+    return import_entries
 
 
 def download_gif(url: str) -> bytes:
@@ -282,7 +261,7 @@ def main() -> None:
                 imported_metadata[playtest_id] = metadata
 
         if set(imported_metadata) != {int(entry["playtest_id"]) for entry in pending_entries}:
-            raise ValueError("Imported atlas IDs do not match the missing Johto assets")
+            raise ValueError("Imported atlas IDs do not match the pending Hoenn/Sinnoh assets")
 
         metadata_after = replace_metadata_entries(metadata_before, imported_metadata)
         commit_staged_files(stage_root, imported_metadata, metadata_after)
@@ -293,9 +272,8 @@ def main() -> None:
         if not preserve_stage:
             shutil.rmtree(stage_root, ignore_errors=True)
 
-    print(f"Imported {len(imported_metadata)} missing Johto Gen 5-style animations.")
-    print(f"Retained {len(RETAIN_EXISTING)} existing animations without a Gen 5 animation source.")
-    print("Updated only new Johto atlas timing metadata; the selection layout was not changed.")
+    print(f"Imported {len(imported_metadata)} missing Hoenn/Sinnoh Gen 5-style animations.")
+    print("Selection sprite frame metadata is updated in dex_sprites.gd.")
 
 
 if __name__ == "__main__":
