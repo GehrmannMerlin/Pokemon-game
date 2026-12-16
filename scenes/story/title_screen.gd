@@ -136,6 +136,15 @@ func _draw() -> void:
 	draw_texture_rect(COVER, _cover_bounds(size), false)
 
 
+func show_loading() -> void:
+	_story_button.release_focus()
+	_story_button.disabled = true
+	_story_button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	_story_button.add_theme_color_override("font_disabled_color", Color("#fff5d7"))
+	_story_button.text = "正在进入未白镇…"
+	_battle_button.hide()
+
+
 func _request_story() -> void:
 	if _request_sent:
 		return

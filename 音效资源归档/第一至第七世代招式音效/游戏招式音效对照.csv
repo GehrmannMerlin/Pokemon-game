@@ -63,7 +63,7 @@
 极光束,aurora_beam,已替换,01 第一世代/Aurora Beam.mp3
 咬住,bite,已替换,01 第一世代/Bite.mp3
 暴风雪,blizzard,已替换,01 第一世代/Blizzard.mp3
-泰山压顶,body_slam,已替换,01 第一世代/Body Slam.mp3
+泰山压顶,body_slam,改用 CC0（见 docs/move_sfx_mapping.md）,
 劈瓦,brick_break,已替换,03 第三世代/Brick Break.mp3
 盐水,brine,已替换,04 第四世代/Brine.mp3
 泡沫光线,bubble_beam,已替换,01 第一世代/Bubble Beam.mp3
@@ -71,7 +71,7 @@
 虫鸣,bug_buzz,已替换,04 第四世代/Bug Buzz.mp3
 种子机关枪,bullet_seed,已替换,03 第三世代/Bullet Seed.mp3
 充电光束,charge_beam,已替换,04 第四世代/Charge Beam.mp3
-念力,confusion,已替换,01 第一世代/Confusion.mp3
+念力,confusion,改用 CC0（见 docs/move_sfx_mapping.md）,
 十字劈,cross_chop,已替换,02 第二世代/Cross Chop.mp3
 十字毒刃,cross_poison,已替换,04 第四世代/Cross Poison.mp3
 咬碎,crunch,已替换,02 第二世代/Crunch.mp3
@@ -157,3 +157,4 @@
 双倍奉还,counter,已替换,01 第一世代/Counter.mp3
 镜面反射,mirror_coat,已替换,02 第二世代/Mirror Coat.mp3
 撒娇,charm,已替换,02 第二世代/Charm.mp3
+破坏光线,hyper_beam,已替换,01 第一世代/Hyper Beam.mp3

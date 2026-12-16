@@ -93,6 +93,25 @@ func _attach_neighbor(view: CanvasLayer) -> void:
 	view.terrain.position = Vector3(offset.x, 0, offset.y)
 	add_child(view)
 
+# A door changes the player instance, not the 17 connected outdoor grids.
+# Keep their meshes alive, but stop both the viewport and script updates.
+func park_outdoors() -> void:
+	set_process(false)
+	visible = false
+	world.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	for actor in actors.keys():
+		if not is_instance_valid(actor) or not actor.is_inside_tree():
+			actors[actor].hide()
+			actors[actor].queue_free()
+			actors.erase(actor)
+
+
+func resume_outdoors() -> void:
+	set_process(true)
+	world.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	_process(0)
+
+
 func _prepare_terrain() -> void:
 	terrain.name = town.map_id
 	world.add_child(terrain)
@@ -159,10 +178,23 @@ func _process(_delta: float) -> void:
 	# substep. The camera, canopy shader and actor bodies all use this space.
 	var focus: Vector2 = (manager.player.position + manager.current_map_view.position - town.position) / 16.0
 	_position_camera(focus)
-	_sync_terrain(focus)
+	# The 28-degree camera sees ~15 ground cells north and ~10 per side
+	# at unit aspect. Pad for tall props, cast shadows and fast edge steps.
+	# Terrain is already placed: never bake geometry on a walking frame.
+	var viewport_size := world.get_visible_rect().size
+	var reach := Vector2(maxf(22, 11 * viewport_size.x / maxf(viewport_size.y, 1) + 6), 22)
+	var nearby := Rect2(focus - reach, reach * 2)
+	if town == manager.current_map_view or _touches_view(nearby):
+		_sync_terrain(focus)
 	for adjacent: CanvasLayer in _outdoor_neighbors():
-		if adjacent != null:
+		if adjacent != null and (adjacent.town == manager.current_map_view or adjacent._touches_view(nearby)):
 			adjacent._sync_terrain(focus)
+
+
+func _touches_view(area: Rect2) -> bool:
+	var origin := Vector2(terrain.position.x, terrain.position.z)
+	return area.intersects(Rect2(origin, Vector2(town.map_size_pixels) / 16.0))
+
 
 func _sync_terrain(focus: Vector2) -> void:
 	if leaves: leaves.set_shader_parameter("player_xz",focus)
@@ -376,6 +408,20 @@ func _batch(mesh:ArrayMesh,poses:Array,paint:Material,mode:int) -> void:
 	batch.cast_shadow=mode
 	terrain.add_child(batch)
 
+# Godot culls a MultiMesh as one bounding box. Split only the two dense
+# trunk and shadow batches, not the eight already smaller leaf variants.
+# This preserves every transform and lets the renderer reject far strips.
+func _wood_batch(mesh: ArrayMesh, poses: Array, paint: Material, mode: int) -> void:
+	var groups := {}
+	for pose: Transform3D in poses:
+		var key := Vector2i(floori(pose.origin.x / 12.0), floori(pose.origin.z / 12.0))
+		if not groups.has(key):
+			groups[key] = []
+		groups[key].append(pose)
+	for group: Array in groups.values():
+		_batch(mesh, group, paint, mode)
+
+
 func _forest() -> void:
 	leaves=ShaderMaterial.new()
 	leaves.shader=preload("res://scenes/story/leaf_billboard.gdshader")
@@ -397,9 +443,9 @@ func _forest() -> void:
 			trunks.append(Transform3D(basis.rotated(Vector3.UP,key%360*PI/180),root))
 	for variant in groups:
 		_batch(_crown(variant),groups[variant],leaves,GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_batch(_wood_mesh(false),trunks,material,GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+	_wood_batch(_wood_mesh(false),trunks,material,GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 	# A fixed invisible canopy casts the sun shadow independently of camera yaw.
-	_batch(_wood_mesh(true),trunks,material,GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_wood_batch(_wood_mesh(true),trunks,material,GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
 
 func _woodland(x:int,z:int) -> bool:
 	if z==19 and x>0 and x<20: return false

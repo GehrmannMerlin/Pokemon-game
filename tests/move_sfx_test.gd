@@ -44,6 +44,8 @@ func _run() -> void:
 			silent.append(String(move.get("name", "?")))
 		var fallback := String(move.name) in ["黄金水手里剑", "雪景", "爬击"]
 		var folder := "move_emerald" if fallback else "move_gen7"
+		if move.get("official_move_id") in [34, 62, 76, 93, 323, 330, 423, 428, 435, 457, 585]:
+			folder = "move_cc0"
 		_check(stream.resource_path.get_base_dir().ends_with(folder), "音效来源错误 " + move.name)
 		seen[stream.resource_path] = true
 	_check(missing.is_empty(), "有招式查不到音效：%s" % ", ".join(missing))

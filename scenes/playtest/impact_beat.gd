@@ -26,7 +26,8 @@ func _ready() -> void:
 	set_process(false)
 
 
-func queue_impact(frame: int, strength: Strength, point: Vector2, height: float, direction: Vector2) -> void:
+func queue_impact(frame: int, strength: Strength, point: Vector2, height: float,
+		direction: Vector2, flash_enabled := true) -> void:
 	if frame - _impact_frame < REPEAT_STOP_GAP and strength <= _strength:
 		return
 	_impact_frame = frame
@@ -35,7 +36,8 @@ func queue_impact(frame: int, strength: Strength, point: Vector2, height: float,
 	contact_height = height
 	_direction = direction.normalized()
 	_stop_left = STOP_TICKS[strength]
-	_flash_pending = true
+	# Dedicated full-field impacts must leave the HUD and move artwork readable.
+	_flash_pending = flash_enabled
 	hide()
 	set_process(false)
 

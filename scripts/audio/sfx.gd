@@ -186,12 +186,12 @@ static func play(host: Node, stream: AudioStream, volume_db: float = UI_VOLUME_D
 
 ## 战斗音效：抬高音量、短音放慢、并把 BGM 短暂压下去一档。
 static func play_battle(host: Node, stream: AudioStream, volume_db: float = BATTLE_VOLUME_DB,
-		pitch_scale: float = 1.0) -> AudioStreamPlayer:
-	return _spawn(host, stream, volume_db, pitch_scale, true)
+		pitch_scale: float = 1.0, music_duck_db := DUCK_DB) -> AudioStreamPlayer:
+	return _spawn(host, stream, volume_db, pitch_scale, true, music_duck_db)
 
 
 static func _spawn(host: Node, stream: AudioStream, volume_db: float, pitch_scale: float,
-		battle: bool) -> AudioStreamPlayer:
+		battle: bool, music_duck_db := DUCK_DB) -> AudioStreamPlayer:
 	if host == null or stream == null or not host.is_inside_tree():
 		return null
 	var path := stream.resource_path
@@ -202,7 +202,8 @@ static func _spawn(host: Node, stream: AudioStream, volume_db: float, pitch_scal
 
 	# 只对原作 SE 做「短音拉长」；水炮的自制音、宝可梦叫声都不动。
 	if battle and path.begins_with("res://assets/audio/sfx/") and not (
-			path.contains("/clash/") or path.contains("/move_gen7/") or path.contains("/move_emerald/") or stream in [HIT_NORMAL, HIT_SUPER, HIT_WEAK]):
+			path.contains("/clash/") or path.contains("/move_gen7/") or path.contains("/move_cc0/") or
+			path.contains("/move_emerald/") or stream in [HIT_NORMAL, HIT_SUPER, HIT_WEAK]):
 		var length := stream.get_length()
 		if length > 0.0 and length < SHORT_STREAM_SECONDS and is_equal_approx(pitch_scale, 1.0):
 			pitch_scale = SHORT_STREAM_PITCH
@@ -231,7 +232,7 @@ static func _spawn(host: Node, stream: AudioStream, volume_db: float, pitch_scal
 	player.play()
 	_last_played[path] = now
 	if battle:
-		_duck_music(host)
+		_duck_music(host, music_duck_db)
 	return player
 
 
@@ -246,7 +247,7 @@ static func _voices_of(host: Node) -> Array[AudioStreamPlayer]:
 
 
 ## 短暂压低 BGM，保证战斗音效透得出来；期间再有音效触发就续期（token 递增）。
-static func _duck_music(host: Node) -> void:
+static func _duck_music(host: Node, music_duck_db: float) -> void:
 	var bus := AudioServer.get_bus_index(MUSIC_BUS)
 	if bus < 0 or not is_instance_valid(host) or not host.is_inside_tree():
 		return
@@ -254,7 +255,7 @@ static func _duck_music(host: Node) -> void:
 		_music_rest_db = AudioServer.get_bus_volume_db(bus)
 	_duck_token += 1
 	var token := _duck_token
-	AudioServer.set_bus_volume_db(bus, _music_rest_db + DUCK_DB)
+	AudioServer.set_bus_volume_db(bus, _music_rest_db + music_duck_db)
 	var timer := host.get_tree().create_timer(DUCK_HOLD_MS / 1000.0)
 	timer.timeout.connect(func() -> void:
 		if token == _duck_token and not is_nan(_music_rest_db):

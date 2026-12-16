@@ -2,6 +2,7 @@ extends Node3D
 
 const Layout = preload("res://scenes/playtest/arena_art.gd")
 const Fighter = preload("res://scenes/playtest/fighter.gd")
+const CONFUSION_WARP = preload("res://scenes/playtest/confusion_warp.gdshader")
 const ANGLE := 46.0
 const EFFECT_MARGIN := 180
 const FLOOR_EFFECT_Y := 0.95
@@ -175,8 +176,9 @@ func sprite_for(fighter: Fighter) -> Sprite3D:
 	return _fighters[fighter]
 
 
-func sync_fighter(fighter: Fighter) -> void:
+func sync_fighter(fighter: Fighter, bursts: Array = []) -> void:
 	var proxy := sprite_for(fighter)
+	_sync_confusion_warp(proxy, fighter, bursts)
 	# Camera resets also sync reserves and fighters still inside their balls.
 	if not fighter.visible:
 		proxy.hide()
@@ -209,6 +211,33 @@ func sync_fighter(fighter: Fighter) -> void:
 		proxy.modulate.a *= 1.0 - morph
 		if morph >= 1.0:
 			proxy.hide()
+
+
+# Use the same lb_hit clock as the optical shell. There is no timer or status
+# on Fighter to leak into another party member, a replay, or the next cast.
+func _sync_confusion_warp(proxy: Sprite3D, fighter: Fighter, bursts: Array) -> void:
+	var mat := proxy.material_override as ShaderMaterial
+	if proxy.material_override != null and (mat == null or mat.shader != CONFUSION_WARP):
+		return
+	if fighter.visible and fighter.visual.visible and fighter.dragon_rush_morph <= 0.0:
+		for index in range(bursts.size() - 1, -1, -1):
+			var hit: Dictionary = bursts[index]
+			if hit.kind != "lb_hit" or hit.style != "confusion" or hit.get("victim") != fighter or hit.left <= 0:
+				continue
+			if mat == null:
+				mat = ShaderMaterial.new()
+				mat.shader = CONFUSION_WARP
+				mat.set_shader_parameter("heel", Fighter.ANCHOR)
+				proxy.material_override = mat
+			mat.set_shader_parameter("pose_atlas", fighter.frame.atlas)
+			mat.set_shader_parameter("cell_origin", fighter.frame.region.position)
+			mat.set_shader_parameter("cell_size", fighter.frame.region.size)
+			mat.set_shader_parameter("mirrored", fighter.visual.flip_h)
+			mat.set_shader_parameter("direction", -1.0 if hit.direction.x < 0.0 else 1.0)
+			mat.set_shader_parameter("progress", 1.0 - float(hit.left) / float(hit.max))
+			return
+	if mat != null:
+		proxy.material_override = null
 
 
 func _projected_bounds() -> Rect2:

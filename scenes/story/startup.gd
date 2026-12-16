@@ -39,10 +39,33 @@ func _open_world_map(map_id: StringName, spawn_id: StringName) -> void:
 	world.name = "EmeraldWorld"
 	world.configure_player(_hero_id, _trainer_name)
 	world.home_requested.connect(_show_title_screen)
+	# Retain the actual title above the map and HUD, not a GPU readback.
+	# SubViewportContainer may still be sampling an empty texture the first
+	# time it is drawn. The underlying DataMap must never be our loading UI.
+	var cover: CanvasLayer
+	if _view is TitleScreen and DisplayServer.get_name() != "headless":
+		cover = CanvasLayer.new()
+		cover.name = "StoryLoading"
+		cover.layer = 20
+		add_child(cover)
+		_view.reparent(cover, false)
+		_view.show_loading()
+		_view = null
+		world.process_mode = Node.PROCESS_MODE_DISABLED
 	_change_view(world)
-	if not await world.open_map(map_id, spawn_id, Vector2i.DOWN):
+	if cover != null:
+		# Present the click feedback before starting the first map build.
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
+	if not await world.open_map(map_id, spawn_id, Vector2i.DOWN, cover != null):
+		if cover != null:
+			cover.queue_free()
 		push_error("Could not open authored story map %s" % map_id)
 		_show_title_screen()
+		return
+	if cover != null:
+		world.process_mode = Node.PROCESS_MODE_INHERIT
+		cover.queue_free()
 
 
 func _show_battle_playtest() -> void:

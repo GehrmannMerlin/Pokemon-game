@@ -9,6 +9,11 @@ const Bulldoze = preload("res://scenes/playtest/bulldoze_art.gd")
 const Fighter = preload("res://scenes/playtest/fighter.gd")
 
 const LIFE := {
+	"ice_fang": {"cast": 8, "hit": 20, "status": 18},
+	"zen_headbutt": {"cast": 8, "hit": 17, "status": 13},
+	"head_smash": {"cast": 9, "hit": 22, "recoil": 15},
+	"play_rough": {"cast": 9, "hit": 18, "status": 20},
+	"body_slam": {"cast": 9, "hit": 18, "status": 20},
 	"sucker_punch": {"cast": 8, "hit": 13, "fail": 10},
 	"cross_poison": {"cast": 13, "hit": 17, "status": 23},
 	"waterfall": {"cast": 15, "hit": 23, "status": 12},
@@ -42,8 +47,11 @@ static func event(style: String, phase: String, fighter: Fighter, direction: Vec
 		"direction": direction, "lift": fighter.height, "sprite_scale": fighter.sprite_scale,
 		"reach": reach, "left": lifetime, "max": lifetime,
 	}
-	# The stomp perimeter is fixed in world space; the separate debuff clings to the recipient.
-	if phase in ["status", "fail"] or (phase == "cast" and (style == "aqua_tail" or Rush.ARTISTS.has(style))):
+	# Contact normally stays at the strike point. The closing jaws, in contrast,
+	# grip the actual recipient even if knockback begins on the very first tick.
+	var grip := style == "ice_fang" and phase == "hit"
+	var follow_cast := phase == "cast" and (style == "aqua_tail" or Rush.ARTISTS.has(style))
+	if grip or follow_cast or phase in ["status", "fail", "recoil"]:
 		effect["fighter"] = fighter
 	return effect
 
@@ -57,7 +65,11 @@ static func project(view, event_data: Dictionary) -> Dictionary:
 	var progress: float = event_data.progress if phase == "windup" else (
 		1.0 - float(event_data.left) / float(event_data.max))
 	var holder: Fighter = event_data.get("fighter")
-	if phase == "status" and (not is_instance_valid(holder) or holder.hp <= 0 or not holder.visible):
+	# A final recoil can itself cause a KO: keep its fracture while the user is onstage.
+	var attached := phase in ["status", "recoil"] or (style == "ice_fang" and phase == "hit")
+	if attached and (not is_instance_valid(holder) or not holder.visible):
+		return {}
+	if phase == "status" and holder.hp <= 0:
 		return {}
 	if is_instance_valid(holder):
 		if style == "aqua_tail" and phase == "cast":
@@ -102,6 +114,7 @@ static func project(view, event_data: Dictionary) -> Dictionary:
 				court = footprint.court
 	return {
 		"style": style, "phase": phase, "ground": floor_point, "origin": origin,
+		"marker": event_data.get("marker", ""),
 		"power": event_data.get("power", 20.0), "critical": event_data.get("critical", false),
 		"target": target, "forward": forward, "progress": progress, "scale": scale, "radius": radius,
 		"radius_y": radius * 0.7, "rim": rim, "court": court,

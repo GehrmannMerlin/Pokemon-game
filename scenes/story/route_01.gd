@@ -216,5 +216,5 @@ func _forest() -> void:
 		trunks.append(Transform3D(basis.rotated(Vector3.UP, key % 360 * PI / 180), root))
 	for variant in groups:
 		_batch(_crown(variant), groups[variant], leaves, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_batch(_wood_mesh(false), trunks, material, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
-	_batch(_wood_mesh(true), trunks, material, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_wood_batch(_wood_mesh(false), trunks, material, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+	_wood_batch(_wood_mesh(true), trunks, material, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)

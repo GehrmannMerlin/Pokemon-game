@@ -24,7 +24,7 @@ func _ready() -> void:
 func configure(source_map: Dictionary, player_actor: Node2D) -> void:
 	map_data = source_map
 	actor = player_actor
-	_metatiles = MapCatalog.metatile_index(map_data.get("tilesets", {}))
+	_metatiles = {}
 	_refresh_status()
 	queue_redraw()
 
@@ -48,6 +48,8 @@ func inspect_cell(cell: Vector2i) -> Dictionary:
 		return {}
 	var terrain: Dictionary = grid[cell.y][cell.x]
 	var metatile_id := int(terrain.get("metatile_id", -1))
+	if _metatiles.is_empty():
+		_metatiles = MapCatalog.metatile_index(map_data.get("tilesets", {}))
 	var metatile: Dictionary = _metatiles.get(metatile_id, {})
 	return {
 		"cell": cell,
@@ -154,7 +156,7 @@ func _build_status_label() -> void:
 
 
 func _refresh_status() -> void:
-	if _status_label == null:
+	if not visible or _status_label == null:
 		return
 	if actor == null or not is_instance_valid(actor):
 		_status_label.text = "F3 调试 | F4 图层 | F5 快速切图 | 当前图层：%s" % layer_view

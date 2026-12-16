@@ -252,6 +252,57 @@ def read_existing() -> tuple[set[int], dict[int, set[int]]]:
     return data_ids, old_species_moves
 
 
+RANGED_NOTES = {
+    "solar_beam": "晴天直接发射。其他天气先聚能，冷却后再按释放，期间锁定其他招式。换下取消聚能。",
+    "water_spout": "喷出高压水柱。发射时剩余 HP 越多威力越大，最高 150，最低 1。",
+    "muddy_water": "掀起浑浊的宽幅水浪扫过地面。可跳过；命中后有 30% 概率降低对手 1 级命中率。",
+    "aurora_beam": "七彩光束追踪目标。命中后有 10% 概率降低对手 1 级物攻。",
+    "moonblast": "头顶升起满月，月光持续照射，结算一次。命中后有 30% 概率降低对手 1 级特攻。",
+}
+
+
+def apply_realtime_move(entry: dict, key: str) -> None:
+    """Convert selected imported moves without replacing stats, PP or typed damage."""
+    if key in RANGED_NOTES:
+        entry.update({"five_style": key, "playtest_note": RANGED_NOTES[key]})
+        if key == "solar_beam":
+            entry["charge_windup"] = 0.5
+        elif key == "water_spout":
+            entry["cooldown_power"] = 150
+        else:
+            stat = {"aurora_beam": "attack", "moonblast": "special_attack", "muddy_water": "accuracy"}[key]
+            chance = 10 if key == "aurora_beam" else 30
+            entry.update({"target_stages": {stat: -1}, "stage_chance": chance,
+                          "official_secondary": {"stat_chance": chance}})
+            if key == "muddy_water":
+                # Match the playable Surf's geometry, not its accuracy, PP or secondary effects.
+                entry.pop("speed", None)
+                entry.pop("aerial", None)
+                entry.update({"kind": "ground", "width": 380.0, "wave_speed": 1600.0,
+                              "windup": 0.39, "recovery": 0.23})
+        return
+    if key == "discharge":
+        entry.pop("speed")
+        entry.pop("width")
+        entry.update({"kind": "ground", "discharge_fx": True, "reach": 300.0,
+                      "official_secondary": {"meta_ailment_id": 1, "ailment_chance": 30},
+                      "playtest_note": "自身周围半径 300，一次电击，覆盖空中目标；30% 麻痹。"})
+        return
+    entry.update({"kind": "dash", "locked_dash": True, "dash_speed": 2050.0,
+                  "requires_height_contact": True, "contact": True,
+                  "directional_rush_fx": key, "dash_style": key, "close_vfx": key})
+    if key == "ice_fang":
+        entry.update({"windup": 0.13, "bite": True,
+                      "official_secondary": {"meta_ailment_id": 3, "ailment_chance": 10, "flinch_chance": 10},
+                      "playtest_note": "全场索敌突进咬击；冰冻和畏缩各独立判定 10%。"})
+    elif key == "zen_headbutt":
+        entry.update({"windup": 0.18, "official_secondary": {"flinch_chance": 20},
+                      "playtest_note": "全场索敌突进，以前额撞击；20% 畏缩。"})
+    elif key == "head_smash":
+        entry.update({"windup": 0.28, "recoil_fraction": 0.5,
+                      "playtest_note": "全场索敌突进；承受实际造成伤害的一半作为反伤。"})
+
+
 def main() -> None:
     existing_ids, old_moves = read_existing()
     target_ids = sorted(REGIONS)
@@ -562,6 +613,12 @@ def main() -> None:
                 if move["identifier"] == "string-shot":
                     entry["status_effect"] = "string_shot"
             entry["playtest_note"] = "实时效果按现有试玩版的能力阶级效果接入；前后摇按变化招式基线配置。"
+        elif key in RANGED_NOTES or key in {"ice_fang", "zen_headbutt", "head_smash", "discharge"}:
+            apply_realtime_move(entry, key)
+        elif move_id == 63:
+            # Keep the single-shot visual, base recovery and fixed real-time recharge.
+            entry.update({"recovery": 0.75, "lens_beam_fx": "hyper_beam", "recharge_frames": 600})
+            entry["playtest_note"] = "真实发射后回气 600 个战斗帧，不能主动行动。0.75 秒基础后摇和共用冷却并行计时，均保留原速度修正。"
         else:
             entry["playtest_note"] = "实时攻击类别按原始物理／特殊分类映射，冷却按威力与起手速度共享公式推导；射程、命中框和体力消耗采用试玩版类别基线。"
         lines.append(f"\t{gd(key)}: {gd(entry)},")

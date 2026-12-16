@@ -1,5 +1,8 @@
 extends RefCounted
 
+const LensBeam = preload("res://scenes/playtest/lens_beam_art.gd")
+const Legendary = preload("res://scenes/playtest/legendary_effect.gd")
+const FiveRanged = preload("res://scenes/playtest/five_ranged_effect.gd")
 const Volley = preload("res://scenes/playtest/volley_effect.gd")
 const ChargeBeam = preload("res://scenes/playtest/charge_beam_effect.gd")
 const Electric = preload("res://scenes/playtest/electric_effect.gd")
@@ -82,7 +85,7 @@ static func _uses_shared_debris(move: Dictionary) -> bool:
 
 
 static func _is_sustained(move: Dictionary) -> bool:
-	return (move.get("volley_fx") in ["heat_wave","bubble_beam","hurricane","icy_wind","flash_cannon","power_gem"] or move.get("charged_fx") == "charge_beam" or move.has("flame_frames") or move.get("ice_trail", false) or move.get("hydro_pump", false)
+	return (move.has("legendary_fx") or move.has("five_style") or move.get("volley_fx") in ["heat_wave","bubble_beam","hurricane","icy_wind","flash_cannon","power_gem"] or move.get("charged_fx") == "charge_beam" or move.has("flame_frames") or move.get("ice_trail", false) or move.get("hydro_pump", false)
 		or move.has("pulse_frames") or move.has("wave_speed") or move.get("psyshock_effect", false))
 
 
@@ -104,6 +107,16 @@ static func _draw_participant(canvas: CanvasItem, view: Arena, shot: Dictionary,
 		outward: Vector2, scale: float, age: int, advantage: float) -> void:
 	var move: Dictionary = shot.move
 	var time := float(age)
+	if move.has("legendary_fx"):
+		Legendary.flight(canvas, view, shot, int(shot.release_frame) + shot.path.points.size() + age,
+			null, [], {}, center)
+		return
+	if move.has("five_style") and not move.has("wave_speed"):
+		FiveRanged.stream(canvas, view, shot, int(shot.release_frame) + shot.path.points.size() + age, 1.0, center)
+		return
+	if move.has("lens_beam_fx"):
+		LensBeam.held(canvas, view, shot, center, -outward, scale, age)
+		return
 	if move.get("volley_fx") in Volley.Arcane.KEYS:
 		Volley.Arcane.held(canvas,view,shot,center,-outward,scale,age)
 		return
@@ -150,7 +163,7 @@ static func _draw_participant(canvas: CanvasItem, view: Arena, shot: Dictionary,
 
 	var finish := center + outward * (4.0 - 3.0 * advantage) * scale
 	if move.has("wave_speed"):
-		SurfEffect.draw_clash(canvas, finish, outward, scale, time)
+		SurfEffect.draw_clash(canvas, finish, outward, scale, time, move.get("five_style") == "muddy_water")
 		return
 	var source = shot.source
 	if move.get("hydro_pump", false):

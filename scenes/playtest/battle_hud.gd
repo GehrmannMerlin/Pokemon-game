@@ -201,13 +201,17 @@ func refresh() -> void:
 	if showing_struggle != _showing_struggle:
 		_showing_struggle = showing_struggle
 		_layout_controls()
-	var input_blocked: bool = finished or battle.is_showing_entrance() or battle.is_mega_evolving()
+	var input_blocked: bool = finished or battle.is_showing_entrance() or battle.is_mega_evolving() or (
+		battle.player != null and (battle.player.recharge_left > 0 or battle.player.pending_cast.get("solar_phase") == "charge"))
+	var solar_lock: bool = battle.player != null and battle.player.solar_charge.active()
 	_refresh_party_slots(_player_slots, battle.player_party, battle.player_party_slot, not battle.can_switch_party())
 	_refresh_party_slots(_enemy_slots, battle.enemy_party, battle.enemy_party_slot, true)
 	for slot in range(skill_buttons.size()):
 		var button := skill_buttons[slot]
 		button.visible = slot == 0 if _showing_struggle else slot < usable_slots
 		button.disabled = not button.visible or input_blocked or (not _showing_struggle and not battle.player.has_pp(slot))
+		if solar_lock:
+			button.disabled = button.disabled or not battle.player.solar_charge.allows(slot) or not _solar_ready(battle.player)
 	if battle.player != null and battle.enemy != null:
 		_track(_view("player", battle.player), battle.player)
 		_track(_view("enemy", battle.enemy), battle.enemy)
@@ -264,7 +268,23 @@ func _refresh_party_slots(buttons: Array[Button], party: Array, active: int, blo
 			button.tooltip_text += "\n" + _badge_text(fighter,key)
 
 
+# A stored beam has already paid its stamina cost. Only the original slot may be fired.
+func _solar_ready(f) -> bool:
+	var slot: int = f.solar_charge.slot
+	return slot >= 0 and f.cooldowns[slot] == 0 and f.can_act() and f.has_pp(slot) and (
+		f.fail_left == 0 and not f.effects.has("畏缩") and Status.blocked(f, f.moves[slot]) == ""
+		and f.can_start_move_at_height(f.moves[slot]) and not battle._ranged_release_locked())
+
+
 func _badge_text(f,key: String) -> String:
+	if key == "聚能":
+		if f.pending_cast.get("solar_phase") == "charge": return "日光束 · 聚能中"
+		if f.pending_cast.get("solar_phase") == "fire": return "日光束 · 释放中"
+		var slot: int = f.solar_charge.slot
+		if f.cooldowns[slot] > 0: return "日光束已聚能 · 冷却%d秒" % ceili(f.cooldowns[slot] / 60.0)
+		if not _solar_ready(f): return "日光束已聚能"
+		return "日光束 · 再按 %s 释放" % KEY_LABELS[slot] if f == battle.player else "日光束 · 就绪"
+	if key == "回气": return "回气 %d秒" % ceili(f.recharge_left / 60.0)
 	var left := int(f.effects[key])
 	if key == "剧毒": return "剧毒 ×%d" % f.toxic
 	if left < 0 or key == "畏缩": return key
@@ -279,6 +299,10 @@ func _conditions(f, bounds: Rect2, mirrored: bool) -> float:
 	if f.major != "":
 		labels.erase(f.major)
 		labels.push_front(f.major)
+	if f.recharge_left > 0:
+		labels.push_front("回气")
+	if f.solar_charge.active() or f.pending_cast.get("solar_phase") == "charge":
+		labels.push_front("聚能")
 	var offset := 0.0
 	var row := 0
 	for key: String in labels:
@@ -289,7 +313,9 @@ func _conditions(f, bounds: Rect2, mirrored: bool) -> float:
 			offset = 0
 		var x := bounds.end.x - offset - width if mirrored else bounds.position.x + offset
 		var box := Rect2(x,bounds.end.y + 5 + row * 23,width,20)
-		draw_style_box(_style(Status.tint(key),Color.WHITE,1,7),box)
+		var tint := Color("#965214") if key == "回气" else Status.tint(key)
+		if key == "聚能": tint = Color("#286338")
+		draw_style_box(_style(tint,Color.WHITE,1,7),box)
 		_center(box.get_center()+Vector2(0,4),title,SIZE_SMALL,Color.WHITE)
 		offset += width + 4
 	return 0 if labels.is_empty() else (row + 1) * 23
@@ -495,14 +521,15 @@ func _draw_weather(center_x: float) -> void:
 
 func _draw_skill(slot: int, struggle := false) -> void:
 	var player = battle.player
-	var move: Dictionary = Roster.get_move("struggle") if struggle else player.moves[slot]
+	var move: Dictionary = Roster.get_move("struggle") if struggle else player.equipped_move(slot)
 	var cooldown: int = player.struggle_cooldown if struggle else player.cooldowns[slot]
 	var button := skill_buttons[slot]
 	var center := button.get_rect().get_center()
-	var gold: bool = move.get("gold_shuriken", false)
+	var stored: bool = player.solar_charge.slot == slot
+	var gold: bool = move.get("gold_shuriken", false) or stored
 	var out_of_pp: bool = not struggle and player.pp_left[slot] == 0
 	var lock := Status.blocked(player,move)
-	var dim: bool = (lock != "" or cooldown > 0 or player.stamina <= float(move.stamina)
+	var dim: bool = (lock != "" or cooldown > 0 or (not stored and player.stamina <= float(move.stamina))
 		or player.break_left > 0 or button.disabled)
 	var hovered := button.is_hovered() and not dim
 	var shade := 0.55 if dim else (1.0 if hovered else 0.88)
@@ -535,6 +562,13 @@ func _draw_skill(slot: int, struggle := false) -> void:
 			var start := -TAU * 0.25
 			draw_arc(center, SKILL_RADIUS - 1.0, start, start + TAU * clampf(cooldown / duration, 0.0, 1.0),
 				48, GOLD, 2.4, true)
+	elif not player.solar_charge.allows(slot):
+		draw_arc(center + Vector2(0, -2), 5, PI, TAU, 16, Color.WHITE, 2, true)
+		draw_rect(Rect2(center + Vector2(-7, -2), Vector2(14, 10)), Color.WHITE)
+		draw_circle(center + Vector2(0, 3), 2, INK)
+	elif stored and not dim:
+		draw_arc(center, SKILL_RADIUS + 2, 0, TAU, 36, GOLD, 2, true)
+		_center(center + Vector2(0, 4), "释放", SIZE_SMALL, Color.WHITE, 2)
 	else:
 		draw_texture_rect(TypeArt.icon(move.type), Rect2(center - TYPE_ICON_SIZE * 0.5, TYPE_ICON_SIZE),
 			false, modulate_icon)
@@ -625,12 +659,31 @@ func _banner(_fighter: Node2D, bounds: Rect2, mirrored: bool, view: Dictionary) 
 	_center(Vector2(rect.get_center().x, baseline), name, SIZE_MID, Color(INK, alpha), 0, true)
 
 
+# Separate the real recoil from its paired impact after projection, including
+# nearly vertical attacks where a world-space push would put both on one row.
+func _damage_point(event: Dictionary) -> Vector2:
+	var pos: Vector2 = battle.world_view.screen_point(event.position, event.lift)
+	if not event.has("smash_victim"):
+		return pos
+	var hit: Dictionary = event.smash_victim
+	var victim: Vector2 = battle.world_view.screen_point(hit.position, hit.lift)
+	var margin := font.get_string_size(event.amount, HORIZONTAL_ALIGNMENT_LEFT, -1.0, SIZE_MID).x * .5 + 12.0
+	var gap := margin + font.get_string_size(hit.amount, HORIZONTAL_ALIGNMENT_LEFT, -1.0, SIZE_MID).x * .5 + 18.0
+	var width := get_viewport_rect().size.x
+	var side := -1.0 if pos.x < victim.x else 1.0
+	if victim.x + side * gap < margin or victim.x + side * gap > width - margin:
+		side = -side
+	pos.x = clampf(victim.x + side * gap, margin, width - margin)
+	pos.y = maxf(36.0, minf(pos.y - 26.0, victim.y - 48.0))
+	return pos
+
+
 ## 伤害数字只画数字本身，不带底板与描边外壳。
 func _draw_damage() -> void:
 	for event: Dictionary in battle.damage_numbers:
 		var age := DAMAGE_FRAMES - int(event.left)
 		var rise := minf(float(age) * 1.4, 16.0)
-		var pos: Vector2 = battle.world_view.screen_point(event.position, event.lift) - Vector2(0.0, rise)
+		var pos := _damage_point(event) - Vector2(0.0, rise)
 		var alpha := clampf(float(event.left) / 10.0, 0.0, 1.0)
 		var baseline := pos.y + (font.get_ascent(SIZE_MID) - font.get_descent(SIZE_MID)) * 0.5
 		_center(Vector2(pos.x, baseline), event.amount, SIZE_MID, Color(event.color, alpha), 3, true)

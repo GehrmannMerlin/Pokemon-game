@@ -1,11 +1,13 @@
 extends RefCounted
-## Keep the warning, AI and damage check on the same caster-centered disk.
+## Shared disk geometry. Anchor at the caster for Bulldoze or the frozen landing for Body Slam.
 ## Only the part inside the movement bounds counts towards the area.
 const Layout = preload("res://scenes/playtest/arena_art.gd")
 const FLOOR := Layout.FLOOR
 
 
 static func reach(move: Dictionary, origin: Vector2) -> float:
+	if move.has("slam_leap"):
+		return _quarter_radius(origin)
 	var base := float(move.get("reach", 0.0))
 	if move.get("close_vfx", "") != "bulldoze":
 		return base
@@ -23,6 +25,22 @@ static func reach(move: Dictionary, origin: Vector2) -> float:
 		else:
 			low = r + 1
 	return low
+
+
+# Solve once at the apex. Do not round or inflate the footprint for a faceted outline.
+static func _quarter_radius(origin: Vector2) -> float:
+	var target := FLOOR.get_area() * 0.25
+	var low := sqrt(target / PI)
+	if FLOOR.grow(-low).has_point(origin):
+		return low
+	var high := 2.0 * low
+	for i in 23:
+		var mid := (low + high) * 0.5
+		if covered_area(origin, mid) < target:
+			low = mid
+		else:
+			high = mid
+	return high
 
 
 static func covered_area(origin: Vector2, radius: float) -> float:

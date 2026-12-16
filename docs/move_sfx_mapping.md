@@ -1,6 +1,40 @@
 # 招式专属音效（move_emerald）
 
-试玩版里每一招出手时播放的原作招式音效。数据来自本地音效包
+## 实时战斗出手声与命中声
+
+开放素材混制与验证：[制裁光砾等四招](legendary_audio.md) · [日光束等五招](celestial_water_audio.md) · [冰冻牙等四招](fang_hammer_discharge_audio.md)。
+
+当前入口是 `MoveSfx`，优先按招式编号查询 CC0 专用声部、Gen7、绿宝石，中文名用于兜底。下文绿宝石表记录的是备用来源。原音在 `音效资源归档/第一至第七世代招式音效/`，Gen7 WAV 由 `scripts/tools/build_gen7_sfx.py` 生成。
+
+- 泰山压顶（#34）：离地首帧起风；实际落地才播地鸣（−14 dB），即使闪避或免疫也能听出落点。实际扣 HP 时另有一次短促重击，替代通用命中声。落地前中断则没有地鸣，也没有重击。
+- 念力（#93）：实际发出光波时开始扫频；扣 HP 才播一次扭曲短音，和“混乱”附加效果无关。对波改用不含发射瞬态的持续音；闪避、替身、免疫、丢失目标均不播扭曲音。两招的命中音均按克制等级使用 −11 / −13 / −15 dB。
+- 嬉闹：突进首帧播放原释放音，在 0.39 秒前收音，避免追踪时提前听到连打。实际扣 HP 时用原录音中的 128 毫秒轻击替代一次通用命中音。
+- 破坏光线用 `Hyper Beam part 1.mp3` 的 0.716–0.966 秒片段随实际前摇变速。真实发射时切到 `Hyper Beam.mp3` 的 3.178–3.978 秒段，接触或失去目标时收音。只有进入对波才正向循环 3.52–4.16 秒的持续段；需保留 `hyper_beam_clash.wav.import` 的循环配置。
+
+验证：`godot --headless --path . --script res://tests/four_move_audio_test.gd`。测试根据实际战斗新增的播放器核对出手帧、命中帧、闪避、取消和对波。
+
+### 泰山压顶、念力：开放音源与重建
+
+下列作者发布页均标注 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，Kenney 包内的 `License.txt` 也标明 CC0。六个混剪 WAV 存放于 `assets/audio/sfx/move_cc0/`，制作脚本未读入游戏录音。许可范围限于此处的开放素材与混剪，不涵盖游戏其他美术、录音或第三方作品。旧录音归档仍保留，#34 和 #93 不再从 Gen7 表加载。
+
+| 作者／发布页 | 原始下载与包内文件 | 用途与处理 |
+|---|---|---|
+| [pyranostudios · Air whoosh](https://opengameart.org/content/air-whoosh) | [whoosh2_0.wav](https://opengameart.org/sites/default/files/whoosh2_0.wav) | 将同一阵风剪成两段，分别加速／减速，对应起跳和俯冲；低电平叠入落尘。 |
+| [Iwan ‘qubodup’ Gabovitch · Impact](https://opengameart.org/content/impact) | [qubodupImpact.7z](https://opengameart.org/sites/default/files/qubodupImpact.7z) 内 `qubodupImpact/qubodupImpactStone.flac`、`qubodupImpact/qubodupImpactMeat02.flac` | 石质瞬态加速做蹬地、降调做落地；第二条削去尾音，混入短促的碰撞瞬态，只有实际命中才响。 |
+| [Kenney · Sci-Fi Sounds 1.0](https://opengameart.org/content/sci-fi-sounds) | [sci-fi_sounds.zip](https://opengameart.org/sites/default/files/sci-fi_sounds.zip) 的 `Audio/` 下：`lowFrequency_explosion_001.ogg`、`forceField_002.ogg`、`laserLarge_001.ogg` | 第一条截取低频并变速形成地鸣；后两条经扫频、叠音和短促颤音形成光波与命中扭曲；持续音只用力场，首尾交叉淡化。 |
+
+将以上六个源文件按原文件名平铺在同一个目录，在项目根目录执行：
+```sh
+python scripts/tools/build_cc0_move_sfx.py <源文件目录>
+godot --headless --path . --import
+godot --headless --path . --script res://tests/move_sfx_test.gd
+godot --headless --path . --script res://tests/four_move_audio_test.gd
+```
+脚本依赖 Python 3、NumPy、SciPy 与 FFmpeg。先核验逐文件 SHA-256，再重采样、滤波、变速、混合、淡入淡出和峰值归一，输出 44.1 kHz、16 位单声道 PCM，峰值为 0.82。保留 `confusion_clash.wav.import` 的正向循环设置；其他五条禁止循环。普通短音的降速及补偿不适用于这些已调好节拍与电平的音效。对波结束的共用结算音不属于上述六条招式专用声部。
+
+## 绿宝石备用表
+
+数据来自本地音效包
 `Game Boy Advance - Pokemon Emerald - Miscellaneous - Sound Effects`（262 个 `emerald_XXXX.wav`），
 映射关系由 `scripts/tools/build_move_sfx_table.py` 从绿宝石源码推导，**不是手抄**。
 
@@ -73,13 +107,7 @@ playsewithpan / playsound / createsoundtask`），`loopsewithpan` 是动画期�
 | `MoveSfx.play(host, move, db)` | 出手时播一次，默认 −8 dB，同一条 40 ms 内不重复；播放器走 SFX 总线并触发 BGM 闪避 |
 | `RELEASE_VOLUME_DB` | 出手音音量（−8 dB）。原作 WAV 峰值只有 0.12–0.38，已在生成脚本里归一到 0.82，故这一档必须抬高才听得见 |
 
-触发点在 `scenes/playtest/battle.gd` 的 `_release()` —— **招式真正出手的那一帧**，
-不是按下技能键那一帧（后者一局要响几十次，上一轮已经因此把按键提示音摘掉了）。
-三段的职责：
-
-1. 按键起手：无声（`battle_hud.gd` 不再播 `se_select`）；
-2. 出手（`_release`）：`MoveSfx` 播这一招的原作专属音；
-3. 命中（`_present_hit_contact`）：只播一条克制音 `se_hit_super / normal / weak`。
+触发点在 `scenes/playtest/battle.gd`。按键本身无提示音；普通招式由前摇启声，突进、起跳和光波按实际动作切入，见上方时序说明。实际扣 HP 后只走一次命中声入口：专用接触音或通用克制音（`se_hit_super / normal / weak`），不叠加两者。
 
 ## 5. 缺失与未映射的处理
 

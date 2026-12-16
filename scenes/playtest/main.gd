@@ -105,6 +105,20 @@ func ability_detail(ability: String) -> String:
 
 
 func _describe_move(move: Dictionary) -> String:
+	match move.get("legendary_fx", ""):
+		"judgment": return "属性随携带的石板改变。锁定落点后 %d 帧降下光砾，光圈内结算一次。" % move.fall_frames
+		"origin_pulse": return "向前发射扇形扩张的水之脉冲，多束重叠时也只命中一次。"
+		"roar_of_time": return "咆哮打出扭曲时间的冲击，发射后回气 %d 秒，不能行动或主动换人。" % ceili(move.recharge_frames / 60.0)
+		"spacial_rend": return "挥出远程裂面撕开空间。对「愤怒穴位」的要害判定等级 +1。"
+	if move.has("five_style"):
+		return move.playtest_note
+	if move.get("discharge_fx", false):
+		return "原地放电，半径 %d 内地面与空中目标受一次电击，30%% 麻痹。非弹体，不能对波。" % int(move.reach)
+	if move.get("close_vfx") in ["ice_fang", "zen_headbutt", "head_smash"]:
+		return move.playtest_note
+	var recharge := int(move.get("recharge_frames", 0))
+	if recharge > 0:
+		return "释放远程光束。发射后回气 %d 秒，不能行动或主动换人。" % ceili(recharge / 60.0)
 	if move.get("power_whip_effect", false):
 		return "伸出两条藤蔓追击软锁目标。藤尖可对波，命中时交叉鞭打一次。"
 	if move.kind == "projectile" and move.get("self_attack_stages_on_hit", {}).get("special_attack") == -2:

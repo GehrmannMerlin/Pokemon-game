@@ -18,12 +18,22 @@ var entities: Node2D
 var foreground: TileMapLayer
 var animated: Node2D
 var _built := false
+var _tile_paint_pending := false
+var _border_margin := Vector2i.ZERO
+# Preserve is_visible_in_tree() on ActorSprite: the 3D proxy uses that flag.
+var render_tiles := true:
+	set(value):
+		render_tiles = value
+		modulate.a = 1.0 if value else 0.0
 static var _animation_frames: Dictionary = {}
 var _animated_groups: Array[Dictionary] = []
 
 
-func build(source_map_data: Dictionary) -> void:
+func build(source_map_data: Dictionary, defer_2d: bool = false) -> void:
 	_clear_layers()
+	_border_margin = Vector2i.ZERO
+	_tile_paint_pending = defer_2d
+	render_tiles = not defer_2d
 	map_data = source_map_data.duplicate(true)
 	map_id = StringName(map_data.get("id", ""))
 	var width := int(map_data.get("width", 0))
@@ -31,7 +41,9 @@ func build(source_map_data: Dictionary) -> void:
 	map_size_pixels = Vector2i(width * CELL_SIZE, height * CELL_SIZE)
 	var tilesets: Dictionary = map_data.get("tilesets", {})
 	var tile_set_path := MapCatalog.resolve_resource_path(String(tilesets.get("tile_set", "")))
-	var shared_tile_set := ResourceLoader.load(tile_set_path, "TileSet") as TileSet
+	var shared_tile_set := _source_atlases(tilesets) if defer_2d else null
+	if shared_tile_set == null:
+		shared_tile_set = ResourceLoader.load(tile_set_path, "TileSet") as TileSet
 	if shared_tile_set == null:
 		push_error("Could not load map TileSet for %s from %s" % [map_id, tile_set_path])
 		return
@@ -56,10 +68,43 @@ func build(source_map_data: Dictionary) -> void:
 	animated.y_sort_enabled = true
 	animated.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(animated)
+	if not defer_2d:
+		_paint_layers()
+	_built = true
+
+
+# 3D composes art from these same three PNGs. Parsing the generated .tres
+# also decodes millions of embedded RGBA numbers and every 2D tile record.
+# Delay that work until an actual 2D view (F3 or fallback) needs the cells.
+func _source_atlases(tilesets: Dictionary) -> TileSet:
+	var files: Dictionary = tilesets.get("atlas_files", {})
+	var result := TileSet.new()
+	for plane in ["ground", "behind_entities", "foreground"]:
+		var path := MapCatalog.resolve_resource_path(String(files.get(plane, "")))
+		if path.is_empty() or not ResourceLoader.exists(path):
+			return null
+		var atlas := TileSetAtlasSource.new()
+		atlas.texture = ResourceLoader.load(path, "Texture2D") as Texture2D
+		if atlas.texture == null:
+			return null
+		result.add_source(atlas, result.get_source_count())
+	return result
+
+
+func _paint_layers() -> void:
+	if _tile_paint_pending:
+		var path := MapCatalog.resolve_resource_path(String(map_data.tilesets.tile_set))
+		var full_set := ResourceLoader.load(path, "TileSet") as TileSet
+		if full_set == null:
+			return
+		for layer: TileMapLayer in [ground, ground_detail, props, foreground]:
+			layer.tile_set = full_set
+		_tile_paint_pending = false
+		if _border_margin != Vector2i.ZERO:
+			extend_border(_border_margin)
 	_paint_map_cells()
 	_paint_ground_details()
 	_setup_animated_tiles()
-	_built = true
 
 
 func get_layer_names() -> PackedStringArray:
@@ -110,10 +155,12 @@ func advance_animations(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if not _built or _animated_groups.is_empty():
+	if not _built or not render_tiles or (not _tile_paint_pending and _animated_groups.is_empty()):
 		return
 	# Connected maps share a canvas. Skip offscreen water and flower updates.
 	var bounds := get_global_transform_with_canvas() * Rect2(Vector2.ZERO, Vector2(map_size_pixels))
+	if _tile_paint_pending and bounds.intersects(get_viewport_rect().grow(CELL_SIZE * 2)):
+		_paint_layers()
 	if bounds.intersects(get_viewport_rect()):
 		advance_animations(delta)
 
@@ -132,6 +179,9 @@ func _create_tile_layer(layer_name: String, layer_z: int, shared_tile_set: TileS
 # Border graphics sit below every real grid, including adjacent maps.
 # These cells never participate in movement or event lookups.
 func extend_border(margin: Vector2i) -> void:
+	if _tile_paint_pending:
+		_border_margin = margin
+		return
 	var pattern: Array = map_data.get("border_grid", [])
 	if pattern.is_empty() or pattern[0].is_empty():
 		return

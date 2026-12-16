@@ -1335,6 +1335,7 @@ const MOVES := {
 	"aurora_beam": {
 		"name": "极光束", "type": "ice", "category": "special", "power": 65, "accuracy": 100, "pp": 20,
 		"target_stages": {"attack": -1}, "stage_chance": 10,
+		"five_style": "aurora_beam", "playtest_note": "七彩光束追踪目标。命中后有 10% 概率降低对手 1 级物攻。",
 		"official_move_id": 62, "kind": "projectile", "windup": 0.24, "recovery": 0.22, "stamina": 14.0,
 		"official_secondary": {"stat_chance": 10},
 		"speed": 2500.0, "width": 25.0, "aerial": true,
@@ -1355,9 +1356,11 @@ const MOVES := {
 	},
 	"body_slam": {
 		"name": "泰山压顶", "type": "normal", "category": "physical", "power": 85, "accuracy": 100, "pp": 15,
-		"official_move_id": 34, "kind": "melee", "windup": 0.29, "recovery": 0.26, "stamina": 17.0,
+		"official_move_id": 34, "kind": "ground", "close_vfx": "body_slam",
+		# 试玩调参：6 帧蓄力、18 帧上升、18 帧压落；固定预警时长，不随速度缩短。
+		"slam_leap": {"takeoff": 6, "apex": 24, "landing": 42, "peak": 170.0},
+		"windup": 0.70, "recovery": 0.26, "stamina": 17.0,
 		"official_secondary": {"ailment_chance": 30, "meta_ailment_id": 1},
-		"reach": 54.0, "width": 34.0,
 	},
 	"brick_break": {
 		"name": "劈瓦", "type": "fighting", "category": "physical", "power": 75, "accuracy": 100, "pp": 15,
@@ -1411,7 +1414,8 @@ const MOVES := {
 	},
 	"confusion": {
 		"name": "念力", "type": "psychic", "category": "special", "power": 50, "accuracy": 100, "pp": 25,
-		"official_move_id": 93, "kind": "projectile", "windup": 0.21, "recovery": 0.18, "stamina": 12.0,
+		"official_move_id": 93, "kind": "projectile", "lens_beam_fx": "confusion",
+		"windup": 0.21, "recovery": 0.18, "stamina": 12.0,
 		"official_secondary": {"ailment_chance": 10, "meta_ailment_id": 6},
 		"speed": 2500.0, "width": 25.0, "aerial": true,
 	},
@@ -1692,7 +1696,10 @@ const MOVES := {
 	"play_rough": {
 		"name": "嬉闹", "type": "fairy", "category": "physical", "power": 90, "accuracy": 90, "pp": 10,
 		"target_stages": {"attack": -1}, "stage_chance": 10,
-		"official_move_id": 583, "kind": "melee", "windup": 0.30, "recovery": 0.27, "stamina": 18.0,
+		"official_move_id": 583, "kind": "dash", "locked_dash": true, "dash_style": "play_rough",
+		"close_vfx": "play_rough", "requires_height_contact": true,
+		"directional_rush_fx": "play_rough", "dash_speed": 2050.0,
+		"windup": 0.30, "recovery": 0.27, "stamina": 18.0,
 		"official_secondary": {"stat_chance": 10},
 		"reach": 55.0, "width": 34.0,
 	},

@@ -67,11 +67,13 @@ var selected_id := 252
 var team_mode := false
 var dex_only := false
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
+const Plates = preload("res://scripts/playtest/arceus_plates.gd")
 const ABILITY_OFFSET := 1000
 var team_abilities: Dictionary = {}
 const Weather = preload("res://scenes/playtest/battle_weather.gd")
 var weather_items: Dictionary = {}
 var _rock_menu: PopupMenu
+var _plate_menu: PopupMenu
 var _team_ids: Array[int] = []
 var _team_buttons: Array[Button] = []
 var _add_button: Button
@@ -81,6 +83,9 @@ var _order: Array[int] = []
 var _index_of: Dictionary = {}
 var _portraits: Dictionary = {}
 var _rows: Dictionary = {}
+var _entries: Dictionary = {}
+var _first_row := 0
+var _past_last_row := 0
 var _meta: Dictionary = {}
 var _scroll := 0.0
 var _ball_angle := 0.0
@@ -129,7 +134,7 @@ func _build_roster() -> void:
 		var fighter_id := ROSTER.playtest_id(entry)
 		_order.append(fighter_id)
 		_index_of[fighter_id] = _order.size() - 1
-		_portraits[fighter_id] = _icon(fighter_id)
+		_entries[fighter_id] = entry
 		_meta[fighter_id] = DEX.DATA.get(str(fighter_id), {})
 
 
@@ -210,6 +215,12 @@ func _build_list() -> void:
 	_list_clip.name = "ListClip"
 	_list_clip.clip_contents = true
 	_list_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 共享普通样式；逐条设置主题会在入场时触发上千次样式更新。
+	var list_theme := Theme.new()
+	list_theme.set_stylebox("normal", "Button", _row_style("plain"))
+	list_theme.set_stylebox("hover", "Button", _row_style("plain_hover"))
+	list_theme.set_stylebox("pressed", "Button", _row_style("selected"))
+	_list_clip.theme = list_theme
 	_place(panel, _list_clip, LIST_INNER)
 	for index in _order.size():
 		_add_row(_order[index], index)
@@ -221,22 +232,20 @@ func _build_list() -> void:
 func _add_row(fighter_id: int, index: int) -> void:
 	var row := Button.new()
 	row.name = "Fighter%d" % fighter_id
+	row.hide()
 	row.focus_mode = Control.FOCUS_NONE
 	row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	row.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_place(_list_clip, row, Rect2(0.0, index * (ROW_HEIGHT + ROW_GAP), LIST_INNER.size.x, ROW_HEIGHT))
 	row.draw.connect(_draw_row.bind(row, fighter_id))
-	row.add_theme_stylebox_override("normal", _row_style("plain"))
-	row.add_theme_stylebox_override("hover", _row_style("plain_hover"))
-	row.add_theme_stylebox_override("pressed", _row_style("selected"))
 	row.pressed.connect(select_fighter.bind(fighter_id))
 	row.gui_input.connect(_on_row_input.bind(fighter_id, row))
 	_rows[fighter_id] = row
 
 
-## 行内容直接自绘，不给每行挂子节点：326 行如果各带四个子节点，反复创建销毁时内存开销太大。
+## 行内容直接自绘，不给每行挂子节点。
 func _draw_row(row: Button, fighter_id: int) -> void:
-	var entry := ROSTER.get_species(fighter_id)
+	var entry: Dictionary = _entries[fighter_id]
 	_draw_ball(row, Vector2(23.0, ROW_HEIGHT * 0.5), 13.0, 1.6, 1)
 	var icon: Texture2D = _portraits.get(fighter_id)
 	if icon != null:
@@ -309,12 +318,26 @@ func _max_scroll() -> float:
 
 func _set_scroll(value: float) -> void:
 	var clamped := clampf(value, 0.0, _max_scroll())
-	if is_equal_approx(clamped, _scroll):
+	if _past_last_row > 0 and clamped == _scroll:
 		return
 	_scroll = clamped
-	for index in _order.size():
-		var row: Button = _rows[_order[index]]
-		row.position.y = index * (ROW_HEIGHT + ROW_GAP) - _scroll
+	# 每个编号仍有独立按钮；滚动只处理旧、新窗口，不遍历整本图鉴。
+	# 先拿到对应图标再显示，直接跳到远处或键盘首尾循环也不会出现空行。
+	var pitch := ROW_HEIGHT + ROW_GAP
+	var first := floori((_scroll + ROW_GAP) / pitch)
+	var past_last := mini(_order.size(), ceili((_scroll + LIST_INNER.size.y) / pitch))
+	for index in range(_first_row, _past_last_row):
+		if index < first or index >= past_last:
+			_rows[_order[index]].hide()
+	for index in range(first, past_last):
+		var id := _order[index]
+		var row: Button = _rows[id]
+		row.position.y = index * pitch - _scroll
+		if not row.visible:
+			_portraits[id] = _icon(id)
+			row.show()
+	_first_row = first
+	_past_last_row = past_last
 	var span := _max_scroll()
 	if span > 0.0:
 		var track := LIST_INNER.size.y
@@ -334,6 +357,8 @@ func _reveal_selected() -> void:
 		_set_scroll(top - 4.0)
 	elif bottom > _scroll + LIST_INNER.size.y:
 		_set_scroll(bottom - LIST_INNER.size.y + 4.0)
+	elif _past_last_row == 0:
+		_set_scroll(0.0)
 
 
 func _row_style(key: String) -> StyleBoxFlat:
@@ -346,16 +371,16 @@ func _row_style(key: String) -> StyleBoxFlat:
 
 
 func _refresh_rows() -> void:
-	var previous := _selected_row
-	_selected_row = _rows.get(selected_id)
-	for row: Button in [previous, _selected_row]:
-		if row == null:
-			continue
-		var selected := row == _selected_row
-		row.add_theme_stylebox_override("normal", _row_style("selected" if selected else "plain"))
-		row.add_theme_stylebox_override("hover",
-			_row_style("selected" if selected else "plain_hover"))
-		row.add_theme_stylebox_override("pressed", _row_style("selected"))
+	var next: Button = _rows.get(selected_id)
+	if next == _selected_row:
+		return
+	if _selected_row != null:
+		_selected_row.remove_theme_stylebox_override("normal")
+		_selected_row.remove_theme_stylebox_override("hover")
+	_selected_row = next
+	if next != null:
+		next.add_theme_stylebox_override("normal", _row_style("selected"))
+		next.add_theme_stylebox_override("hover", _row_style("selected"))
 
 
 # ── 左下角可旋转的半边精灵球 ─────────────────────────────
@@ -458,7 +483,7 @@ func _advance_sprite(delta_time: float) -> void:
 
 
 func _refresh_stage() -> void:
-	var entry := ROSTER.get_species(selected_id)
+	var entry: Dictionary = _entries[selected_id]
 	var meta: Dictionary = _meta.get(selected_id, {})
 	_sprite_atlas.atlas = load("%sani/%d.png" % [ASSET_DIR, selected_id]) as Texture2D
 	_frame_index = 0
@@ -475,18 +500,25 @@ func _refresh_stage() -> void:
 			40.0 + (280.0 - shown.y) * 0.5)
 	_number_label.text = "#%04d" % entry.id
 	_name_label.text = entry.get("card_name", entry.name)
+	_refresh_stage_types(entry)
+
+
+func _refresh_stage_types(entry: Dictionary) -> void:
+	var types: Array = entry.types
+	if team_mode and selected_id == Plates.ARCEUS:
+		types = [Plates.element(weather_items.get(selected_id, ""))]
 	for child in _types_holder.get_children():
 		_types_holder.remove_child(child)
 		child.queue_free()
 	var sizes: Array[Vector2] = []
 	var width := 0.0
-	for type: String in entry.types:
+	for type: String in types:
 		var size := TYPE_ART.badge_size(20.0)
 		sizes.append(size)
 		width += size.x + 6.0
 	var x := (STAGE_AREA.size.x - (width - 6.0)) * 0.5
-	for order in entry.types.size():
-		_texture(_types_holder, TYPE_ART.badge(entry.types[order]),
+	for order in types.size():
+		_texture(_types_holder, TYPE_ART.badge(types[order]),
 			Rect2(x, 1.0, sizes[order].x, 20.0))
 		x += sizes[order].x + 6.0
 
@@ -532,6 +564,12 @@ func _open_rock_menu(event: InputEvent, slot: int) -> void:
 		_rock_menu.set_item_checked(index, weather_items.get(id, "") == rock)
 	_rock_menu.add_radio_check_item("文柚果  ·  半血时回复 25%", 5)
 	_rock_menu.set_item_checked(5, weather_items.get(id, "") == Abilities.Conditions.BERRY)
+	if id == Plates.ARCEUS:
+		var item: String = weather_items.get(id, "")
+		for index in _plate_menu.item_count:
+			_plate_menu.set_item_checked(index, _plate_menu.get_item_metadata(index) == item)
+		var label := "携带石板  ·  " + (item if Plates.TYPES.has(item) else "制裁光砾")
+		_rock_menu.add_submenu_item(label, _plate_menu.name)
 	_rock_menu.add_separator("特性")
 	var slots := Abilities.slots_for(ROSTER.get_species(id))
 	var seen := {}
@@ -559,15 +597,34 @@ func _equip_rock(index: int) -> void:
 		weather_items[id] = Abilities.Conditions.BERRY
 	elif index == 0:
 		weather_items.erase(id)
-	else:
+	elif index > 0 and index <= Weather.ROCKS.size():
 		weather_items[id] = Weather.ROCKS.values()[index - 1]
 	_refresh_team()
+
+
+func _equip_plate(index: int) -> void:
+	if _rock_menu.get_meta("holder", -1) != Plates.ARCEUS or not _team_ids.has(Plates.ARCEUS):
+		return
+	if index >= 0 and index < _plate_menu.item_count:
+		weather_items[Plates.ARCEUS] = _plate_menu.get_item_metadata(index)
+		_refresh_team()
 
 
 func _build_team_footer() -> void:
 	_rock_menu = PopupMenu.new()
 	add_child(_rock_menu)
 	_rock_menu.id_pressed.connect(_equip_rock)
+	_plate_menu = PopupMenu.new()
+	_plate_menu.name = "ArceusPlates"
+	_rock_menu.add_child(_plate_menu)
+	_plate_menu.id_pressed.connect(_equip_plate)
+	for item: String in Plates.TYPES:
+		var index := _plate_menu.item_count
+		var element: String = Plates.TYPES[item]
+		_plate_menu.add_radio_check_item("%s  ·  %s" % [item, ROSTER.TYPE_NAMES[element]], index)
+		_plate_menu.set_item_icon(index, TYPE_ART.icon(element))
+		_plate_menu.set_item_metadata(index, item)
+		_plate_menu.set_item_tooltip(index, "阿尔宙斯与制裁光砾变为%s属性" % ROSTER.TYPE_NAMES[element])
 	_panel(canvas, Rect2(150, 516, 430, 112), UI.box(PANEL_FILL, PANEL_EDGE, 4, 2))
 	for slot in range(6):
 		var button := _team_button("", Rect2(156 + 70 * slot, 523, 66, 53))
@@ -598,10 +655,12 @@ func _team_button(caption: String, bounds: Rect2) -> Button:
 func _refresh_team() -> void:
 	if _start_button == null:
 		return
+	if selected_id == Plates.ARCEUS:
+		_refresh_stage_types(_entries[selected_id])
 	for slot in _team_buttons.size():
 		var button := _team_buttons[slot]
 		var occupied := slot < _team_ids.size()
-		button.icon = _portraits.get(_team_ids[slot]) if occupied else null
+		button.icon = _icon(_team_ids[slot]) if occupied else null
 		var rock := String(weather_items.get(_team_ids[slot], "")) if occupied else ""
 		button.text = "" if rock.is_empty() else rock.left(1)
 		button.tooltip_text = "空槽"

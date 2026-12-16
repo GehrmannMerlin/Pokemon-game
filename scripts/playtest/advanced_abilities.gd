@@ -30,6 +30,7 @@ const DETAILS := {
 	110: "属性效果不佳时，招式伤害 ×2。",
 	113: "普通和格斗招式可命中幽灵属性，免疫威吓。",
 	120: "符合条件的反伤招式威力 ×1.2。",
+	121: "阿尔宙斯与制裁光砾随携带的石板改变属性。未携带石板时为一般属性。",
 	125: "有适用追加效果的招式威力 ×1.3，取消该追加效果。",
 	126: "能力阶级变化方向反转。",
 	145: "阻止对方降低自己的物防。",
@@ -61,8 +62,8 @@ const SECONDARY := ["三重攻击","充电光束","冰冻之风","冰冻光束",
 	"热风","爬击","电光","电击","真气弹","空气之刃","精神强念","能量球","舌舔","蓄能焰袭","虫鸣","贝壳刃",
 	"踩踏","金属爪","钢翼","铁头","铁尾","闪焰冲锋","雷电拳","龙之俯冲","龙卷风","火焰牙","雷电牙","下盘踢","重踏"]
 const BREAKABLE := [4,5,6,7,8,10,11,12,15,17,18,19,20,21,25,26,29,31,35,39,40,41,43,47,51,52,60,63,72,73,75,77,78,81,85,86,87,102,109,111,114,116,122,126,134,135,136,140,142,145,147,156,157,171]
-const UNSUPPRESSIBLE := [210,256]
-const NO_TRACE := [0,36,150,210,256]
+const UNSUPPRESSIBLE := [121,210,256]
+const NO_TRACE := [0,36,121,150,210,256]
 const GUARDS := {52:"attack",145:"defense",35:"accuracy",51:"accuracy"}
 
 
@@ -108,6 +109,7 @@ static func power(id: int, m: Dictionary, single_power: float) -> float:
 		89: return 1.2 if m.get("punch",name in PUNCH) else 1.0
 		120: return 1.2 if m.get("recoil_fraction",0.0)>0 or name in ["猛撞","舍身冲撞","闪焰冲锋"] else 1.0
 		125: return 1.3 if forced(id,m) else 1.0
+		173: return 1.5 if m.get("bite",name in ["咬住","咬碎","冰冻牙","火焰牙","雷电牙"]) else 1.0
 		181: return 1.3 if contact(id,m) else 1.0
 		292: return 1.5 if m.get("slicing",name in SLICE) else 1.0
 		101: return 1.5 if single_power > 0 and single_power <= 60 else 1.0

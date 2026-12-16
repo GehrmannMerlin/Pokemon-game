@@ -11,27 +11,39 @@ const LAUNCH_LIFE := 9
 const ShadowToxin = preload("res://scenes/playtest/shadow_toxin_rush_art.gd")
 const WaterfallHeadbutt = preload("res://scenes/playtest/waterfall_headbutt_rush_art.gd")
 const Flail = preload("res://scenes/playtest/flail_rush_art.gd")
+const RoughSlam = preload("res://scenes/playtest/rough_slam_art.gd")
+const FangHammer = preload("res://scenes/playtest/fang_hammer_rush_art.gd")
 const ARTISTS := {"sucker_punch": ShadowToxin, "cross_poison": ShadowToxin,
-	"waterfall": WaterfallHeadbutt, "headbutt": WaterfallHeadbutt, "flail": Flail}
-const CLOSE_FINISH := ["poison_jab", "aqua_tail", "sucker_punch", "cross_poison", "waterfall", "headbutt", "flail"]
+	"waterfall": WaterfallHeadbutt, "headbutt": WaterfallHeadbutt, "flail": Flail,
+	"play_rough": RoughSlam, "body_slam": RoughSlam,
+	"ice_fang": FangHammer, "zen_headbutt": FangHammer, "head_smash": FangHammer}
+const CLOSE_FINISH := ["poison_jab", "aqua_tail", "sucker_punch", "cross_poison", "waterfall", "headbutt", "flail", "play_rough", "body_slam",
+	"ice_fang", "zen_headbutt", "head_smash"]
 const TINT := {"aqua_jet":Color("#5feeff"), "drill_run":Color("#ffbc71"),
 	"flame_wheel":Color("#ff8a41"), "dragon_rush":Color("#bf80ff"),
 	"poison_jab":Color("#ef5bcc"), "aqua_tail":Color("#54eedf"),
 	"sucker_punch":ShadowToxin.SCARLET, "cross_poison":ShadowToxin.PINK,
-	"waterfall":WaterfallHeadbutt.SKY, "headbutt":WaterfallHeadbutt.HONEY, "flail":Flail.AMBER}
+	"waterfall":WaterfallHeadbutt.SKY, "headbutt":WaterfallHeadbutt.HONEY, "flail":Flail.AMBER,
+	"play_rough":RoughSlam.ROSE, "body_slam":RoughSlam.OCHRE,
+	"ice_fang":FangHammer.AZURE, "zen_headbutt":FangHammer.VIOLET, "head_smash":FangHammer.OCHRE}
 const INK := {"aqua_jet":Color("#287fa5"), "drill_run":Color("#88533e"),
 	"flame_wheel":Color("#ac3b48"), "dragon_rush":Color("#54238a"),
 	"poison_jab":Color("#541273"), "aqua_tail":Color("#1364ac"),
 	"sucker_punch":ShadowToxin.BLACK, "cross_poison":ShadowToxin.PLUM,
-	"waterfall":WaterfallHeadbutt.DEPTH, "headbutt":WaterfallHeadbutt.OCHRE, "flail":Flail.INK}
+	"waterfall":WaterfallHeadbutt.DEPTH, "headbutt":WaterfallHeadbutt.OCHRE, "flail":Flail.INK,
+	"play_rough":RoughSlam.PLUM, "body_slam":RoughSlam.UMBER,
+	"ice_fang":FangHammer.ABYSS, "zen_headbutt":FangHammer.INDIGO, "head_smash":FangHammer.BASALT}
 const LIGHT := {"aqua_jet":Color("#e4ffff"), "drill_run":Color("#ffedb8"),
 	"flame_wheel":Color("#fff0a9"), "dragon_rush":Color("#edddff"),
 	"poison_jab":Color("#ffc4ff"), "aqua_tail":Color("#f5ffff"),
 	"sucker_punch":ShadowToxin.ICE, "cross_poison":ShadowToxin.PETAL,
-	"waterfall":WaterfallHeadbutt.FOAM, "headbutt":WaterfallHeadbutt.IVORY, "flail":Flail.FLASH}
+	"waterfall":WaterfallHeadbutt.FOAM, "headbutt":WaterfallHeadbutt.IVORY, "flail":Flail.FLASH,
+	"play_rough":RoughSlam.CREAM, "body_slam":RoughSlam.IVORY,
+	"ice_fang":FangHammer.FROST, "zen_headbutt":FangHammer.PEARL, "head_smash":FangHammer.FLARE}
 const WAKE_LIFE := {"aqua_jet":16, "drill_run":13, "flame_wheel":14, "dragon_rush":18,
 	"poison_jab":9, "aqua_tail":15, "sucker_punch":9, "cross_poison":14,
-	"waterfall":16, "headbutt":9, "flail":11}
+	"waterfall":16, "headbutt":9, "flail":11, "play_rough":11, "body_slam":13,
+	"ice_fang":13, "zen_headbutt":16, "head_smash":14}
 const ART_ROOT := "res://assets/pokemon/vfx/dash4_%s_impact.png"
 static var _textures: Dictionary = {}
 
@@ -280,6 +292,9 @@ static func event_geometry(v: Arena, b: Dictionary) -> Array:
 			var q := v.screen_point(b.position+b.direction*float(b.span),float(b.end_height))
 			if style == "dragon_rush" or style in CLOSE_FINISH:
 				var lift := 14.0 if style == "aqua_tail" else 24.0
+				if style in ["body_slam", "head_smash"]: lift = 4.0
+				if style == "ice_fang": lift = 10.0
+				if style == "zen_headbutt": lift = 32.0
 				p = v.screen_point(b.position,b.height + lift)
 				q = v.screen_point(b.position+b.direction*float(b.span),float(b.end_height)+lift)
 			# Sample faster dashes densely enough to keep both helix strands connected.
@@ -341,8 +356,10 @@ static func pose_geometry(v: Arena, f: Fighter, frame: int, target: Fighter = nu
 		close = 1.0 - clampf(float(f.lock_dash_strike_frame - frame) / 12.0, 0.0, 1.0)
 		# Keep the rotating wheel and drill alive even when both fighters stand still.
 		run += close * 112.0
-		p += axis * k * close * 9.0
-		k *= 1.0 + 0.22 * sin(close * PI)
+		# These cels share the fighter's exact lateral and vertical displacement.
+		if key not in ["play_rough", "body_slam"]:
+			p += axis * k * close * 9.0
+			k *= 1.0 + 0.22 * sin(close * PI)
 	var ops: Array = []
 	if target == null:
 		target = f.pending_cast.get("rush_target")

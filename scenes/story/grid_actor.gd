@@ -70,6 +70,21 @@ func _ready() -> void:
 
 
 func configure(source_map: Dictionary, spawn_cell: Vector2i, initial_facing: Vector2i = Vector2i.DOWN, player_hero_id: StringName = &"male") -> bool:
+	if not _configure_spawn(source_map, spawn_cell, initial_facing):
+		return false
+	hero_id = player_hero_id if HERO_ART_PATHS.has(player_hero_id) else &"male"
+	var art: Array = HERO_ART_PATHS[hero_id]
+	_idle = _load_texture(String(art[0]))
+	_walk = _load_texture(String(art[1]))
+	_run = _load_texture(String(art[2]))
+	if is_inside_tree():
+		_ensure_sprite()
+		_show_idle()
+	return true
+
+
+# Validate and place an actor without loading player artwork for every NPC.
+func _configure_spawn(source_map: Dictionary, spawn_cell: Vector2i, initial_facing: Vector2i) -> bool:
 	if not _cell_in_map(source_map, spawn_cell) or not _is_direction(initial_facing):
 		return false
 	var spawn_data := _cell_data(source_map, spawn_cell)
@@ -82,15 +97,7 @@ func configure(source_map: Dictionary, spawn_cell: Vector2i, initial_facing: Vec
 	target_cell = spawn_cell
 	_from_cell = spawn_cell
 	facing = initial_facing
-	hero_id = player_hero_id if HERO_ART_PATHS.has(player_hero_id) else &"male"
-	var art: Array = HERO_ART_PATHS[hero_id]
-	_idle = _load_texture(String(art[0]))
-	_walk = _load_texture(String(art[1]))
-	_run = _load_texture(String(art[2]))
 	position = cell_to_world(cell)
-	if is_inside_tree():
-		_ensure_sprite()
-		_show_idle()
 	return true
 
 
@@ -99,12 +106,14 @@ func configure_entity(source_map: Dictionary, spawn_cell: Vector2i, initial_faci
 		return false
 	# Authored NPCs may be cyclists even where the player cannot ride yet.
 	uses_pedestrian_limits = false
-	if not configure(source_map, spawn_cell, initial_facing, &"male"):
+	if not _configure_spawn(source_map, spawn_cell, initial_facing):
 		return false
+	hero_id = &"male"
 	_idle = idle_texture
 	_walk = walk_texture
 	_run = run_texture if run_texture != null else walk_texture
 	if is_inside_tree():
+		_ensure_sprite()
 		_show_idle()
 	return true
 

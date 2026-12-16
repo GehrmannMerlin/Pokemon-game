@@ -99,6 +99,7 @@ var _debug_layer_index := -1
 
 
 var _town_scene: CanvasLayer
+var _parked_outdoors: TownView
 var _view_hold_layer: CanvasLayer
 var _view_hold_rect: TextureRect
 var _view_hold_generation := 0
@@ -111,6 +112,7 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 			remove_child(old_view)
 			old_view.queue_free()
 		_town_scene = null
+		_sync_tile_presentation()
 		return
 	var new_view: CanvasLayer
 	if id == &"lab":
@@ -145,9 +147,17 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		new_view = _optional_visual_view(ROUTE_111_INTERIOR)
 	elif id in SLATEPORT_INTERIORS:
 		new_view = _optional_visual_view(SLATEPORT_ROOMS)
-	elif old_view is TownView and old_view.linked_route != null and old_view.actors.has(player) and old_view.presents_map(id):
+	elif old_view is TownView and old_view.linked_route != null and old_view.presents_map(id):
 		# A live edge step retains the viewport, camera and actor proxy.
+		# A direct teleport (F5) only replaces the player, not the scenery.
+		if not old_view.actors.has(player):
+			old_view.park_outdoors()
+			old_view.resume_outdoors()
+			_sync_tile_presentation()
 		return
+	elif is_instance_valid(_parked_outdoors) and _parked_outdoors.presents_map(id):
+		new_view = _parked_outdoors
+		_parked_outdoors = null
 	elif id in STORY_OUTDOORS or (EASTERN_OUTDOORS.has(id) and ResourceLoader.exists(EASTERN_OUTDOORS[id][0])):
 		# A door warp deliberately gets a separate indoor camera/rig.
 		# If optional art isn't installed, keep the DataMap fallback.
@@ -222,13 +232,32 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		if frame != null and not frame.is_empty():
 			hold_image = frame
 	if is_instance_valid(old_view):
-		remove_child(old_view)
-		old_view.queue_free()
+		if old_view is TownView and old_view.linked_route != null:
+			# One dormant outdoor stage per story; interiors are still transient.
+			if is_instance_valid(_parked_outdoors) and _parked_outdoors != old_view:
+				_parked_outdoors.queue_free()
+			old_view.park_outdoors()
+			_parked_outdoors = old_view
+		else:
+			remove_child(old_view)
+			old_view.queue_free()
 	_town_scene = new_view
 	if new_view != null:
-		add_child(new_view)
+		if new_view.get_parent() == self:
+			new_view.resume_outdoors()
+		else:
+			add_child(new_view)
+	_sync_tile_presentation()
 	if hold_image != null:
 		_hold_view_frame(hold_image)
+
+
+func _sync_tile_presentation() -> void:
+	# Native TileMap layers are a debugger and a genuine missing-art fallback.
+	var show_tiles := _debug_enabled or (DisplayServer.get_name() != "headless" and not is_instance_valid(_town_scene))
+	for view: DataMap in _views.values():
+		view.render_tiles = show_tiles
+
 
 # Load the additional art scripts on demand. The logic-only server never
 # needs their shaders/meshes, and avoids cross-preloading sibling renderers.
@@ -285,7 +314,8 @@ func configure_player(player_hero_id: StringName, player_name: String) -> void:
 		_build_hud()
 
 
-func open_map(map_id: StringName, spawn_id: StringName = &"", facing: Vector2i = Vector2i.DOWN) -> bool:
+func open_map(map_id: StringName, spawn_id: StringName = &"", facing: Vector2i = Vector2i.DOWN,
+		stage_start := false) -> bool:
 	var map_data := MapCatalog.load_map(map_id)
 	if map_data.is_empty():
 		return false
@@ -293,7 +323,7 @@ func open_map(map_id: StringName, spawn_id: StringName = &"", facing: Vector2i =
 	if spawn_cell.x < 0:
 		push_warning("Map %s has no legal spawn matching %s" % [map_id, spawn_id])
 		return false
-	return await _open_map_data(map_data, spawn_cell, facing)
+	return await _open_map_data(map_data, spawn_cell, facing, stage_start)
 
 
 func open_map_at_cell(map_id: StringName, spawn_cell: Vector2i, facing: Vector2i = Vector2i.DOWN) -> bool:
@@ -364,6 +394,10 @@ func debug_layer_view() -> String:
 
 func toggle_debug_view() -> bool:
 	_debug_enabled = not _debug_enabled
+	if not _debug_enabled and _debug_layer_index >= 0:
+		_debug_layer_index = -1
+		_apply_debug_layer_visibility()
+	_sync_tile_presentation()
 	if _debug_overlay != null and is_instance_valid(_debug_overlay):
 		_debug_overlay.call("set_debug_visible", _debug_enabled)
 	return _debug_enabled
@@ -427,7 +461,7 @@ func _direction_from_axes(axes: Vector2) -> Vector2i:
 	return Vector2i(0, int(signf(axes.y)))
 
 
-func _open_map_data(map_data: Dictionary, spawn_cell: Vector2i, facing: Vector2i) -> bool:
+func _open_map_data(map_data: Dictionary, spawn_cell: Vector2i, facing: Vector2i, stage_start := false) -> bool:
 	if _transitioning or not is_legal_spawn(map_data, spawn_cell):
 		return false
 	_transitioning = true
@@ -437,7 +471,7 @@ func _open_map_data(map_data: Dictionary, spawn_cell: Vector2i, facing: Vector2i
 	if map_view == null:
 		map_view = DataMap.new()
 		map_view.name = "Map_%s" % target_id
-		map_view.build(map_data)
+		map_view.build(map_data, true)
 		if not map_view.is_built():
 			map_view.free()
 			_transitioning = false
@@ -452,15 +486,15 @@ func _open_map_data(map_data: Dictionary, spawn_cell: Vector2i, facing: Vector2i
 	# Commit only once the new view and spawn are ready. No empty frame on warps.
 	_unload_current_map()
 	current_map_data = map_data
-	current_map_id = target_id
 	current_map_view = map_view
-	_show_connected_region(map_view)
 	player = next_player
 	player.map_edge_requested.connect(_on_map_edge_requested)
 	player.blocked_cell_attempted.connect(_on_player_blocked_cell_attempted)
 	if not player.move_started.is_connected(_on_player_move_started):
 		player.move_started.connect(_on_player_move_started)
 	map_view.entities.add_child(player)
+	await _show_connected_region(map_view, stage_start)
+	current_map_id = target_id
 	_setup_map_events(map_data)
 	_configure_camera(player)
 	_build_hud()
@@ -470,8 +504,21 @@ func _open_map_data(map_data: Dictionary, spawn_cell: Vector2i, facing: Vector2i
 	_debug_overlay.call("configure", map_data, player)
 	_debug_overlay.call("set_debug_visible", _debug_enabled)
 	_apply_debug_layer_visibility()
-	_transitioning = false
 	map_changed.emit(current_map_id, current_map_data)
+	if stage_start and is_instance_valid(_town_scene):
+		# The first draw makes the new SubViewport visible, the next presents
+		# its scene. A resized render target needs the same warm-up again.
+		var window := get_window()
+		var size := window.size
+		var draws := 0
+		while draws < 2:
+			await RenderingServer.frame_post_draw
+			if window.mode == Window.MODE_MINIMIZED or size != window.size:
+				size = window.size
+				draws = 0
+			else:
+				draws += 1
+	_transitioning = false
 	transition_finished.emit(current_map_id)
 	return true
 
@@ -705,7 +752,8 @@ func _register_view(view: DataMap) -> void:
 
 # Assemble each connected grid once. Doors only switch the visible region.
 # Walking never parses maps or constructs TileMap layers.
-func _show_connected_region(first: DataMap) -> void:
+func _show_connected_region(first: DataMap, stage_start: bool) -> void:
+	var slice_start := Time.get_ticks_usec()
 	var pending: Array[DataMap] = [first]
 	var region := {first.map_id: true}
 	while not pending.is_empty():
@@ -716,12 +764,17 @@ func _show_connected_region(first: DataMap) -> void:
 				continue
 			var view: DataMap = _views.get(id)
 			if view == null:
+				# Only the cold title launch is staged. Keep the window responsive
+				# between expensive groups without delaying cached warps or edges.
+				if stage_start and Time.get_ticks_usec() - slice_start >= 8000:
+					await get_tree().process_frame
+					slice_start = Time.get_ticks_usec()
 				var data := MapCatalog.load_map(id)
 				if data.is_empty():
 					continue
 				view = DataMap.new()
 				view.name = "Map_%s" % id
-				view.build(data)
+				view.build(data, true)
 				if not view.is_built():
 					view.free()
 					continue

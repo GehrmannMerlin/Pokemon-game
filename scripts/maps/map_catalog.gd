@@ -48,7 +48,7 @@ static func load_map(map_id: StringName) -> Dictionary:
 		push_error("Invalid map %s: %s" % [id, validation_error])
 		return {}
 	map_data["runtime_resource_path"] = path
-	_cache[id] = map_data.duplicate(true)
+	_cache[id] = map_data
 	return map_data.duplicate(true)
 
 

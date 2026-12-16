@@ -3,11 +3,14 @@ extends Node2D
 enum LockDashPose { NONE, WINDUP, DASH, CLOSE, STRIKE }
 enum FlightState { GROUNDED, FLYING, DESCENDING }
 
+const RoughSlam = preload("res://scenes/playtest/rough_slam_art.gd")
 const StarterArt = preload("res://scenes/playtest/starter_art.gd")
 const ArenaArt = preload("res://scenes/playtest/arena_art.gd")
 const AMBUSH_SHADER = preload("res://assets/pokemon/vfx/night-slash-shadow.gdshader")
 const GoldenShurikenPose = preload("res://scenes/playtest/golden_shuriken_pose.gd")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
+const Plates = preload("res://scripts/playtest/arceus_plates.gd")
+const SolarCharge = preload("res://scripts/playtest/solar_charge.gd")
 const ASH_ATTACK_POSES = preload("res://assets/pokemon/sprites/0658-ash-attack-poses.png")
 const ASH_CASTING_POSES = preload("res://assets/pokemon/sprites/0658-ash-casting-poses.png")
 const ASH_MELEE_ATLAS = preload("res://assets/pokemon/sprites/0658-ash-melee-8dir.png")
@@ -120,6 +123,9 @@ var air_cutter_flap_left := 0
 var flare_blitz_recoil_left := 0
 var windup_left := 0
 var recovery_left := 0
+# Separate from speed-scaled recovery and move cooldown. Only active battle ticks count.
+var recharge_left := 0
+var solar_charge := SolarCharge.new()
 var dash_left := 0.0
 var lock_dash_pose := LockDashPose.NONE
 var lock_dash_style := ""
@@ -171,7 +177,12 @@ var trace_original := -1
 var changed_type := ""
 var substitute_hp := 0
 var battle_types: Array:
-	get: return species.types if changed_type == "" else [changed_type]
+	get:
+		if changed_type != "":
+			return [changed_type]
+		if ability_id == Plates.MULTITYPE and species.get("id") == Plates.ARCEUS:
+			return [judgment_type()]
+		return species.types
 var held_item := ""
 var battle_gender := ""
 var condition_frames := 0
@@ -364,6 +375,7 @@ func change_attack_stage(stat: String, amount: int) -> int:
 
 
 func reset_pp(copied := false) -> void:
+	solar_charge.clear()
 	pp_left.clear()
 	pp_max.clear()
 	pp_spent.clear()
@@ -389,10 +401,29 @@ func spend_pp(slot: int, amount := 1) -> void:
 	var spent := mini(pp_left[slot], amount)
 	pp_left[slot] -= spent
 	pp_spent[slot] += spent
+	# Spite can consume the last PP while the player waits for a second press.
+	if solar_charge.slot == slot and not has_pp(slot):
+		solar_charge.clear()
+
+
+func judgment_type() -> String:
+	return Plates.element(held_item) if Abilities.item_effects_enabled(ability_id) else "normal"
+
+
+func equipped_move(slot: int) -> Dictionary:
+	var move := moves[slot]
+	# Roster.loadout shares move dictionaries between fighters. A cast must
+	# keep its own typing even when the caster transforms or leaves the arena.
+	if move.get("official_move_id") == Plates.JUDGMENT:
+		var element := judgment_type()
+		if element != move.type:
+			move = move.duplicate()
+			move.type = element
+	return move
 
 
 func move_at(slot: int) -> Dictionary:
-	return moves[slot] if action_move_override.is_empty() else action_move_override
+	return equipped_move(slot) if action_move_override.is_empty() else action_move_override
 
 
 static func bias(value: float, reference: float) -> float:
@@ -445,7 +476,7 @@ func begin_descent(frame_number: int) -> void:
 
 
 func can_act() -> bool:
-	return (hp > 0 and break_left == 0 and action_slot < 0 and recovery_left == 0
+	return (hp > 0 and break_left == 0 and action_slot < 0 and recovery_left == 0 and recharge_left == 0
 		and dodge_clock < 0 and ace_return_clock < 0)
 
 
@@ -517,6 +548,7 @@ func tick_status(movement_locked := false) -> void:
 	for slot in range(cooldowns.size()):
 		cooldowns[slot] = maxi(0, cooldowns[slot] - 1)
 	recovery_left = maxi(0, recovery_left - 1)
+	recharge_left = maxi(0, recharge_left - 1) if hp > 0 else 0
 	recovery_delay = maxi(0, recovery_delay - 1)
 
 
@@ -842,6 +874,13 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 			var age := maxf(0.0, float(frame_number - action_started))
 			var pressure := age / maxf(1.0, age + windup_left)
 			pose_squash = lerpf(0.97, 0.78, pressure)
+	elif pending_cast.has("slam") and jump != null:
+		# Use the current species' own jump cels, without arming a normal jump or jump-strike bonus.
+		var row := _facing_row()
+		art = rear_jump if rear_jump != null and row >= 3 and row <= 5 else jump
+		columns = 3
+		mirror = facing.x < 0.0
+		index = mini(8, floori(9.0 * pending_cast.slam.elapsed / pending_cast.slam.landing))
 	elif jump_clock >= 0 and (action_power_multiplier <= 1.0 or lock_dash_pose == LockDashPose.NONE):
 		var row := _facing_row()
 		art = rear_jump if rear_jump != null and row >= 3 and row <= 5 else jump
@@ -980,7 +1019,7 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 				pose_squash = 0.76 if shadow else 0.87
 				if lock_dash_style in ["leaf_blade", "x_scissor", "liquidation", "slash", "cut", "dragon_claw",
 						"shadow_claw", "poison_jab", "aqua_tail", "sucker_punch", "cross_poison",
-						"waterfall", "headbutt", "flail"]:
+						"waterfall", "headbutt", "flail", "play_rough"]:
 					art = walk
 					columns = 4
 					mirror = false
@@ -1036,6 +1075,21 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 			var prepare := age / maxf(1.0, age + windup_left)
 			var strike := float(attack_flash) / 9.0
 			match technique:
+				"play_rough":
+					if lock_dash_pose == LockDashPose.CLOSE:
+						var close := 1.0 - float(lock_dash_strike_frame - frame_number) / 12.0
+						pose_offset += facing.orthogonal() * RoughSlam.feint(close)
+					elif lock_dash_pose == LockDashPose.STRIKE:
+						pose_squash *= 1.0 - strike * .08
+						pose_offset += attack_direction * 7.0 * strike
+				"body_slam":
+					if pending_cast.has("slam"):
+						var slam: Dictionary = pending_cast.slam
+						var t := float(slam.elapsed)
+						pose_squash *= 1.0 - .20 * smoothstep(0, slam.takeoff, t) * (1.0 - smoothstep(slam.takeoff, slam.takeoff + 4, t))
+					elif action_slot < 0:
+						pose_offset = Vector2.ZERO
+						pose_squash *= 1.0 - strike * .25
 				"sucker_punch":
 					shadow = lock_dash_pose == LockDashPose.DASH
 					pose_squash *= 1.0 - .12 * prepare if action_slot >= 0 else 1.0

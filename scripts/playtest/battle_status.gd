@@ -200,7 +200,9 @@ static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary) -> void:
 	chance = Abilities.secondary_chance(s.ability_id,m,chance)
 	if not blocked_secondary and key != "" and rng.randi_range(1,100) <= chance:
 		b._pending_markers.append({"fighter":t,"source":s,"marker":key,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx",""),
-			"close_vfx":m.get("close_vfx","")})
+			"close_vfx":m.get("close_vfx",""),"lens_beam_fx":m.get("lens_beam_fx","")})
+		if m.get("discharge_fx",false):
+			b._pending_markers.back()["discharge_radius"] = m.reach
 	var flinch := int(meta.get("flinch_chance",C.FLINCH.get(id,0)))
 	if m.category == "status": return
 	if flinch == 0 and s.ability_id == 1: flinch = 10
