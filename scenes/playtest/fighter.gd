@@ -126,6 +126,19 @@ var recovery_left := 0
 # Separate from speed-scaled recovery and move cooldown. Only active battle ticks count.
 var recharge_left := 0
 var solar_charge := SolarCharge.new()
+const SKY_CHARGE_FRAMES := 22
+const SKY_READY_FRAMES := 78
+const SKY_PEAK := 275.0
+var sky_slot := -1
+var sky_announced := false
+const PHANTOM_ENTER := 18
+const PHANTOM_EXIT := 12
+var phantom_slot := -1
+var phantom_hidden := false
+var phantom_phase: StringName = &""
+var phantom_anim_start := -1
+var phantom_target: Node2D
+var phantom_visual_lift := 0.0
 var dash_left := 0.0
 var lock_dash_pose := LockDashPose.NONE
 var lock_dash_style := ""
@@ -176,13 +189,18 @@ var ability_id: int:
 var trace_original := -1
 var changed_type := ""
 var substitute_hp := 0
+var roost_grounded := false
 var battle_types: Array:
 	get:
+		var types: Array = species.types
 		if changed_type != "":
-			return [changed_type]
-		if ability_id == Plates.MULTITYPE and species.get("id") == Plates.ARCEUS:
-			return [judgment_type()]
-		return species.types
+			types = [changed_type]
+		elif ability_id == Plates.MULTITYPE and species.get("id") == Plates.ARCEUS:
+			types = [judgment_type()]
+		if not roost_grounded or not types.has("flying"):
+			return types
+		var grounded_types := types.filter(func(element: String) -> bool: return element != "flying")
+		return ["normal"] if grounded_types.is_empty() else grounded_types
 var held_item := ""
 var battle_gender := ""
 var condition_frames := 0
@@ -209,6 +227,19 @@ var last_release_frame := -10000
 var pending_cast: Dictionary = {}
 # Presentation altitude belongs to the cast. Release/cancel clears it without touching jump,
 # flight, groundedness, stamina, or the height used by hit detection.
+const BRAVE_BIRD_PEAK := 208.0
+var sky_lift: float:
+	get: return float(pending_cast.get("sky_lift", 0.0))
+var sky_morph: float:
+	get: return float(pending_cast.get("sky_morph", 0.0))
+var sky_dive: float:
+	get: return float(pending_cast.get("sky_dive", 0.0))
+var brave_bird_lift: float:
+	get: return float(pending_cast.get("brave_lift", 0.0))
+var brave_bird_morph: float:
+	get: return float(pending_cast.get("brave_morph", 0.0))
+var brave_bird_dive: float:
+	get: return float(pending_cast.get("brave_dive", 0.0))
 var dragon_rush_lift: float:
 	get: return float(pending_cast.get("dragon_lift", 0.0))
 var dragon_rush_dive: float:
@@ -374,8 +405,22 @@ func change_attack_stage(stat: String, amount: int) -> int:
 	return after - before
 
 
+func clear_phantom() -> void:
+	phantom_slot = -1
+	phantom_hidden = false
+	phantom_phase = &""
+	phantom_target = null
+
+
+func clear_sky_attack() -> void:
+	sky_slot = -1
+	sky_announced = false
+
+
 func reset_pp(copied := false) -> void:
 	solar_charge.clear()
+	clear_sky_attack()
+	clear_phantom()
 	pp_left.clear()
 	pp_max.clear()
 	pp_spent.clear()
@@ -404,6 +449,8 @@ func spend_pp(slot: int, amount := 1) -> void:
 	# Spite can consume the last PP while the player waits for a second press.
 	if solar_charge.slot == slot and not has_pp(slot):
 		solar_charge.clear()
+	if sky_slot == slot and not has_pp(slot):
+		clear_sky_attack()
 
 
 func judgment_type() -> String:
@@ -481,7 +528,9 @@ func can_act() -> bool:
 
 
 func has_locked_dash_armor() -> bool:
-	return action_slot >= 0 and lock_dash_pose in [LockDashPose.WINDUP, LockDashPose.DASH, LockDashPose.CLOSE]
+	return phantom_phase == &"" and pending_cast.get("sky_phase") != &"charge" and action_slot >= 0 and (
+		not move_at(action_slot).get("no_dash_armor", false) and
+		lock_dash_pose in [LockDashPose.WINDUP, LockDashPose.DASH, LockDashPose.CLOSE])
 
 
 func has_boundary_dash() -> bool:
@@ -550,6 +599,52 @@ func tick_status(movement_locked := false) -> void:
 	recovery_left = maxi(0, recovery_left - 1)
 	recharge_left = maxi(0, recharge_left - 1) if hp > 0 else 0
 	recovery_delay = maxi(0, recovery_delay - 1)
+
+
+func update_sky_attack_flight(frame_number: int, remaining: float, close_frames: int) -> void:
+	if pending_cast.get("sky_phase") != &"dive":
+		return
+	match lock_dash_pose:
+		LockDashPose.WINDUP:
+			var u := 1.0 - clampf(float(windup_left) / maxi(1, int(pending_cast.get("sky_windup",1))),0.0,1.0)
+			pending_cast["sky_lift"] = SKY_PEAK * smoothstep(0.05,0.72,u)
+			pending_cast["sky_morph"] = smoothstep(0.25,0.87,u)
+		LockDashPose.DASH:
+			var slide := lerpf(127.0, SKY_PEAK, smoothstep(12.0,420.0,remaining))
+			pending_cast["sky_lift"] = move_toward(sky_lift,slide,13.0)
+			pending_cast["sky_morph"] = 1.0
+			pending_cast["sky_dive"] = lerpf(0.21,0.75,1.0-smoothstep(0.0,480.0,remaining))
+		LockDashPose.CLOSE:
+			if not pending_cast.has("sky_origin"):
+				pending_cast["sky_origin"] = sky_lift
+			var dive := 1.0 - clampf(float(lock_dash_strike_frame - frame_number) / maxi(1, close_frames), 0.0,1.0)
+			pending_cast["sky_dive"] = lerpf(0.70,1.0,dive)
+			pending_cast["sky_lift"] = float(pending_cast.sky_origin) * (1.0 - pow(dive,1.55))
+			pending_cast["sky_morph"] = 1.0 - smoothstep(0.80,1.0,dive)
+
+
+func update_brave_bird_flight(frame_number: int, remaining: float, close_frames: int) -> void:
+	# The actual locked dash still owns motion and height tests. These three fields live
+	# on this cast only, so a whiff, switch, interruption or KO clears the morph.
+	match lock_dash_pose:
+		LockDashPose.WINDUP:
+			var u := 1.0 - clampf(float(windup_left) / maxi(1, int(pending_cast.get("brave_windup", 1))), 0.0, 1.0)
+			pending_cast["brave_lift"] = BRAVE_BIRD_PEAK * smoothstep(0.07, 0.73, u)
+			pending_cast["brave_morph"] = smoothstep(0.42, 0.90, u)
+		LockDashPose.DASH:
+			var glide := lerpf(89.0, BRAVE_BIRD_PEAK, smoothstep(0.0, 310.0, remaining))
+			pending_cast["brave_lift"] = move_toward(brave_bird_lift, glide, 9.0)
+			pending_cast["brave_morph"] = 1.0
+			pending_cast["brave_dive"] = (1.0 - smoothstep(0.0, 230.0, remaining)) * 0.56
+		LockDashPose.CLOSE:
+			if not pending_cast.has("brave_dive_origin"):
+				pending_cast["brave_dive_origin"] = brave_bird_lift
+			var left := float(lock_dash_strike_frame - frame_number) / maxi(1, close_frames)
+			var dive := 1.0 - clampf(left, 0.0, 1.0)
+			pending_cast["brave_lift"] = float(pending_cast.brave_dive_origin) * (1.0 - pow(dive, 1.9))
+			pending_cast["brave_dive"] = lerpf(0.56, 1.0, dive)
+			# Wait until touchdown to reveal the body, then blend in the existing strike pose.
+			pending_cast["brave_morph"] = 1.0 - smoothstep(0.76, 1.0, dive)
 
 
 func update_dragon_rush_lift(frame_number: int, remaining: float, close_frames: int) -> void:
@@ -1129,6 +1224,49 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 						pose_squash *= 1.0 + rising * 0.09
 					else:
 						pose_squash *= 1.0 - strike * 0.24
+	if roost_grounded and hit_pose_clock < 0 and break_left == 0:
+		# Lower the real idle pose immediately on touchdown; keep the feet anchored.
+		pose_squash *= lerpf(1.0, 0.86, clampf(float(45 - windup_left) / 7.0, 0.0, 1.0))
+		pose_offset += ArenaArt.visual_lift(3.0)
+	phantom_visual_lift = 0.0
+	if phantom_phase == &"enter":
+		var descend := smoothstep(0.0, 1.0, clampf(float(frame_number - phantom_anim_start) / PHANTOM_ENTER, 0.0, 1.0))
+		pose_squash *= maxf(0.03, 1.0 - descend)
+		pose_offset += ArenaArt.visual_lift(5.0 * descend)
+		casts_shadow = descend < 0.55
+	elif phantom_phase == &"exit":
+		var emerge := smoothstep(0.0, 1.0, clampf(float(frame_number - phantom_anim_start) / PHANTOM_EXIT, 0.0, 1.0))
+		pose_squash *= lerpf(0.04, 1.0, emerge)
+		pose_offset += facing * lerpf(-17.0, 0.0, emerge)
+		phantom_visual_lift = sin(emerge * PI) * 14.0
+		pose_offset -= ArenaArt.visual_lift(phantom_visual_lift)
+		casts_shadow = emerge > 0.45
+	elif lock_dash_style == "sky_attack" and action_slot >= 0:
+		if pending_cast.get("sky_phase") == &"charge":
+			pose_squash *= 0.83 + 0.09 * (1.0 - float(windup_left) / SKY_CHARGE_FRAMES)
+			pose_offset += attack_direction * -5.0
+		else:
+			pose_squash *= lerpf(1.02, 0.87, sky_morph)
+	elif lock_dash_style == "brave_bird" and action_slot >= 0:
+		var elapsed := float(frame_number - action_started)
+		var tuck := sin(clampf(elapsed / 16.0, 0.0, 1.0) * PI) if lock_dash_pose == LockDashPose.WINDUP else (1.0 - brave_bird_morph) * 0.55
+		pose_squash *= lerpf(1.0, 0.80, tuck)
+	elif lock_dash_style == "focus_punch" and action_slot >= 0:
+		var loading := lock_dash_pose == LockDashPose.WINDUP
+		pose_squash *= 0.83 if loading else 0.95
+		pose_offset += attack_direction * (-5.0 if loading else 7.0)
+	elif lock_dash_style == "meteor_mash" and action_slot >= 0:
+		pose_offset += attack_direction * (10.0 if lock_dash_pose == LockDashPose.CLOSE else -4.0)
+		pose_squash *= 0.94
+	elif lock_dash_style == "dragon_tail" and action_slot >= 0:
+		if lock_dash_pose == LockDashPose.CLOSE:
+			var turning := smoothstep(12.0, 0.0, float(lock_dash_strike_frame - frame_number))
+			pose_offset += attack_direction.orthogonal() * (4.0 + 10.0 * turning)
+			pose_squash *= 1.0 - 0.09 * turning
+	elif lock_dash_style == "dynamic_punch" and action_slot >= 0:
+		var plant := lock_dash_pose == LockDashPose.CLOSE
+		pose_offset += attack_direction * (9.0 if plant else -4.0)
+		pose_squash *= 0.88 if plant else 0.95
 	var pose_scale := sprite_scale
 	if art == hit_break_atlas:
 		pose_scale *= float(species.get("hit_break_visual_scale", 1.0))
@@ -1136,7 +1274,7 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 		pose_scale *= float(species.get("jump_visual_scale", 1.0))
 	_position_visual(pose_scale, pose_squash, pose_offset)
 	visual.flip_h = mirror
-	visual.visible = not ace_return_flying() and not metal_claw_dashing()
+	visual.visible = not phantom_hidden and not ace_return_flying() and not metal_claw_dashing()
 	visual.material = ambush_shadow if shadow else null
 	visual.modulate = Color(1.50, 1.35, 1.25) if hit_flash > 0 and hit_flash % 4 > 1 else Color.WHITE
 
@@ -1156,6 +1294,9 @@ func draw_ground_shadow(canvas: CanvasItem, opacity := 1.0) -> void:
 	if metal_claw_dashing():
 		return
 	var spread := 1.0 - minf((height + dragon_rush_lift) / 90.0, 0.28)
+	spread *= lerpf(1.0, 0.59, brave_bird_lift / BRAVE_BIRD_PEAK)
+	spread *= lerpf(1.0, 0.53, sky_lift / SKY_PEAK)
+	opacity *= lerpf(1.0, 0.65, brave_bird_lift / BRAVE_BIRD_PEAK)
 	canvas.draw_set_transform(position + Vector2(0, 2), 0.0, Vector2(spread, spread * 0.38))
 	canvas.draw_circle(Vector2.ZERO, 25.0, Color(0.027, 0.08, 0.08, 0.56 * opacity))
 	canvas.draw_arc(Vector2.ZERO, 29.0, 0.0, TAU, 24, Color(accent, 0.82 * opacity), 2.5)

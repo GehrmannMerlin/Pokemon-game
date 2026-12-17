@@ -11,6 +11,12 @@ const HILL := [104, 105, 106, 112, 113, 114, 115, 116, 117, 120, 121, 122, 123, 
 const HILL_CREST := Rect2i(33,1,3,2)
 const HILL_LOWER := 1.03
 const HILL_UPPER := 2.18
+const HILL_ROUNDED_CORNERS := [Vector2i(35,4), Vector2i(37,3)]
+const HILL_CORNER_RADIUS := .24
+const HILL_CORNER_STEPS := 6
+const HILL_FACE_BANDS := [0.0,.095,.253,.414,.586,.744,.91,1.0]
+const HILL_FACE_RECESS := [0.0,0.0,.029,.077,.038,.055,.021,0.0]
+const HILL_FACE_SHADE := [.85,.931,.887,.954,.885,.979,1.0]
 const YELLOW_PATH := [280, 281, 282, 288, 289, 290, 296, 297, 298, 632, 633]
 const SOIL := [275, 276, 277, 331, 332, 333]
 var _roof_anchor: Vector2
@@ -144,13 +150,19 @@ func _hill(hill: Dictionary) -> void:
 		var y: float = levels[cell]
 		var a := Vector3(cell.x,y,cell.y)
 		var top_tone := Color(.946,.943,.951) if y==HILL_UPPER else Color(.886,.872,.879)
-		_patch(cap,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,top_tone)
+		var arc := PackedVector2Array()
+		if HILL_ROUNDED_CORNERS.has(cell) and not levels.has(cell+Vector2i.RIGHT) and not levels.has(cell+Vector2i.DOWN):
+			arc = _hill_corner_arc(cell)
+			_hill_rounded_cap(cell,y,cap,arc,top_tone)
+			_hill_rounded_wall(arc,y)
+		else:
+			_patch(cap,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,top_tone)
 		for i in 4:
 			var neighbor: float = levels.get(cell+sides[i],0.0)
 			if neighbor >= y:
 				continue
-			var from := cell + corners[(i+1)%4]
-			var to := cell + corners[i]
+			var from := Vector2(cell + corners[(i+1)%4])
+			var to := Vector2(cell + corners[i])
 			var tile := int(hill[cell])
 			var ink := 121
 			if i == 3:
@@ -162,10 +174,72 @@ func _hill(hill: Dictionary) -> void:
 			elif y==HILL_UPPER and i==2:
 				ink = 124
 			var source := Rect2(_sources[ink],Vector2(16,16)).grow(-.15)
+			if not arc.is_empty():
+				if i==1:
+					from = arc[0]
+					source.position.x += source.size.x*HILL_CORNER_RADIUS
+					source.size.x *= 1.0-HILL_CORNER_RADIUS
+				elif i==2:
+					to = arc[-1]
+					source.size.x *= 1.0-HILL_CORNER_RADIUS
 			_hill_face(from,to,sides[i],neighbor,y,source)
 	_finish().name = "Bluffs"
 
-func _hill_face(a: Vector2i,b: Vector2i,normal: Vector2i,lo: float,hi: float,artwork: Rect2) -> void:
+func _hill_corner_arc(cell: Vector2i) -> PackedVector2Array:
+	# A tangent quarter-arc carved entirely inside the two selected
+	# blocked cells. Both straight edges retain their authored axes.
+	var center := Vector2(cell)+Vector2.ONE*(1.0-HILL_CORNER_RADIUS)
+	var arc := PackedVector2Array()
+	for i in HILL_CORNER_STEPS+1:
+		var angle := (PI*.5)*float(i)/float(HILL_CORNER_STEPS)
+		arc.append(center+Vector2(cos(angle),sin(angle))*HILL_CORNER_RADIUS)
+	return arc
+
+func _hill_rounded_cap(cell: Vector2i,height: float,artwork: Rect2,arc: PackedVector2Array,tint: Color) -> void:
+	var origin := Vector2(cell)
+	var perimeter := PackedVector2Array([origin,origin+Vector2.RIGHT])
+	perimeter.append_array(arc)
+	perimeter.append(origin+Vector2.DOWN)
+	surface.set_color(tint)
+	for i in range(1,perimeter.size()-1):
+		for vertex in [perimeter[0],perimeter[i],perimeter[i+1]]:
+			var uv: Vector2 = artwork.position+(vertex-origin)*artwork.size
+			surface.set_uv(uv/Vector2(art.get_size()))
+			surface.add_vertex(Vector3(vertex.x,height,vertex.y))
+
+func _hill_rounded_wall(arc: PackedVector2Array,height: float) -> void:
+	# Follow the cap exactly while carrying the existing face strata and
+	# the cut-off front/right atlas texels through the small turn.
+	var front := Rect2(_sources[121],Vector2(16,16)).grow(-.15)
+	var right := Rect2(_sources[124],Vector2(16,16)).grow(-.15)
+	var center := Vector2(arc[-1].x,arc[0].y)
+	for i in HILL_CORNER_STEPS:
+		var a := arc[HILL_CORNER_STEPS-i]
+		var b := arc[HILL_CORNER_STEPS-i-1]
+		var t0 := float(i)/float(HILL_CORNER_STEPS)
+		var t1 := float(i+1)/float(HILL_CORNER_STEPS)
+		var use_front := t0<.5
+		var artwork := front if use_front else right
+		var u0 := 1.0-HILL_CORNER_RADIUS+HILL_CORNER_RADIUS*t0*2.0 if use_front else HILL_CORNER_RADIUS*(t0*2.0-1.0)
+		var u1 := u0+HILL_CORNER_RADIUS*2.0/float(HILL_CORNER_STEPS)
+		for j in range(HILL_FACE_BANDS.size()-1):
+			var lo: float = HILL_FACE_BANDS[j]
+			var hi: float = HILL_FACE_BANDS[j+1]
+			var lower: float = HILL_FACE_RECESS[j]
+			var upper: float = HILL_FACE_RECESS[j+1]
+			var n0 := (a-center).normalized()*.32*sin(PI*t0)
+			var n1 := (b-center).normalized()*.32*sin(PI*t1)
+			var p := a-n0*lower
+			var q := b-n1*lower
+			var r := b-n1*upper
+			var s := a-n0*upper
+			var uv := Rect2(artwork.position+Vector2(u0,1.0-hi)*artwork.size,
+				Vector2(u1-u0,hi-lo)*artwork.size)
+			var shade: float = HILL_FACE_SHADE[j]
+			_patch(uv,Vector3(s.x,height*hi,s.y),Vector3(r.x,height*hi,r.y),
+				Vector3(q.x,height*lo,q.y),Vector3(p.x,height*lo,p.y),Color(shade,shade,shade))
+
+func _hill_face(a: Vector2,b: Vector2,normal: Vector2i,lo: float,hi: float,artwork: Rect2) -> void:
 	# Actual shallow folds on the exposed face. The top and bottom
 	# lines and both cell ends stay exact, like the Verdanturf cliff.
 	# Give the exposed surface relief without curling the entire slope.
@@ -175,25 +249,23 @@ func _hill_face(a: Vector2i,b: Vector2i,normal: Vector2i,lo: float,hi: float,art
 	var h := hi-lo
 	var cuts := [0.0,.135,.338,.571,.80,1.0]
 	var inset := [0.0,.68,1.0,.88,.51,0.0]
-	var bands := [0.0,.095,.253,.414,.586,.744,.91,1.0]
-	var recess := [0.0,0.0,.029,.077,.038,.055,.021,0.0]
 	for i in range(cuts.size()-1):
 		var begin: float = cuts[i]
 		var stop: float = cuts[i+1]
 		var p0 := u+along*begin
 		var p1 := u+along*stop
-		for j in range(bands.size()-1):
-			var lower: float = bands[j]
-			var higher: float = bands[j+1]
-			var off0 := float(recess[j])*outward
-			var off1 := float(recess[j+1])*outward
+		for j in range(HILL_FACE_BANDS.size()-1):
+			var lower: float = HILL_FACE_BANDS[j]
+			var higher: float = HILL_FACE_BANDS[j+1]
+			var off0 := float(HILL_FACE_RECESS[j])*outward
+			var off1 := float(HILL_FACE_RECESS[j+1])*outward
 			var p := p0+Vector3.UP*(h*lower)-off0*float(inset[i])
 			var q := p1+Vector3.UP*(h*lower)-off0*float(inset[i+1])
 			var r := p1+Vector3.UP*(h*higher)-off1*float(inset[i+1])
 			var s := p0+Vector3.UP*(h*higher)-off1*float(inset[i])
 			var coord := artwork.position + Vector2(begin,1.0-higher)*artwork.size
 			var uv := Rect2(coord, Vector2(stop-begin,higher-lower)*artwork.size)
-			var shade: float = [.85,.931,.887,.954,.885,.979,1.0][j]
+			var shade: float = HILL_FACE_SHADE[j]
 			shade += .024*sin(a.x*1.3+a.y*2.0+i*1.71)
 			_patch(uv,s,r,q,p,Color(shade,shade,shade))
 

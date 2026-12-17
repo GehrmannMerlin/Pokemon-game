@@ -212,6 +212,10 @@ func refresh() -> void:
 		button.disabled = not button.visible or input_blocked or (not _showing_struggle and not battle.player.has_pp(slot))
 		if solar_lock:
 			button.disabled = button.disabled or not battle.player.solar_charge.allows(slot) or not _solar_ready(battle.player)
+		if battle.player != null and battle.player.phantom_hidden:
+			button.disabled = button.disabled or battle.player.phantom_slot != slot or battle.player.cooldowns[slot] > 0
+		if battle.player != null and battle.player.sky_slot >= 0:
+			button.disabled = button.disabled or battle.player.sky_slot != slot or battle.player.cooldowns[slot] > 0
 	if battle.player != null and battle.enemy != null:
 		_track(_view("player", battle.player), battle.player)
 		_track(_view("enemy", battle.enemy), battle.enemy)
@@ -277,6 +281,16 @@ func _solar_ready(f) -> bool:
 
 
 func _badge_text(f,key: String) -> String:
+	if key == "蓄翼":
+		var slot: int = f.sky_slot
+		if f.cooldowns[slot] > 0:
+			return "神鸟猛击 · 蓄力 %.1f 秒" % (f.cooldowns[slot] / 60.0)
+		return "神鸟猛击 · 再按 %s 俯冲" % KEY_LABELS[slot] if f == battle.player else "神鸟猛击 · 就绪"
+	if key == "潜影":
+		var slot: int = f.phantom_slot
+		if f.cooldowns[slot] > 0:
+			return "潜灵奇袭 · 冷却 %.1f 秒" % (f.cooldowns[slot] / 60.0)
+		return "潜灵奇袭 · 再按 %s 出影" % KEY_LABELS[slot] if f == battle.player else "潜灵奇袭 · 就绪"
 	if key == "聚能":
 		if f.pending_cast.get("solar_phase") == "charge": return "日光束 · 聚能中"
 		if f.pending_cast.get("solar_phase") == "fire": return "日光束 · 释放中"
@@ -285,6 +299,9 @@ func _badge_text(f,key: String) -> String:
 		if not _solar_ready(f): return "日光束已聚能"
 		return "日光束 · 再按 %s 释放" % KEY_LABELS[slot] if f == battle.player else "日光束 · 就绪"
 	if key == "回气": return "回气 %d秒" % ceili(f.recharge_left / 60.0)
+	var support: Dictionary = battle.support_badges(f)
+	if support.has(key):
+		return "%s %d秒" % [key, ceili(int(support[key]) / 60.0)] if support[key] > 0 else "羽栖 · 休息中"
 	var left := int(f.effects[key])
 	if key == "剧毒": return "剧毒 ×%d" % f.toxic
 	if left < 0 or key == "畏缩": return key
@@ -295,7 +312,7 @@ const Status = preload("res://scripts/playtest/battle_status.gd")
 
 func _conditions(f, bounds: Rect2, mirrored: bool) -> float:
 	if f.hp <= 0: return 0
-	var labels: Array = f.effects.keys()
+	var labels: Array = f.effects.keys() + battle.support_badges(f).keys()
 	if f.major != "":
 		labels.erase(f.major)
 		labels.push_front(f.major)
@@ -303,6 +320,10 @@ func _conditions(f, bounds: Rect2, mirrored: bool) -> float:
 		labels.push_front("回气")
 	if f.solar_charge.active() or f.pending_cast.get("solar_phase") == "charge":
 		labels.push_front("聚能")
+	if f.phantom_hidden:
+		labels.push_front("潜影")
+	if f.sky_slot >= 0:
+		labels.push_front("蓄翼")
 	var offset := 0.0
 	var row := 0
 	for key: String in labels:
@@ -315,6 +336,9 @@ func _conditions(f, bounds: Rect2, mirrored: bool) -> float:
 		var box := Rect2(x,bounds.end.y + 5 + row * 23,width,20)
 		var tint := Color("#965214") if key == "回气" else Status.tint(key)
 		if key == "聚能": tint = Color("#286338")
+		if key == "光墙": tint = Color("#65508b")
+		if key == "水流环": tint = Color("#246d80")
+		if key == "羽栖": tint = Color("#7b6542")
 		draw_style_box(_style(tint,Color.WHITE,1,7),box)
 		_center(box.get_center()+Vector2(0,4),title,SIZE_SMALL,Color.WHITE)
 		offset += width + 4
@@ -376,7 +400,8 @@ func _condition_art(f) -> void:
 	if f.hp <= 0 or f.effects.is_empty() or battle._absent(battle.fighters.find(f)): return
 	var p: Vector2 = battle.world_view.screen_point(f.position, f.height + 50.0 * f.sprite_scale)
 	var phase: float = battle.frame_number / 15.0
-	if f.effects.has("束缚"):
+	# Magma Storm already draws the actual moving fire around its victim.
+	if f.effects.has("束缚") and not battle._six_magma_binds.has(f):
 		var origin: Vector2 = battle.world_view.screen_point(f.bind_position,0)
 		draw_arc(origin,28,phase,phase+5.6,24,Color("#f5a950"),2)
 	match f.major:
@@ -525,7 +550,7 @@ func _draw_skill(slot: int, struggle := false) -> void:
 	var cooldown: int = player.struggle_cooldown if struggle else player.cooldowns[slot]
 	var button := skill_buttons[slot]
 	var center := button.get_rect().get_center()
-	var stored: bool = player.solar_charge.slot == slot
+	var stored: bool = player.solar_charge.slot == slot or (player.phantom_hidden and player.phantom_slot == slot) or player.sky_slot == slot
 	var gold: bool = move.get("gold_shuriken", false) or stored
 	var out_of_pp: bool = not struggle and player.pp_left[slot] == 0
 	var lock := Status.blocked(player,move)
@@ -562,7 +587,8 @@ func _draw_skill(slot: int, struggle := false) -> void:
 			var start := -TAU * 0.25
 			draw_arc(center, SKILL_RADIUS - 1.0, start, start + TAU * clampf(cooldown / duration, 0.0, 1.0),
 				48, GOLD, 2.4, true)
-	elif not player.solar_charge.allows(slot):
+	elif not player.solar_charge.allows(slot) or (player.phantom_hidden and player.phantom_slot != slot) or (
+			player.sky_slot >= 0 and player.sky_slot != slot):
 		draw_arc(center + Vector2(0, -2), 5, PI, TAU, 16, Color.WHITE, 2, true)
 		draw_rect(Rect2(center + Vector2(-7, -2), Vector2(14, 10)), Color.WHITE)
 		draw_circle(center + Vector2(0, 3), 2, INK)

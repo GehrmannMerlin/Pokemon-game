@@ -83,10 +83,50 @@ func _validate() -> void:
 	for label in ["RustboroIronwork", "RustboroFountain", "FountainJet", "RustboroFlowers", "RustboroBreakwater", "RouteWater"]:
 		var feature := view.terrain.get_node_or_null(label) as MeshInstance3D
 		_check(feature != null and feature.mesh.get_faces().size() > 12, "Geometry: " + label)
+	_check_west_coast(view, manager.player)
 	manager.queue_free()
 	await process_frame
 	print("Rustboro exterior: %d door cells; %d failures." % [doors.size(), failures])
 	quit(1 if failures else 0)
+
+func _check_west_coast(view: City, actor: GridActor) -> void:
+	var shore := view.terrain.get_node_or_null("RustboroBreakwater") as MeshInstance3D
+	if shore == null or shore.mesh == null:
+		return
+	var points := shore.mesh.get_faces()
+	var west_x := 5
+	for z in range(6, 34):
+		if z in [18, 23, 27, 30]:
+			var turned := false
+			for i in range(0, points.size(), 3):
+				for j in 3:
+					var a := points[i + j]
+					var b := points[i + (j + 1) % 3]
+					if absf(a.y - .46) < .004 and absf(b.y - .46) < .004 \
+							and absf(a.z - b.z) < .001 and a.z >= z - .625 and a.z < z \
+							and minf(a.x, b.x) > west_x - .36 and maxf(a.x, b.x) < west_x + .71 \
+							and absf(a.x - b.x) > .45:
+						turned = true
+			_check(turned, "West cliff turns through a straight level span near row %d" % z)
+			west_x -= 1
+		var cell := Vector2i(west_x, z)
+		var tile: Dictionary = view.town.map_data.grid[z][west_x]
+		_check(int(tile.metatile_id) in [373, 378] and int(tile.collision) == 1,
+			"Preserve solid original shore cell %s" % cell)
+		_check(not actor.can_enter(cell + Vector2i.RIGHT, cell), "No new shore crossing at %s" % cell)
+	for z in [9, 16, 21, 25, 28, 32]:
+		var inside_cap := false
+		for i in range(0, points.size(), 3):
+			var a := points[i]
+			var b := points[i + 1]
+			var c := points[i + 2]
+			if a.x > 6.05 or b.x > 6.05 or c.x > 6.05:
+				continue
+			if absf(a.z - z) < .001 and absf(b.z - z) < .001 and absf(c.z - z) < .001 \
+					and maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y)) > .06:
+				inside_cap = true
+		_check(not inside_cap, "Continuous west cliff has no internal end cap at row %d" % z)
+
 
 func _check(ok: bool, message: String) -> void:
 	if not ok:

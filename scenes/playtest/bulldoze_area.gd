@@ -7,7 +7,7 @@ const FLOOR := Layout.FLOOR
 
 static func reach(move: Dictionary, origin: Vector2) -> float:
 	if move.has("slam_leap"):
-		return _quarter_radius(origin)
+		return quarter_radius(origin)
 	var base := float(move.get("reach", 0.0))
 	if move.get("close_vfx", "") != "bulldoze":
 		return base
@@ -28,7 +28,7 @@ static func reach(move: Dictionary, origin: Vector2) -> float:
 
 
 # Solve once at the apex. Do not round or inflate the footprint for a faceted outline.
-static func _quarter_radius(origin: Vector2) -> float:
+static func quarter_radius(origin: Vector2) -> float:
 	var target := FLOOR.get_area() * 0.25
 	var low := sqrt(target / PI)
 	if FLOOR.grow(-low).has_point(origin):

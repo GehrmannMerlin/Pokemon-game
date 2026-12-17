@@ -19,6 +19,12 @@ const PATHS := [256,257,258,264,265,266,273,274,280,281,282,288,289,290,296,297,
 	584,585,586,592,593,600,601,602]
 const DIRS := [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 const VERTS := [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.ONE,Vector2i.DOWN]
+const FACE_ART := [121,124,121,112]
+const COURSES := [0.0,.11,.34,.59,.82,1.0]
+const RECESS := [0.0,.013,.078,.031,.052,0.0]
+const SHADE := [1.02,.92,.98,.91,.77]
+const CHEEK_RADIUS := .15
+const CHEEK_SEGMENTS := 4
 const GATE_CELLS := [Vector2i(18,5),Vector2i(19,4)]
 const INK := ["d5d5d5","a4a4ac","83838b","62627b","414a6a","eeee5a","bdb44a",
 	"d5d541","d58bde","e6c5f6","94626a","accde6","ffffff","dee6ee","62c5b4",
@@ -248,18 +254,20 @@ func _dressed_cliff() -> void:
 		var h: float=_height_map[p]
 		var a := Vector3(p.x,h,p.y)
 		var tone := Color(.94,.915,.907)
-		_patch(rock_top,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,tone)
+		var cheek := p.x in [20,24] and p.y in [26,29]
+		var inner := 1 if p.x==20 else 3
+		if cheek:
+			_stair_cheek(p,h,inner,rock_top,tone)
+		else:
+			_patch(rock_top,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,tone)
 		for i in 4:
+			if cheek and i in [inner,2]: continue
 			var q: Vector2i = p+DIRS[i]
-			var low := float(_height_map.get(q,_level(q)-.02))
-			if _lake.has(q): low=RISE*2+WATER_LEVEL-.10
-			if _stairs(q): low=_level(q)-RISE
+			var low := _cliff_foot(q)
 			if low>=h-.012: continue
-			var side: int = [121,124,121,112][i]
-			var uv := Rect2(_sources[side]+Vector2(.14,.14),Vector2(15.72,15.72))
 			var u: Vector2i = p+VERTS[(i+1)%4]
 			var v: Vector2i = p+VERTS[i]
-			_face_courses(Vector3(u.x,h,u.y),Vector3(v.x,h,v.y),DIRS[i],low,uv)
+			_face_courses(Vector3(u.x,h,u.y),Vector3(v.x,h,v.y),DIRS[i],low,_cliff_uv(i))
 	var cliffs:=_finish()
 	cliffs.name="SandstoneTerraces"
 	_cliff_fade=ShaderMaterial.new()
@@ -287,27 +295,139 @@ void fragment() {
 	_cliff_fade.set_shader_parameter("atlas",material.albedo_texture)
 	cliffs.material_override=_cliff_fade
 
+func _cliff_foot(q: Vector2i) -> float:
+	if _lake.has(q): return RISE*2+WATER_LEVEL-.10
+	if _stairs(q): return _level(q)-RISE
+	return float(_height_map.get(q,_level(q)-.02))
+
+func _cliff_uv(side: int) -> Rect2:
+	return Rect2(_sources[FACE_ART[side]]+Vector2(.14,.14),Vector2(15.72,15.72))
+
 func _face_courses(a: Vector3,b: Vector3,d: Vector2i,base: float,tex: Rect2) -> void:
 	# Each wall face has a shallow cleft and rim of its own. Both outer
 	# edges remain fixed so turns connect with no zigzag or checker gaps.
 	var depth:=a.y-base
 	var normal:=Vector3(d.x,0,d.y)
-	var row_y: Array[float]=[0.0,.11,.34,.59,.82,1.0]
-	var recess: Array[float]=[0.0,.013,.078,.031,.052,0.0]
-	for i in row_y.size()-1:
-		var y0:=a.y-row_y[i]*depth
-		var y1:=a.y-row_y[i+1]*depth
+	for i in COURSES.size()-1:
+		var y0: float=a.y-COURSES[i]*depth
+		var y1: float=a.y-COURSES[i+1]*depth
 		var c:=Vector3(a.x,y0,a.z)
 		var e:=Vector3(b.x,y0,b.z)
 		var u:=Vector3(a.x,y1,a.z)
 		var v:=Vector3(b.x,y1,b.z)
-		var m: Vector3=(c+e)*.5-normal*recess[i]
-		var n: Vector3=(u+v)*.5-normal*recess[i+1]
-		var shade: float=[1.02,.92,.98,.91,.77][i]
+		var m: Vector3=(c+e)*.5-normal*RECESS[i]
+		var n: Vector3=(u+v)*.5-normal*RECESS[i+1]
+		var shade: float=SHADE[i]
 		var bank:=Rect2(tex.position+Vector2(0,i*3.12),Vector2(7.84,3.11))
 		_patch(bank,c,m,n,u,Color(shade,shade,shade))
 		bank.position.x+=7.84
 		_patch(bank,m,e,v,n,Color(shade,shade,shade))
+
+# Only the four blocked stair cheeks turn inboard at their south/inner
+# corner. The other three corners, top plane, and neighboring rocks remain
+# on the original grid. Both exposed walls share a cross-section so the
+# turn cannot open a seam where the south neighbor is a lower rock cap.
+func _stair_cheek(p: Vector2i,h: float,inner: int,top_uv: Rect2,tone: Color) -> void:
+	var left := inner==1
+	var sign_x := -1.0 if left else 1.0
+	var corner := Vector2(p.x+1 if left else p.x,p.y+1)
+	var r := CHEEK_RADIUS
+	var outline: Array[Vector2] = [corner+Vector2(sign_x*r,0),corner+Vector2(sign_x,0),
+		corner+Vector2(sign_x,-1),corner+Vector2(0,-1),corner+Vector2(0,-r)]
+	for i in range(CHEEK_SEGMENTS-1,0,-1):
+		outline.append(_cheek_arc_point(corner,sign_x,r,i))
+	if not left: outline.reverse()
+	surface.set_color(tone)
+	var middle := Vector2(p)+Vector2(.5,.5)
+	var atlas := Vector2(art.get_size())
+	for i in outline.size():
+		for v: Vector2 in [middle,outline[i],outline[(i+1)%outline.size()]]:
+			surface.set_uv((top_uv.position+(v-Vector2(p))*top_uv.size)/atlas)
+			surface.add_vertex(Vector3(v.x,h,v.y))
+
+	var south := _cliff_foot(p+Vector2i.DOWN)
+	var inward := _cliff_foot(p+DIRS[inner])
+	var shared := maxf(south,inward)
+	var fade := minf(.26,(h-shared)*.55)
+	var rows: Array[float] = [shared,shared+fade]
+	for base: float in [south,inward]:
+		for f: float in COURSES:
+			rows.append(lerpf(h,base,f))
+	rows.sort()
+	for row in range(rows.size()-1,0,-1):
+		var hi := rows[row]
+		var lo := rows[row-1]
+		if is_equal_approx(hi,lo): continue
+		var r0 := r*smoothstep(shared,shared+fade,hi)
+		var r1 := r*smoothstep(shared,shared+fade,lo)
+		for i: int in [2,inner]:
+			var base := south if i==2 else inward
+			if lo < base-.00001: continue
+			var tex := _cliff_uv(i)
+			var upper := _cheek_course(h,base,hi)
+			var lower := _cheek_course(h,base,lo)
+			var shade: float = SHADE[mini(floori((upper.x+lower.x)*2.5),SHADE.size()-1)]
+			var a := Vector2(p+VERTS[(i+1)%4])
+			var b := Vector2(p+VERTS[i])
+			var start := (i==2) != left
+			var normal := Vector2(DIRS[i])
+			var lip0 := a.lerp(b,.5)-normal*upper.y
+			var lip1 := a.lerp(b,.5)-normal*lower.y
+			var ab0: Array[Vector2] = [a.lerp(b,r0 if start else 0.0),lip0,b.lerp(a,0.0 if start else r0)]
+			var ab1: Array[Vector2] = [a.lerp(b,r1 if start else 0.0),lip1,b.lerp(a,0.0 if start else r1)]
+			var u0: Array[float] = [r0 if start else 0.0,.5,1.0 if start else 1.0-r0]
+			var u1: Array[float] = [r1 if start else 0.0,.5,1.0 if start else 1.0-r1]
+			for k in 2:
+				_cheek_wall_quad(ab0[k],ab0[k+1],ab1[k+1],ab1[k],hi,lo,
+					Vector4(u0[k],u0[k+1],u1[k+1],u1[k]),Vector2(upper.x,lower.x),tex,shade)
+			if r0<=.00001: continue
+			for k in CHEEK_SEGMENTS:
+				var on_south := k<CHEEK_SEGMENTS/2
+				if on_south!=(i==2): continue
+				var fraction0 := 2.0*k/CHEEK_SEGMENTS
+				var fraction1 := 2.0*(k+1)/CHEEK_SEGMENTS
+				var u := fraction0 if on_south else fraction0-1.0
+				var v := fraction1 if on_south else fraction1-1.0
+				if on_south:
+					u=1.0-u
+					v=1.0-v
+				if left==on_south:
+					u=-u; v=-v
+				var edge := 1.0 if left==on_south else 0.0
+				_cheek_wall_quad(_cheek_arc_point(corner,sign_x,r0,k),
+					_cheek_arc_point(corner,sign_x,r0,k+1),_cheek_arc_point(corner,sign_x,r1,k+1),
+					_cheek_arc_point(corner,sign_x,r1,k),hi,lo,
+					Vector4(edge+u*r0,edge+v*r0,edge+v*r1,edge+u*r1),Vector2(upper.x,lower.x),tex,shade,not left)
+
+func _cheek_arc_point(corner: Vector2,sign_x: float,r: float,index: int) -> Vector2:
+	var theta := PI*.5*index/CHEEK_SEGMENTS
+	return corner+Vector2(sign_x*(1.0-sin(theta)),cos(theta)-1.0)*r
+
+# Project the same sandstone face art onto the retained straight facet
+# and its shortened end. The original course slopes are sampled at Y.
+func _cheek_course(h: float,base: float,y: float) -> Vector2:
+	var t := clampf((h-y)/(h-base),0.0,1.0)
+	for i in range(1,COURSES.size()):
+		if t<=COURSES[i]:
+			var alpha := inverse_lerp(COURSES[i-1],COURSES[i],t)
+			return Vector2((i-1+alpha)/(COURSES.size()-1),lerpf(RECESS[i-1],RECESS[i],alpha))
+	return Vector2(1,0)
+
+func _cheek_wall_quad(a: Vector2,b: Vector2,c: Vector2,d: Vector2,hi: float,lo: float,
+		u: Vector4,v: Vector2,tex: Rect2,shade: float,flip := false) -> void:
+	var points: Array[Vector3] = [Vector3(a.x,hi,a.y),Vector3(b.x,hi,b.y),
+		Vector3(c.x,lo,c.y),Vector3(d.x,lo,d.y)]
+	var uv: Array[Vector2] = [Vector2(u.x,v.x),Vector2(u.y,v.x),Vector2(u.z,v.y),Vector2(u.w,v.y)]
+	var indices := [1,0,3,1,3,2] if flip else [0,1,2,0,2,3]
+	var atlas := Vector2(art.get_size())
+	surface.set_color(Color(shade,shade,shade))
+	for j in [0,3]:
+		if (points[indices[j+1]]-points[indices[j]]).cross(points[indices[j+2]]-points[indices[j]]).length_squared()<1e-10:
+			continue
+		for k in range(j,j+3):
+			var i: int = indices[k]
+			surface.set_uv((tex.position+uv[i]*tex.size)/atlas)
+			surface.add_vertex(points[i])
 
 func _stair_mesh() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)

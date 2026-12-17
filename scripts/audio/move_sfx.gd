@@ -5,6 +5,10 @@ const CLASH_DECISIVE = preload("res://assets/audio/sfx/clash/decisive.wav")
 const CLASH_TIE = preload("res://assets/audio/sfx/clash/tie.wav")
 const Gen7 = preload("res://scripts/audio/gen7_sfx.gd")
 const Table = preload("res://scripts/audio/move_sfx_table.gd")
+const SixMove = preload("res://scripts/audio/six_move_sfx.gd")
+const SevenMove = preload("res://scripts/audio/seven_move_sfx.gd")
+const FourAttack = preload("res://scripts/audio/four_attack_sfx.gd")
+const Onslaught = preload("res://scripts/audio/five_onslaught_sfx.gd")
 
 ## 出手音峰值统一为 0.82。
 const RELEASE_VOLUME_DB := -8.0
@@ -12,6 +16,11 @@ const BEAM_BLAST = preload("res://assets/audio/sfx/move_gen7/hyper_beam_blast.wa
 const BEAM_CLASH = preload("res://assets/audio/sfx/move_gen7/hyper_beam_clash.wav")
 # 开源及合成音效独立于游戏录音归档。起手、释放、命中和反伤由各自的实际事件触发。
 const CC0_RELEASE := {
+	505: preload("res://assets/audio/sfx/move_cc0/heal_pulse.wav"),
+	392: preload("res://assets/audio/sfx/move_cc0/aqua_ring.wav"),
+	355: preload("res://assets/audio/sfx/move_cc0/roost.wav"),
+	113: preload("res://assets/audio/sfx/move_cc0/light_screen.wav"),
+	182: preload("res://assets/audio/sfx/move_cc0/protect.wav"),
 	34: preload("res://assets/audio/sfx/move_cc0/body_slam.wav"),
 	93: preload("res://assets/audio/sfx/move_cc0/confusion.wav"),
 	423: preload("res://assets/audio/sfx/move_cc0/ice_fang.wav"),
@@ -51,9 +60,19 @@ const CC0_CLASH := {
 	460: preload("res://assets/audio/sfx/move_cc0/spacial_rend_clash.wav"),
 }
 const CC0_NAMES := {
+	"治愈波动": 505, "水流环": 392, "羽栖": 355, "光墙": 113, "守住": 182,
 	"制裁光砾": 449, "根源波动": 618, "时光咆哮": 459, "亚空裂斩": 460,
 	"极光束": 62, "日光束": 76, "喷水": 323, "浊流": 330, "月亮之力": 585,
 	"泰山压顶": 34, "念力": 93, "冰冻牙": 423, "意念头锤": 428, "放电": 435, "双刃头锤": 457,
+}
+# 唱完不等于生效，只有实战事件才能触发结算音。
+const STATUS_EVENTS := {
+	"治愈波动/heal": [preload("res://assets/audio/sfx/move_cc0/heal_pulse_heal.wav"), -13.0],
+	"水流环/heal": [preload("res://assets/audio/sfx/move_cc0/aqua_ring_heal.wav"), -17.0],
+	"羽栖/heal": [preload("res://assets/audio/sfx/move_cc0/roost_heal.wav"), -12.0],
+	"光墙/mitigate": [preload("res://assets/audio/sfx/move_cc0/light_screen_mitigate.wav"), -16.0],
+	"光墙/break": [preload("res://assets/audio/sfx/move_cc0/light_screen_break.wav"), -11.0],
+	"守住/block": [preload("res://assets/audio/sfx/move_cc0/protect_block.wav"), -9.0],
 }
 const HEAD_SMASH_RECOIL = preload("res://assets/audio/sfx/move_cc0/head_smash_recoil.wav")
 const DISCHARGE_PULSE = preload("res://assets/audio/sfx/move_cc0/discharge_pulse.wav")
@@ -102,6 +121,12 @@ func begin_cast(host: Node, move: Dictionary, cast: Dictionary, frame: int, is_p
 	if not is_player and _player_frame == frame:
 		return
 	var move_id := int(move.get("official_move_id", -1))
+	if Onslaught.BY_ID.has(move_id):
+		if move_id == 192:
+			Onslaught.play(host, "zap_cannon", &"cast")
+		return # Real launch and contact own the other cues.
+	if SixMove.BY_ID.has(move_id) or SevenMove.BY_ID.has(move_id) or FourAttack.BY_ID.has(move_id):
+		return # These batches use dedicated combat stage events.
 	var charging: bool = move_id == 76 and cast.get("solar_phase") == "charge"
 	var next := _play_stream(host, SOLAR_CHARGE, RELEASE_VOLUME_DB) if charging else play(host, move)
 	if next == null:
@@ -167,7 +192,9 @@ func _release_prepared(host: Node, move: Dictionary, cast: Dictionary, hp_ratio:
 
 
 func has_impact(move: Dictionary) -> bool:
-	return IMPACTS.has(move.get("official_move_id"))
+	return IMPACTS.has(move.get("official_move_id")) or SixMove.BY_ID.has(move.get("official_move_id")) \
+		or SevenMove.BY_ID.has(move.get("official_move_id")) or FourAttack.BY_ID.has(move.get("official_move_id")) \
+		or Onslaught.BY_ID.has(move.get("official_move_id"))
 
 
 # 闪避、免疫、替身只听到较低的地鸣。提前中断不会走到落地事件。
@@ -189,6 +216,15 @@ func head_smash_recoil(host: Node) -> void:
 
 # 占用原有单次命中音的位置，沿用克制音量层级，不再叠一声通用打击。
 func rush_impact(host: Node, move: Dictionary, type_multiplier: float) -> AudioStreamPlayer:
+	var move_id := int(move.get("official_move_id", -1))
+	if Onslaught.BY_ID.has(move_id):
+		return Onslaught.play(host, Onslaught.BY_ID[move_id], &"impact", type_multiplier)
+	if SixMove.BY_ID.has(move_id):
+		return SixMove.play(host, move_id, &"hit", type_multiplier)
+	if SevenMove.BY_ID.has(move_id):
+		return SevenMove.play(host, move_id, &"hit", type_multiplier)
+	if FourAttack.BY_ID.has(move_id):
+		return FourAttack.play(host, move_id, &"hit", type_multiplier)
 	var stream: AudioStream = IMPACTS.get(move.get("official_move_id"))
 	if stream == null:
 		return null
@@ -227,6 +263,17 @@ static func stream_for(move: Dictionary) -> AudioStream:
 	if move.is_empty():
 		return null
 	var move_id := int(move.get("official_move_id", -1))
+	if SixMove.BY_ID.has(move_id):
+		return SixMove.stream_for(move_id, &"enter" if move_id == 566 else &"release")
+	if SevenMove.BY_ID.has(move_id):
+		return SevenMove.stream_for(move_id, &"release")
+	if FourAttack.BY_ID.has(move_id):
+		return FourAttack.stream_for(move_id, &"release")
+	if Onslaught.BY_ID.has(move_id):
+		return Onslaught.preview_for_id(move_id)
+	var onslaught_preview_id: int = Onslaught.IDS_BY_NAME.get(move.get("name", ""), -1)
+	if onslaught_preview_id >= 0:
+		return Onslaught.preview_for_id(onslaught_preview_id)
 	if CC0_RELEASE.has(move_id):
 		return CC0_RELEASE[move_id]
 	if Gen7.BY_ID.has(move_id):
@@ -234,6 +281,13 @@ static func stream_for(move: Dictionary) -> AudioStream:
 	if move_id >= 0 and Table.BY_MOVE_ID.has(move_id):
 		return Table.BY_MOVE_ID[move_id]
 	var display_name := String(move.get("name", ""))
+	if SixMove.IDS_BY_NAME.has(display_name):
+		var preview_id: int = SixMove.IDS_BY_NAME[display_name]
+		return SixMove.stream_for(preview_id, &"enter" if preview_id == 566 else &"release")
+	if SevenMove.IDS_BY_NAME.has(display_name):
+		return SevenMove.stream_for(SevenMove.IDS_BY_NAME[display_name], &"release")
+	if FourAttack.IDS_BY_NAME.has(display_name):
+		return FourAttack.stream_for(FourAttack.IDS_BY_NAME[display_name], &"release")
 	if CC0_NAMES.has(display_name):
 		return CC0_RELEASE[CC0_NAMES[display_name]]
 	if Gen7.BY_NAME.has(display_name):
@@ -252,6 +306,16 @@ static func play(host: Node, move: Dictionary, volume_db: float = RELEASE_VOLUME
 		_warn_missing(move)
 		return null
 	return _play_stream(host, stream, volume_db)
+
+
+## 实际回复、减伤、拆幕或格挡才播；沿用总线限流，回复不重新压背景乐。
+static func play_status(host: Node, move_name: String, event: String) -> AudioStreamPlayer:
+	var cue: Array = STATUS_EVENTS.get(move_name + "/" + event, [])
+	if cue.is_empty():
+		return null
+	if event == "heal":
+		return Sfx.play(host, cue[0], cue[1])
+	return Sfx.play_battle(host, cue[0], cue[1])
 
 
 static func _play_stream(host: Node, stream: AudioStream, volume_db: float) -> AudioStreamPlayer:

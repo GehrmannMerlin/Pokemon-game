@@ -7,6 +7,7 @@ const SOURCE_HILL := [104,105,106,112,113,114,115,116,117,120,121,122,123,124,12
 const HIGH := Rect2i(33,1,3,2)
 const LOWER := 1.03
 const UPPER := 2.18
+const TRIAL := [Vector2i(35,4),Vector2i(37,3)]
 var failures := 0
 
 func _initialize() -> void:
@@ -46,7 +47,9 @@ func _run() -> void:
 		"Cap extents match the source footprints, not background grass")
 	var caps := {}
 	var cap_corners := {}
-	var deformed := 0
+	var cap_areas := {}
+	var rounded := {}
+	var rim := {}
 	var fractures := 0
 	var front := {}
 	var escaped := 0
@@ -56,8 +59,10 @@ func _run() -> void:
 		var r := faces[i+2]
 		var mid := (p+q+r)/3.0
 		var c := Vector2i(floori(mid.x),floori(mid.z))
-		if is_equal_approx(p.y,q.y) and is_equal_approx(p.y,r.y) and absf((q-p).cross(r-p).y) > .49:
+		var double_area := absf((q-p).cross(r-p).y)
+		if is_equal_approx(p.y,q.y) and is_equal_approx(p.y,r.y) and double_area > .0001:
 			caps[c] = snappedf(p.y,.01)
+			cap_areas[c] = cap_areas.get(c,0.0) + .5*double_area
 			if not cap_corners.has(c):
 				cap_corners[c] = {}
 			for vertex in [p,q,r]:
@@ -65,8 +70,13 @@ func _run() -> void:
 				if Vector2(vertex.x,vertex.z).is_equal_approx(Vector2(corner)):
 					cap_corners[c][corner] = true
 				else:
-					deformed += 1
+					if not rounded.has(c):
+						rounded[c] = {}
+					rounded[c][_point_key(vertex)] = true
 		else:
+			for vertex in [p,q,r]:
+				if is_equal_approx(vertex.y,LOWER):
+					rim[_point_key(vertex)] = true
 			var norm := (q-p).cross(r-p).normalized()
 			if absf(norm.y)>.016 and absf(norm.y)<.92:
 				fractures += 1
@@ -74,7 +84,22 @@ func _run() -> void:
 				front[floori(mid.x)] = true
 			if not expected.has(c) and not expected.has(c+Vector2i.UP) and not expected.has(c+Vector2i.LEFT):
 				escaped += 1
-	_check(caps == expected and caps.size() == 22 and deformed == 0,"Exactly 22 flat cells in two authored-backed shelf outlines")
+	_check(caps == expected and caps.size() == 22,"Exactly 22 flat cells in two authored-backed shelf outlines")
+	for c: Vector2i in expected:
+		var area: float = cap_areas.get(c,0.0)
+		if not TRIAL.has(c):
+			_check(not rounded.has(c) and is_equal_approx(area,1.0),"Original full-square shelf at %s" % c)
+			continue
+		var points: Dictionary = rounded.get(c,{})
+		_check(points.size() >= 5 and .98 < area and area < .997 and not cap_corners.get(c,{}).has(c+Vector2i.ONE),
+			"Only exposed southeast corner of %s has a short radius" % c)
+		var east_tangent := Vector3(c.x+1,LOWER,c.y+.76)
+		var south_tangent := Vector3(c.x+.76,LOWER,c.y+1)
+		_check(points.has(_point_key(east_tangent)) and points.has(_point_key(south_tangent)),
+			"Rounded cliff leaves straight adjacent rock faces at %s" % c)
+		for v: Vector2i in points:
+			_check(rim.has(v),"Curved cap meets its vertical rock face exactly at %s" % v)
+		_check(int(grid[c.y][c.x].collision)==1,"Bevel leaves original solid map cell at %s" % c)
 	_check(fractures > 85 and front.size()==4 and escaped == 0,
 		"Continuous straight base and visible shallow face folds, no out-of-footprint spikes")
 	# Only contour boundaries have full-height sides. Interior top
@@ -97,6 +122,9 @@ func _run() -> void:
 	await process_frame
 	print("Route 117 original-footprint rock tiers: %d failures." % failures)
 	quit(int(failures>0))
+
+func _point_key(v: Vector3) -> Vector2i:
+	return Vector2i(roundi(v.x*10000.0),roundi(v.z*10000.0))
 
 func _check(ok: bool, reason: String) -> void:
 	if not ok:

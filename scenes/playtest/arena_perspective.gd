@@ -2,6 +2,7 @@ extends Node3D
 
 const Layout = preload("res://scenes/playtest/arena_art.gd")
 const Fighter = preload("res://scenes/playtest/fighter.gd")
+const EXTRASENSORY_WARP = preload("res://scenes/playtest/extrasensory_warp.gdshader")
 const CONFUSION_WARP = preload("res://scenes/playtest/confusion_warp.gdshader")
 const ANGLE := 46.0
 const EFFECT_MARGIN := 180
@@ -176,9 +177,25 @@ func sprite_for(fighter: Fighter) -> Sprite3D:
 	return _fighters[fighter]
 
 
-func sync_fighter(fighter: Fighter, bursts: Array = []) -> void:
+func sync_fighter(fighter: Fighter, bursts: Array = [], sensory := Vector2.ZERO, sensory_time := 0.0) -> void:
 	var proxy := sprite_for(fighter)
-	_sync_confusion_warp(proxy, fighter, bursts)
+	var mat := proxy.material_override as ShaderMaterial
+	if sensory.y > 0.0 and fighter.visible and fighter.visual.visible:
+		if mat == null or mat.shader != EXTRASENSORY_WARP:
+			mat = ShaderMaterial.new()
+			mat.shader = EXTRASENSORY_WARP
+			proxy.material_override = mat
+			mat.set_shader_parameter("heel", Fighter.ANCHOR)
+		mat.set_shader_parameter("pose_atlas", fighter.frame.atlas)
+		mat.set_shader_parameter("cell_origin", fighter.frame.region.position)
+		mat.set_shader_parameter("cell_size", fighter.frame.region.size)
+		mat.set_shader_parameter("mirrored", fighter.visual.flip_h)
+		mat.set_shader_parameter("power", sensory.y)
+		mat.set_shader_parameter("clock", sensory_time)
+	else:
+		if mat != null and mat.shader == EXTRASENSORY_WARP:
+			proxy.material_override = null
+		_sync_confusion_warp(proxy, fighter, bursts)
 	# Camera resets also sync reserves and fighters still inside their balls.
 	if not fighter.visible:
 		proxy.hide()
@@ -187,7 +204,7 @@ func sync_fighter(fighter: Fighter, bursts: Array = []) -> void:
 	var size := pose.scale * Layout.GROUND_PROJECTION
 	var shift := pose.transform * Fighter.ANCHOR + Layout.visual_lift(fighter.height)
 	var screen_shift := shift * Layout.GROUND_PROJECTION
-	var origin := world_point(fighter.position, fighter.height + fighter.dragon_rush_lift)
+	var origin := world_point(fighter.position, fighter.height + fighter.dragon_rush_lift + fighter.brave_bird_lift + fighter.sky_lift + sensory.x)
 	origin += _camera.basis.x * screen_shift.x - _camera.basis.y * screen_shift.y
 	# Lift the full quad along its viewing rays so even pixels below the anchor stay visible.
 	var bottom := origin.y - (Fighter.CELL - Fighter.ANCHOR.y) * size.y * _camera.basis.y.y
@@ -203,7 +220,7 @@ func sync_fighter(fighter: Fighter, bursts: Array = []) -> void:
 	proxy.cast_shadow = (GeometryInstance3D.SHADOW_CASTING_SETTING_ON if fighter.casts_shadow
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	proxy.modulate = Color("#311b53") if pose.material != null else pose.modulate
-	var morph := fighter.dragon_rush_morph
+	var morph := maxf(fighter.sky_morph, maxf(fighter.dragon_rush_morph, fighter.brave_bird_morph))
 	# Scissoring makes a gradual crossfade pop. Restore pixel cutout outside the transition.
 	var blending := morph > 0.0 and morph < 1.0
 	proxy.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if blending else SpriteBase3D.ALPHA_CUT_DISCARD

@@ -4,6 +4,7 @@ extends "res://scenes/story/petalburg_city.gd"
 ##
 ## Rectangles include the entire source drawing, not just the foundation.
 ## Devon has two warp cells but one portico; the east tower has no entrance.
+const CoastalCliff := preload("res://scenes/story/coastal_cliff.gd")
 const BLOCKS := {
 	"rustboro_devon_1f": Rect2i(7, 7, 10, 9),
 	"rustboro_gym": Rect2i(24, 15, 6, 5),
@@ -22,6 +23,14 @@ const PAVING := Vector2(19, 8) * 16
 const STONE_PITCH := .076
 const DEVON_PITCH := .074
 const SEAWALL := [373, 378]
+# The long natural west bank starts below the large source break at row 5.
+# Leave x=10/rows 0–4 in its original mesh so the Route 115 edge stays exact.
+const WEST_COURSE_FIRST := 6
+const WEST_COURSE_LAST := 34
+const WEST_COURSE_X := 5
+const WEST_COURSE_TURNS: Array[Vector2] = [
+	Vector2(18, -1), Vector2(23, -1), Vector2(27, -1), Vector2(30, -1),
+]
 const COAST_WATER := [336, 337, 344, 345, 368]
 const FENCE := [679, 695, 702, 703, 710, 711, 717, 725, 727, 732, 734, 735,
 	742, 743, 745, 748, 764, 789, 792, 793, 794, 795, 797, 800, 801, 812, 813,
@@ -386,10 +395,16 @@ func _streets() -> void:
 	_finish().name = "RustboroSquare"
 	# Use the common animated ocean plane. The shoreline here is rock, not
 	# sand: its narrow vertical lip samples our cut-bank palette.
-	Ponds._water_mesh(self, sea, {368: Vector2(2, 0) * 16, 393: Vector2(5, 13) * 16}, true)
+	Ponds._water_mesh(self, sea, {368: Vector2(2, 0) * 16, 393: Vector2(5, 13) * 16}, true,
+		CoastalCliff.ocean_apron(-1) if clip_north else {})
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var course := _west_course_cells(cliffs)
+	if not course.is_empty():
+		CoastalCliff.emit_course(_patch, WEST_COURSE_X, WEST_COURSE_FIRST, WEST_COURSE_LAST,
+			Vector2(5, 13) * 16, WEST_COURSE_TURNS, _fill_west_course)
 	for cell in cliffs:
-		_seawall(cell)
+		if not course.has(cell):
+			_seawall(cell)
 	for cell in boulders:
 		_reef(cell)
 	_finish().name = "RustboroBreakwater"
@@ -400,25 +415,38 @@ func _streets() -> void:
 	_ironwork()
 	_lanterns(lights)
 
-# A buttressed sea cliff follows the diagonal notches in the source.
+func _west_course_x(row: int) -> int:
+	var x := WEST_COURSE_X
+	for turn: Vector2 in WEST_COURSE_TURNS:
+		if row >= int(turn.x):
+			x += int(turn.y)
+	return x
+
+func _west_course_cells(cliffs: Array[Vector2i]) -> Dictionary:
+	var course := {}
+	for y in range(WEST_COURSE_FIRST, WEST_COURSE_LAST):
+		var cell := Vector2i(_west_course_x(y), y)
+		# Only join the complete authored blocked run. Future map edits
+		# that break the profile keep their own tiles as separate sections.
+		if not cliffs.has(cell) or int(town.map_data.grid[y][cell.x].collision) == 0:
+			return {}
+		course[cell] = true
+	return course
+
+func _fill_west_course(previous: PackedVector3Array, current: PackedVector3Array, nominal_z: float) -> void:
+	var row := floori(nominal_z - .06)
+	var edge := float(_west_course_x(row) + 1)
+	var a := previous[4]
+	var b := current[4]
+	if minf(a.x, b.x) >= edge - .0001:
+		return
+	var grass := Rect2(art_margin_x + .16, .16, 15.68, 15.68)
+	_patch(grass, a, Vector3(edge, -.009, a.z), Vector3(edge, -.009, b.z), b, Color(.83, .88, .89))
+
+# Preserve the isolated source step and the exact north seam profile.
 func _seawall(cell: Vector2i) -> void:
-	_source = Vector2(5, 13) * 16
-	var x := float(cell.x)
-	var z := float(cell.y)
-	var last := PackedVector3Array()
-	for i in 5:
-		var delta := .038 * sin(PI * i * .5)
-		var v := Vector3(x, 0, z + .25 * i)
-		var ring := PackedVector3Array([v + Vector3(-.08, -.23, 0), v + Vector3(.07, .08, 0),
-			v + Vector3(.42 + delta, .35, 0), v + Vector3(.67 + delta, .46, 0), v + Vector3(1, .018, 0)])
-		if i > 0:
-			for j in 4:
-				_patch(_uv(3 + j * 3, (i - 1) * 4, 3, 4), last[j], last[j + 1], ring[j + 1], ring[j])
-		if i == 0 or i == 4:
-			for j in 4:
-				_patch(_uv(4, 3, 3, 6), ring[j], ring[j + 1],
-					Vector3(ring[j + 1].x, -.24, v.z), Vector3(ring[j].x, -.24, v.z))
-		last = ring
+	CoastalCliff.emit(_patch, Vector3(cell.x, 0, cell.y), Vector2(5, 13) * 16,
+		-.24, 1.0, -.08, not (clip_north and cell == Vector2i(CoastalCliff.JOIN_X, 0)))
 
 func _reef(cell: Vector2i) -> void:
 	_source = Vector2(cell) * 16

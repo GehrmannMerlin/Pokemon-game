@@ -19,6 +19,7 @@ func _run() -> void:
 	await _check_route_102()
 	await _check_route_103()
 	await _check_route_104()
+	await _check_route_115_lookout()
 	print("Ledge model: %d failures." % failures)
 	quit(1 if failures else 0)
 
@@ -134,10 +135,64 @@ func _check_route_104() -> void:
 	await process_frame
 
 
+func _check_route_115_lookout() -> void:
+	var stack := await _open(&"route_115", &"from_rustboro", "res://scenes/story/route_115_view.gd")
+	if stack.is_empty():
+		return
+	var view = stack[0]
+	var bank := view.terrain.get_node_or_null("LookoutLedge") as MeshInstance3D
+	_check(bank != null and bank.mesh != null, "Route 115 has an independent connected lookout bank.")
+	if bank != null and bank.mesh != null:
+		var verts: PackedVector3Array = bank.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		_check(bank.position.y + LedgeModel.HEIGHT > view.BANK + .20,
+			"Lookout crest rises above the level-5 floor rather than hiding under it.")
+		for z: int in [68, 69, 70, 71]:
+			_check(_has_top(verts, 15.0, 15.5, z + .005, z + .995),
+				"Route 115 west arm visible in row %d." % z)
+		for x: int in [15, 16, 17, 18, 19]:
+			_check(_has_top(verts, x + .005, x + .995, 71.5, 72.0),
+				"Route 115 south arm visible in column %d." % x)
+		_check(not _has_top(verts, 15.5, 16.0, 71.0, 71.5),
+			"The connected bend keeps its inner quarter open.")
+		_check_ledge_texels(view, "Route 115 lookout", "LookoutLedge")
+	var terrain := view.terrain.get_node("Limestone") as MeshInstance3D
+	var cliffs: PackedVector3Array = terrain.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	_check(not _has_vertex(cliffs, 17.01, 17.99, .02, .40, 70.92, 71.10),
+		"No secondary limestone strip on the lookout interior edge.")
+	_check(not _has_vertex(cliffs, 13.01, 14.99, .02, .40, 70.92, 71.10),
+		"No stone spur extends west of the lookout bend behind the trees.")
+	var floor_mesh := view.terrain.get_node("CapeFloor") as MeshInstance3D
+	var floor_verts: PackedVector3Array = floor_mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	_check(_has_vertex(floor_verts, 13.0, 15.0, .06, .40, 71.26, 71.9),
+		"The blocked tree margin grades into the lower grass without an exposed cut.")
+	var player: GridActor = stack[1].player
+	player.set_process(false)
+	for y: int in [68, 69, 70]:
+		var east := Vector2i(16, y)
+		var west := Vector2i(14, y)
+		player.snap_to_cell(east, Vector2i.LEFT)
+		_check(not player.can_enter(east, Vector2i(15, y)) and player.can_jump(east, Vector2i.LEFT),
+			"The rendered west arm blocks standing and permits the original westward hop.")
+		_check(not player.can_jump(west, Vector2i.RIGHT), "The west arm is not jumpable in reverse.")
+		_check(is_equal_approx(view._height(east), view._height(west)),
+			"The west arm joins the two existing level-5 landings.")
+	player.snap_to_cell(Vector2i(16, 70), Vector2i.DOWN)
+	_check(player.try_move(Vector2i.DOWN) and player.is_jumping, "Start the original southward hop.")
+	player.advance(GridActor.CELL_SIZE / player.walk_speed)
+	view._sync_terrain(Vector2.ZERO)
+	var proxy := view.actors.get(player) as Node3D
+	_check(proxy != null and is_equal_approx(proxy.position.y, view.BANK * .5),
+		"The crest crossing smoothly interpolates between level-5 and level-3 landings.")
+	player.advance(1.0)
+	_check(player.cell == Vector2i(16, 72), "South arm still lands at the original level-3 cell.")
+	stack[1].queue_free()
+	await process_frame
+
+
 ## Every sampled texel must stay opaque: a transparent sample would let alpha
 ## scissor punch a hole into the bank and show grass through the top or wall.
-func _check_ledge_texels(view: Node, label: String) -> void:
-	var bank := view.terrain.get_node_or_null("Ledges") as MeshInstance3D
+func _check_ledge_texels(view: Node, label: String, name := "Ledges") -> void:
+	var bank := view.terrain.get_node_or_null(name) as MeshInstance3D
 	if bank == null or bank.mesh == null or bank.material_override == null:
 		return
 	var material := bank.material_override as BaseMaterial3D

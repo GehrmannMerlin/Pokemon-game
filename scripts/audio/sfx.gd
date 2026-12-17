@@ -190,14 +190,19 @@ static func play_battle(host: Node, stream: AudioStream, volume_db: float = BATT
 	return _spawn(host, stream, volume_db, pitch_scale, true, music_duck_db)
 
 
+# Only for distinct receipts paced and bounded by combat ticks (not an input preview).
+static func play_volley_receipt(host: Node, stream: AudioStream, volume_db: float) -> AudioStreamPlayer:
+	return _spawn(host, stream, volume_db, 1.0, false, DUCK_DB, 5)
+
+
 static func _spawn(host: Node, stream: AudioStream, volume_db: float, pitch_scale: float,
-		battle: bool, music_duck_db := DUCK_DB) -> AudioStreamPlayer:
+		battle: bool, music_duck_db := DUCK_DB, volley_stack := 0) -> AudioStreamPlayer:
 	if host == null or stream == null or not host.is_inside_tree():
 		return null
 	var path := stream.resource_path
 	var now := Time.get_ticks_msec()
 	var window := BATTLE_RETRIGGER_MS if battle else RETRIGGER_MS
-	if _last_played.has(path) and now - int(_last_played[path]) < window:
+	if volley_stack == 0 and _last_played.has(path) and now - int(_last_played[path]) < window:
 		return null
 
 	# 只对原作 SE 做「短音拉长」；水炮的自制音、宝可梦叫声都不动。
@@ -214,7 +219,7 @@ static func _spawn(host: Node, stream: AudioStream, volume_db: float, pitch_scal
 	for voice in voices:
 		if voice.stream == stream:
 			stacked += 1
-	if stacked >= MAX_STACK_PER_STREAM:
+	if stacked >= maxi(MAX_STACK_PER_STREAM, volley_stack):
 		return null
 	while voices.size() >= MAX_VOICES:
 		var oldest: AudioStreamPlayer = voices.pop_front()

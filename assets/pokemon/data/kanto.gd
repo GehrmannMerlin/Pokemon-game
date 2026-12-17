@@ -1768,16 +1768,19 @@ const MOVES := {
 	"razor_shell": {
 		"name": "贝壳刃", "type": "water", "category": "physical", "power": 75, "accuracy": 95, "pp": 10,
 		"target_stages": {"defense": -1}, "stage_chance": 50,
-		"official_move_id": 534, "kind": "melee", "windup": 0.27, "recovery": 0.24, "stamina": 16.0,
+		"official_move_id": 534, "kind": "dash", "locked_dash": true, "dash_style": "razor_shell",
+		"four_ground_lunge": true, "dash_speed": 2050.0, "requires_height_contact": true,
+		"contact": true, "slicing": true, "windup": 0.27, "recovery": 0.24, "stamina": 16.0,
 		"official_secondary": {"stat_chance": 50},
 		"reach": 53.0, "width": 34.0,
 	},
 	"rock_blast": {
+		"onslaught_ranged": "rock_blast",
 		"name": "岩石爆击", "type": "rock", "category": "physical", "power": 25, "accuracy": 90, "pp": 10,
 		"official_move_id": 350, "kind": "projectile", "windup": 0.14, "recovery": 0.13, "stamina": 9.0,
 		"official_secondary": {"min_hits": 2, "max_hits": 5},
 		"speed": 2500.0, "width": 25.0, "aerial": true,
-		"hit_weights": {2: 35, 3: 35, 4: 15, 5: 15}, "shot_interval": 5,
+		"hit_weights": {2: 35, 3: 35, 4: 15, 5: 15}, "shot_interval": 7,
 	},
 	"rock_throw": {
 		"name": "落石", "type": "rock", "category": "physical", "power": 50, "accuracy": 90, "pp": 15,
@@ -1957,6 +1960,7 @@ const MOVES := {
 		"status_effect": "transform", "reach": 0.0,
 	},
 	"tri_attack": {
+		"onslaught_ranged": "tri_attack",
 		"name": "三重攻击", "type": "normal", "category": "special", "power": 80, "accuracy": 100, "pp": 10,
 		"official_move_id": 161, "kind": "projectile", "windup": 0.28, "recovery": 0.25, "stamina": 17.0,
 		"official_secondary": {"ailment_chance": 20},

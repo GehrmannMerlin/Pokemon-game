@@ -1,0 +1,5 @@
+# Five Onslaught moves: approved art and runtime design
+
+Separate the one grounded, sharpened Stone Edge impact from Rock Blast’s 2–5 airborne impacts. Tri Attack has three simultaneous visual channels and one Normal damage receipt. Zap Cannon has full-arena initial acquisition and a ballistic free-flight path rather than continuous tracking; display paralysis only after the genuine condition receipt. Outrage is a grounded crimson two- or three-rush commitment, using the Leaf Blade pursuit rules on the same opponent, with no retargeting, extra PP spends, auto invulnerability, or unconditional confusion icon.
+
+Use native Godot layered geometry and reproducible texture assets as the primary art, instead of five reskins of generic projectiles. Native rendering follows audited world ground, heights, and contact positions, with a bounded screen-space event queue. Use a shared sound override only for active new cues, with feedback tied to launch, confirmed hit and confirmed status. Preserve existing ordinary multi-hit/accuracy, protections, target identity, ally/foe ownership and other moves. No edit to existing map or published build.

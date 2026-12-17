@@ -1,5 +1,6 @@
 extends SceneTree
 const Game := preload("res://scenes/story/startup.tscn")
+const Route111 := preload("res://scenes/story/route_111_view.gd")
 const Maps := preload("res://scripts/maps/map_catalog.gd")
 const CITY := &"mauville_city"
 const ROAD := &"route_111_south"
@@ -63,6 +64,7 @@ func _run() -> void:
 	if manager.current_map_id != ROAD:
 		_done()
 		return
+	_audit_stair_shoulders()
 	var rocks := {}
 	for actor in manager.current_map_view.entities.get_children():
 		if actor is GridActor and actor != manager.player and actor.cell in ROCKS:
@@ -104,6 +106,63 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	_done()
+
+func _audit_stair_shoulders() -> void:
+	var before := issues.size()
+	var view: CanvasLayer
+	var temporary: SubViewport
+	if native:
+		view = manager._town_scene.linked_route_111 if manager._town_scene != null else null
+		if view == null:
+			_check(false,"Route 111 terrain is present for the stair shoulder audit")
+			return
+	else:
+		# Build the actual renderer in headless mode without a second camera rig.
+		view = Route111.new()
+		temporary = SubViewport.new()
+		root.add_child(temporary)
+		view.town = manager.current_map_view
+		view.world = temporary
+		temporary.add_child(view)
+	var cliff := view.terrain.get_node("SandstoneTerraces") as MeshInstance3D
+	var faces := cliff.mesh.get_faces()
+	for z: int in [26,29]:
+		for x: int in [20,24]:
+			var cell := Vector2i(x,z)
+			var h: float = view._height_map[cell]
+			var turn := Vector2(x+1 if x==20 else x,z+1)
+			var inner_x := -1.0 if x==20 else 1.0
+			var corner_square := false
+			var straight_edges := [false,false]
+			var arc := {}
+			for i in range(0,faces.size(),3):
+				if not (is_equal_approx(faces[i].y,h) and is_equal_approx(faces[i+1].y,h)
+					and is_equal_approx(faces[i+2].y,h)):
+					continue
+				var center: Vector3 = (faces[i]+faces[i+1]+faces[i+2])/3
+				if Vector2i(floori(center.x),floori(center.z)) != cell:
+					continue
+				for j in range(i,i+3):
+					var offset := Vector2((faces[j].x-turn.x)*inner_x,turn.y-faces[j].z)
+					if offset.length_squared() < 0.000001:
+						corner_square = true
+					if offset.x > .001 and offset.y > .001 and offset.x < .18 and offset.y < .18:
+						arc[offset] = true
+					straight_edges[0] = straight_edges[0] or offset.distance_to(Vector2(1,0)) < .001
+					straight_edges[1] = straight_edges[1] or offset.distance_to(Vector2(0,1)) < .001
+			_check(not corner_square and arc.size() >= 3 and straight_edges.all(func(v): return v),
+				"Only the inner end of sandstone cheek %s is rounded; both long edges stay straight" % cell)
+			var lane := Vector2i(21 if x==20 else 23,z)
+			_check(not manager.player.can_enter(lane,cell),"Rounded rock stays blocked at %s" % cell)
+		for x in range(21,24):
+			var step := Vector2i(x,z)
+			for dir: Vector2i in [Vector2i.UP,Vector2i.DOWN]:
+				_check(manager.player.can_enter(step,step+dir) and manager.player.can_enter(step+dir,step),
+					"Original stair lane stays bidirectional beside %s" % step)
+	if temporary != null:
+		temporary.queue_free()
+	if issues.size()==before:
+		print("Four rounded sandstone shoulders; six original stair lanes stay bidirectional.")
 
 func _audit_source(data: Dictionary, source: Variant) -> bool:
 	if not source is Dictionary or int(source.get("width",0)) != 40 or int(source.get("height",0)) < 140:

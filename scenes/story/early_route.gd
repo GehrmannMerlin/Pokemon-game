@@ -141,7 +141,7 @@ static func build_ponds(view: CanvasLayer) -> void:
 	if not wet.is_empty():
 		_water_mesh(view, wet, sources, false)
 
-static func _water_mesh(view: CanvasLayer, wet: Dictionary, sources: Dictionary, ocean: bool) -> void:
+static func _water_mesh(view: CanvasLayer, wet: Dictionary, sources: Dictionary, ocean: bool, joined_water: Dictionary = {}) -> void:
 	var texel: Vector2 = sources[368 if ocean else 161]
 	var atlas_size := Vector2(view.art.get_size())
 	var water := Rect2(Vector2.ZERO, atlas_size)
@@ -155,7 +155,7 @@ static func _water_mesh(view: CanvasLayer, wet: Dictionary, sources: Dictionary,
 		var mask := Color(0,0,0,0)
 		for i in 4:
 			var step: Vector2i = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN][i]
-			if not wet.has(cell + step):
+			if not wet.has(cell + step) and not joined_water.has(cell + step):
 				boundaries.append([cell, step])
 				mask[i] = 1.0
 		view._patch(water, p, p + Vector3.RIGHT, p + Vector3(1,0,1), p + Vector3.BACK, mask)
@@ -174,8 +174,8 @@ static func _water_mesh(view: CanvasLayer, wet: Dictionary, sources: Dictionary,
 		# Miter the inside corners where two edges meet so their lips
 		# never compete for depth. Continue the rock face below the water.
 		var side := Vector2i(int(along.x), int(along.z))
-		var c := b + inward * .13 - (along * .13 if not wet.has(cell + side) else Vector3.ZERO)
-		var d := a + inward * .13 + (along * .13 if not wet.has(cell - side) else Vector3.ZERO)
+		var c := b + inward * .13 - (along * .13 if not (wet.has(cell + side) or joined_water.has(cell + side)) else Vector3.ZERO)
+		var d := a + inward * .13 + (along * .13 if not (wet.has(cell - side) or joined_water.has(cell - side)) else Vector3.ZERO)
 		view._patch(cap, a, b, c, d)
 		view._patch(wall, d, c, c + Vector3.DOWN * .22, d + Vector3.DOWN * .22)
 	view._finish().name = "Shore"

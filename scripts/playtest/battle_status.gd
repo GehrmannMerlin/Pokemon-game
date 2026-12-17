@@ -200,7 +200,7 @@ static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary) -> void:
 	chance = Abilities.secondary_chance(s.ability_id,m,chance)
 	if not blocked_secondary and key != "" and rng.randi_range(1,100) <= chance:
 		b._pending_markers.append({"fighter":t,"source":s,"marker":key,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx",""),
-			"close_vfx":m.get("close_vfx",""),"lens_beam_fx":m.get("lens_beam_fx","")})
+			"close_vfx":m.get("close_vfx",""),"lens_beam_fx":m.get("lens_beam_fx",""),"six_id":id})
 		if m.get("discharge_fx",false):
 			b._pending_markers.back()["discharge_radius"] = m.reach
 	var flinch := int(meta.get("flinch_chance",C.FLINCH.get(id,0)))
@@ -270,6 +270,8 @@ static func pulse(b,f,other,key: String) -> void:
 	if key == "恶梦": fraction = 0.05
 	var loss := mini(f.hp,maxi(1,floori(f.panel[0] * fraction)))
 	f.hp -= loss
+	if key == "束缚" and loss > 0 and b._six_magma_binds.has(f):
+		b._six_event(463, &"tick", f.position, f.position, 28, f)
 	b._show_damage(f,"%s −%d" % [key,loss],tint(key).lightened(0.5))
 	if key == "寄生种子" and other.hp > 0 and not other.effects.has("回复封锁") and not b._absent(b.fighters.find(other)):
 		var heal := mini(loss,other.panel[0] - other.hp)
