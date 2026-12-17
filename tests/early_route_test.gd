@@ -62,9 +62,16 @@ func _run() -> void:
 		var player := manager.player
 		if pond:
 			_check(not view.shadows.has(Vector2i(50,10)), "Open east seam to Oldale")
-			_check(player.can_enter(Vector2i(33,5), Vector2i(34,5)) and
-				not player.can_enter(Vector2i(35,5), Vector2i(34,5)), "Eastward ledge still one way")
+			_check(player.can_jump(Vector2i(33,5), Vector2i.RIGHT) and
+				not player.can_jump(Vector2i(35,5), Vector2i.LEFT), "Eastward ledge still one way")
 			_check(not player.can_enter(Vector2i(41,7), Vector2i(41,6)), "Cannot walk into pond")
+			player.snap_to_cell(Vector2i(33,5), Vector2i.RIGHT)
+			_check(player.try_move(Vector2i.RIGHT) and player.is_jumping \
+				and player.target_cell == Vector2i(35,5),
+				"Eastward ledge hops across the ledge cell")
+			player.advance(1.0)
+			_check(player.cell == Vector2i(35,5) and not player.is_moving,
+				"The eastward hop finishes beyond the bank")
 		else:
 			_check(not view.shadows.has(Vector2i(10,22)), "Open south seam to Oldale")
 			var crowns := 0
@@ -78,9 +85,16 @@ func _run() -> void:
 			_check(crowns == 323 and trunks == 323,
 				"Every east-bank footprint has one sapling crown and trunk, excluding border padding")
 			_check(_height(view, "Reefs") > 1 and _height(view, "Bluffs") > 2, "Solid rocks and cliffs")
-			_check(player.can_enter(Vector2i(8,4), Vector2i(8,5)) and
-				not player.can_enter(Vector2i(8,6), Vector2i(8,5)), "Southward ledge still one way")
+			_check(player.can_jump(Vector2i(8,4), Vector2i.DOWN) and
+				not player.can_jump(Vector2i(8,6), Vector2i.UP), "Southward ledge still one way")
 			_check(not player.can_enter(Vector2i(21,10), Vector2i(22,10)), "Cannot walk into the sea")
+			player.snap_to_cell(Vector2i(8,4), Vector2i.DOWN)
+			_check(player.try_move(Vector2i.DOWN) and player.is_jumping \
+				and player.target_cell == Vector2i(8,6),
+				"Southward ledge hops across the ledge cell")
+			player.advance(1.0)
+			_check(player.cell == Vector2i(8,6) and not player.is_moving,
+				"The southward hop finishes beyond the bank")
 		manager.queue_free()
 		await process_frame
 	print("Early routes: %d failures." % failures)

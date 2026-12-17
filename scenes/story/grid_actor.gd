@@ -16,6 +16,8 @@ const FRAME_SIZE := 128
 const FOOT_ANCHOR := Vector2(64, 83)
 const WALK_SPEED := 112.0
 const RUN_SPEED := 208.0
+const JUMP_HEIGHT := 12.0
+const NO_JUMP := Vector2i(-1, -1)
 const FACINGS := [Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT]
 const WATER_BEHAVIORS := [
 	"MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", "MB_WATERFALL",
@@ -174,12 +176,20 @@ func try_move(direction: Vector2i, run: bool = false) -> bool:
 			return true
 		_show_idle()
 		return false
+	var landing := jump_landing(cell, direction)
+	if landing != NO_JUMP:
+		if not _can_land(cell, landing, direction, true):
+			blocked_cell_attempted.emit(destination, _cell_data(map_data, destination))
+			_show_idle()
+			return false
+		_running = run
+		return _begin_step(landing, true)
 	if not can_enter(cell, destination):
 		blocked_cell_attempted.emit(destination, _cell_data(map_data, destination))
 		_show_idle()
 		return false
 	_running = run
-	return _begin_step(destination, _is_jump_behavior(_cell_data(map_data, destination), direction))
+	return _begin_step(destination, false)
 
 
 # The manager validates the adjoining map before authorizing this one-cell step.
@@ -192,7 +202,7 @@ func _begin_step(destination: Vector2i, jump: bool) -> bool:
 	target_cell = destination
 	is_jumping = jump
 	_elapsed = 0.0
-	_duration = CELL_SIZE / (run_speed if _running else walk_speed)
+	_duration = CELL_SIZE * Vector2(destination - _from_cell).length() / (run_speed if _running else walk_speed)
 	is_moving = true
 	move_started.emit(_from_cell, target_cell, is_jumping)
 	_animate(0.0)
@@ -203,9 +213,33 @@ func can_enter(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 	var direction := to_cell - from_cell
 	if not _is_direction(direction) or not _cell_in_map(map_data, from_cell) or not _cell_in_map(map_data, to_cell):
 		return false
+	return _can_land(from_cell, to_cell, direction)
+
+
+## Original Emerald Jump2 steps once onto the ledge tile and once off it, so
+## the actor only ever lands on the far side. Return that far cell, or
+## NO_JUMP when the adjacent cell is not a ledge facing this direction.
+func jump_landing(from_cell: Vector2i, direction: Vector2i) -> Vector2i:
+	if not _is_direction(direction) or not _cell_in_map(map_data, from_cell):
+		return NO_JUMP
+	var ledge := from_cell + direction
+	if not _cell_in_map(map_data, ledge) or not _is_jump_behavior(_cell_data(map_data, ledge), direction):
+		return NO_JUMP
+	var landing := ledge + direction
+	return landing if _cell_in_map(map_data, landing) else NO_JUMP
+
+
+func can_jump(from_cell: Vector2i, direction: Vector2i) -> bool:
+	var landing := jump_landing(from_cell, direction)
+	return landing != NO_JUMP and _can_land(from_cell, landing, direction, true)
+
+
+## A ledge jump keeps the original land-anywhere behavior for elevation:
+## only the adjacent ledge tile is consulted. Solid, water, pedestrian and
+## entity checks still apply to the actual landing cell two tiles away.
+func _can_land(from_cell: Vector2i, to_cell: Vector2i, direction: Vector2i, ledge_jump := false) -> bool:
 	var destination := _cell_data(map_data, to_cell)
-	var terrain_jump := _is_jump_behavior(destination, direction)
-	if int(destination.get("collision", 1)) != 0 and not terrain_jump:
+	if int(destination.get("collision", 1)) != 0:
 		return false
 	if _occupied_cells.has(to_cell):
 		return false
@@ -222,10 +256,10 @@ func can_enter(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 		return false
 	if _is_directionally_blocked(_behavior_name(destination), direction):
 		return false
-	if terrain_jump:
-		pass
-	elif _has_jump_behavior(destination):
+	if _has_jump_behavior(destination):
 		return false
+	if ledge_jump:
+		return true
 	var current := _cell_data(map_data, from_cell)
 	var from_elevation := int(current.get("elevation", 3))
 	var to_elevation := int(destination.get("elevation", 3))
@@ -274,7 +308,7 @@ func advance(delta: float) -> void:
 	var t := 1.0 if _duration <= 0.0 else _elapsed / _duration
 	position = cell_to_world(_from_cell).lerp(cell_to_world(target_cell), t)
 	if is_jumping and _sprite != null:
-		_sprite.position.y = -sin(t * PI) * 8.0
+		_sprite.position.y = -sin(t * PI) * JUMP_HEIGHT
 	_animate(t)
 	if t >= 1.0:
 		_stride_start = 2 - _stride_start

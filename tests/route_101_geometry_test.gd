@@ -3,6 +3,8 @@ extends SceneTree
 
 const Manager := preload("res://scripts/maps/map_manager.gd")
 const Route := preload("res://scenes/story/route_01.gd")
+const GridActor := preload("res://scenes/story/grid_actor.gd")
+const LedgeModel := preload("res://scenes/story/ledge_model.gd")
 const LEDGE_IDS := [110,135,142,213,214]
 var failures := 0
 
@@ -78,32 +80,45 @@ func _run() -> void:
 	_check(expected_ledge.size() == 14, "The original grid has its 14 ledge/obstacle tiles.")
 	_check(visual_root.get_node_or_null("Route101SolidLedges") == null,
 		"The replacement stone banks must not obscure the original ledge pixels.")
-	var old_geometry_found := 0
-	for child in visual_root.get_children():
-		if not child is MeshInstance3D or child.mesh == null:
-			continue
-		var arrays: Array = child.mesh.surface_get_arrays(0)
-		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
-		var rim := {}
-		var front := {}
-		for i in verts.size():
-			var v := verts[i]
-			var uv := uvs[i] * Vector2(384, 320)
-			var cell := Vector2i(roundi(v.x), floori(v.z))
-			if not is_equal_approx(uv.x, cell.x * 16.0):
-				continue
-			if is_equal_approx(v.y, .42) and is_equal_approx(v.z, cell.y + .48) \
-					and is_equal_approx(uv.y, cell.y * 16.0 + 8.0):
-				rim[cell] = true
-			elif is_zero_approx(v.y) and is_equal_approx(v.z, cell.y + .64) \
-					and is_equal_approx(uv.y, cell.y * 16.0 + 16.0):
-				front[cell] = true
-		for cell in expected_ledge:
-			if rim.has(cell) and front.has(cell):
-				old_geometry_found += 1
-	_check(old_geometry_found == expected_ledge.size(),
-		"All 14 ledges reuse their own original atlas rows and original rim/front geometry.")
+	var bank := visual_root.get_node_or_null("Ledges") as MeshInstance3D
+	_check(bank != null and bank.mesh != null, "The route builds one solid ledge mesh.")
+	var vertices := PackedVector3Array()
+	if bank != null and bank.mesh != null:
+		vertices = bank.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	_check(GridActor.JUMP_HEIGHT / GridActor.CELL_SIZE > LedgeModel.HEIGHT,
+		"The hop arc must clear the modeled ledge bank.")
+	var min_z := 99.0
+	var max_z := -99.0
+	var top_min_z := 99.0
+	var top_max_z := -99.0
+	var south_wall := false
+	var north_wall := false
+	var corner_l_filled := false
+	for v: Vector3 in vertices:
+		if absf(v.y - (LedgeModel.HEIGHT - LedgeModel.BEVEL)) < .001 \
+				and v.x >= 7.999 and v.x <= 9.001 and v.z >= 6.499 and v.z <= 7.001:
+			min_z = minf(min_z, v.z)
+			max_z = maxf(max_z, v.z)
+		if is_equal_approx(v.y, LedgeModel.HEIGHT) \
+				and v.x >= 7.999 and v.x <= 9.001 and v.z > 6.499 and v.z < 7.001:
+			top_min_z = minf(top_min_z, v.z)
+			top_max_z = maxf(top_max_z, v.z)
+		if is_zero_approx(v.y) and v.x >= 7.999 and v.x <= 9.001:
+			if absf(v.z - 7.0) < .001:
+				south_wall = true
+			if absf(v.z - 6.5) < .001:
+				north_wall = true
+		if is_equal_approx(v.y, LedgeModel.HEIGHT) \
+				and v.x > 6.001 and v.x < 6.499 and v.z > 7.001 and v.z < 7.499:
+			corner_l_filled = true
+	_check(absf(min_z - 6.5) < .001 and absf(max_z - 7.0) < .001,
+		"A horizontal ledge is now a half-cell-deep solid bank, not a thin strip.")
+	_check(top_min_z > 6.5 + LedgeModel.BEVEL - .002 \
+		and top_max_z < 7.0 - LedgeModel.BEVEL + .002 and top_max_z - top_min_z > .3,
+		"The bank's top face sits inside its rounded shoulder.")
+	_check(south_wall and north_wall, "The bank closes its south and north walls down to the ground.")
+	_check(not corner_l_filled,
+		"The SE corner keeps its L footprint instead of growing a full-width block.")
 	manager.set_physics_process(false)
 	var player := manager.player
 	player.snap_to_cell(Vector2i(6,15),Vector2i.LEFT)
@@ -113,8 +128,14 @@ func _run() -> void:
 	player.snap_to_cell(Vector2i(6,5),Vector2i.DOWN)
 	_check(not player.try_move(Vector2i.DOWN), "Ordinary rock blocker remains solid.")
 	player.snap_to_cell(Vector2i(8,5),Vector2i.DOWN)
-	_check(player.try_move(Vector2i.DOWN) and player.is_jumping, "Authored south-only ledge still supports leaping down.")
+	_check(not player.can_enter(Vector2i(8,5), Vector2i(8,6)),
+		"A ledge tile is never a standing or landing cell.")
+	_check(player.try_move(Vector2i.DOWN) and player.is_jumping \
+		and player.target_cell == Vector2i(8,7),
+		"Authored south-only ledge leaps past its tile to the far landing cell.")
 	player.advance(1.0)
+	_check(player.cell == Vector2i(8,7) and not player.is_moving,
+		"The hop finishes at (8,7) without an extra step out of the bank.")
 	player.snap_to_cell(Vector2i(8,7),Vector2i.UP)
 	_check(not player.try_move(Vector2i.UP), "The same ledge remains nontraversable uphill.")
 	manager.queue_free()

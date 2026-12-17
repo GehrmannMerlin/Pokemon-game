@@ -88,8 +88,8 @@ func _build_environment() -> void:
 	_breakwater()
 	_boulders()
 	_walkway()
+	ledges.append_array(_rock_steps)
 	_ledges(ledges)
-	_west_ledges()
 	_grass_field()
 	_trees115()
 

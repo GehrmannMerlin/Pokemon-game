@@ -6,6 +6,7 @@ const TREE_TOP_LEFT := [468, 470]
 const TREE_TOP_RIGHT := [469, 471]
 const TREE_BOTTOM_LEFT := [476, 478, 484, 486]
 const TREE_BOTTOM_RIGHT := [477, 479, 485, 487]
+const LedgeModel := preload("res://scenes/story/ledge_model.gd")
 const LEDGE := [110, 135, 142, 213, 214]
 const TALL_GRASS := 13
 const GRASS_VARIANTS := 4
@@ -84,6 +85,7 @@ func _build_environment() -> void:
 func _landscape() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var grass := art_margin_x + .16
+	var ledges: Array[Vector2i] = []
 	for y in range(0 if clip_north else -20, map_height):
 		for x in range(-18, 38):
 			var ground_cell := Vector2i(x, y)
@@ -101,19 +103,33 @@ func _landscape() -> void:
 				continue
 			var rect := Rect2(x * 16, y * 16, 16, 16)
 			if LEDGE.has(tile):
-				# Fold the lower half of the ledge drawing into a real top lip
-				# and a vertical front face. Rows 8-9 are the lit upper rim;
-				# rows 10-15 carry the shaded face and its highlights.
-				_strip(Rect2(x * 16, y * 16 + 8, 16, 2), x, 1, Vector2(.42, y + .48), Vector2(.42, y + .64))
-				_strip(Rect2(x * 16, y * 16 + 10, 16, 6), x, 1, Vector2(.42, y + .64), Vector2(0, y + .64))
+				ledges.append(Vector2i(x, y))
 			else:
 				var a := Vector3(x, 0, y)
 				_patch(rect, a, a + Vector3.RIGHT, a + Vector3(1, 0, 1), a + Vector3.BACK)
 			if tile == 3:
 				_sign(x, y)
 	_finish()
+	_ledges(ledges)
 	_grass_field()
 	_forest()
+
+
+## Build the closed multi-directional bank from the authored rock silhouette.
+## The grey outline pixels of the ledge tiles are cleaned off into a copy
+## used only by this mesh, so no other map layer changes. Shared by every
+## outdoor renderer that inherits this view.
+func _ledges(cells: Array[Vector2i], base := 0.0) -> void:
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ledge_art := LedgeModel.cleaned_art(art, cells)
+	LedgeModel.build(surface, ledge_art, cells, base)
+	var bank := _finish()
+	bank.name = "Ledges"
+	if ledge_art != art:
+		var bank_material := material.duplicate() as StandardMaterial3D
+		bank_material.albedo_texture = ImageTexture.create_from_image(ledge_art)
+		bank.material_override = bank_material
+
 
 func _grass_ink(index: int) -> Rect2:
 	return Rect2(art_margin_x + 1 + index * 3, 39, 1, 1)

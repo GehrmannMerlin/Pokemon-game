@@ -286,11 +286,11 @@ func _patch(rect: Rect2, a: Vector3,b: Vector3,c: Vector3,d: Vector3, tint := Co
 		surface.set_uv(uv[i] / Vector2(art.get_size()))
 		surface.add_vertex(points[i])
 
-func _strip(rect: Rect2,x: float,width: float,top: Vector2,bottom: Vector2) -> void:
+func _strip(rect: Rect2,x: float,width: float,top: Vector2,bottom: Vector2,tint := Color.WHITE) -> void:
 	var a := Vector3(x,top.x,top.y)
 	var d := Vector3(x,bottom.x,bottom.y)
 	var span := Vector3.RIGHT*width
-	_patch(rect,a,a+span,d+span,d)
+	_patch(rect,a,a+span,d+span,d,tint)
 
 # Closed solid with an independent front graphic and shaded edge texels.
 func _block(center:Vector3,size:Vector3,face:Rect2,edge:Rect2) -> void:

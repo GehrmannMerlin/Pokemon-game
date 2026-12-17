@@ -123,42 +123,6 @@ func _build_environment() -> void:
 	_grass_field()
 	_forest()
 
-func _ledges(cells: Array[Vector2i]) -> void:
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for cell in cells:
-		var x := cell.x
-		var y := cell.y
-		var tile := int(town.map_data.grid[y][x].metatile_id)
-		if tile not in [134, 255]:
-			# Route 101's approved fold: rows 8–9 form a narrow top and
-			# 10–15 face the camera. Cut the two turning corners at the join.
-			var span := .64 if tile == 635 else 1.0
-			_strip(Rect2(x * 16, y * 16 + 8, 16 * span, 2), x, span, Vector2(.42, y + .48), Vector2(.42, y + .64))
-			_strip(Rect2(x * 16, y * 16 + 10, 16 * span, 6), x, span, Vector2(.42, y + .64), Vector2(0, y + .64))
-		if tile == 111:
-			# The offset south ledges on Route 103 touch at a west turn.
-			# Tile 141 directly below carries the short side-wall texture.
-			var a := Vector3(x + .36, .42, y + .64)
-			var b := a + Vector3.RIGHT * .15
-			var d := Vector3.BACK * .84
-			var h := Vector3.DOWN * .42
-			var side := Rect2(x * 16 + 1, (y + 1) * 16, 6, 8)
-			_patch(side, a, b, b + d, a + d)
-			_patch(side, b, b + h, b + h + d, b + d)
-			_patch(side, a + h, a, a + d, a + h + d)
-		if tile in [134, 255, 635]:
-			# East jump: the corresponding rim is in the right-hand
-			# columns, not the lower rows of the metatile.
-			var span := .48 if tile == 635 else 1.0
-			var a := Vector3(x + .48, .42, y)
-			var b := Vector3(x + .64, .42, y)
-			var d := Vector3.BACK * span
-			var h := Vector3.DOWN * .42
-			_patch(Rect2(x * 16 + 8, y * 16, 2, 16 * span), a, b, b + d, a + d)
-			_patch(Rect2(x * 16 + 10, y * 16, 6, 16 * span), b, b + h, b + h + d, b + d)
-			_patch(Rect2(x * 16 + 10, y * 16, 3, 16 * span), a + h, a, a + d, a + h + d)
-	_finish().name = "Ledges"
-
 static func _wet_cell(cell: Dictionary) -> bool:
 	return cell.behavior_name in ["MB_POND_WATER", "MB_OCEAN_WATER"] or REEF.has(int(cell.metatile_id))
 
@@ -361,4 +325,3 @@ func _hedges(cells: Array[Vector2i]) -> void:
 		else:
 			border.append(cell)
 	SharedArbors.build_small(self, authored, border, "Saplings", "SaplingBorder")
-

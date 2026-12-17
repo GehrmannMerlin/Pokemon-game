@@ -150,7 +150,7 @@ func _build_environment() -> void:
 	_cliff_benches(bluffs)
 	for p: Vector2i in HEADLANDS: _headland(p)
 	_beach_stones(stones)
-	_low_edges(ledges)
+	_ledges(ledges, -.016)
 	_boathouse()
 	_grass_field()
 	Forest.build_small(self,grove,border,"RiverbankGrove","RiverbankBorder")
@@ -333,33 +333,6 @@ func _beach_stones(stones: Array[Vector2i]) -> void:
 			_patch(cap,tip+a*.23,tip+b*.23,p+b*.46+shift,p+a*.46+shift)
 			_patch(_tile(113),tip+a*.23,tip+b*.23,tip,tip)
 	_finish().name = "ShoreBoulders"
-
-func _low_edges(ledges: Array[Vector2i]) -> void:
-	# Fold the same rim as Route101, including the mirrored jump and
-	# right-angle turns. Keep the one-way collision entirely in GridActor.
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for p in ledges:
-		var t := _tile_at(p.x,p.y)
-		var corner := t in [142,513,699]
-		if t in [110,111,135,213,214] or corner:
-			var x := p.x+(.51 if t==699 else 0.)
-			var span := .49 if corner else 1.
-			var tex: Vector2 = _sources[135 if corner else t]
-			_strip(Rect2(tex+Vector2(0,8),Vector2(16,2)),x,span,Vector2(.42,p.y+.48),Vector2(.42,p.y+.64))
-			_strip(Rect2(tex+Vector2(0,10),Vector2(16,6)),x,span,Vector2(.42,p.y+.64),Vector2(-.016,p.y+.64))
-		if t in [133,134,254,255,263] or corner:
-			var west := t in [133,254,699]
-			var a := Vector3(p.x+(.52 if west else .48),.42,p.y)
-			var b := a + Vector3.RIGHT*(-.16 if west else .16)
-			var span := Vector3.BACK*(.64 if corner else 1.)
-			var h := Vector3.DOWN*.436
-			var tex: Vector2 = _sources[133 if west else 134]
-			var rim := Rect2(tex+Vector2(6 if west else 8,0),Vector2(2,16))
-			var side := Rect2(tex+Vector2(0 if west else 10,0),Vector2(6,16))
-			_patch(rim,a,b,b+span,a+span)
-			_patch(side,b,b+h,b+h+span,b+span)
-			_patch(side,a+h,a,a+span,a+h+span)
-	_finish().name = "CanalLedges"
 
 func _blossoms(cell: Vector2i) -> void:
 	var green := _sample(4,6,2)

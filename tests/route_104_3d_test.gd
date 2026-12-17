@@ -97,8 +97,8 @@ func _route(view: CanvasLayer, manager: Node2D) -> void:
 		view._sync_terrain(Vector2(cell)+Vector2(.5,.5)+Vector2(view.terrain.position.x,view.terrain.position.z))
 		var y: float = view.actors[manager.player].position.y
 		_check(y < -.45 if cell.y>=55 else y < -.1 if cell.y==54 else absf(y)<.02,"Foot contact " + str(cell))
-	_check(manager.player.can_enter(Vector2i(29,51), Vector2i(28,51)) and
-		not manager.player.can_enter(Vector2i(27,51),Vector2i(28,51)), "One-way west ledge")
+	_check(manager.player.can_jump(Vector2i(29,51), Vector2i.LEFT) and
+		not manager.player.can_jump(Vector2i(27,51),Vector2i.RIGHT), "One-way west ledge")
 
 func _height(view: CanvasLayer, label: String, minimum: float) -> void:
 	var mesh := view.terrain.get_node_or_null(label) as MeshInstance3D

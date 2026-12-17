@@ -3,6 +3,7 @@ extends SceneTree
 
 const GridActor := preload("res://scenes/story/grid_actor.gd")
 const MAP_SIZE := Vector2i(6, 6)
+var entered_cells: Array[Vector2i] = []
 
 
 func _initialize() -> void:
@@ -83,8 +84,9 @@ func _check_logical_blockers(actor: Node, map_data: Dictionary, failures: Array[
 
 
 func _check_elevation_and_one_way_jump(actor: Node, map_data: Dictionary, failures: Array[String]) -> void:
+	actor.snap_to_cell(Vector2i(2, 2), Vector2i.DOWN)
 	var from: Vector2i = actor.cell
-	var target := from + Vector2i.DOWN
+	var target := from + Vector2i.RIGHT
 	_set_cell(map_data, target, 0, 4, "MB_NORMAL")
 	actor.set_map_data(map_data)
 	if actor.can_enter(from, target):
@@ -93,15 +95,50 @@ func _check_elevation_and_one_way_jump(actor: Node, map_data: Dictionary, failur
 	actor.set_map_data(map_data)
 	if not actor.can_enter(from, target):
 		failures.append("multi-level elevation should allow a connecting step")
-	var jump_cell := from + Vector2i.UP
-	_set_cell(map_data, jump_cell, 1, 0, "MB_JUMP_NORTH")
-	actor.set_map_data(map_data)
-	if not actor.can_enter(from, jump_cell):
-		failures.append("a collision-marked ledge should allow movement in its declared jump direction")
+	var jump_cell := from + Vector2i.DOWN
+	var landing := from + Vector2i.DOWN * 2
 	_set_cell(map_data, jump_cell, 1, 0, "MB_JUMP_SOUTH")
+	_set_cell(map_data, landing, 0, 3, "MB_NORMAL")
 	actor.set_map_data(map_data)
 	if actor.can_enter(from, jump_cell):
-		failures.append("a collision-marked ledge should reject movement against its jump direction")
+		failures.append("a ledge tile must never be a landing cell")
+	if actor.jump_landing(from, Vector2i.DOWN) != landing:
+		failures.append("a south ledge jump must land on the cell past its tile")
+	if not actor.can_jump(from, Vector2i.DOWN):
+		failures.append("a collision-marked ledge should allow a jump in its declared direction")
+	if actor.can_jump(landing, Vector2i.UP):
+		failures.append("a ledge must reject the jump from its lower side")
+	actor.cell_entered.connect(_record_cell_entered)
+	if not actor.try_move(Vector2i.DOWN) or not actor.is_jumping:
+		failures.append("a valid ledge jump should start with its jump arc")
+	else:
+		if actor.target_cell != landing:
+			failures.append("the jump target must be the landing cell, not the ledge tile")
+		actor.advance(GridActor.CELL_SIZE / actor.walk_speed)
+		if actor.cell != from or actor._sprite.position.y > -GridActor.JUMP_HEIGHT * .99:
+			failures.append("the actor should be airborne over the ledge halfway through the jump")
+		if not entered_cells.is_empty():
+			failures.append("cell events must wait for the landing beyond the ledge")
+		actor.advance(1.0)
+		if actor.cell != landing or actor.is_jumping or actor.is_moving:
+			failures.append("a ledge jump must finish on the far cell without another step")
+		if entered_cells.size() != 1 or entered_cells[0] != landing:
+			failures.append("cell_entered must fire once for the landing cell")
+	actor.cell_entered.disconnect(_record_cell_entered)
+	entered_cells.clear()
+	actor.snap_to_cell(from, Vector2i.DOWN)
+	_set_cell(map_data, landing, 1, 3, "MB_NORMAL")
+	actor.set_map_data(map_data)
+	if actor.can_jump(from, Vector2i.DOWN) or actor.try_move(Vector2i.DOWN):
+		failures.append("a solid cell behind the ledge must block the jump")
+	_set_cell(map_data, landing, 0, 5, "MB_NORMAL")
+	actor.set_map_data(map_data)
+	if not actor.can_jump(from, Vector2i.DOWN):
+		failures.append("a ledge jump keeps its original elevation landing rule")
+
+
+func _record_cell_entered(map_cell: Vector2i, _terrain: Dictionary) -> void:
+	entered_cells.append(map_cell)
 
 
 func _check_entity_collision(actor: GridActor, map_data: Dictionary, failures: Array[String]) -> void:

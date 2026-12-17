@@ -95,8 +95,8 @@ func _build_environment() -> void:
 			var a := Vector3(x,-.012,z)
 			_patch(_tint_floor(tile,cell),a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,Color(.83,.88,.89))
 	_finish().name = "Lawn"
+	ledges.append_array(_rock_steps)
 	_ledges(ledges)
-	_west_ledges()
 	_hedges(_grove)
 	_relief()
 	_stairways()

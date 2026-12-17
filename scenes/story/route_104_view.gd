@@ -130,6 +130,7 @@ func _trail() -> void:
 			var shade := _lawn(cell)
 			_patch(turf.grow(-.29),a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,shade)
 	_finish().name = "Trail"
+	ledges.append_array(_rock_steps)
 	_ledges(ledges)
 	_rails()
 	_forest()
@@ -223,7 +224,6 @@ func _coastline() -> void:
 			_patch(Rect2(uv+Vector2(start,y),Vector2.ONE),a,b,b+Vector3.DOWN*.22,a+Vector3.DOWN*.22)
 	_finish().name = "Foreshore"
 	_embankment()
-	_west_ledges()
 
 func _embankment() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -258,28 +258,6 @@ func _embankment() -> void:
 
 func _sand(cell: Vector2i) -> bool:
 	return cell.x>=0 and cell.x<map_width and cell.y>=0 and cell.y<map_height and int(town.map_data.grid[cell.y][cell.x].metatile_id) in [292,317]
-
-func _west_ledges() -> void:
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for cell in _rock_steps:
-		var uv := Vector2(cell)*16
-		var tile := int(town.map_data.grid[cell.y][cell.x].metatile_id)
-		var corner := tile in [111,141]
-		var lo := .55 if tile==111 else 0.0
-		var hi := .64 if tile==141 else 1.0
-		var a := Vector3(cell.x+.34,.42,cell.y+lo)
-		var b := a+Vector3.RIGHT*.16
-		var d := Vector3.BACK*(hi-lo)
-		var h := Vector3.DOWN*.42
-		_patch(Rect2(uv+Vector2(5,lo*16),Vector2(3,(hi-lo)*16)),a,b,b+d,a+d)
-		_patch(Rect2(uv+Vector2(0,lo*16),Vector2(5,(hi-lo)*16)),a+h,a,a+d,a+h+d)
-		_patch(Rect2(uv+Vector2(2,lo*16),Vector2(4,(hi-lo)*16)),b,b+h,b+h+d,b+d)
-		if corner:
-			var x := cell.x+(.34 if tile==141 else 0.0)
-			var w := .66 if tile==141 else .5
-			_strip(Rect2(_sources[135]+Vector2(0,8),Vector2(16,2)),x,w,Vector2(.42,cell.y+.48),Vector2(.42,cell.y+.64))
-			_strip(Rect2(_sources[135]+Vector2(0,10),Vector2(16,6)),x,w,Vector2(.42,cell.y+.64),Vector2(0,cell.y+.64))
-	_finish().name = "WestLedges"
 
 func _sync_terrain(focus: Vector2) -> void:
 	super(focus)
