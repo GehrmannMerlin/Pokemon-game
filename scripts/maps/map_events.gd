@@ -93,6 +93,13 @@ func handle_cell_entered(cell: Vector2i, terrain: Dictionary) -> void:
 func _interact_event(event: Dictionary, category: StringName) -> bool:
 	var source_id := StringName(event.get("id", ""))
 	var event_type := String(event.get("type", ""))
+	if category == &"npc" and event_type == "pickup":
+		# A visible pickup shares the authored NPC slot until collected.
+		# Its visual actor's lifetime is the pickup's live-map state.
+		if not actor.get_parent().has_node(NodePath(String(source_id))):
+			return false
+		_pick_up(event)
+		return true
 	var text_value: Variant = event.get("dialogue", event.get("text", ""))
 	if category == &"npc" or category == &"background" and String(event.get("background_type", "")) == "sign" or event_type in ["dialogue", "sign"]:
 		var text := _next_dialogue_text(source_id, text_value)

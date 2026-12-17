@@ -33,32 +33,23 @@ func _run() -> void:
 	_check(inside != null and margin != null, "Canonical saplings in town and along its decorative border")
 	if inside and margin:
 		_check(inside.multimesh.instance_count == 25, "Exactly 23 original 199 and two 713 tree cells")
-		var geometries := [inside.multimesh.mesh.get_faces(), margin.multimesh.mesh.get_faces()]
-		var placed_box := inside.multimesh.mesh.get_aabb()
-		var border_box := margin.multimesh.mesh.get_aabb()
-		_check((placed_box.size-border_box.size).length()<.01 and (placed_box.position-border_box.position).length()<.01,
-			"The decorative border keeps the same one-cell silhouette")
-		_check(geometries[1].size() < geometries[0].size()*.65,
-			"Decorative border omits hidden underside triangles")
 		for cell: Vector2i in town._terrain_groups.trees:
 			_check(town.town.map_data.grid[cell.y][cell.x].collision_blocked, "Only original blocked cells")
-		var aabb := inside.multimesh.mesh.get_aabb()
-		var separated := _connected_pieces(geometries[0])
-		_check(separated >= 50, "Individual leaf meshes form folded, separate pieces, not one shell")
-		var far := Forest.crown(Forest.SMALL,true)
-		var near_bounds := inside.multimesh.mesh.get_aabb()
-		var afar := far.get_aabb()
-		_check((near_bounds.size-afar.size).length()<.055 and (near_bounds.position-afar.position).length()<.055,
-			"Trees in decorative, distant chunks keep the very same silhouette")
-		_check(far.get_faces().size() < geometries[0].size()*.60,"Nonplayable distant border uses fewer actual triangles")
-		var rooted := Forest.trunk(Forest.SMALL)
-		var wood := rooted.get_aabb()
-		_check(wood.end.y > 1.15 and wood.size.x > .59 and wood.size.z > .55,
-			"Real branch reaches and buttress roots are not a short paint prism")
+		var crown := inside.multimesh.mesh
+		var trunk := Forest.trunk(Forest.SMALL)
+		_check(crown.get_faces() == margin.multimesh.mesh.get_faces() and
+			crown.get_faces() == Forest.crown(Forest.SMALL,true).get_faces(),
+			"The same efficient three-tier model repeats along the decorative border")
+		_check(inside.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and
+			margin.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+			"Authored crowns cast shadows, the decorative margin skips the shadow pass")
+		var aabb := crown.get_aabb()
+		_check(is_equal_approx(aabb.size.x,1.027141) and is_equal_approx(aabb.size.z,1.08) and
+			is_equal_approx(aabb.end.y,1.40), "Original low, full three-tier crown envelope")
+		_check(_shape_fingerprint([crown,trunk]) == "9e7467095684886ab5e7c1ba9df51f97c39d2b008bd2508f9c86f76e1e5211c3",
+			"All visible triangles plus the original trunk match the Route 103 legacy sapling")
 		var broad := Forest.crown(Forest.BROAD)
 		var spread := broad.get_aabb().size
-		_check(aabb.size.x > .9 and aabb.size.x < 1.065 and aabb.size.z > .69 and aabb.end.y > 1.38,
-			"Small tree preserves slender, full-volume one-cell silhouette")
 		_check(spread.x > 1.82 and spread.x < 2.13 and spread.z > 1.5 and broad.get_aabb().end.y > 2.24,
 			"Rounded large canopy has a true two-cell, tiered envelope")
 		var palette := {}
@@ -66,14 +57,20 @@ func _run() -> void:
 		for color: Color in Forest.LEAF_INKS:
 			palette[color.to_html(false)] = true
 		var read := texture.get_image()
-		for area: Rect2i in [Rect2i(0,0,16,32),Rect2i(24,0,32,32)]:
-			var actual := {}
-			for y in area.size.y:
-				for x in area.size.x:
-					var ink := read.get_pixelv(area.position+Vector2i(x,y)).to_html(false)
-					actual[ink] = true
-			_check(actual.size() == 4, "Both rounded trees retain 4 exact original leaf shades, no lawn pixels")
-			for ink in actual: _check(palette.has(ink),"Palette stays inside the parent source sprite")
+		# Exact texels sampled by the three legacy UV rectangles in Route 103.
+		# The legacy bark itself includes two dark-green transition pixels.
+		_check(_texels(read,Rect2i(4,4,7,4)) ==
+			"e23236db8d2e214a8a5a9600183c1ba0d5fc66a4ccae975c5d4d5cc6222e270f", "Original crown tip paint")
+		_check(_texels(read,Rect2i(4,19,6,5)) ==
+			"2c55b1570105a291c70ea39b50613317c189ebf812db017d940774cb54bb877f", "Original crown lower paint")
+		_check(_texels(read,Rect2i(5,25,6,4)) ==
+			"76afbbbf244b73b9002c8fea6d1a300903d3db5fc9b20f717ade4732b9a59ee0", "Original bark paint")
+		var actual := {}
+		for y in 32:
+			for x in range(24,56):
+				actual[read.get_pixel(x,y).to_html(false)] = true
+		_check(actual.size() == 4, "The broad crown retains 4 exact leaf shades without lawn pixels")
+		for ink in actual: _check(palette.has(ink),"Broad palette stays inside the parent source sprite")
 	var turf := town.terrain.get_node("VerdanturfTurf") as MeshInstance3D
 	var tri := turf.mesh.get_faces()
 	var common := 0
@@ -104,31 +101,25 @@ func _check(ok: bool, why: String) -> void:
 		push_error(why)
 		failures += 1
 
-# Use welded positions, not the array's UV and normal splits.
-func _connected_pieces(points: PackedVector3Array) -> int:
-	var vertex_faces := {}
-	var count := points.size()/3
-	for j in points.size():
-		var key := Vector3i((points[j] * 10000).round())
-		if not vertex_faces.has(key):
-			vertex_faces[key] = []
-		vertex_faces[key].append(j/3)
-	var seen := {}
-	var result := 0
-	for face in count:
-		if seen.has(face): continue
-		var todo := [face]
-		seen[face] = true
-		var head := 0
-		while head < todo.size():
-			var vs := int(todo[head])*3
-			head += 1
-			for j in 3:
-				var key := Vector3i((points[vs+j]*10000).round())
-				for next: int in vertex_faces[key]:
-					if seen.has(next): continue
-					todo.append(next)
-					seen[next] = true
-		if todo.size() >= 6:
-			result += 1
-	return result
+
+# Order-independent, quantized triangle positions of the stored legacy mesh.
+# The comparison permits splitting the trunk into a separate draw batch.
+func _shape_fingerprint(meshes: Array[Mesh]) -> String:
+	var faces := PackedStringArray()
+	for mesh in meshes:
+		var points := mesh.get_faces()
+		for i in range(0,points.size(),3):
+			var triangle := PackedStringArray()
+			for p in points.slice(i,i+3):
+				triangle.append(str(Vector3i((p*10000.).round())))
+			triangle.sort()
+			faces.append("/".join(triangle))
+	faces.sort()
+	return ";".join(faces).sha256_text()
+
+func _texels(img: Image, region: Rect2i) -> String:
+	var colors := PackedStringArray()
+	for y in range(region.position.y,region.end.y):
+		for x in range(region.position.x,region.end.x):
+			colors.append(img.get_pixel(x,y).to_html())
+	return "".join(colors).sha256_text()

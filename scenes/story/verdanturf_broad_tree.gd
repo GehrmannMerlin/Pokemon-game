@@ -6,50 +6,45 @@ extends RefCounted
 const ATLAS := Vector2(64,40)
 const LEAF := [Vector2(25.5,35.5),Vector2(29.5,35.5),Vector2(33.5,35.5),Vector2(37.5,35.5)]
 const BARK := [Vector2(3.5,35.5),Vector2(11.5,35.5),Vector2(7.5,35.5)]
-const BRANCHES := [0.27,1.43,2.66,3.89,5.11]
-const ROOTS := [0.43,1.56,2.81,4.05,5.36]
-const SIDES := 9
+# Opposite branch pairs give the round species a centered, open fork.
+# Varying the flare by depth keeps the root from looking like a wheel.
+const ARMS := [.51, PI*.5, PI-.51]
+const ROOTS := [.43, 1.47, 2.60]
 
 static func trunk() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# Swollen trunk foot out of a real root network, a narrow, slightly
-	# leaning bole, then an uneven fork supporting the surrounding arms.
 	_pipe(st,[
-		Vector3(0,0,0),Vector3(-.012,.087,-.009),Vector3(-.022,.24,-.004),
-		Vector3(-.044,.51,.014),Vector3(-.021,.77,.016),Vector3(.028,1.025,-.03),
-		Vector3(.056,1.30,-.031),Vector3(.092,1.57,-.048),Vector3(.12,1.79,-.056)
-	],[.253,.228,.175,.134,.121,.111,.094,.063,.025],14,0,1.0)
-	for i in ROOTS.size():
-		var angle: float = ROOTS[i]
-		var away := Vector3(sin(angle),0,cos(angle)*.9)
-		var cross := away.rotated(Vector3.UP,PI*.5)
-		var reach := .405 + .044*cos(i*2.9)
-		_pipe(st,[
-			away*.085+Vector3.UP*(.19+.03*sin(float(i))),away*.205+Vector3.UP*.101,
-			away*(reach-.104)+cross*.022+Vector3.UP*.045,away*reach+cross*.051+Vector3.UP*.012
-		],[.105,.103,.066,.014],5,i+1,.61)
-	for i in BRANCHES.size():
-		var direction: float = BRANCHES[i]
-		var open := Vector3(sin(direction),0,cos(direction)*.86)
-		var bend := open.rotated(Vector3.UP,PI*.5)
-		var h := .59+.085*cos(i*2.4)
-		var reach := .593+.033*cos(i*1.85)
-		_pipe(st,[
-			Vector3(-.026,h,.016),open*.205+Vector3.UP*(h+.14),
-			open*.377 + bend*.046 + Vector3.UP*(h+.31),
-			open*reach - bend*.042 + Vector3.UP*(h+.55),
-		],[.078,.068,.053,.025],6,i+4,1.0)
-		if i in [0,2,4]:
+		Vector3.ZERO,Vector3(0,.075,-.008),Vector3(.006,.212,-.004),
+		Vector3(-.008,.463,.013),Vector3(0,.693,.016),Vector3(0,1.00,-.012),
+		Vector3(.012,1.386,-.04),Vector3(0,1.81,-.05)
+	],[.247,.224,.183,.145,.126,.105,.074,.022],14,0,1.0)
+	for sign_x: float in [-1,1]:
+		for i in ROOTS.size():
+			var angle: float = ROOTS[i]
+			var away := Vector3(sign_x*sin(angle),0,cos(angle)*.9)
+			var cross := away.rotated(Vector3.UP,sign_x*PI*.5)
+			var reach: float = [.407,.446,.387][i]
 			_pipe(st,[
-				open*.30+Vector3.UP*(h+.226),open*.354+bend*.111+Vector3.UP*(h+.360),
-				open*.445+bend*.164+Vector3.UP*(h+.505)
-			],[.043,.032,.014],4,i+8,1.0)
-	# Two separate upper forks emerge from the continuation of the bole.
-	_pipe(st,[Vector3(-.015,1.02,0), Vector3(-.204,1.25,-.125),
-		Vector3(-.393,1.56,-.24), Vector3(-.46,1.79,-.26)],[.068,.054,.033,.015],6,11,1.0)
-	_pipe(st,[Vector3(.04,1.19,.026), Vector3(.184,1.43,.141),
-		Vector3(.357,1.68,.21)],[.066,.041,.013],6,12,1.0)
+				away*.085+Vector3.UP*.205,away*.203+Vector3.UP*.106,
+				away*(reach-.107)+cross*.022+Vector3.UP*.045,away*reach+cross*.051+Vector3.UP*.012
+			],[.105,.097,.059,.012],5,i+1,.61)
+		for i in ARMS.size():
+			var angle: float = ARMS[i]
+			var out := Vector3(sign_x*sin(angle),0,cos(angle)*.86)
+			var bend := out.rotated(Vector3.UP,sign_x*PI*.5)
+			var h: float = [.597,.534,.616][i]
+			var elbow := out*.34 + bend*.029 + Vector3.UP*(h+.30)
+			_pipe(st,[
+				Vector3(0,h,.01),out*.182+Vector3.UP*(h+.118),elbow,
+				out*.580 - bend*.027 + Vector3.UP*(h+.57),
+			],[.080,.070,.051,.019],5,i+4,1.0)
+			if i==1:
+				_pipe(st,[elbow,out*.403+bend*.11+Vector3.UP*(h+.40),
+					out*.471+bend*.191+Vector3.UP*(h+.565)],[.043,.029,.012],4,i+8,1.0)
+		_pipe(st,[Vector3(0,.946,0),Vector3(sign_x*.197,1.21,-.08),
+			Vector3(sign_x*.372,1.50,-.138),Vector3(sign_x*.452,1.71,-.121)],
+			[.070,.052,.030,.014],5,11,1.0)
 	st.generate_normals()
 	st.index()
 	return st.commit()
@@ -96,123 +91,129 @@ static func _pipe(st: SurfaceTool, line: Array, radii: Array, sides: int, seed: 
 				_tri(st,ring[k],p,ring[n],BARK[1],BARK[2],BARK[1],Color.WHITE)
 		prior = ring
 
+# The leafy edge follows the sprite's broad shoulders, rather than
+# tapering to a point made from several stacked, individually offset balls.
+# Only the tips of the sprays vary; the canopy and its six main scallops
+# stay centered over the paired root cells in all four directions.
+const DEPTH := .915
+const SECTORS := 24
+const BANDS := 8
+const SPRAYS := [5,8,11,13,14,14,13,11,8]
+
 static func crown() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# The chunky umbrella-shaped bottom tier resolves into individual
-	# lobes, then smaller offset boughs and a broken apex. All shells
-	# overlap their neighbours, not an inner sphere hiding behind them.
-	for i in BRANCHES.size():
-		var theta: float = BRANCHES[i]
-		var from_root := _out(theta)
-		var center := from_root*(.50+.035*sin(i*2.37))+Vector3.UP*(.96+.049*cos(i*1.63))
-		if i==0: center.y += .036
-		var size := Vector3(.468+.031*sin(i*3.0),.415+.026*cos(i*2.30),.457+.023*cos(i*2.71))
-		_bough(st,center,size,theta,0,i)
-	for i in 5:
-		var theta := .83+i*TAU/5 + .078*cos(i*1.51)
-		var center := _out(theta)*(.40+.031*cos(i*2.19))+Vector3.UP*(1.453+.057*cos(i*2.62))
-		_bough(st,center,Vector3(.456,.404,.421),theta,1,i+5)
-	for i in 3:
-		var theta := .23+i*TAU/3
-		var center := _out(theta)*(.268 if i!=1 else .217)+Vector3.UP*(1.824+.039*sin(i*2.17))
-		_bough(st,center,Vector3(.374,.372,.371),theta,2,i+10)
-	_bough(st,Vector3(.07,1.958,-.014),Vector3(.357,.321,.357),.91,2,13)
+	_inner_foliage(st)
+	st.set_smooth_group(-1)
+	for row in SPRAYS.size():
+		var count: int = SPRAYS[row]
+		for i in count:
+			var angle := TAU*(i+.5*(row%2))/count + .048*sin(2.13*i+row)
+			var arc := .104 + row*.273 + .071*cos(6*angle + row*.82)
+			_spray(st,arc,angle,row,i)
+	# Two small crossed terminal shoots cover the last visible pocket at
+	# the apex, without a pointed leader or a radiating, bare center.
+	for i in 9:
+		var phi := i*2.4+.59
+		var run := Vector3(sin(phi),-.08,cos(phi)).normalized()
+		var bud := Vector3(.011*sin(i*3.4),2.179+i*.002,.019*cos(i*2.4))-run*.056
+		_leaf(st,bud,run,Vector3(run.z,0,-run.x),Vector3.UP,
+			.238+.037*cos(phi),.081+.009*sin(i*1.84),2 if i%3==0 else 3,.937)
 	st.generate_normals()
 	st.index()
 	return st.commit()
 
-static func _out(theta: float) -> Vector3:
-	return Vector3(sin(theta),0,cos(theta)*.89)
+# A continuous understorey catches contact shade through the gaps between
+# sprays. Narrow clefts separate low boughs; the apex has no central spike.
+static func _site(arc: float, angle: float) -> Vector3:
+	var reach := sin(arc)
+	var flank := cos(angle*6.0)
+	var r := reach*(.901+.014*reach+.032*flank*reach-.045*cos(arc))
+	var height := 1.425+.786*cos(arc) - .052*flank*reach*reach
+	return Vector3(r*sin(angle),height,r*cos(angle)*DEPTH)
 
-static func _bough(st: SurfaceTool, center: Vector3, span: Vector3, angle: float, layer: int, seed: int) -> void:
-	var forward := Vector3(sin(angle),0,cos(angle))
-	var across := Vector3(forward.z,0,-forward.x)
-	var crown_shape := [
-		Vector2(.12,-.94),Vector2(.68,-.62),Vector2(.98,-.25),
-		Vector2(.963,.27),Vector2(.732,.76),Vector2(.32,.993),
-	]
-	var prior := PackedVector3Array()
-	for ring_i in crown_shape.size():
-		var curve: Vector2 = crown_shape[ring_i]
+static func _inner_foliage(st: SurfaceTool) -> void:
+	var prev := PackedVector3Array()
+	for band in range(1,BANDS+1):
 		var ring := PackedVector3Array()
-		for k in SIDES:
-			var theta := TAU*k/SIDES+.115*cos(seed*2.8)
-			var flutes := 1.0+.073*cos(k*2.18+seed)+.051*sin(k*3.47-ring_i*.57)
-			var lobe := across*cos(theta)*span.x+forward*sin(theta)*span.z*.96
-			var spot := center+lobe*curve.x*flutes+Vector3.UP*(curve.y*span.y+.022*sin(seed+k*2.21+ring_i*.4))
-			# The highlight catches the offset shoulder, not a constant
-			# sphere ring. Deep undercuts keep the separate boughs readable.
-			spot -= forward * curve.y * .079
-			ring.append(spot)
-		if ring_i>0:
-			for k in SIDES:
-				var n := (k+1)%SIDES
-				var uv_x := 25.3+float(posmod(seed*13+k*5+ring_i*3,21))
-				var uv_y := float([26,23,17,11,6,2][ring_i])
-				uv_y = maxf(.2,uv_y+float(posmod(k+seed,5))*.44-layer*1.56)
-				var ink := Vector2(uv_x,uv_y)
-				var mix_light := .89+.067*cos(seed*.96+k*.85)
-				if ring_i<=2:
-					mix_light *= .83+.049*float(layer)
-				elif ring_i>=4:
-					mix_light += .05
-				_quad(st,ring[k],ring[n],prior[n],prior[k],ink,
-					ink+Vector2(7.5,.40),ink+Vector2(7.5,6.6),ink+Vector2(0,6.6),
-					Color(mix_light,mix_light,mix_light*.955))
-		else:
-			for k in SIDES:
-				var n := (k+1)%SIDES
-				_tri(st,center-Vector3.UP*span.y,ring[n],ring[k],LEAF[0],LEAF[0],LEAF[1],Color(.81,.83,.81))
-		if ring_i==crown_shape.size()-1:
-			for k in SIDES:
-				var n := (k+1)%SIDES
-				var tip := center+Vector3.UP*span.y-forward*.085
-				var highlight: Vector2 = LEAF[2 if layer==0 else 3]
-				_tri(st,tip,ring[k],ring[n],highlight,LEAF[2],LEAF[2],Color(.91,.98,.91))
-		prior = ring
-	# Short broad blades at the exposed shoulders and edges, folded
-	# around a raised vein. They suggest sprays, not scattered spikes.
-	for i in 5:
-		var d := angle + (i-2)*.43+.11*cos(i+seed)
-		var v := _out(d).normalized()
-		var root := center+v*(span.z*(.47+.06*cos(i*2.5+seed)))+Vector3.UP*span.y*(.39-.15*float(i%2))
-		if i in [1,3]:
-			root = center + v * span.z * .65 - Vector3.UP*span.y*.04
-		for l in 3:
-			var yaw := d+(l-1)*.68
-			var out := _out(yaw).normalized()
-			var spread := (.225 if i%2==0 else .186) - absf(l-1)*.021
-			spread *= .91+.13*sin(seed*.83+i*.32)
-			var tip := root + out * spread + Vector3.UP*(.018 + .075*sin(i*.96+seed*1.37+l*.27))
-			var ink := 1 if (layer==0 and i%2==1) else 2
-			if i%2==0 and layer==2:
-				ink = 3
-			_leaf(st,root,tip,.075+.011*cos(i*2.31+l*.61),ink,seed+i+l)
-	# A folded pair lies over the outer surface of the bough itself.
-	# This breaks up the main round clump, not only its outer silhouette.
-	for i in 2:
-		var normal := _out(angle+(float(i)-.5)*.63).normalized()
-		var sideways := Vector3(normal.z,0,-normal.x)
-		var leaf_base := center+normal*span.z*.855+Vector3.UP*span.y*.32
-		var leaf_tip := leaf_base + normal*.096 + sideways*(.083 if i==0 else -.086)-Vector3.UP*.172
-		_leaf(st,leaf_base,leaf_tip,.102,2 if layer==0 else 3,seed+i)
+		for i in SECTORS:
+			ring.append(_site(PI*band/(BANDS+1),TAU*i/SECTORS))
+		var shade: Vector2 = LEAF[0 if band>=7 else 1]
+		var light := .74+.19*cos(PI*band/(BANDS+1))
+		var tint := Color(light,light,light*.96)
+		for i in SECTORS:
+			var n := (i+1)%SECTORS
+			if band==1:
+				_tri(st,Vector3.UP*2.211,ring[n],ring[i],shade,shade,shade,tint)
+			else:
+				_quad(st,prev[i],prev[n],ring[n],ring[i],shade,shade,shade,shade,tint)
+			if band==BANDS:
+				_tri(st,Vector3.UP*.639,ring[i],ring[n],shade,shade,shade,tint)
+		prev = ring
 
-static func _leaf(st: SurfaceTool,base: Vector3,tip: Vector3,width: float,ink: int,seed: int) -> void:
-	var v := tip-base
-	var slit := Vector3(-v.z,0,v.x).normalized()*width
-	var seam := base+v*.53+Vector3.UP*.064
-	var shoulder := base+v*.61+Vector3.UP*.019
-	var left := shoulder-slit+Vector3.UP*(.008*cos(seed))
-	var right := shoulder+slit+Vector3.UP*(.012*sin(seed))
-	var face: Vector2 = LEAF[ink]
-	var shade: Vector2 = LEAF[maxi(ink-1,0)]
-	var sheen := .94+.052*cos(seed*2.4)
-	var count := Color(sheen,sheen,sheen)
-	_tri(st,base,left,seam,shade,face,face,count)
-	_tri(st,seam,left,tip,face,face,face,count)
-	_tri(st,base,seam,right,shade,face,shade,count)
-	_tri(st,seam,tip,right,shade,face,shade,count)
+# Three blades spread from the same outward-facing bud. Stagger the buds
+# in adjacent rows; steer each fan along the local dome, not world down.
+static func _spray(st: SurfaceTool, arc: float, angle: float, row: int, index: int) -> void:
+	var out := Vector3(sin(angle),0,cos(angle))
+	var side := Vector3(out.z,0,-out.x)
+	var normal := (out*sin(arc) + Vector3.UP*cos(arc)).normalized()
+	var along := out*cos(arc)-Vector3.UP*sin(arc)
+	var phase := index*2.377 + row*1.89
+	var span := .299+.027*cos(phase)-(.058 if row==0 else .0)
+	var width := .099+.008*sin(phase)
+	var base := _site(arc,angle)-normal*.031
+	var light := .904+.057*cos(angle*6-.4*row)+.024*sin(phase)
+	var shade := 3 if row < 2 else (2 if row < 5 else 1)
+	var young := cos(angle*6+row*1.10)>.30
+	if young and row in [2,3,5]:
+		shade += 1
+	if row in [4,5] and sin(phase)<-.55:
+		shade = 1
+	for blade: int in [-1,1,0]:
+		var offset := float(blade)*.786 + .26*sin(phase) + .052*cos(phase*2+blade)
+		var run := along*cos(offset) + side*sin(offset)
+		var lateral := side*cos(offset) - along*sin(offset)
+		var middle := blade==0
+		var stem := base+side*float(blade)*.017
+		var pigment := shade
+		if not middle and shade>1 and (row+index+blade)%3==0:
+			pigment = maxi(shade-1,0)
+		_leaf(st,stem,run,lateral,normal,span*(1.087 if middle else .98+.106*sin(phase+blade)),
+			width*(1.04 if middle else .96),pigment,light+(.048 if middle else .0))
+	# Alternate short shoots between the main sprays. Their back leaves
+	# fold away from the long axis, breaking up the sunflower pattern.
+	if (row in [1,2,3,4,5,6] and (row+index)%2==0) or row==7:
+		var turn := .46*sin(phase*2.47)
+		_leaf(st,base+normal*.009,-along*cos(turn)+side*sin(turn),
+			-side*cos(turn)-along*sin(turn),normal,span*.71,width*.8,shade,light*.95)
+
+# A pointed ovate blade with a raised central crease, two separate
+# shoulders and a turned-down tip. One palette swatch per face prevents
+# stretched pixels across leaves, especially at the crown's apex.
+static func _leaf(st: SurfaceTool, stem: Vector3, run: Vector3, lateral: Vector3,
+		normal: Vector3, length: float, width: float, ink: int, light: float) -> void:
+	var mid := stem+run*length*.51+normal*(.083+width*.25)
+	var tip := stem+run*length+normal*.057
+	var uv: Vector2 = LEAF[ink]
+	for sign_x: float in [-1,1]:
+		var side := lateral * sign_x * width
+		var a := stem+run*length*.29+side*.94+normal*.060
+		var b := stem+run*length*.695+side*.82+normal*.063
+		var value := light*(.80 if sign_x<0 else 1.0)
+		st.set_uv(uv/ATLAS)
+		# Lift the ridge of each blade and roll both margins into shadow.
+		# The paired gradients keep the vein visible even in flat light.
+		var edge := Color(value*.80,value*.83,value*.77)
+		var ridge := Color(value*1.13,value*1.16,value*1.04)
+		var end := edge.lerp(ridge,.46)
+		var corners := [stem,a,b,tip] if sign_x>0 else [tip,b,a,stem]
+		for j in 3:
+			st.set_color(ridge)
+			st.add_vertex(mid)
+			st.set_color(end if corners[j]==tip else edge)
+			st.add_vertex(corners[j])
+			st.set_color(end if corners[j+1]==tip else edge)
+			st.add_vertex(corners[j+1])
 
 static func _tri(st: SurfaceTool,a: Vector3,b: Vector3,c: Vector3,ua: Vector2,ub: Vector2,uc: Vector2,color: Color) -> void:
 	st.set_color(color)

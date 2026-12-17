@@ -230,8 +230,19 @@ func can_enter(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 	var from_elevation := int(current.get("elevation", 3))
 	var to_elevation := int(destination.get("elevation", 3))
 	if from_elevation not in [0, 15] and to_elevation not in [0, 15] and from_elevation != to_elevation:
-		return false
+		return uses_pedestrian_limits and _has_elevation_link(from_cell, to_cell)
 	return true
+
+
+# Supplemental pedestrian edges may join two tiles of a single modeled
+# surface. The raw grid stays authoritative for solid objects and water.
+func _has_elevation_link(from_cell: Vector2i, to_cell: Vector2i) -> bool:
+	for edge: Dictionary in map_data.get("pedestrian_elevation_links", []):
+		var a := Vector2i(int(edge.from.x), int(edge.from.y))
+		var b := Vector2i(int(edge.to.x), int(edge.to.y))
+		if (from_cell == a and to_cell == b) or (from_cell == b and to_cell == a):
+			return true
+	return false
 
 
 # Dual-elevation bridges expose a ground crossing beneath the raised

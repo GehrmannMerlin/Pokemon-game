@@ -33,11 +33,18 @@ var clip_east_rows := Vector2i.ZERO
 var _lights: Array[MeshInstance3D] = []
 var _jet: MeshInstance3D
 
+func _covered_by_route_116(y: int) -> bool:
+	# The route already supplies its ground and paired trees for another
+	# sixteen rows south of the seam. Never plant a second copy there.
+	return clip_east_rows != Vector2i.ZERO and y >= clip_east_rows.x and y < clip_east_rows.y + 16
+
 func _collect_trees() -> void:
 	trees.clear()
 	shadows.clear()
 	var grid: Array = town.map_data.grid
-	for y in map_height - 1:
+	# The last row includes the top of a tree whose lower half belongs
+	# to Route 104. Only the map with the top pair places the tree.
+	for y in map_height:
 		for x in map_width - 1:
 			if TREE_TOP_LEFT.has(int(grid[y][x].metatile_id)) and TREE_TOP_RIGHT.has(int(grid[y][x + 1].metatile_id)):
 				trees.append(Vector2i(x, y))
@@ -55,7 +62,7 @@ func _collect_trees() -> void:
 			elif x < 0:
 				if y < 34:
 					continue
-			elif x < map_width or y in [8, 10] or (y >= clip_east_rows.x and y < clip_east_rows.y):
+			elif x < map_width or y in [8, 10] or _covered_by_route_116(y):
 				continue
 			trees.append(Vector2i(x, y))
 	for anchor in trees:
@@ -335,7 +342,7 @@ func _streets() -> void:
 	var cliffs: Array[Vector2i] = []
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for y in range(0 if clip_north else -20, map_height):
-		var edge_x := map_width if y >= clip_east_rows.x and y < clip_east_rows.y else map_width + 18
+		var edge_x := map_width if _covered_by_route_116(y) else map_width + 18
 		for x in range(-18, edge_x):
 			var cell := Vector2i(x, y)
 			var outside := x < 0 or y < 0 or x >= map_width

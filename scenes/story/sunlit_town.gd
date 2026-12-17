@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## One world unit per DataMap cell. All interaction stays in GridActor.
 
+const SharedArbors := preload("res://scenes/story/verdanturf_forest.gd")
 const MAY_HOUSE_V3 := preload("res://assets/maps/emerald/models/may-house-v3.glb")
 const BIRCH_LAB := preload("res://assets/maps/emerald/models/birch-lab.glb")
 const V3_DOOR_PLANE := Vector3(-1.0725, 0.0, 1.96)
@@ -22,6 +23,7 @@ var linked_verdanturf: CanvasLayer
 var linked_route_117: CanvasLayer
 var linked_mauville: CanvasLayer
 var linked_route_118: CanvasLayer
+var linked_route_109: CanvasLayer
 var linked_route_110: CanvasLayer
 var linked_route_111: CanvasLayer
 var linked_slateport: CanvasLayer
@@ -72,7 +74,7 @@ func _ready() -> void:
 func _outdoor_neighbors() -> Array[CanvasLayer]:
 	return [linked_route, linked_oldale, linked_route_102, linked_route_103, linked_petalburg,
 		linked_route_104, linked_rustboro, linked_route_115, linked_route_116, linked_verdanturf, linked_route_117, linked_mauville, linked_route_118,
-		linked_route_110, linked_route_111, linked_slateport]
+		linked_route_110, linked_route_111, linked_slateport, linked_route_109]
 
 
 func presents_map(id: StringName) -> bool:
@@ -219,7 +221,7 @@ func _sync_terrain(focus: Vector2) -> void:
 		actors[actor].position += terrain.position
 
 # Compose the same metatiles as DataMap. Reserve the right strip for reusable
-# ground, foliage and side textures, leaving the source atlases untouched.
+# ground and side textures, leaving the source atlases untouched.
 func _map_pixels(size:int,height:int = -1) -> Image:
 	var sheets: Array[Image] = []
 	for id in 3:
@@ -246,7 +248,7 @@ func _prepare_art() -> void:
 	var ground_sheet := _map_pixels(w, h)
 	var grass := Rect2i(16,0,16,16)
 	art.blit_rect(ground_sheet,grass,Vector2i(art_margin_x,0))
-		# The second grass sample carries a soft contact shadow at the trunk.
+	# The second grass sample carries a soft contact shadow at the trunk.
 	for y in 32:
 		for x in 32:
 			var base := art.get_pixel(art_margin_x+x%16,y%16)
@@ -259,40 +261,7 @@ func _prepare_art() -> void:
 	for y in h * 16:
 		for x in w * 16:
 			if palette.has(art.get_pixel(x,y)): art.set_pixel(x,y,Color.TRANSPARENT)
-	# Keep the original front-facing pixel artwork. Its irregular edge and
-	# baked highlights must not be wrapped or stretched around a sphere.
-	var canopy_source := Vector2i.ZERO
-	if w > 20 or h > 20:
-		for y in h - 1:
-			for x in w - 1:
-				var cell: Dictionary = town.map_data.grid[y][x]
-				var below: Dictionary = town.map_data.grid[y + 1][x]
-				if int(cell.metatile_id) in [468, 470] and int(below.metatile_id) in [476, 478, 484, 486]:
-					canopy_source = Vector2i(x, y) * 16
-					break
-			if canopy_source != Vector2i.ZERO:
-				break
-	for variant in 8:
-		var origin := Vector2i(art_margin_x+(variant%2)*32,100+(variant>>1)*36)
-		for y in 33:
-			for x in 32:
-				var edge := sin(x*.87+variant)+.55*sin(x*1.9)
-				var tier := 0 if y<10+edge else (1 if y<19+edge else 2)
-				var u := (x-15.5-sin(variant*4.7+y*.1))/15.35
-				var v := (y-16.3)/16.1
-				var radius := u*u+v*v+.035*sin(y*.8+x*.5)
-				if radius>1.0+.075*sin(y*1.7+variant)+.06*edge: continue
-				var dx := roundi(3*sin(variant*2.7+tier*4)*(1-u*u))
-				var sx := clampi(x+dx,0,31)
-				if (variant+tier)%2==1: sx=31-sx
-				var sy := clampi(y-[0,7,10][tier],0,22)
-				var c := art.get_pixelv(canopy_source + Vector2i(sx, sy))
-				if c.a<.5 or c.b>c.r*1.2: c=Color("315d22")
-				var light := clampf(.62-.23*u-.4*v-.21*radius,0,1)
-				c *= Color(.69+.4*light,.75+.29*light,.8+.11*light)
-				if absf(y-10-edge)<1 or absf(y-19-edge)<1: c=c.darkened(.17)
-				if radius>.89: c=c.darkened(.22)
-				art.set_pixelv(origin+Vector2i(x,y),c)
+	# Retain the timber swatch used by Mauville street furniture.
 	var bark := [Color("503430"),Color("754633"),Color("996041"),Color("b87c50")]
 	for y in 16:
 		for x in 32:
@@ -349,53 +318,6 @@ func _sign(x:int,y:int) -> void:
 	_block(pos+Vector3(0,.79,.136),Vector3(.84,.73,.044),Rect2(uv+Vector2(1,2),Vector2(14,11)),silver)
 	_block(pos+Vector3(0,1.245,0),Vector3(1,.09,.34),silver,silver)
 
-func _crown(variant:int) -> ArrayMesh:
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var origin := Vector2(art_margin_x+(variant%2)*32,100+(variant>>1)*36)
-	var rings := [0,5,9,10,14,18,19,24,29,33]
-	# Joined folds give the three tiers separate depth without gaps or
-	# intersecting transparent planes. All tiers rotate about the same root.
-	var depth := [-.48,-.32,-.15,-.16,.01,.13,.11,.23,.22,.16]
-	var points: Array[Vector3] = []
-	for j in rings.size():
-		var t := float(rings[j])/33
-		for k in 9:
-			var u := (k-4)/4.0
-			var h := .38+1.90*(1-t)+.04*sin(variant+u*4+t*6)
-			points.append(Vector3(u*.96+.07*sin(variant)*(1-t),h,depth[j]-.13*u*u*sin(t*PI)))
-	for j in range(rings.size()-1):
-		for k in 8:
-			var p := j*9+k
-			var rect := Rect2(origin+Vector2(k*4,rings[j]),Vector2(4,rings[j+1]-rings[j]))
-			_patch(rect,points[p],points[p+1],points[p+10],points[p+9])
-	surface.generate_normals()
-	surface.index()
-	var mesh := surface.commit()
-	mesh.custom_aabb=AABB(Vector3(-1.2,0,-1.2),Vector3(2.4,2.5,2.4))
-	return mesh
-
-func _wood_mesh(shadow_only:bool) -> ArrayMesh:
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var profile := [Vector2(0,1.42),Vector2(.64,1.18),Vector2(.76,.94),Vector2(0,.68)] if shadow_only else [
-		Vector2(0,1.04),Vector2(.19,.99),Vector2(.215,.34),Vector2(.29,.09),Vector2(.28,0),Vector2(0,0)]
-	var previous: Array[Vector3] = []
-	for j in profile.size():
-		var ring: Array[Vector3] = []
-		for i in 16:
-			var angle := TAU*i/16
-			var r:float = profile[j].x
-			var h:float = profile[j].y
-			r *= 1+maxf(0,1-h/.34)*pow(maxf(0,cos(angle*4)),2)*.44
-			ring.append(Vector3(sin(angle)*r,h,cos(angle)*r))
-		if j>0:
-			for i in 16:
-				var k := (i+1)%16
-				_patch(Rect2(art_margin_x+i*2,268+(j-1)*3,2,3),previous[i],previous[k],ring[k],ring[i])
-		previous=ring
-	surface.generate_normals()
-	surface.index()
-	return surface.commit()
-
 func _batch(mesh:ArrayMesh,poses:Array,paint:Material,mode:int) -> void:
 	var batch := MultiMeshInstance3D.new()
 	var multi := MultiMesh.new()
@@ -408,44 +330,16 @@ func _batch(mesh:ArrayMesh,poses:Array,paint:Material,mode:int) -> void:
 	batch.cast_shadow=mode
 	terrain.add_child(batch)
 
-# Godot culls a MultiMesh as one bounding box. Split only the two dense
-# trunk and shadow batches, not the eight already smaller leaf variants.
-# This preserves every transform and lets the renderer reject far strips.
-func _wood_batch(mesh: ArrayMesh, poses: Array, paint: Material, mode: int) -> void:
-	var groups := {}
-	for pose: Transform3D in poses:
-		var key := Vector2i(floori(pose.origin.x / 12.0), floori(pose.origin.z / 12.0))
-		if not groups.has(key):
-			groups[key] = []
-		groups[key].append(pose)
-	for group: Array in groups.values():
-		_batch(mesh, group, paint, mode)
-
-
 func _forest() -> void:
-	leaves=ShaderMaterial.new()
-	leaves.shader=preload("res://scenes/story/leaf_billboard.gdshader")
-	leaves.set_shader_parameter("atlas",material.albedo_texture)
-	var groups := {}
-	var trunks := []
+	# Littleroot uses odd-numbered centres; the shared mesh expects each
+	# two-cell pair's north-west anchor. The contact shade stays on the lawn.
+	var anchors: Array[Vector2i] = []
 	for j in range(0 if linked_route != null else -9, 16):
 		for i in range(-8,18):
-			var x := i*2+1
-			var z := j*2+1
-			if not _woodland(x,z): continue
-			var key := hash(Vector2i(x,z))
-			var variant := key%8
-			if not groups.has(variant): groups[variant]=[]
-			var width := .97+.05*sin(key*.75)
-			var basis := Basis.from_scale(Vector3(width,.98+.065*cos(key*.37),width))
-			var root := Vector3(x,0,z+.13)
-			groups[variant].append(Transform3D(basis,root))
-			trunks.append(Transform3D(basis.rotated(Vector3.UP,key%360*PI/180),root))
-	for variant in groups:
-		_batch(_crown(variant),groups[variant],leaves,GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_wood_batch(_wood_mesh(false),trunks,material,GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
-	# A fixed invisible canopy casts the sun shadow independently of camera yaw.
-	_wood_batch(_wood_mesh(true),trunks,material,GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+			var anchor := Vector2i(i * 2, j * 2)
+			if _woodland(anchor.x + 1, anchor.y + 1):
+				anchors.append(anchor)
+	SharedArbors.build_broad(self, anchors, "WoodlandBroad", true)
 
 func _woodland(x:int,z:int) -> bool:
 	if z==19 and x>0 and x<20: return false

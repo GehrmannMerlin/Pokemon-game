@@ -67,9 +67,16 @@ func _run() -> void:
 			_check(not player.can_enter(Vector2i(41,7), Vector2i(41,6)), "Cannot walk into pond")
 		else:
 			_check(not view.shadows.has(Vector2i(10,22)), "Open south seam to Oldale")
-			var saplings := view.terrain.get_node_or_null("Saplings") as MultiMeshInstance3D
-			_check(saplings != null and saplings.multimesh.instance_count == 323,
-				"East-bank saplings match the blocked footprints, excluding border padding")
+			var crowns := 0
+			var trunks := 0
+			# Count all spatial chunks, but never the separate SaplingBorder apron.
+			for part: MultiMeshInstance3D in view.terrain.find_children("Saplings*", "MultiMeshInstance3D", false, false):
+				if part.name.ends_with("Trunks"):
+					trunks += part.multimesh.instance_count
+				else:
+					crowns += part.multimesh.instance_count
+			_check(crowns == 323 and trunks == 323,
+				"Every east-bank footprint has one sapling crown and trunk, excluding border padding")
 			_check(_height(view, "Reefs") > 1 and _height(view, "Bluffs") > 2, "Solid rocks and cliffs")
 			_check(player.can_enter(Vector2i(8,4), Vector2i(8,5)) and
 				not player.can_enter(Vector2i(8,6), Vector2i(8,5)), "Southward ledge still one way")

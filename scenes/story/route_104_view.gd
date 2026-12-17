@@ -46,6 +46,19 @@ func _collect_trees() -> void:
 				continue
 			if not _water_extension(x,y) and not _water_extension(x+1,y+1):
 				trees.append(Vector2i(x,y))
+	# A first-row 476/477 pair is the lower half of a tree rooted at
+	# y=-1. In the Woods align the nearest apron tree with that pair.
+	# Route 104 has no northern apron: Rustboro already draws the mesh.
+	for x in map_width-1:
+		if int(grid[0][x].metatile_id) != 476 or int(grid[0][x+1].metatile_id) != 477:
+			continue
+		var split := Vector2i(x,-1)
+		var apron := trees.find(split+Vector2i.UP)
+		if apron >= 0:
+			trees[apron] = split
+		else:
+			shadows[Vector2i(x,0)] = split
+			shadows[Vector2i(x+1,0)] = split
 	for anchor in trees:
 		for j in 2:
 			for i in 2:
@@ -93,6 +106,8 @@ func _trail() -> void:
 			if shadows.has(cell):
 				turf.position = Vector2(art_margin_x,64)+Vector2(cell-shadows[cell])*16
 			elif HEDGE.has(tile) or tile in [64,500,501]:
+				# Keep the blocked line at 64, as on 117. 500/501 have
+				# narrow trunks beneath the next two-cell tree's crown.
 				_grove.append(cell)
 				turf = Rect2(art_margin_x,64,32,32)
 			elif FOREST_GATE.has(tile):

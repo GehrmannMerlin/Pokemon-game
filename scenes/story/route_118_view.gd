@@ -73,7 +73,9 @@ func _collect_trees() -> void:
 	# secret-base tree has its own two-cell anchor, not two saplings.
 	trees.clear()
 	shadows.clear()
-	trees.append(Vector2i(47,4))
+	# 30/31 sit above the blocked 38/39 pair. Column 48 belongs to
+	# the adjacent single-cell grove, not to this tree's trunk.
+	trees.append(Vector2i(46,4))
 
 func _tile(t: int) -> Rect2:
 	return Rect2(_sources[t],Vector2(16,16)).grow(-.12)

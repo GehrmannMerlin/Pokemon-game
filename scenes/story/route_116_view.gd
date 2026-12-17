@@ -97,8 +97,6 @@ func _build_environment() -> void:
 	_finish().name = "Lawn"
 	_ledges(ledges)
 	_west_ledges()
-	_sources[15] = _sources[14]
-	_sources[22] = _sources[23]
 	_hedges(_grove)
 	_relief()
 	_stairways()

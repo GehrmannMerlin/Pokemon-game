@@ -212,6 +212,14 @@ func _npc_animation_atlas(source_image: Image, anims_text: String, walking: bool
 				break
 		if not valid:
 			sequences[direction] = face_sequences.get(direction, [])
+	# Small people and objects use 2x2 GBA tiles, not the hero's 2x4.
+	# Preserve their real 16px scale and foot anchor by padding above.
+	if source_image.get_height() == 16:
+		var padded := Image.create(source_image.get_width(), HERO_SOURCE_FRAME.y, false, Image.FORMAT_RGBA8)
+		padded.fill(source_image.get_pixel(0, 0))
+		padded.blit_rect(source_image, Rect2i(Vector2i.ZERO, source_image.get_size()),
+				Vector2i(0, HERO_SOURCE_FRAME.y - source_image.get_height()))
+		source_image = padded
 	return _create_hero_atlas(source_image, sequences, not walking)
 
 

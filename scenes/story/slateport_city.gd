@@ -35,6 +35,7 @@ const INKS := [
 	"ffffff","c5b4de","bdcde6","7b839c","29315a","a49ca4","83a4d5","415abd",
 	"f7e3be","b77b46","cf926c","f38e6d","293956"
 ]
+var clip_south := false
 var _inks := {}
 var _tent_glazing: MeshInstance3D
 var _museum_paint := Rect2()
@@ -118,6 +119,7 @@ func _build_environment() -> void:
 	_market_ground()
 	_slate_sea()
 	_wharf_edge()
+	if clip_south: _dry_quay_curbs()
 	_city_details()
 	_town_service("slateport_center",CENTER.position,true)
 	_town_service("slateport_mart",MART.position,false)
@@ -169,7 +171,7 @@ func _in_water(p: Vector2i,t: int) -> bool:
 
 func _market_ground() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for y in range(0 if clip_north else -10,map_height+12):
+	for y in range(0 if clip_north else -10, map_height if clip_south else map_height+12):
 		for x in range(-16,map_width+19):
 			var p := Vector2i(x,y)
 			var inside := x>=0 and x<map_width and y>=0 and y<map_height
@@ -250,6 +252,7 @@ func _wharf_edge() -> void:
 	var shade := _ink("624152")
 	var cap := _ink("e6e6ee")
 	var pale := _ink("cdcddf")
+	var wet_apron: Array[Rect2] = []
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for p: Vector2i in _ground_cells:
 		var h: float = _ground_cells[p]
@@ -264,6 +267,7 @@ func _wharf_edge() -> void:
 			_patch(rose,mid-end-Vector3.UP*.10,mid+end-Vector3.UP*.10,a+end,a-end)
 			if p.x<0 or p.x>=map_width or p.y<0 or p.y>=map_height: continue
 			var t := _id(p)
+			if _is_south_quay_curb(p, t): continue
 			if t in SAND or (t in [1,198,199,22] and p.y<17): continue
 			if t not in WHITE_WALL and t!=514 and p.y<22: continue
 			var size := along.abs()*.957+Vector3(abs(d.x)*.17,.15,abs(d.y)*.17)
@@ -290,8 +294,46 @@ func _wharf_edge() -> void:
 			if right<=left: continue
 			var z := p.y+row/16.0
 			var x := p.x+left/16.0
-			_strip(_raw[292].grow(-5.0),x,(right-left)/16.0,Vector2(SAND_Y,z),Vector2(SAND_Y,z+.0625))
+			if clip_south and p.y >= map_height - 6:
+				wet_apron.append(Rect2(x, z, (right - left) / 16.0, .0625))
+			else:
+				_strip(_raw[292].grow(-5.0),x,(right-left)/16.0,Vector2(SAND_Y,z),Vector2(SAND_Y,z+.0625))
 	_finish().name="SlateportQuays"
+	if not wet_apron.is_empty():
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for r: Rect2 in wet_apron:
+			_strip(_raw[292].grow(-5.0), r.position.x, r.size.x,
+				Vector2(SEA_Y + .002, r.position.y), Vector2(SEA_Y + .002, r.end.y))
+		var shoal := _finish()
+		shoal.name = "SlateportSubmergedSand"
+		shoal.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var wash := material.duplicate() as StandardMaterial3D
+		wash.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		wash.albedo_color = Color(.49, .80, 1.0, .57)
+		shoal.material_override = wash
+
+func _is_south_quay_curb(p: Vector2i, tile: int) -> bool:
+	return clip_south and p.x in range(16,38) and p.y in range(54, map_height - 2) 		and tile in [69,71,564,572] and int(town.map_data.grid[p.y][p.x].collision) != 0
+
+func _dry_quay_curbs() -> void:
+	# The original side-facing quay tiles blocked entry but were drawn flat.
+	# Keep their white cap on exactly the native side of the tile; the south
+	# stairs, front-facing curb tiles, and existing sea walls stay unchanged.
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for y in range(54, map_height - 2):
+		for x in range(16, 38):
+			var p := Vector2i(x, y)
+			var tile := _id(p)
+			if not _is_south_quay_curb(p, tile):
+				continue
+			var right := tile in [71, 572]
+			var u := .75 if right else .25
+			var center := Vector3(x + u, .103, y + .5)
+			_block(center, Vector3(.485, .218, .998), _ink("835a5a"), _ink("624152"))
+			_block(Vector3(center.x, .239, center.z), Vector3(.508, .057, .998), _ink("8a8c95"), _ink("8a8c95"))
+			var cap := Rect2(Vector2(p) * 16 + Vector2(8 if right else 0, 0), Vector2(8, 16)).grow(-.14)
+			_strip(cap, center.x - .254, .508, Vector2(.269, y), Vector2(.269, y + 1))
+	_finish().name = "SouthQuayStoneCurbs"
 
 func _city_details() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -720,4 +762,8 @@ func _sync_terrain(focus: Vector2) -> void:
 		if not actors.has(actor) or not actors[actor].visible: continue
 		var p: Vector2 = actor.position/16.0
 		var cell := Vector2i(p.floor())
+		# During a southbound step the actor still belongs to Slateport
+		# for half a tile beyond the clipped apron. Stay on the same sand.
+		if clip_south and cell.y == map_height:
+			cell.y -= 1
 		if _ground_cells.has(cell): actors[actor].position.y=float(_ground_cells[cell])

@@ -349,41 +349,16 @@ func _bluffs(cells: Dictionary) -> void:
 				right = upper_right
 	_finish().name = "Bluffs"
 
-# The east-bank saplings are single-cell, not the large paired forest.
-# Rows 14/15 above the trunk are walkable overhangs, never extra trees.
+# Routes 103, 104 and 116 share Route 117's one-cell sapling. Keep the
+# extra east/south screen padding separate from authored tree anchors.
 func _hedges(cells: Array[Vector2i]) -> void:
-	var tip: Vector2 = _sources[15]
-	var base: Vector2 = _sources[22]
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_block(Vector3(0, .18, 0), Vector3(.28, .37, .26), Rect2(base + Vector2(5, 9), Vector2(6, 4)),
-		Rect2(base + Vector2(6, 10), Vector2.ONE))
-	for tier in 3:
-		var radius := .54 - tier * .047
-		var h := .28 + tier * .31
-		for i in 10:
-			var angle := (i + tier * .5) * TAU / 10
-			var out := Vector3(sin(angle), 0, cos(angle))
-			var across := out.rotated(Vector3.UP, PI / 2) * .32 * radius
-			var root := Vector3.UP * (h + .50)
-			var shoulder := out * (radius * .76) + Vector3.UP * (h + .22)
-			var end := out * radius + Vector3.UP * h
-			var tex := Rect2(tip + Vector2(4 + i % 4, 4), Vector2(4, 4))
-			var tint := Color(.69, .83, .80).lightened(.12 * tier)
-			_patch(tex, root, root, shoulder + across, shoulder - across, tint)
-			_patch(Rect2(base + Vector2(4, 3), Vector2(6, 5)), shoulder - across, shoulder + across, end, end, tint.darkened(.08))
-	surface.generate_normals()
-	surface.index()
-	var sapling := surface.commit()
-	var poses := []
-	var border := []
+	var bounds := Rect2i(0, 0, map_width, map_height)
+	var authored: Array[Vector2i] = []
+	var border: Array[Vector2i] = []
 	for cell in cells:
-		var key := hash(cell)
-		var pose := Basis.from_scale(Vector3(1, 1.0 + .08 * sin(key), 1)).rotated(Vector3.UP, key * .018)
-		var group := poses if cell.x < map_width and cell.y < map_height else border
-		group.append(Transform3D(pose, Vector3(cell.x + .5, 0, cell.y + .5)))
-	_batch(sapling, poses, material, GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED)
-	terrain.get_child(-1).name = "Saplings"
-	# Keep the nonplayable border out of the authored instance count.
-	_batch(sapling, border, material, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	terrain.get_child(-1).name = "SaplingBorder"
+		if bounds.has_point(cell):
+			authored.append(cell)
+		else:
+			border.append(cell)
+	SharedArbors.build_small(self, authored, border, "Saplings", "SaplingBorder")
 

@@ -32,6 +32,7 @@ const DAYCARE_INTERIOR := "res://scenes/story/daycare_interior.gd"
 const VERDANTURF_ROOMS := "res://scenes/story/verdanturf_rooms.gd"
 const TENT_ROOM_PREVIEWS := [&"verdanturf_battle_tent_corridor", &"verdanturf_battle_tent_room"]
 const TENT_PREVIEW_VIEW := "res://scenes/story/verdanturf_tent_rooms.gd"
+const ROUTE_109_INTERIOR := "res://scenes/story/route_109_interior.gd"
 const ROUTE_111_INTERIOR := "res://scenes/story/route_111_interior.gd"
 const SLATEPORT_ROOMS := "res://scenes/story/slateport_interior.gd"
 const MAUVILLE_ROOMS := "res://scenes/story/mauville_interior.gd"
@@ -43,6 +44,7 @@ const EASTERN_OUTDOORS := {
 	&"route_117": ["res://scenes/story/route_117.gd", &"linked_route_117"],
 	&"mauville_city": ["res://scenes/story/mauville_city.gd", &"linked_mauville"],
 	&"route_118": ["res://scenes/story/route_118_view.gd", &"linked_route_118"],
+	&"route_109_beach": ["res://scenes/story/route_109_view.gd", &"linked_route_109"],
 	&"route_110": ["res://scenes/story/route_110_view.gd", &"linked_route_110"],
 	&"route_111_south": ["res://scenes/story/route_111_view.gd", &"linked_route_111"],
 	&"slateport_city": ["res://scenes/story/slateport_city.gd", &"linked_slateport"],
@@ -143,6 +145,8 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		new_view = _optional_visual_view(TENT_PREVIEW_VIEW)
 	elif id in MAUVILLE_INTERIORS:
 		new_view = _optional_visual_view(MAUVILLE_ROOMS)
+	elif id == &"route_109_seashore_house":
+		new_view = _optional_visual_view(ROUTE_109_INTERIOR)
 	elif id == &"route_111_winstrate_house":
 		new_view = _optional_visual_view(ROUTE_111_INTERIOR)
 	elif id in SLATEPORT_INTERIORS:
@@ -200,6 +204,8 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 				new_view.linked_mauville.clip_east = true
 			if new_view.linked_mauville != null and new_view.linked_route_111 != null:
 				new_view.linked_mauville.clip_north = true
+			if new_view.linked_slateport != null and new_view.linked_route_109 != null:
+				new_view.linked_slateport.clip_south = true
 			if new_view.linked_route_110 != null:
 				# Route 103 borders Route 110 visually but is not a walkable
 				# connection here. Trim only its decorative eastern spill.
@@ -886,6 +892,16 @@ func _on_dialogue_requested(source_id: StringName, text: String) -> void:
 
 
 func _on_item_picked_up(item_id: StringName, item_data: Dictionary) -> void:
+	if item_data.get("graphics_id", "") == "OBJ_EVENT_GFX_ITEM_BALL" and current_map_view != null:
+		var item: Node = current_map_view.entities.get_node_or_null(NodePath(String(item_data.id)))
+		if item is GridActor:
+			if _town_scene is TownView and _town_scene.actors.has(item):
+				var proxy: Node3D = _town_scene.actors[item]
+				_town_scene.actors.erase(item)
+				proxy.hide()
+				proxy.queue_free()
+			current_map_view.entities.remove_child(item)
+			item.queue_free()
 	item_acquired.emit(item_id, item_data)
 	var item_name := String(item_data.get("display_name", item_id)).strip_edges()
 	_items.append(item_name)

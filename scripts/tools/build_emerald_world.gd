@@ -26,6 +26,7 @@ const OUTDOORS := {
 	"Route117": ["route_117", "117公路"],
 	"MauvilleCity": ["mauville_city", "紫堇市"],
 	"Route118": ["route_118", "118公路"],
+	"Route109": ["route_109_beach", "109号水路 · 海滩"],
 	"Route110": ["route_110", "110公路"],
 	"Route111": ["route_111_south", "111公路 · 南段"],
 	"SlateportCity": ["slateport_city", "凯那市"],
@@ -99,6 +100,7 @@ const INTERIORS := {
 	"SlateportCity_SternsShipyard_2F": ["slateport_shipyard_2f", "凯那市 · 造船厂 2F", "facility"],
 	"Route110_SeasideCyclingRoadNorthEntrance": ["route_110_cycling_north", "110公路 · 海滨自行车道北站", "facility"],
 	"Route110_SeasideCyclingRoadSouthEntrance": ["route_110_cycling_south", "110公路 · 海滨自行车道南站", "facility"],
+	"Route109_SeashoreHouse": ["route_109_seashore_house", "109号水路 · 海滨小屋", "facility"],
 	"Route111_WinstrateFamilysHouse": ["route_111_winstrate_house", "111公路 · 连胜之家", "home"],
 }
 
@@ -131,7 +133,9 @@ func _initialize() -> void:
 		var id := String(OUTDOORS[key][0])
 		map.id = id
 		map.name = OUTDOORS[key][1]
-		if id == "route_111_south":
+		if id == "route_109_beach":
+			_crop_route_109(map)
+		elif id == "route_111_south":
 			_crop_route_111(map)
 		outdoor[id] = map
 		playable_maps[id] = map
@@ -147,6 +151,7 @@ func _initialize() -> void:
 		playable_maps[interior.id] = interior
 	_configure_towns(outdoor)
 	_configure_south_coast(playable_maps)
+	_configure_route_109(playable_maps)
 	_configure_route_111(playable_maps)
 	if _issues.is_empty():
 		for map: Dictionary in playable_maps.values():
@@ -426,6 +431,72 @@ func _configure_warp_landings(map: Dictionary, cells: Dictionary, indoor: bool =
 			var p: Vector2i = cells[w.event_index]
 			w.arrival_cell = {"x": p.x, "y": p.y}
 			w.facing = "up" if indoor and p.y < int(w.cell.y) else "down"
+
+
+# The last mainland sand is y24. Retain three complete water rows as
+# a buffer, stopping just before the first offshore island (y28).
+func _crop_route_109(map: Dictionary) -> void:
+	const ROWS := 28
+	map.source_window = {"x": 0, "y": 0, "width": int(map.width), "height": ROWS}
+	map.grid = map.grid.slice(0, ROWS)
+	map.height = ROWS
+	for key: String in ["npc_events", "warp_events", "bg_events", "coord_events", "events"]:
+		map[key] = map.get(key, []).filter(func(event: Dictionary) -> bool:
+			# Briney and the boat are gated by the original ferry story.
+			return int(event.cell.y) < ROWS and not String(event.get("flag", "")).begins_with("FLAG_HIDE_ROUTE_109_MR_BRINEY")
+		)
+	map.spawn_points = [_spawn("from_slateport", Vector2i(18, 1), "down")]
+
+
+func _configure_route_109(maps: Dictionary) -> void:
+	var beach: Dictionary = maps.route_109_beach
+	var house: Dictionary = maps.route_109_seashore_house
+	_configure_warp_landings(beach, {"0": Vector2i(12, 6)})
+	_configure_warp_landings(house, {"0": Vector2i(6, 8), "1": Vector2i(7, 8)}, true)
+	house.spawn_points = [_spawn("from_beach", Vector2i(6, 8), "up")]
+	# The blue sun lounger is one continuous model. Join only its 3/4
+	# elevation seam, never a general beach elevation or shore transition.
+	var lounger_links: Array[Dictionary] = []
+	for y in range(int(beach.height) - 1):
+		for x in int(beach.width):
+			var head: Dictionary = beach.grid[y][x]
+			var seat: Dictionary = beach.grid[y + 1][x]
+			if int(head.metatile_id) == 737 and int(seat.metatile_id) == 745:
+				lounger_links.append({"from": {"x": x, "y": y}, "to": {"x": x, "y": y + 1}})
+	beach.pedestrian_elevation_links = lounger_links
+	# Pick up the original beach Potion by interacting with its visible
+	# object. An on-step trigger under a solid sprite was unreachable.
+	for npc: Dictionary in beach.npc_events:
+		if npc.get("script_ref", "") != "Route109_EventScript_ItemPotion":
+			continue
+		var event_id: String = beach.id + "_" + npc.id
+		beach.coord_events = beach.coord_events.filter(func(event: Dictionary) -> bool: return event.id != event_id)
+		npc.type = "pickup"
+		npc.item_id = "potion"
+		npc.display_name = "伤药"
+	for sign_event: Dictionary in beach.bg_events:
+		match sign_event.get("script_ref", ""):
+			"Route109_EventScript_SeashoreHouseSign": sign_event.text = "海滨小屋\n热沙上的热血对战！"
+			"Route109_EventScript_TrainerTipsSign": sign_event.text = "训练家心得\n即使等级相同，宝可梦的能力也不一定相同。"
+	# Retain the source NPC placements without starting battles, ferry
+	# scripts or an unearned Soda Pop reward.
+	var lines := {
+		"Route109_EventScript_SeashoreHouseGirl": "训练家，来我爸爸的海滨小屋歇一歇吧！",
+		"Route109_EventScript_SandCastleBoy": "我们的沙堡要堆好久才行。",
+		"Route109_EventScript_SoftSandGirl": "我们要用整片海滩的沙子堆一座大城堡！",
+		"Route109_EventScript_OldMan": "有时我会让蛇纹熊捡一捡海边的垃圾。",
+		"Route109_EventScript_Zigzagoon": "咕咕？",
+		"Route109_SeashoreHouse_EventScript_Owner": "我是海滨小屋的老板。最喜欢看热血沸腾的对战了！",
+		"Route109_SeashoreHouse_EventScript_Dwayne": "每次来凯那市，我最期待的就是痛快的对战和冰凉的汽水！",
+		"Route109_SeashoreHouse_EventScript_Johanna": "呼，口好渴。真想喝瓶汽水。",
+		"Route109_SeashoreHouse_EventScript_Simon": "要是我的宝可梦能载我渡海，我就不用游泳圈了。",
+	}
+	for room: Dictionary in [beach, house]:
+		for npc: Dictionary in room.npc_events:
+			if lines.has(npc.script_ref):
+				npc.dialogue = [lines[npc.script_ref]]
+		# Keep the generic event list consistent with the active arrays.
+		room.events = room.npc_events + room.warp_events + room.coord_events + room.bg_events
 
 
 # The full 40 × 140 original remains in source_maps. Start four short

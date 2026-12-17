@@ -12,7 +12,10 @@ const SHOPS := {
 	"mauville_game_corner": Rect2i(5, 10, 7, 4),
 	"MauvilleAnnex": Rect2i(36, 11, 4, 5),
 }
-const HEDGE := [14, 22, 198, 199]
+const SAPLING_ROOTS := [22, 198, 199]
+# Tile 14 only paints the tree one row below, including Route 110's
+# northern edge. Suppress the flat tip without spawning a second trunk.
+const SAPLING_TIP := 14
 const FENCE := [627, 640, 642, 648, 650, 656, 657, 658, 689, 690, 698]
 const BIKES := [664, 665, 666]
 const POND := [368, 392, 393, 400]
@@ -297,13 +300,15 @@ func _ground(mask: Dictionary) -> void:
 				continue
 			var a := Vector3(x,-.017,y)
 			_patch(turf, a, a+Vector3.RIGHT, a+Vector3(1,0,1), a+Vector3.BACK, Color(.83,.88,.89).lerp(Color(.98,1.04,1.01), smoothstep(0, 5, x)))
-			if inside and not mask.has(cell) and tile != 1 and not (FENCE.has(tile) or HEDGE.has(tile) or BIKES.has(tile) or tile in [3,4,304,305]):
+			if inside and not mask.has(cell) and not (FENCE.has(tile) or SAPLING_ROOTS.has(tile)
+					or BIKES.has(tile) or tile in [1,3,4,SAPLING_TIP,304,305]):
 				a.y = .001
 				_patch(_tile_rect(cell),a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,Color(.94,.97,.94))
 
 	_finish().name = "MauvilleTownGround"
 
 func _details(mask: Dictionary) -> void:
+	var saplings: Array[Vector2i] = []
 	var wood := Rect2(art_margin_x+.5,268.5,5,5)
 	var post := _tile_rect(Vector2i(1,4)).grow(-6)
 	var metal := _tile_rect(Vector2i(11,6)).grow(-6)
@@ -315,9 +320,8 @@ func _details(mask: Dictionary) -> void:
 				continue
 			var tile := int(town.map_data.grid[y][x].metatile_id)
 			var p := Vector3(x+.5,0,y+.5)
-			if HEDGE.has(tile):
-				_hedge(p, tile in [198,199])
-
+			if SAPLING_ROOTS.has(tile):
+				saplings.append(cell)
 			elif FENCE.has(tile):
 				var vertical := tile in [648,650]
 				var horizontal := tile in [627,640,642,656,657,658,689,690,698]
@@ -338,25 +342,7 @@ func _details(mask: Dictionary) -> void:
 				_block(p+Vector3(0,.33,-.37),Vector3(.15,.66,.17),metal,metal)
 				_block(p+Vector3(0,.94,-.37),Vector3(.72,.82,.14),Rect2(x*16+2,(y-1)*16+7,12,19),metal)
 	_finish().name = "OriginalMauvilleLandscaping"
-
-func _hedge(pos: Vector3, mature: bool) -> void:
-	var size := 1.0 if mature else .68
-	_block(pos + Vector3.UP*.20*size,Vector3(.15,.4,.15)*size,_ink(0),_ink(0))
-	for i in 4:
-		var y := (.33 + .23*i)*size
-		var radius := (.56 - .079*i)*size
-		var center := pos + Vector3.UP*y
-		for j in 8:
-			var angle := TAU*(j+float(i)*.36)/8.0
-			var r := Vector3(cos(angle),0,sin(angle))
-			var side := r.rotated(Vector3.UP,PI*.5)
-			var top := center + Vector3.UP * .45 * size
-			var foot := center + r*radius
-			var shoulder := center + (r*.58 + Vector3.UP*.23) * radius
-			_patch(_ink(2+int(i>1)),top,top,shoulder+side*radius*.35,shoulder-side*radius*.35)
-			_patch(_ink(1+int(j%3==0)),shoulder-side*radius*.35,shoulder+side*radius*.35,foot,foot)
-			_patch(_ink(j%2),shoulder+side*radius*.35,center,center,foot)
-			_patch(_ink(j%2),center,shoulder-side*radius*.35,foot,foot)
+	SharedArbors.build_small(self, saplings, [], "MauvilleSaplings", "MauvilleSaplingBorder")
 
 func _bike_display() -> void:
 	var tire := _ink(6)

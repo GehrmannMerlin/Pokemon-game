@@ -52,6 +52,18 @@ func _run() -> void:
 					_check(view.clearings.has(cell) and not view.shadows.has(cell),"Clear forest passage at " + str(cell))
 			if id == &"route_104":
 				_route(view,manager)
+				_check(view.shadows.get(Vector2i(38,0)) == Vector2i(38,-1) and
+					view.shadows.get(Vector2i(39,0)) == Vector2i(38,-1),
+					"Both lower tiles continue the single tree at Rustboro's southern edge")
+			else:
+				for x in [12,16]:
+					var split := Vector2i(x,-1)
+					_check(view.trees.count(split) == 1 and not view.trees.has(Vector2i(x,-2)) and
+						view.shadows.get(Vector2i(x,0)) == split and view.shadows.get(Vector2i(x+1,0)) == split,
+						"North woods apron aligns with the visible trunk pair at x=%d" % x)
+				for x in [14,15]:
+					for y in range(-2,6):
+						_check(not view.shadows.has(Vector2i(x,y)), "Keep the northern passage free of trees")
 		else:
 			_height(view,"Shell",2)
 			if id == &"route_104_briney_house":

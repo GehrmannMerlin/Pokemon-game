@@ -30,9 +30,8 @@ func _prepare_art() -> void:
 	map_height = int(town.map_data.height)
 	_collect_trees()
 	grass_cells.clear()
-	# The 2D tree drawings are replaced by the shared solid trunks, curved
-	# canopy billboards and contact shadows. Keep the underlying route atlas
-	# for the path and sign; branches and blades use their own 3D geometry.
+	# The shared rounded crowns, trunks and contact shade replace the
+	# flat tree tiles. Keep the route atlas for paths and signs.
 	var grid: Array = town.map_data.grid
 	for i in GRASS_INKS.size():
 		art.fill_rect(Rect2i(art_margin_x + i * 3, 38, 3, 3), GRASS_INKS[i])
@@ -199,22 +198,5 @@ func _grass_leaf(base: Vector3, tip: Vector3, half_width: float, arch: float) ->
 		previous = row
 
 func _forest() -> void:
-	leaves = ShaderMaterial.new()
-	leaves.shader = preload("res://scenes/story/leaf_billboard.gdshader")
-	leaves.set_shader_parameter("atlas", material.albedo_texture)
-	var groups := {}
-	var trunks := []
-	for anchor in trees:
-		var key := hash(anchor)
-		var variant := key % 8
-		if not groups.has(variant):
-			groups[variant] = []
-		var width := .97 + .05 * sin(key * .75)
-		var basis := Basis.from_scale(Vector3(width, .98 + .065 * cos(key * .37), width))
-		var root := Vector3(anchor.x + 1, 0, anchor.y + 1.13)
-		groups[variant].append(Transform3D(basis, root))
-		trunks.append(Transform3D(basis.rotated(Vector3.UP, key % 360 * PI / 180), root))
-	for variant in groups:
-		_batch(_crown(variant), groups[variant], leaves, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_wood_batch(_wood_mesh(false), trunks, material, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
-	_wood_batch(_wood_mesh(true), trunks, material, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	# Each map still owns its paired tiles, border cuts and shadow cells.
+	SharedArbors.build_broad(self, trees, "WoodlandBroad", true)

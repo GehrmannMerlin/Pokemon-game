@@ -781,6 +781,11 @@
 			"direction": "up",
 			"map": "route_110",
 			"offset": 0.0
+		},
+		{
+			"direction": "down",
+			"map": "route_109_beach",
+			"offset": 0.0
 		}
 	],
 	"coord_events": [],
