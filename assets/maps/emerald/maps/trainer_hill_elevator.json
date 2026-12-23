@@ -1,0 +1,798 @@
+{
+	"animation_refs": [
+		{
+			"frame_sequence": [
+				0.0,
+				1.0
+			],
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__BattleFrontier/animations/Building/tv_turned_on/0.png",
+					"palette_outputs": {},
+					"sha256": "745a8ae797ca71698a7a56646a44e40541249a36fc853377b9d75f749d4c3915",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
+					"width": 16.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "tv_turned_on",
+					"output": "tilesets/Building__BattleFrontier/animations/Building/tv_turned_on/1.png",
+					"palette_outputs": {},
+					"sha256": "b58584493c106f3e146e258939d2e4ce5823fbc2fae680f4e699a8f61647a779",
+					"source": "data/tilesets/primary/building/anim/tv_turned_on/1.png",
+					"width": 16.0
+				}
+			],
+			"name": "tv_turned_on",
+			"palette_ids": [],
+			"playback_status": "source_upload_not_found",
+			"tileset": "gTileset_Building"
+		},
+		{
+			"frames": [
+				{
+					"height": 16.0,
+					"index": 0.0,
+					"name": "flag",
+					"output": "tilesets/Building__BattleFrontier/animations/BattleFrontier/flag/0.png",
+					"palette_outputs": {},
+					"sha256": "56824675bc68cc2b7d9f9fca5bc0690337bf39e408fe23901e2e59d771f84941",
+					"source": "data/tilesets/secondary/battle_frontier_outside_west/anim/flag/0.png",
+					"width": 24.0
+				},
+				{
+					"height": 16.0,
+					"index": 1.0,
+					"name": "flag",
+					"output": "tilesets/Building__BattleFrontier/animations/BattleFrontier/flag/1.png",
+					"palette_outputs": {},
+					"sha256": "2abe138ccf62e518e73212370b12f9b8f205d2902c78492bdc79f69b61dbc9d4",
+					"source": "data/tilesets/secondary/battle_frontier_outside_west/anim/flag/1.png",
+					"width": 24.0
+				},
+				{
+					"height": 16.0,
+					"index": 2.0,
+					"name": "flag",
+					"output": "tilesets/Building__BattleFrontier/animations/BattleFrontier/flag/2.png",
+					"palette_outputs": {},
+					"sha256": "d680181bc46d256739392f3aa4218fe2ba5c207927e60d9220001d7aa9c8facc",
+					"source": "data/tilesets/secondary/battle_frontier_outside_west/anim/flag/2.png",
+					"width": 24.0
+				},
+				{
+					"height": 16.0,
+					"index": 3.0,
+					"name": "flag",
+					"output": "tilesets/Building__BattleFrontier/animations/BattleFrontier/flag/3.png",
+					"palette_outputs": {},
+					"sha256": "3c8c707f0e24b96a849616337971bdcc5576919ab7c4665dc2ad3534be99bd97",
+					"source": "data/tilesets/secondary/battle_frontier_outside_west/anim/flag/3.png",
+					"width": 24.0
+				}
+			],
+			"name": "flag",
+			"palette_ids": [],
+			"playback_status": "source_sequence_not_found",
+			"tileset": "gTileset_BattleFrontier"
+		}
+	],
+	"bg_events": [],
+	"border_grid": [
+		[
+			1.0,
+			1.0
+		],
+		[
+			1.0,
+			1.0
+		]
+	],
+	"connections": [],
+	"coord_events": [],
+	"encounter_source_status": "no_wild_encounters_interior",
+	"encounter_zones": [],
+	"events": [
+		{
+			"cell": {
+				"x": 0.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_TEALA",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "TrainerHill_Elevator_EventScript_Attendant",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_TEALA",
+				"local_id": "LOCALID_TRAINER_HILL_ELEVATOR_ATTENDANT",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "TrainerHill_Elevator_EventScript_Attendant",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 0.0,
+				"y": 6.0
+			},
+			"type": "npc"
+		},
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_TRAINER_HILL_ROOF",
+				"dest_warp_id": "1",
+				"elevation": 3.0,
+				"x": 1.0,
+				"y": 6.0
+			},
+			"target_map": "MAP_TRAINER_HILL_ROOF",
+			"target_warp_id": "1",
+			"type": "warp"
+		},
+		{
+			"cell": {
+				"x": 2.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_TRAINER_HILL_ROOF",
+				"dest_warp_id": "1",
+				"elevation": 3.0,
+				"x": 2.0,
+				"y": 6.0
+			},
+			"target_map": "MAP_TRAINER_HILL_ROOF",
+			"target_warp_id": "1",
+			"type": "warp"
+		}
+	],
+	"grid": [
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 296.0,
+				"metatile_id": 808.0,
+				"raw": 808.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 298.0,
+				"metatile_id": 810.0,
+				"raw": 1834.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 298.0,
+				"metatile_id": 810.0,
+				"raw": 1834.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 298.0,
+				"metatile_id": 810.0,
+				"raw": 1834.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 300.0,
+				"metatile_id": 812.0,
+				"raw": 1836.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 304.0,
+				"metatile_id": 816.0,
+				"raw": 816.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 305.0,
+				"metatile_id": 817.0,
+				"raw": 1841.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 305.0,
+				"metatile_id": 817.0,
+				"raw": 1841.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 305.0,
+				"metatile_id": 817.0,
+				"raw": 1841.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 308.0,
+				"metatile_id": 820.0,
+				"raw": 1844.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 312.0,
+				"metatile_id": 824.0,
+				"raw": 824.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 313.0,
+				"metatile_id": 825.0,
+				"raw": 1849.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 313.0,
+				"metatile_id": 825.0,
+				"raw": 1849.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 313.0,
+				"metatile_id": 825.0,
+				"raw": 1849.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 1.0,
+				"collision_blocked": true,
+				"elevation": 0.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 316.0,
+				"metatile_id": 828.0,
+				"raw": 1852.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 92.0,
+				"metatile_id": 604.0,
+				"raw": 12892.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 93.0,
+				"metatile_id": 605.0,
+				"raw": 12893.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 93.0,
+				"metatile_id": 605.0,
+				"raw": 12893.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 93.0,
+				"metatile_id": 605.0,
+				"raw": 12893.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "behind_entities"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 1.0,
+				"local_metatile_id": 93.0,
+				"metatile_id": 605.0,
+				"raw": 12893.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "behind_entities"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 100.0,
+				"metatile_id": 612.0,
+				"raw": 12900.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 100.0,
+				"metatile_id": 612.0,
+				"raw": 12900.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			}
+		],
+		[
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 100.0,
+				"metatile_id": 612.0,
+				"raw": 12900.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 79.0,
+				"metatile_id": 591.0,
+				"raw": 12879.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 87.0,
+				"metatile_id": 599.0,
+				"raw": 12887.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			},
+			{
+				"behavior": 0.0,
+				"behavior_name": "MB_NORMAL",
+				"collision": 0.0,
+				"collision_blocked": false,
+				"elevation": 3.0,
+				"layer_type": 0.0,
+				"local_metatile_id": 101.0,
+				"metatile_id": 613.0,
+				"raw": 12901.0,
+				"source_tileset": "gTileset_BattleFrontier",
+				"upper_layer": "foreground"
+			}
+		]
+	],
+	"height": 7.0,
+	"id": "trainer_hill_elevator",
+	"layer_order": [
+		"ground",
+		"behind_entities",
+		"entities",
+		"foreground",
+		"animated"
+	],
+	"layout_id": "LAYOUT_BATTLE_ELEVATOR",
+	"map_type": "MAP_TYPE_INDOOR",
+	"metatile_size": 16.0,
+	"music": "MUS_B_TOWER_RS",
+	"name": "训练家之丘  电梯",
+	"npc_events": [
+		{
+			"cell": {
+				"x": 0.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"flag": "0",
+			"graphics_id": "OBJ_EVENT_GFX_TEALA",
+			"id": "npc_0",
+			"movement_range": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+			"script_ref": "TrainerHill_Elevator_EventScript_Attendant",
+			"source": {
+				"elevation": 3.0,
+				"flag": "0",
+				"graphics_id": "OBJ_EVENT_GFX_TEALA",
+				"local_id": "LOCALID_TRAINER_HILL_ELEVATOR_ATTENDANT",
+				"movement_range_x": 1.0,
+				"movement_range_y": 1.0,
+				"movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+				"script": "TrainerHill_Elevator_EventScript_Attendant",
+				"trainer_sight_or_berry_tree_id": "0",
+				"trainer_type": "TRAINER_TYPE_NONE",
+				"x": 0.0,
+				"y": 6.0
+			},
+			"type": "npc",
+			"dialogue": [
+				"正前方的面板通往大厅。南侧出口通往屋顶。"
+			]
+		}
+	],
+	"resource_path": "maps/trainer_hill_elevator.json",
+	"schema_version": 1.0,
+	"source_files": {
+		"border_bin": "data/layouts/BattleElevator/border.bin",
+		"layout_id": "LAYOUT_BATTLE_ELEVATOR",
+		"map_bin": "data/layouts/BattleElevator/map.bin",
+		"map_json": "data/maps/TrainerHill_Elevator/map.json",
+		"derived_from_imported_map": "TrainerHill_Elevator"
+	},
+	"source_id": "MAP_TRAINER_HILL_ELEVATOR",
+	"spawn_points": [
+		{
+			"cell": {
+				"x": 2.0,
+				"y": 3.0
+			},
+			"facing": "down",
+			"id": "validation_spawn",
+			"source": "derived_collision_free_cell"
+		}
+	],
+	"tile_size": 8.0,
+	"tilesets": {
+		"atlas_files": {
+			"behind_entities": "tilesets/Building__BattleFrontier/behind_entities.png",
+			"foreground": "tilesets/Building__BattleFrontier/foreground.png",
+			"ground": "tilesets/Building__BattleFrontier/ground.png"
+		},
+		"bundle_id": "Building__BattleFrontier",
+		"primary": "gTileset_Building",
+		"secondary": "gTileset_BattleFrontier",
+		"tile_id_map": "tilesets/Building__BattleFrontier/tile_id_map.json",
+		"tile_set": "tilesets/Building__BattleFrontier/tileset.tres"
+	},
+	"warp_events": [
+		{
+			"cell": {
+				"x": 1.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "0",
+			"id": "warp_0",
+			"source": {
+				"dest_map": "MAP_TRAINER_HILL_ROOF",
+				"dest_warp_id": "1",
+				"elevation": 3.0,
+				"x": 1.0,
+				"y": 6.0
+			},
+			"target_map": "trainer_hill_roof",
+			"target_warp_id": "1",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 1.0,
+				"y": 5.0
+			},
+			"facing": "up"
+		},
+		{
+			"cell": {
+				"x": 2.0,
+				"y": 6.0
+			},
+			"elevation": 3.0,
+			"event_index": "1",
+			"id": "warp_1",
+			"source": {
+				"dest_map": "MAP_TRAINER_HILL_ROOF",
+				"dest_warp_id": "1",
+				"elevation": 3.0,
+				"x": 2.0,
+				"y": 6.0
+			},
+			"target_map": "trainer_hill_roof",
+			"target_warp_id": "1",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 5.0
+			},
+			"facing": "up"
+		},
+		{
+			"id": "panel",
+			"event_index": "2",
+			"type": "warp",
+			"cell": {
+				"x": 2.0,
+				"y": 2.0
+			},
+			"arrival_cell": {
+				"x": 2.0,
+				"y": 4.0
+			},
+			"facing": "up",
+			"target_map": "trainer_hill_entrance",
+			"target_warp_id": "lift"
+		}
+	],
+	"weather": "WEATHER_NONE",
+	"width": 5.0,
+	"playable": true,
+	"map_role": "interior",
+	"wild_encounters": []
+}

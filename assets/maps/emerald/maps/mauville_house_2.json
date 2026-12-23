@@ -1332,7 +1332,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_RUSTBORO",
-	"name": "紫堇市 · 民宅",
+	"name": "紫堇市  民宅",
 	"npc_events": [
 		{
 			"cell": {

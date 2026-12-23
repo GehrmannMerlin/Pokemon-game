@@ -22,6 +22,8 @@ const INTRO := {"灼伤":"被灼伤了","中毒":"中毒了","剧毒":"中了剧
 	"睡眠":"睡着了","冰冻":"被冻住了","混乱":"陷入了混乱","着迷":"着迷了","畏缩":"畏缩了",
 	"瞌睡":"开始犯困了","寄生种子":"被种下了寄生种子","束缚":"被困住了","灭亡之歌":"进入灭亡倒计时"}
 const Rules = preload("res://scripts/playtest/advanced_abilities.gd")
+const HeldItems = preload("res://scripts/playtest/held_items.gd")
+const HeldItemRules = preload("res://scripts/playtest/held_item_rules.gd")
 const CONTACT = Rules.CONTACT
 const SOUND = Rules.SOUND
 const CONTACT_PASSIVES := {9:"麻痹",38:"中毒",49:"灼伤",56:"着迷",27:"孢子"}
@@ -72,11 +74,16 @@ static func say(b, f, text: String, low_priority := false) -> void:
 		feed.remove_at(1)
 
 
-static func apply(b, f, key: String, source, frames := 0, reflected := false, disable_name := "") -> bool:
+static func _weather_for(b, f) -> String:
+	return b._holder_weather(f) if b.has_method("_holder_weather") else b._active_weather()
+
+
+static func apply(b, f, key: String, source, frames := 0, reflected := false, disable_name := "", context: Dictionary = {}) -> bool:
+	if "terrain" in b and b.terrain.prevents(f,key): return false
 	var fx: Dictionary = f.effects
 	if key in ["着迷","束缚","黑色目光","封印"] and (source.hp <= 0 or not b.fighters.has(source)): return false
-	var defense := Rules.defender(source.ability_id,f.ability_id) if f != source else int(f.ability_id)
-	if defense == 102 and (key in MAJOR or key == "瞌睡") and b._active_weather() == "sun": return false
+	var defense := Rules.defender(source.ability_id,f.ability_id, HeldItems.ability_protected(f)) if f != source else int(f.ability_id)
+	if defense == 102 and (key in MAJOR or key == "瞌睡") and _weather_for(b, f) == "sun": return false
 	if f.hp <= 0 or fx.has(key) or key.is_empty() or defense in IMMUNE.get(key,[]):
 		return false
 	if (key in MAJOR or key == "瞌睡") and f.major != "":
@@ -86,7 +93,7 @@ static func apply(b, f, key: String, source, frames := 0, reflected := false, di
 		"睡眠","冰冻":
 			if f.control_guard > 0 and not (key == "睡眠" and source == f and frames == 240):
 				return false
-			if key == "冰冻" and ("ice" in types or b._active_weather() == "sun"):
+			if key == "冰冻" and ("ice" in types or _weather_for(b, f) == "sun"):
 				return false
 			if frames == 0:
 				frames = 360 if key == "冰冻" else b.condition_rng.randi_range(120,300)
@@ -119,7 +126,17 @@ static func apply(b, f, key: String, source, frames := 0, reflected := false, di
 			if f.ability_id == 80:
 				b._apply_attack_stage_changes(f,{"speed":1})
 		"束缚":
-			frames = b.condition_rng.randi_range(4,5) * 600
+			var attacker_effect := HeldItems.effect(source) if source != null and source != f else ""
+			if attacker_effect == "grip_claw":
+				var claw_params: Dictionary = HeldItems.params(source)
+				frames = int(claw_params.get("duration", 4200))
+				# 对照组仅缩短禁换，伤害和束缚状态仍持续到第七跳。
+				f.bound_frames = int(claw_params.get("contrast_duration", 3000)) if bool(b.get("grip_claw_contrast")) else frames
+			else:
+				frames = b.condition_rng.randi_range(4,5) * 600
+				f.bound_frames = frames
+			f.bind_band_active = attacker_effect == "binding_band"
+			f.bind_grip_active = attacker_effect == "grip_claw"
 			f.bind_slow = 180
 			f.bind_position = f.position
 		"定身法","再来一次","怨恨":
@@ -144,6 +161,35 @@ static func apply(b, f, key: String, source, frames := 0, reflected := false, di
 	b._update_effective_speed(f)
 	say(b,f,INTRO.get(key,"受到了" + key + "的影响"))
 	b._show_feedback(f,key,tint(key).lightened(0.5))
+	_try_status_berry(b, f, key, source, context)
+	if key in ["着迷", "挑衅", "再来一次", "无理取闹", "定身法", "回复封锁"] \
+			and HeldItems.effect(f) == "mental_herb":
+		var mental := HeldItems.consume(f, "mental_herb")
+		if not mental.is_empty():
+			if b.has_method("_after_held_item_consumed"):
+				if b.has_method("_item_consumption_context_supported"):
+					b._after_held_item_consumed(f, mental, {"cause": "mental_herb_cure", "source": source})
+				else:
+					b._after_held_item_consumed(f, mental)
+			var cleared_mental: Array[String] = []
+			for mental_key in ["着迷", "挑衅", "再来一次", "无理取闹", "定身法", "回复封锁"]:
+				if f.effects.has(mental_key):
+					clear(b, f, mental_key, false)
+					cleared_mental.append(mental_key)
+			if b.has_method("_log_held_item"):
+				b._log_held_item(f, source, f, {}, {}, "mental_herb_cure",
+					{"triggered_item_id": "mental_herb", "holder_item_id": "mentalherb",
+					"cured_statuses": cleared_mental, "committed": true})
+			if b.has_method("_note_mental_herb_cure"):
+				b._note_mental_herb_cure(f)
+			b._show_feedback(f, "心灵香草  解除限制", Color("#ffe7a8"))
+	if not reflected and key == "着迷" and source != null and source != f \
+			and HeldItems.effect(f) == "destiny_knot" and b.fighters.has(source) and source.hp > 0:
+		if apply(b, source, "着迷", f, 0, true):
+			b._show_feedback(f, "红线  反射着迷", Color("#ffb3d9"))
+			if b.has_method("_log_held_item"):
+				b._log_held_item(f, source, source, {}, {}, "destiny_knot_reflect",
+					{"triggered_item_id": "destiny_knot", "holder_item_id": "destinyknot", "committed": true})
 	if not reflected and f.ability_id == 28 and key in ["灼伤","中毒","剧毒","麻痹"] and source != f and b.fighters.has(source):
 		if apply(b,source,key,f,0,true):
 			b._announce_passive(f)
@@ -151,9 +197,15 @@ static func apply(b, f, key: String, source, frames := 0, reflected := false, di
 
 
 static func clear(b,f,key: String, announce := true) -> void:
-	if not f.effects.erase(key): return
+	var had_effect: bool = f.effects.erase(key)
+	var had_pulse: bool = f.pulses.has(key)
+	var was_major: bool = f.major == key
+	if not had_effect and not had_pulse and not was_major:
+		return
 	f.pulses.erase(key)
-	if key == f.major: f.major = ""
+	if was_major:
+		f.major = ""
+		f.major_age = 0
 	match key:
 		"睡眠","冰冻":
 			f.control_guard = 300
@@ -161,10 +213,32 @@ static func clear(b,f,key: String, announce := true) -> void:
 			f.pulses.erase("恶梦")
 		"畏缩": f.flinch_guard = 90
 		"剧毒": f.toxic = 1
-		"束缚": f.bind_slow = 0
+		"束缚":
+			f.bind_slow = 0
+			f.bound_frames = 0
+			f.bind_band_active = false
+			f.bind_grip_active = false
 	b._update_effective_speed(f)
 	if announce and key != "畏缩":
 		say(b,f,{"睡眠":"醒来了","冰冻":"解冻了","混乱":"恢复了清醒"}.get(key,"解除了" + key + "状态"))
+
+
+static func clear_many(b, f, keys: Array, announce := true) -> Array[String]:
+	## Shared cure path for berries and other batch cleanses. clear() also resets
+	## the removed condition's remaining timer, toxic counter, and derived speed.
+	var cleared: Array[String] = []
+	for raw_key: Variant in keys:
+		var key := String(raw_key)
+		if key.is_empty() or cleared.has(key):
+			continue
+		if f.effects.has(key) or f.pulses.has(key) or f.major == key:
+			clear(b, f, key, announce)
+			cleared.append(key)
+	return cleared
+
+
+static func cure_statuses(b, f, keys: Array, announce := true) -> Array[String]:
+	return clear_many(b, f, keys, announce)
 
 
 static func withdraw(b,f,other) -> void:
@@ -178,15 +252,101 @@ static func withdraw(b,f,other) -> void:
 	for stat in f.stages: f.stages[stat] = 0
 	b._update_effective_speed(f)
 
-static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary) -> void:
+
+static func _try_status_berry(b, f, applied_status: String, source, context: Dictionary) -> void:
+	var active_confusion: bool = f.effects.has("混乱")
+	var cures := HeldItemRules.status_cures(f, applied_status, active_confusion)
+	var item_id_before := HeldItems.normalize_id(f.held_item)
+	var item_info := HeldItems.entry(item_id_before)
+	var effective_id_before := HeldItems.effective_id(f)
+	var klutz_blocked := not Abilities.item_effects_enabled(f.ability_id)
+	var unnerve_blocked := not klutz_blocked and _blocked_by_unnerve(b, f)
+	if String(item_info.get("category", "")) == "berry" and (cures.is_empty() or klutz_blocked or unnerve_blocked):
+		var blocked_event := _status_item_event(f, source, context, item_info, applied_status, cures,
+			item_id_before, effective_id_before)
+		blocked_event["eligible"] = not cures.is_empty()
+		blocked_event["consumed"] = false
+		blocked_event["blocked_reason"] = "笨拙" if klutz_blocked else ("紧张感" if unnerve_blocked else "")
+		_append_status_item_event(b, blocked_event)
+	if cures.is_empty() or klutz_blocked or unnerve_blocked:
+		return
+	var consumed := HeldItems.consume(f, "status_cure")
+	if consumed.is_empty():
+		return
+	var held_item_event := _status_item_event(f, source, context, consumed, applied_status, cures,
+		item_id_before, effective_id_before)
+	held_item_event["eligible"] = true
+	held_item_event["consumed"] = true
+	_append_status_item_event(b, held_item_event)
+	if b.has_method("_after_held_item_consumed"):
+		if b.has_method("_item_consumption_context_supported"):
+			b._after_held_item_consumed(f, consumed, {"cause": "status_berry", "source": source,
+				"move": context.get("move", {}), "cast": context.get("cast", {})})
+		else:
+			b._after_held_item_consumed(f, consumed)
+	elif f.ability_id == 84:
+		f.unburden_active = true
+		b._update_effective_speed(f)
+	clear_many(b, f, cures, true)
+
+
+static func _append_status_item_event(b, event: Dictionary) -> void:
+	var event_log: Variant = b.get("held_item_event_log")
+	if event_log is Array:
+		event_log.append(event)
+		if event_log.size() > 512:
+			event_log.pop_front()
+
+
+static func _blocked_by_unnerve(b, holder) -> bool:
+	var id := HeldItems.effective_id(holder)
+	if id.is_empty() or String(HeldItems.entry(id).get("category", "")) != "berry":
+		return false
+	var side: int = b.fighters.find(holder)
+	if side < 0 or b.fighters.size() < 2:
+		return false
+	var opponent = b.fighters[1 - side]
+	if opponent.hp <= 0:
+		return false
+	if b.has_method("_absent") and b._absent(1 - side):
+		return false
+	return opponent.ability_id == 127
+
+
+static func _status_item_event(holder, source, context: Dictionary, item: Dictionary,
+		status: String, cured: Array[String], held_item_id: String, effective_item_id: String) -> Dictionary:
+	var move: Dictionary = context.get("move", {})
+	var source_item_id := HeldItems.normalize_id(source.get("held_item")) if source != null else ""
+	var source_effective_id := HeldItems.effective_id(source) if source != null else ""
+	var cast: Dictionary = context.get("cast", {})
+	return {
+		"holder": holder, "source": source, "target": holder,
+		"cast_id": int(context.get("cast_id", cast.get("held_item_cast_id", -1))),
+		"hit_id": int(context.get("hit_id", context.get("held_item_hit_id", -1))),
+		"move": move, "type": String(move.get("type", "")),
+		"category": String(move.get("category", "")), "effectiveness": float(context.get("effectiveness", 1.0)),
+		"substitute_hit": false, "hp_before": int(holder.hp), "hp_loss": 0, "hp_after": int(holder.hp),
+		"cause": String(context.get("cause", "status_applied")), "direct": false, "is_real_hit": false,
+		"status": status, "cured_statuses": cured.duplicate(),
+		"item": String(item.get("id", "")), "held_item_id": String(item.get("id", "")),
+		"effect": String(item.get("effect", "")),
+		"holder_item_id": held_item_id, "holder_effective_item_id": effective_item_id,
+		"source_item_id": source_item_id, "source_effective_item_id": source_effective_id,
+	}
+
+static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary, hit_context: Dictionary = {}) -> void:
 	var name: String = m.get("name","")
 	var id := int(m.get("official_move_id",0))
+	var held_cast_id := int(cast.get("held_item_cast_id", cast.get("cast_id", -1)))
+	var held_hit_id := int(hit_context.get("held_item_hit_id", hit_context.get("hit_id", cast.get("hit_id", -1))))
 	var meta: Dictionary = m.get("official_secondary",{})
 	var rng: RandomNumberGenerator = b.condition_rng
 	if m.get("type") == "fire" and m.category != "status" and t.major == "冰冻":
-		b._pending_markers.append({"fighter":t,"source":s,"marker":"解冻"})
-	var defense := Rules.defender(s.ability_id,t.ability_id)
+		b._pending_markers.append({"fighter":t,"source":s,"marker":"解冻","move":m,"cast_id":held_cast_id,"hit_id":held_hit_id})
+	var defense := Rules.defender(s.ability_id,t.ability_id, HeldItems.ability_protected(t))
 	var blocked_secondary: bool = m.category != "status" and (defense == 19 or Rules.forced(s.ability_id,m))
+	if m.category != "status" and s != t and HeldItems.effect(t) == "covert_cloak":
+		blocked_secondary = true
 	var key: String = m.get("ailment",BY_NAME.get(name,""))
 	var fallback: Array = C.STATUS.get(id,[0,0])
 	var chance := int(meta.get("ailment_chance",fallback[1]))
@@ -195,36 +355,58 @@ static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary) -> void:
 		if id == 161: key = ["灼伤","麻痹","冰冻"][rng.randi_range(0,2)]
 	else:
 		chance = int(m.get("effect_chance",100))
-	if (m.get("powder",false) or name in ["睡眠粉","毒粉","麻痹粉","蘑菇孢子"]) and ("grass" in t.battle_types or defense == 142):
+	if (m.get("powder",false) or name in ["睡眠粉","毒粉","麻痹粉","蘑菇孢子"]) and ("grass" in t.battle_types or defense == 142 or HeldItemRules.powder_blocked(t, m)):
 		key = ""
 	chance = Abilities.secondary_chance(s.ability_id,m,chance)
-	if not blocked_secondary and key != "" and rng.randi_range(1,100) <= chance:
-		b._pending_markers.append({"fighter":t,"source":s,"marker":key,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx",""),
+	# 火焰旋涡等的束缚属于主效果。只放行该状态，不同时放行其他追加效果。
+	var primary_ailment: bool = m.get("primary_ailment", key == "束缚")
+	if (primary_ailment or not blocked_secondary) and key != "" and rng.randi_range(1,100) <= chance:
+		b._pending_markers.append({"fighter":t,"source":s,"marker":key,"move":m,"cast_id":held_cast_id,"hit_id":held_hit_id,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),"volley_fx":m.get("volley_fx",""),
 			"close_vfx":m.get("close_vfx",""),"lens_beam_fx":m.get("lens_beam_fx",""),"six_id":id})
 		if m.get("discharge_fx",false):
 			b._pending_markers.back()["discharge_radius"] = m.reach
-	var flinch := int(meta.get("flinch_chance",C.FLINCH.get(id,0)))
+	var base_flinch := int(meta.get("flinch_chance",C.FLINCH.get(id,0)))
+	var flinch := base_flinch
 	if m.category == "status": return
 	if flinch == 0 and s.ability_id == 1: flinch = 10
 	flinch = Abilities.secondary_chance(s.ability_id,m,flinch)
 	if not blocked_secondary and flinch > 0 and not cast.has("rolled_flinch"):
 		cast.rolled_flinch = true
 		if rng.randi_range(1,100) <= flinch:
-			b._pending_markers.append({"fighter":t,"source":s,"marker":"畏缩","charged_fx":m.get("charged_fx",m.get("martial_fx","")),
+			b._pending_markers.append({"fighter":t,"source":s,"marker":"畏缩","move":m,"cast_id":held_cast_id,"hit_id":held_hit_id,"charged_fx":m.get("charged_fx",m.get("martial_fx","")),
 				"volley_fx":m.get("volley_fx",""),"close_vfx":m.get("close_vfx","")})
+	# 王者之证 / 锐利之牙：原本没有畏缩效果的伤害招式，每次施放对同一目标一次 10% 检定。
+	# 这是携带物的追加效果，密探斗篷可以阻挡；不占原招式与恶臭的畏缩检定。
+	if not blocked_secondary and base_flinch == 0 and flinch == 0 and m.category != "status" and s != t \
+			and HeldItems.effect(s) == "flinch_chance":
+		var item_roll_key := "flinch_item_rolled_%d" % t.get_instance_id()
+		if not cast.has(item_roll_key):
+			cast[item_roll_key] = true
+			var target_can_flinch: bool = t.hp > 0 and not t.effects.has("畏缩") and t.flinch_guard <= 0 \
+				and t.major not in HARD \
+				and Rules.defender(s.ability_id, t.ability_id, HeldItems.ability_protected(t)) != 39 \
+				and HeldItems.effect(t) != "covert_cloak"
+			if target_can_flinch:
+				var item_chance := int(roundf(float(HeldItems.params(s).get("chance", 0.1)) * 100.0))
+				if item_chance > 0 and rng.randi_range(1, 100) <= item_chance:
+					b._pending_markers.append({"fighter":t,"source":s,"marker":"畏缩","move":m,
+						"cast_id":held_cast_id,"hit_id":held_hit_id,"kings_rock":true})
+	# 以下为防守方/攻击方特性触发的被动，不属于对手招式的追加效果，密探斗篷不统一屏蔽。
 	if t.ability_id == 130 and b.fighters.has(s) and not m.get("struggle",false) and name != "" and rng.randi_range(1,100) <= 30:
 		b._pending_markers.append({"fighter":s,"source":t,"marker":"定身法","disable_name":name,"passive":t})
-	if not Rules.contact(s.ability_id,m): return
+	if not HeldItems.attack_is_contact(s, m): return
+	if HeldItems.contact_effects_blocked(s): return
 	if defense != 19 and s.ability_id == 143 and rng.randi_range(1,100) <= 30:
-		b._pending_markers.append({"fighter":t,"source":s,"marker":"中毒","passive":s})
+		b._pending_markers.append({"fighter":t,"source":s,"marker":"中毒","move":m,"cast_id":held_cast_id,"hit_id":held_hit_id,"passive":s})
 	if b.fighters.has(s) and t.ability_id in CONTACT_PASSIVES:
 		var roll := rng.randi_range(1,100)
 		if roll <= 30:
 			key = CONTACT_PASSIVES[t.ability_id]
 			if key == "孢子":
+				if HeldItemRules.powder_protected(s): return
 				if "grass" in s.battle_types or s.ability_id == 142: return
 				key = "睡眠" if roll <= 11 else ("麻痹" if roll <= 21 else "中毒")
-			b._pending_markers.append({"fighter":s,"source":t,"marker":key})
+			b._pending_markers.append({"fighter":s,"source":t,"marker":key,"move":m,"cast_id":held_cast_id,"hit_id":held_hit_id})
 
 
 static func fail_cast(b,f,m: Dictionary) -> bool:
@@ -241,13 +423,16 @@ static func fail_cast(b,f,m: Dictionary) -> bool:
 		return false
 	f.fail_left = 24 if key == "麻痹" else 18
 	if key == "混乱":
-		var loss := mini(f.hp, maxi(1,floori((floorf(42.0 * 40 * f.staged_stat("attack") / f.staged_stat("defense") / 50.0) + 2) * 0.65)))
+		var confusion_attack: int = int(f.staged_stat("attack"))
+		if f.slow_start_applied:
+			confusion_attack = maxi(1, floori(float(confusion_attack) * 0.5))
+		var loss := mini(f.hp, maxi(1,floori((floorf(42.0 * 40 * confusion_attack / f.staged_stat("defense") / 50.0) + 2) * 0.65)))
 		f.hp -= loss
 		b._show_damage(f,"自伤 %d" % loss,tint(key).lightened(0.5))
 		say(b,f,"混乱中打伤了自己")
 	else:
 		say(b,f,"因" + key + "没能使出" + m.name)
-	b._show_feedback(f,key + " · 出招失败",Color("#ffdb95"))
+	b._show_feedback(f,key + "  出招失败",Color("#ffdb95"))
 	return true
 
 
@@ -266,6 +451,7 @@ static func pulse(b,f,other,key: String) -> void:
 		return
 	if f.ability_id == 98: return
 	var fraction := units / 16.0
+	if key == "束缚" and f.bind_band_active: fraction = 1.0 / 6.0
 	if key == "灼伤" and f.ability_id == 85: fraction *= 0.5
 	if key == "恶梦": fraction = 0.05
 	var loss := mini(f.hp,maxi(1,floori(f.panel[0] * fraction)))
@@ -274,14 +460,22 @@ static func pulse(b,f,other,key: String) -> void:
 		b._six_event(463, &"tick", f.position, f.position, 28, f)
 	b._show_damage(f,"%s −%d" % [key,loss],tint(key).lightened(0.5))
 	if key == "寄生种子" and other.hp > 0 and not other.effects.has("回复封锁") and not b._absent(b.fighters.find(other)):
-		var heal := mini(loss,other.panel[0] - other.hp)
 		if f.ability_id == 64:
 			if other.ability_id != 98:
 				other.hp = maxi(0,other.hp-loss)
 				b._show_damage(other,"污泥浆 −%d" % loss,Color("#dc95ff"))
 			return
+		var requested_heal := loss
+		var drain_item := HeldItems.entry(HeldItems.effective_id(other))
+		if String(drain_item.get("effect", "")) == "drain_heal":
+			requested_heal = maxi(1, floori(float(loss) * float(drain_item.get("params", {}).get("multiplier", 1.3))))
+		var heal := mini(requested_heal, other.panel[0] - other.hp)
 		other.hp += heal
 		if heal > 0: b._show_feedback(other,"寄生种子 +%d" % heal,Color("#aeffbb"))
+
+
+static func bind_blocks_switch(_battle, fighter) -> bool:
+	return fighter.effects.has("束缚") and (not fighter.bind_grip_active or fighter.bound_frames > 0)
 
 
 static func tick(b,f,other) -> void:
@@ -290,6 +484,8 @@ static func tick(b,f,other) -> void:
 	f.flinch_guard = maxi(0,f.flinch_guard - 1)
 	f.fail_left = maxi(0,f.fail_left - 1)
 	f.bind_slow = maxi(0,f.bind_slow - 1)
+	if f.bound_frames > 0:
+		f.bound_frames = maxi(0, f.bound_frames - 1)
 	for key in f.effects.keys():
 		if f.hp <= 0 or not f.effects.has(key): continue
 		if key in f.pulses:

@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Logic-only QA for original Slateport and Route 110 geography and arrivals.
 ## Run: godot --headless --path . --script tests/slateport_map_data_test.gd
 
@@ -27,10 +28,9 @@ func _run() -> void:
 		quit(2)
 		return
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	var manager := game.get_node("EmeraldWorld") as MapManager
 	for _frame in 180:
 		if manager.current_map_id == &"starter_town":

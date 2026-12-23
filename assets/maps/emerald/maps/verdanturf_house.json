@@ -1363,7 +1363,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_VERDANTURF",
-	"name": "哈吉镇 · 民宅",
+	"name": "哈吉镇  民宅",
 	"npc_events": [
 		{
 			"cell": {

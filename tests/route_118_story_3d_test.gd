@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Walk the native Story grid across the Mauville / Route 118 seam and back.
 const Game := preload("res://scenes/story/startup.tscn")
 const Maps := preload("res://scripts/maps/map_catalog.gd")
@@ -27,10 +28,9 @@ func _run() -> void:
 			allowed.append(y)
 	_check(allowed == [7, 8, 9, 10, 11], "Only the original five road rows admit passage")
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld") as MapManager
 	for _frame in 140:
 		if manager.current_map_id == &"starter_town":

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/playtest/held_item_picker.gd" id="1_picker"]
+
+[node name="HeldItemPicker" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 896.0
+offset_bottom = 640.0
+mouse_filter = 0
+z_index = 100
+script = ExtResource("1_picker")

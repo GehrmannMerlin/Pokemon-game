@@ -1391,7 +1391,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_RUSTBORO",
-	"name": "111公路 · 连胜之家",
+	"name": "111公路  连胜之家",
 	"npc_events": [
 		{
 			"cell": {

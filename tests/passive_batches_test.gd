@@ -157,7 +157,7 @@ func absorb():
 		var cast := {}
 		t.action_slot = 0
 		for i in 3:
-			check(not b._apply_hit({"source":f,"target":t,"move":m,"cast":cast},false,f.hp),"immune")
+			check(not b._apply_hit({"source":f,"target":t,"move":m,"cast":cast,"critical_result":_no_crit()},false,f.hp),"immune")
 		b._apply_frame_effects()
 		check(t.action_slot == 0 and t.stamina == t.max_stamina and t.effects.is_empty(),"no side effects")
 		t.action_slot = -1
@@ -167,25 +167,25 @@ func absorb():
 		check(t.flash_fire_active == (id == 18),"fire")
 		if id == 18:
 			var hp = f.hp
-			b._apply_hit({"source":t,"target":f,"move":move("fire")},false,t.hp)
+			b._apply_hit({"source":t,"target":f,"move":move("fire"),"critical_result":_no_crit()},false,t.hp)
 			var boosted = hp-f.hp
 			b._switch_party_member(1,1,t.position)
 			b._switch_party_member(1,0,t.position)
 			hp = f.hp
-			b._apply_hit({"source":t,"target":f,"move":move("fire")},false,t.hp)
+			b._apply_hit({"source":t,"target":f,"move":move("fire"),"critical_result":_no_crit()},false,t.hp)
 			check(not t.flash_fire_active and boosted > hp-f.hp,"fire expires")
 	reset()
 	t.ability_id = 11
 	t.hp = 1
 	S.apply(b,t,"回复封锁",f)
-	b._apply_hit({"source":f,"target":t,"move":move("water")},false,f.hp)
+	b._apply_hit({"source":f,"target":t,"move":move("water"),"critical_result":_no_crit()},false,f.hp)
 	check(t.hp == 1,"heal block still immune")
 	return true
 
 func damage(id,kind):
 	reset()
 	t.ability_id = id
-	b._apply_hit({"source":f,"target":t,"move":move(kind)},false,f.hp)
+	b._apply_hit({"source":f,"target":t,"move":move(kind),"critical_result":_no_crit()},false,f.hp)
 	return t.panel[0]-t.hp
 
 func defenses():
@@ -196,11 +196,11 @@ func defenses():
 		check(damage(47,kind) < damage(0,kind),"fat")
 	check(damage(136,"normal") == floori(normal/2.0),"scale")
 	var before = t.hp
-	b._apply_hit({"source":f,"target":t,"move":move()},false,f.hp)
+	b._apply_hit({"source":f,"target":t,"move":move(),"critical_result":_no_crit()},false,f.hp)
 	check(before-t.hp == normal,"scale second")
 	reset()
 	t.ability_id = 5
-	var hit = {"source":f,"target":t,"move":move("normal",9000)}
+	var hit = {"source":f,"target":t,"move":move("normal",9000),"critical_result":_no_crit()}
 	b._apply_hit(hit,false,f.hp)
 	check(t.hp == 1,"sturdy")
 	b._apply_hit(hit,false,f.hp)
@@ -208,7 +208,7 @@ func defenses():
 	for id in [0,69,98]:
 		reset()
 		f.ability_id = id
-		hit = {"source":f,"target":t,"move":move()}
+		hit = {"source":f,"target":t,"move":move(),"critical_result":_no_crit()}
 		hit.move.recoil_fraction = 0.33
 		b._apply_hit(hit,false,f.hp)
 		check(hit.has("recoil_hp") == (id == 0),"recoil")
@@ -249,3 +249,8 @@ func ranged_checks():
 						check(fight.bursts.any(func(event): return event.kind == kind),kind)
 			fight.queue_free()
 	return true
+
+
+func _no_crit() -> Dictionary:
+	return {"eligible": true, "critical": false, "crit_rank": 0, "crit_multiplier": 1.0,
+		"crit_blocked": false, "rolled": false, "roll": 0}

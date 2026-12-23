@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.24 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+ORIGINAL WINDOW (896, 640) SCREEN (2560, 1440)
+CAPTURE CHECK PASS water_gun windup and Micle
+CAPTURE CHECK PASS water_gun priority / Metronome HUD
+CAPTURE CHECK PASS save orig_30_soft_windup.png
+SHOT orig_30_soft_windup.png 896x640
+CAPTURE CHECK PASS swift windup and Micle
+CAPTURE CHECK PASS swift priority / Metronome HUD
+CAPTURE CHECK PASS save orig_31_hard_windup.png
+SHOT orig_31_hard_windup.png 896x640
+CAPTURE CHECK PASS contact transfers barb
+CAPTURE CHECK PASS save orig_32_barb_transfer.png
+SHOT orig_32_barb_transfer.png 896x640
+ENLARGED WINDOW (1792, 1280) USABLE (2560, 1392)
+CAPTURE CHECK PASS water_gun windup and Micle
+CAPTURE CHECK PASS water_gun priority / Metronome HUD
+CAPTURE CHECK PASS save large_30_soft_windup.png
+SHOT large_30_soft_windup.png 1792x1280
+CAPTURE CHECK PASS swift windup and Micle
+CAPTURE CHECK PASS swift priority / Metronome HUD
+CAPTURE CHECK PASS save large_31_hard_windup.png
+SHOT large_31_hard_windup.png 1792x1280
+CAPTURE CHECK PASS contact transfers barb
+CAPTURE CHECK PASS save large_32_barb_transfer.png
+SHOT large_32_barb_transfer.png 1792x1280
+HELD ITEM UI CAPTURE: done, failures=0
+exit=0

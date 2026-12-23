@@ -62,6 +62,8 @@ func run() -> void:
 				for extra: float in [0.0, 1.0]:
 					test_battle(area, dusk, point, extra)
 	print("bulldoze_area: ", failures, " failed")
+	# Allow the dummy audio driver to drain voices from the last battle.
+	await create_timer(0.5).timeout
 	quit(int(failures > 0))
 
 

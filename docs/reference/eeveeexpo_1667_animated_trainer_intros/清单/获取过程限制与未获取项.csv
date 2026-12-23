@@ -1,0 +1,8 @@
+﻿阶段,对象/链接,遇到的限制类型,处理与结果,是否导致范围内资源未获取
+1 资源页,https://eeveeexpo.com/resources/1667/,无限制（游客可读）,读取标题/作者/说明与下载按钮,否
+2 下载按钮,https://eeveeexpo.com/resources/1667/download,站点不托管附件,301 跳转至作者 GitBook 教程页,否
+3 教程页,https://lucidious89-tutorials.gitbook.io/...,命令行 TLS 握手失败（schannel / CONNECT 502）,改用网页抓取读取，取得作者公布的 MediaFire 链接,否
+4 文件下载页,https://www.mediafire.com/file/hfqiviurodsuigl/...,Cloudflare 安全验证（CAPTCHA）,本机无头 Chrome 渲染并通过会话下载 ZIP，校验 2,079,402 字节 / 423 条目,否
+5 镜像帖,https://www.pokecommunity.com/threads/animated-trainer-intros-dbk-add-on-v21-1.535934/,Cloudflare 封禁（Sorry, you have been blocked）,非必需镜像，未使用,否
+6 范围内训练家美术,压缩包内 401 张 PNG,无,全部提取并分类归档,否（无未获取项）
+7 范围外文件,压缩包内 12 个脚本/数据/系统文件,不属于训练家美术,未纳入美术目录，见 未纳入清单_excluded.csv,不适用

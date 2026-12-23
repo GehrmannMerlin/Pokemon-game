@@ -1363,7 +1363,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_PETALBURG",
-	"name": "橙华市 · 民宅",
+	"name": "橙华市  民宅",
 	"npc_events": [
 		{
 			"cell": {
@@ -1396,7 +1396,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 民宅，慢慢探索周围吧。"
+				"这里是橙华市  民宅，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -1430,7 +1430,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 民宅，慢慢探索周围吧。"
+				"这里是橙华市  民宅，慢慢探索周围吧。"
 			]
 		}
 	],

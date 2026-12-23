@@ -5,9 +5,10 @@ const CARDINAL := [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 const OFFSETS := [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.ONE,Vector2i.DOWN]
 const STEP_TILE := 543
 const RISE := .48
-const BEDROCK := .85
+const BEDROCK := 1.12
 const ROUND_ROCK := [515,516,517,518]
-const CROWN := [563,564,572,576,577]
+const FRONT := [536,537,538,539,540]
+const CROWN := [545,563,564,572,576,577]
 const EXITS := [Vector2i(4,10),Vector2i(18,20),Vector2i(29,16)]
 
 # Retain the shapes and grain of the original pixels, not the fluorescent
@@ -37,7 +38,7 @@ func _prepare_art() -> void:
 	_w = int(town.map_data.width)
 	_h = int(town.map_data.height)
 	art_margin_x = 16*_w
-	art = Image.create(art_margin_x+32,_h*16,false,Image.FORMAT_RGBA8)
+	art = Image.create(art_margin_x+128,_h*16,false,Image.FORMAT_RGBA8)
 	_map_pixels(_w,_h)
 	for z in _h:
 		for x in _w:
@@ -47,16 +48,23 @@ func _prepare_art() -> void:
 	for t: int in [513,514,515,516,517,518,519,521,529,537,543,593]:
 		_grade_tile(t)
 	art.fill_rect(Rect2i(art_margin_x,0,2,2),Color("372e28"))
-	# Split different crops of the original stone grain into broad erosion
-	# surfaces. The front faces shouldn't repeat the 2D tile's outline as
-	# a high-contrast brick pattern at the end of each world cell.
-	var grain := Vector2i(_floor_uv[529])
-	for y in 16:
-		for x in 16:
-			var sample := art.get_pixelv(grain+Vector2i((x+y/4)%16,(6+x/3+y)%16))
-			var wear := 1.0-.13*smoothstep(.34,1.0,y/15.0)
-			art.set_pixel(art_margin_x+x,16+y,sample*Color(wear,wear,wear))
+	_bake_shelf()
 	_resolve_terraces()
+
+# Break up the diagonal 529 hatch with contiguous, pixel-sized mineral
+# patches. Sample wall courses separately from the original 537 tile.
+func _bake_shelf() -> void:
+	var grain := Vector2i(_floor_uv[529])
+	var noise := FastNoiseLite.new()
+	noise.seed = 116
+	noise.frequency = .072
+	noise.fractal_octaves = 3
+	for y in 128:
+		for x in 128:
+			var n := noise.get_noise_2d(x,y*1.6)
+			var sample := art.get_pixelv(grain+Vector2i((x+y/3)%16,(y+x/5)%16))
+			var base := Color("726863").lerp(Color("a69889"),clampf(.52+snappedf(n,.24)*.7,0,1))
+			art.set_pixel(art_margin_x+x,16+y,base.lerp(sample,.42))
 
 func _grade_tile(tile: int) -> void:
 	var pos := Vector2i(_floor_uv[tile])
@@ -165,6 +173,10 @@ func _stone_foot(cell: Vector2i) -> float:
 		var adjacent := cell+offset
 		if _ranks.has(adjacent):
 			ranks.append(_ranks[adjacent])
+	# A cluster can have an inner rock with no directly adjacent sand.
+	if ranks.is_empty():
+		for corner in [Vector2i.ONE,Vector2i(-1,1),Vector2i(1,-1),-Vector2i.ONE]:
+			if _ranks.has(cell+corner): ranks.append(_ranks[cell+corner])
 	return float(ranks.min())*RISE if not ranks.is_empty() else 0.0
 
 func _area(t: int) -> Rect2:
@@ -190,9 +202,7 @@ func _build_environment() -> void:
 				var h := _height_at(Vector2(cell)+Vector2(.5,.5)) if _walkable(cell) else _stone_foot(cell)
 				_quad_floor(cell,h-.006,_area(514 if t in [514,519] else 513),Color(shade,shade,shade))
 			else:
-				# A flat common shelf, then only the protuberances identified
-				# by the original raised cap tiles. No noise- or row-height bumps.
-				_wall_top[cell] = BEDROCK+(.29 if t in CROWN else 0.0)
+				_wall_top[cell] = _shelf_height(cell)
 				# Back the cutaway with stone rather than an empty view or
 				# the original 2D map when the near rock face is stippled.
 				_quad_floor(cell,-RISE-.054,_area(529),Color(.68,.666,.646))
@@ -219,35 +229,65 @@ func _quad_floor(cell: Vector2i,h: float,texel: Rect2,color: Color) -> void:
 	var a := Vector3(cell.x,h,cell.y)
 	_patch(texel,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,color)
 
-func _cap_uv(cell: Vector2i,raised: bool) -> Rect2:
-	var tile := _area(521 if raised else 529)
-	var key := absi(cell.x*36749+cell.y*19891+cell.x*cell.y*173)
-	# Mirrored crops of the same source, with no change to shelf height.
-	if key%2==1:
-		tile.position.x += tile.size.x
-		tile.size.x = -tile.size.x
-	if key%5<2:
-		tile.position.y += tile.size.y
-		tile.size.y = -tile.size.y
-	return tile
+func _shelf_height(cell: Vector2i) -> float:
+	var t := _tile(cell)
+	if t in CROWN: return BEDROCK+.38
+	# 536..540 are the front run and its corner returns. The lower
+	# row of a two-row escarpment has its own continuous landing.
+	if t in FRONT:
+		for dx in [-1,0,1]:
+			var neighbor := cell+Vector2i(dx,0)
+			if _tile(neighbor) in FRONT and _tile(neighbor+Vector2i.UP) in FRONT:
+				return .48
+	# Recess the near edge behind the path. Leave the adjoining mass
+	# high enough to see the second ledge behind this one.
+	var north := cell+Vector2i.UP
+	if _tile(north) in [515,516]: return _stone_foot(north)+.38
+	if _ranks.has(north):
+		return float(_ranks[north])*RISE+.38
+	return BEDROCK
+
+func _shelf_cap(cell: Vector2i,h: float) -> void:
+	var uv := Vector2(art_margin_x+posmod(cell.x,8)*16,16+posmod(cell.y,8)*16)
+	var a := Vector3(cell.x,h,cell.y)
+	var light := .69 if h==BEDROCK else .78
+	var tint := Color(light,light,light)
+	# Inset the top along exposed edges. Join neighboring rims at a
+	# shared diagonal instead of overlaying strips on coplanar rock.
+	var corners := PackedVector3Array()
+	var exposed := []
+	for i in 4:
+		var n: Vector2i = cell+CARDINAL[i]
+		exposed.append(float(_wall_top.get(n,-1.0))<h)
+		corners.append(a+Vector3(OFFSETS[i].x,0,OFFSETS[i].y))
+	var inner := corners.duplicate()
+	for i in 4:
+		if not exposed[i]: continue
+		var inset := Vector3(-CARDINAL[i].x,0,-CARDINAL[i].y)*.085
+		inner[i] += inset
+		inner[(i+1)%4] += inset
+	_patch(Rect2(uv,Vector2(16,16)).grow(-.08),inner[0],inner[1],inner[2],inner[3],tint)
+	for i in 4:
+		if not exposed[i]: continue
+		var j := (i+1)%4
+		_patch(Rect2(uv+Vector2(.1,.1),Vector2(15.8,2.8)),corners[i],corners[j],inner[j],inner[i],Color(.98,.93,.87))
 
 func _wall_mesh() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface.set_smooth_group(-1)
 	for cell: Vector2i in _wall_top:
 		var h: float = _wall_top[cell]
-		var t := _tile(cell)
-		var luminosity := .884+.053*cos(cell.x*.325+cell.y*.312)
-		if t in CROWN: luminosity += .038
-		_quad_floor(cell,h,_cap_uv(cell,t in CROWN),Color(luminosity,luminosity,luminosity))
+		_shelf_cap(cell,h)
 		for i in 4:
 			var n: Vector2i = cell+CARDINAL[i]
+			if not _wall_top.has(n) and (n.x < 0 or n.y < 0 or n.x >= _w or n.y >= _h): continue
 			var low: float = _wall_top.get(n,_height_at(Vector2(n)+Vector2(.5,.5)))
 			if _tile(n) in [515,516]: low = _stone_foot(n)
 			if _steps.has(n):
 				var span: Vector2 = _steps[n]
-				low = span.y if i==0 else span.x
+				low = span.y if i!=2 else span.x
 			if low>=h-.008: continue
+			if not _wall_top.has(n): low -= .012
 			# The actual opening is modeled independently behind its trigger.
 			if n in EXITS and i==0: continue
 			var p: Vector2i = cell+OFFSETS[i]
@@ -277,53 +317,58 @@ void fragment() {
 	vec2 ellipse = vec2((offset.x + offset.y * .04)*1.16,(offset.y - 1.19)*.80);
 	float cut = (1.0 - smoothstep(.22,1.0,length(ellipse)));
 	cut *= smoothstep(.18,.60,offset.y);
-	cut *= smoothstep(.22,.64,room_position.y - focus_height);
+	cut *= smoothstep(.06,.32,room_position.y - focus_height - .86*offset.y);
 	vec2 frag = floor(FRAGCOORD.xy);
 	float noise = fract(52.9829189 * fract(dot(frag,vec2(.06711056,.00583715))));
 	if (noise < .76*cut) {
 		discard;
 	}
-	ALBEDO = texture(atlas,UV).rgb * COLOR.rgb;
+	ALBEDO = texture(atlas,UV).rgb * COLOR.rgb * 1.25;
 	ROUGHNESS = 1.0;
 }
 """
 	_cutaway.set_shader_parameter("atlas",material.albedo_texture)
 	wall.material_override = _cutaway
 
-# Geological bedding lines use world-height datums. Adjacent walls meet
-# cleanly at the same courses; the shallow bevel is on the face, never
-# an individual raised nub along the passage floor or shelf surface.
+# A 537 metatile contains two 8px beds. Keep their joints level across
+# cells and taper relief to zero at corners so adjoining faces meet.
+const PROFILE := [Vector2(0,0),Vector2(.14,.72),Vector2(.34,1),
+	Vector2(.72,.84),Vector2(.91,.34),Vector2(1,0)]
+const BAND_LIGHT := [1.0,.92,.81,.69,.55]
+
 func _rock_face(a: Vector3,b: Vector3,low: float,out: Vector3,side: int) -> void:
 	var cuts := [a.y]
-	for c: float in [.85,.48,.08,-.26]:
-		if c<a.y-.025 and c>low+.026: cuts.append(c)
+	for y: float in [BEDROCK,.80,.48,0.0]:
+		if y<a.y-.13 and y>low+.13: cuts.append(y)
 	cuts.append(low)
-	var tex := Vector2(art_margin_x,16)
-	for i in range(cuts.size()-1):
-		var high: float = cuts[i]
-		var bottom: float = cuts[i+1]
-		var chisel := lerpf(high,bottom,.28)
-		var top_a := Vector3(a.x,high,a.z)
-		var top_b := Vector3(b.x,high,b.z)
-		var base_a := Vector3(a.x,bottom,a.z)
-		var base_b := Vector3(b.x,bottom,b.z)
-		var seam := minf((high-bottom)*.23,.059)
-		var n := out*seam+Vector3.UP*(chisel-high)
-		var light := .84 if side in [0,3] else 1.0
-		# Chisel one diagonal joint into each stratum. Endpoints stay
-		# shared with the next wall face, but the inner facets are set
-		# back / rotated; shelves don't look like a tiled fence.
-		var wave := sin(a.x*4.813+a.z*3.17+high*2.6)
-		var u := .485+.171*wave
-		var start_middle := top_a.lerp(top_b,u)
-		var crest_middle := start_middle+n-out*seam*(.65+.45*wave)+Vector3.UP*wave*.028
-		var base_middle := base_a.lerp(base_b,u)
-		var hair := Color(light,light*.987,light*.976)
-		var dark := hair.darkened(.045)
-		_patch(Rect2(tex+Vector2(.22,.31),Vector2(u*15.45,4.05)),start_middle,top_a,top_a+n,crest_middle,hair)
-		_patch(Rect2(tex+Vector2(.22+u*15.45,.31),Vector2((1.0-u)*15.45,4.05)),top_b,start_middle,crest_middle,top_b+n,dark)
-		_patch(Rect2(tex+Vector2(.22,4.4),Vector2(u*15.45,11.46)),crest_middle,top_a+n,base_a,base_middle,hair)
-		_patch(Rect2(tex+Vector2(.22+u*15.45,4.4),Vector2((1.0-u)*15.45,11.46)),top_b+n,crest_middle,base_middle,base_b,dark)
+	var light := .86 if side in [0,3] else 1.0
+	for bed in range(cuts.size()-1):
+		var high: float = cuts[bed]
+		var depth: float = high-cuts[bed+1]
+		var seed := sin(a.x*7.2+a.z*3.17+high*18.7)
+		var joint := .5+.18*seed
+		var widths := [0.0,.10,joint-.055,joint,joint+.055,.91,1.0]
+		var bulge := [0.0,.78,1.0,.42,.94,.79,0.0]
+		var previous := PackedVector3Array()
+		for row in PROFILE.size():
+			var ring := PackedVector3Array()
+			for k in widths.size():
+				var u: float = widths[k]
+				var point := a.lerp(b,u)
+				point.y = high-depth*PROFILE[row].x
+				point += out*minf(.115,depth*.39)*PROFILE[row].y*float(bulge[k])
+				ring.append(point)
+			if row>0:
+				var start: float = PROFILE[row-1].x*8.0
+				var end: float = PROFILE[row].x*8.0
+				for j in range(6):
+					var tone: float = light*BAND_LIGHT[row-1]*(1.0+.07*seed)
+					if j in [2,3]: tone *= .81
+					var uv: Vector2 = _floor_uv[537]
+					uv += Vector2(.09+float(widths[j])*15.82,start+.035)
+					var size := Vector2((widths[j+1]-widths[j])*15.82,end-start-.07)
+					_patch(Rect2(uv,size),previous[j+1],previous[j],ring[j],ring[j+1],Color(tone,tone,tone))
+			previous = ring
 
 func _stairs() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)

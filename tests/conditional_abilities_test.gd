@@ -102,8 +102,9 @@ func _conditions(b) -> bool:
 		f.stages.defense = -6
 		b._apply_attack_stage_changes(f, {"defense":-1}, true)
 		check(f.stages[key] == 2, "no effective drop")
-	var move := {"type":"dark","category":"physical","official_secondary":{"flinch_chance":100,"crit_rate":3}}
-	for id in [80,83,133,154,155]:
+	var move := {"name":"测试攻击","type":"dark","category":"physical","kind":"melee","power":50,
+		"accuracy":100,"official_secondary":{"flinch_chance":100,"crit_rate":3}}
+	for id in [80,133,154,155]:
 		reset(f)
 		f.ability_id = id
 		b._queue_condition_hit(t, f, move)
@@ -111,9 +112,17 @@ func _conditions(b) -> bool:
 		b._apply_frame_effects()
 		match id:
 			80,155: check(f.stages.speed == 1, "flinch or dark")
-			83: check(f.stages.attack == 6, "anger point")
 			133: check(f.stages.defense == -1 and f.stages.speed == 2, "weak armor")
 			154: check(f.stages.attack == 1, "justified")
+	# Anger Point now consumes the real critical-hit result from the hit path.
+	reset(f)
+	f.ability_id = 83
+	b.crit_rng.seed = 7
+	var critical_hit := {"source": t, "target": f, "move": move, "cast": {}}
+	b._apply_hit(critical_hit, false, t.hp)
+	check(bool(critical_hit.get("critical", false)) and f.stages.attack == 0, "anger point must wait for end of frame")
+	b._apply_frame_effects()
+	check(f.stages.attack == 6, "anger point real critical")
 	for id in [62,63,95,77]:
 		reset(f)
 		f.ability_id = id

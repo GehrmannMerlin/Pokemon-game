@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Micle 70% x1.2, roll 84, passed=true
+PASS Micle 70% x1.2, roll 84, passed=true
+PASS Micle 70% x1.2, roll 85, passed=false
+PASS Micle one activation
+PASS Custap preserved at 5.6 variable frames
+PASS Fury Attack uses one Loaded Dice roll
+PASS Fury Attack one final event
+PASS Outrage one cast with distinct hits (2)
+PASS Outrage 855 -> 770, PP spent 1
+PASS Outrage ends once
+PASS Geometric whiff closes Metronome
+PASS Interrupted wind-up closes unlocked
+PASS Recoil before Shell Bell, no revival
+PASS lifeorb projectile launched
+PASS lifeorb released before withdrawal, owner HP 500 -> 415
+PASS lifeorb replacement unaffected
+PASS lifeorb projectile closes once
+PASS lifeorb keeps the original side and slot
+PASS shellbell projectile launched
+PASS shellbell released before withdrawal, owner HP 500 -> 502
+PASS shellbell replacement unaffected
+PASS shellbell projectile closes once
+PASS shellbell keeps the original side and slot
+PASS Independent same-frame Red Cards both switch
+PASS Expected immune, ended ["immune"], HP 855
+PASS Expected accuracy_miss, ended ["accuracy_miss"], HP 855
+PASS Expected target_lost, ended ["target_lost"], HP 855
+PASS Expected dodged, ended ["dodged"], HP 855
+PASS Expected clash_dissipated, ended ["clash_dissipated", "clash_dissipated"], HP 855
+PASS Bullet Seed dodged then connected, one result and one cost
+Core held-item integration: checks=30 fails=0
+held_item_phase3_core_test exit=0 errors=0

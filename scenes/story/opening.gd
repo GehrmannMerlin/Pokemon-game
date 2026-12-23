@@ -11,7 +11,7 @@ enum Stage { HOME, INTRO, HERO, NAME }
 
 const PORTRAITS := preload("res://assets/ui/portraits/story-opening.png")
 const MAP := preload("res://assets/maps/emerald/previews/littleroot_sample.png")
-const KICKER := "丰缘对战 · 试玩版"
+const KICKER := "丰缘对战  试玩版"
 const INTRO := [
 	"欢迎来到未白镇。我是小田卷，在镇东的研究所工作。这里的来信，多半是镇民在路上遇见的有趣故事。",
 	"有人在院子里第一次遇见伙伴，也有人每天从同一条路出发，却总能发现点新东西。你在丰缘的故事，就从这里开始。",

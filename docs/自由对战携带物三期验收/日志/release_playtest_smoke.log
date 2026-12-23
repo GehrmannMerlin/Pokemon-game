@@ -1,0 +1,406 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Live roster checked: 536 forms, errors=0
+WARNING: 招式没有专属音效，已静默跳过：终极吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：超级吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：大声咆哮（dark）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：毒液冲击（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：预知未来（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：食梦（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：吵闹（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：掷泥（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：回声（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：爆音波（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：虫之抵抗（bug）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：花瓣舞（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：打嗝（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：酸液炸弹（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：大地之力（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：喷烟（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：烧净（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：烈火深渊（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：轮唱（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：祸不单行（ghost）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：黑夜魔影（ghost）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：冰息（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：冷冻干燥（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：细雪（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：打鼾（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：潮旋（water）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：薄雾球（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：洁净光芒（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：破灭之愿（steel）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：精神突进（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：火焰旋涡（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：搏命（fighting）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：伏特替换（electric）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：气象球（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：喋喋不休（flying）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：青草搅拌器（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：清除之烟（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：神秘之力（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+WARNING: 招式没有专属音效，已静默跳过：种子闪光（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1955)
+       [4] _take_input (res://scenes/playtest/battle.gd:1722)
+       [5] advance (res://scenes/playtest/battle.gd:1170)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2006)
+Full court ranged sweep: 124 moves, errors=0
+All playtest checks passed.
+exit=0

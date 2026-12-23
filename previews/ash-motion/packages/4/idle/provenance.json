@@ -1,0 +1,187 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "0.7.0",
+  "params": {
+    "name": "idle",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": "15/1",
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": [
+      160,
+      160
+    ],
+    "sourceAnchor": [
+      80.0,
+      99.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "frame_0000.png",
+      "sha256": "c20843032a3603cb01499d5dc4a05151781bf91ecc47c62f4a263f3867cf7fe9",
+      "bytes": 6121,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0001.png",
+      "sha256": "c20843032a3603cb01499d5dc4a05151781bf91ecc47c62f4a263f3867cf7fe9",
+      "bytes": 6121,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0002.png",
+      "sha256": "c20843032a3603cb01499d5dc4a05151781bf91ecc47c62f4a263f3867cf7fe9",
+      "bytes": 6121,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0003.png",
+      "sha256": "2bbc95efb20372afa1f9c4c1577647835133ae23ed377fc070b285f092747a2d",
+      "bytes": 6130,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0004.png",
+      "sha256": "1db62c5ec6bc222b6e4fb51900e11ce3b5e5f7931869046a5fa28f79a369d594",
+      "bytes": 6065,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0005.png",
+      "sha256": "987d11ee78bdb8dde65df384dd124787bb30d326fc681bada635eb06fff3e9b4",
+      "bytes": 6104,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0006.png",
+      "sha256": "819786a125fbcfce47f20b4180d11449151914bf1bdf3928a1518a4d2b420e3c",
+      "bytes": 6100,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0007.png",
+      "sha256": "8cab480107d5dde4076d65f8cb33206e002b7bea1a60c15e71f293589024c2a9",
+      "bytes": 6045,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0008.png",
+      "sha256": "33dd0b78ca74d558f158fe37a8cf616523d6af60bbd67822d13b7d1ed04682a3",
+      "bytes": 6023,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0009.png",
+      "sha256": "214b0138004956634397822fcbe9a91e77dbe2ec15bcb65dbca54f69e1475865",
+      "bytes": 5891,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0010.png",
+      "sha256": "0082e43631ab65a56bbc2cafcbc995e69874b87c3037a5e90952e20103e90eea",
+      "bytes": 5982,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0011.png",
+      "sha256": "0ff8c197130d7dcdcf4df64518add95c4428c614c690259652e3d88933758fea",
+      "bytes": 6002,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0012.png",
+      "sha256": "7cd8249dab8a0a123ccdaa6b6b6b753be2c857f505b9ca44c6bf86590a7903d2",
+      "bytes": 6034,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0013.png",
+      "sha256": "9533f8997d19271fd25450527c3a6f8e02b7f6bd5a7edcb00835e49c3896aa1f",
+      "bytes": 6037,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0014.png",
+      "sha256": "386dff04df1ae5cf6604efe79c6f7be5c483f608554a1aa16351f3e7e5c64b9b",
+      "bytes": 5971,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0015.png",
+      "sha256": "580a5fb6cccf5431ef44934363ccc69e1b10e3645e8f3ae29ae67d41079b669a",
+      "bytes": 5915,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0016.png",
+      "sha256": "1d229c25db228ab46c9cf4d7cb481b0852bab524d4634e2279ca5e4a7ad1ec4e",
+      "bytes": 6033,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0017.png",
+      "sha256": "5dcb2df46759363d1cefeaca2772cfd341f5bf884e42cfccb9f8dcef895f3356",
+      "bytes": 6092,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0018.png",
+      "sha256": "18d5e006d01a9a21719119cfdc4900e5af8c92c117646250282a6b1775d3fa74",
+      "bytes": 5914,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0019.png",
+      "sha256": "c166fe953b1c99c2b53d2a3ea15002403fc8ce51a58b7500ad150c5705af196d",
+      "bytes": 5987,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0020.png",
+      "sha256": "e654d622af467c07579b56a20b186f071b97d25bf8bd2acb0a1565a64faeea7c",
+      "bytes": 5956,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0021.png",
+      "sha256": "a7629bfdce66f91ddc1a9109f4be10a43841377e43d87363ab1327ddef44e9b7",
+      "bytes": 6074,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0022.png",
+      "sha256": "a7629bfdce66f91ddc1a9109f4be10a43841377e43d87363ab1327ddef44e9b7",
+      "bytes": 6074,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0023.png",
+      "sha256": "a7629bfdce66f91ddc1a9109f4be10a43841377e43d87363ab1327ddef44e9b7",
+      "bytes": 6074,
+      "role": "frame"
+    }
+  ],
+  "inputDigest": "3ccac0f9adf876ac7ce69b35939fb4cf57ede893aa4ed6d35700562947f4780f",
+  "libraries": {
+    "forge_core": "1.1",
+    "forge_matte": "1.1",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../../frames/4/idle"
+}

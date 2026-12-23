@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+UI_P3_CHECK PASS registered HUD effect quickclaw
+UI_P3_CHECK PASS registered HUD effect laggingtail
+UI_P3_CHECK PASS registered HUD effect zoomlens
+UI_P3_CHECK PASS registered HUD effect powerherb
+UI_P3_CHECK PASS registered HUD effect mentalherb
+UI_P3_CHECK PASS registered HUD effect kingsrock
+UI_P3_CHECK PASS registered HUD effect razorfang
+UI_P3_CHECK PASS leftovers countdown starts at 10.0s
+UI_P3_CHECK PASS leftovers countdown updates to 5.0s at 300 frames
+UI_P3_CHECK PASS Black Sludge non-poison countdown shows damage
+UI_P3_CHECK PASS Black Sludge poison countdown shows healing
+UI_P3_CHECK PASS Flame Orb first attempt countdown is 3.0s
+UI_P3_CHECK PASS Flame Orb retry countdown uses the 10s period
+UI_P3_CHECK PASS Flame Orb shows the applied status
+UI_P3_CHECK PASS Sticky Barb shows the next 10s damage tick
+UI_P3_CHECK PASS Metronome starts at layer 0 x1.0
+UI_P3_CHECK PASS Metronome tracks layer 2 x1.4
+UI_P3_CHECK PASS Metronome caps at layer 5 x2.0
+UI_P3_CHECK PASS Micle Berry shows waiting-for-low-HP state
+UI_P3_CHECK PASS Micle Berry ready state persists after the berry is consumed
+UI_P3_CHECK PASS Air Balloon shows floating state
+UI_P3_CHECK PASS Air Balloon shows broken state after popping
+UI_P3_CHECK PASS Sticky Barb transfer clears the old holder and restarts the 10s clock on the new holder
+UI_P3_CHECK PASS Eject Button preview names the next living slot (2)
+UI_P3_CHECK PASS Eject Button preview skips a knocked-out slot and names slot 3
+UI_P3_CHECK PASS Eject Pack uses the same next-member preview
+UI_P3_CHECK PASS Red Card shows only the random-switch hint without a fixed target
+UI_P3_CHECK PASS Quick Claw trigger notice is shown while active
+UI_P3_CHECK PASS Choice lock disables every non-locked skill slot in the HUD
+UI_P3_CHECK PASS Choice lock footer names the locked move
+UI_P3_CHECK PASS Assault Vest disables status move slots and leaves damaging slots enabled in the HUD
+UI_P3_CHECK PASS Assault Vest status is shown in the HUD footer
+UI_P3_CHECK PASS Assault Vest with all status moves displays usable Struggle instead of four disabled slots
+UI_P3_CHECK PASS removing Assault Vest re-enables the status slot
+UI_P3_CHECK PASS enemy Eject Button preview shows the enemy's next living slot
+UI_P3_CHECK PASS enemy Red Card shows only the random-switch hint
+三期 HUD 检查：checks=36 fails=0
+held_item_phase3_ui_test exit=0 errors=0

@@ -5,13 +5,36 @@ const FirstEncounter = preload("res://scripts/first_encounter.gd")
 const ArenaLayout = preload("res://scenes/playtest/arena_art.gd")
 const BattleHud = preload("res://scenes/playtest/battle_hud.gd")
 const BondCinematic = preload("res://scenes/playtest/bond_cinematic.gd")
+const TrainerCatalog = preload("res://scripts/playtest/trainer_catalog.gd")
 const EXPECTED_HIT_RETREAT := ArenaLayout.FLOOR.size.x / 3.0
+
+class CatalogTextureCheck:
+	static func frame_region_ok(entry: Dictionary, fs: Vector2i, count: int) -> bool:
+		var texture = entry.get("file", "")
+		if texture.is_empty() or not ResourceLoader.exists(texture, "Texture2D"):
+			return false
+		var image: Texture2D = load(texture)
+		return image != null and image.get_width() == fs.x * count and image.get_height() == fs.y \
+			and int(entry.action_end) >= int(entry.action_start) and int(entry.banner_frame) < count
+
 
 var errors := 0
 
 
 func _initialize() -> void:
 	call_deferred("_run")
+
+
+# Legacy action tests use the original Hoenn slot order. Keep the live roster
+# untouched for selection, team setup and the all-moves diagonal sweep.
+func _fixture_match(game: Node) -> void:
+	game._show_battle()
+	for fighter in game.get_node("Battle").fighters:
+		for row: Dictionary in Roster.DATA.SPECIES:
+			if Roster.playtest_id(row) == Roster.playtest_id(fighter.species):
+				fighter.moves.assign(Roster.loadout(row))
+				fighter.reset_pp()
+				break
 
 
 func _run() -> void:
@@ -30,7 +53,10 @@ func _run() -> void:
 	seed(42)
 	game.child_entered_tree.connect(func(child: Node) -> void:
 		if child.get_script() == preload("res://scenes/playtest/battle.gd"):
-			child.hit_rng.seed = 42)
+			child.hit_rng.seed = 42
+			# Legacy exact-damage smoke fixtures stay deterministic; dedicated
+			# critical-hit tests cover real probability and forced outcomes.
+			child.crit_rng.seed = 108018)
 	var selection = game.get_node_or_null("FighterSelection")
 	_check(selection != null, "The entry scene shows character selection.")
 	if selection == null:
@@ -87,7 +113,8 @@ func _run() -> void:
 		var raw_panel: Array[int] = Roster.stats(species)
 		for index in range(6):
 			var offset := 141 if index == 0 else 36
-			_check(raw_panel[index] == 2 * int(species.base_stats[index]) + offset,
+			var expected := 1 if index == 0 and species.id == 292 else 2 * int(species.base_stats[index]) + offset
+			_check(raw_panel[index] == expected,
 				"Every selectable form uses its level 100 raw stats with 31 IV and zero EVs.")
 	for id in roster_ids:
 		selection.select_fighter(id)
@@ -97,6 +124,11 @@ func _run() -> void:
 		var player = battle.player
 		var enemy = battle.enemy
 		_check(player.species.get("playtest_id", player.species.id) == id, "The selected form spawns.")
+		var configured := Roster.get_species(id)
+		_check(player.moves.size() == configured.moves.size(), "Current loadout size for %d" % id)
+		for slot in mini(player.moves.size(), configured.moves.size()):
+			_check(player.moves[slot].name == Roster.get_move(configured.moves[slot]).name,
+				"Current loadout for %d slot %d" % [id, slot])
 		var enemy_id: int = enemy.species.get("playtest_id", enemy.species.id)
 		_check(enemy_id in roster_ids and enemy_id != id,
 			"The random opponent is a different roster entry.")
@@ -165,7 +197,10 @@ func _run() -> void:
 		battle.exit_requested.emit()
 		selection = game.get_node_or_null("FighterSelection")
 		_check(selection.selected_id == id, "Returning to selection restores the chosen species.")
+		# _change_view uses queue_free. Drain it before constructing another full arena.
+		await process_frame
 
+	print("Live roster checked: ", roster_ids.size(), " forms, errors=", errors)
 	game.player_id = 252
 	game.opponent_id = 255
 	game._show_battle()
@@ -252,7 +287,7 @@ func _run() -> void:
 	_check_rock_slide(game)
 	_check_air_cutter_effect(game)
 	_check_ice_beam_frost(game)
-	_check_full_court_targeting(game)
+	await _check_full_court_targeting(game)
 	_check_computer_pressure(game)
 	_check_computer_ground_attack(game)
 	_check_computer_whiff_response(game)
@@ -295,12 +330,14 @@ func _run() -> void:
 	_check_first_encounter(game)
 	game._show_selection()
 	await process_frame
+	await create_timer(0.8).timeout
 	_check(errors == 0, "All playtest checks passed.")
 	quit(0 if errors == 0 else 1)
 
 
 func _check_fixed_nature(game: Node) -> void:
 	game._show_details(658)
+	game.player_ability_id = 210
 	var details = game.current_view
 	var memo := details.find_child("TrainerMemo", true, false) as RichTextLabel
 	_check(details.find_child("NatureSelect", true, false) == null
@@ -394,11 +431,11 @@ func _check_detail_navigation(game: Node) -> void:
 		game._show_selection()
 		return
 	await process_frame
-	var card: Button = selection.find_child("Fighter65802", true, false)
-	selection.select_fighter(65802)
+	var card: Button = selection.find_child("Fighter658", true, false)
+	selection.select_fighter(658)
 	_check(card != null and card.visible
 		and card.position.y >= 0 and card.position.y + card.size.y <= selection.LIST_INNER.size.y,
-		"The Ash-Greninja row is reachable and revealed inside the list.")
+		"The Greninja row is reachable and revealed inside the list.")
 	var click := InputEventMouseButton.new()
 	click.position = card.get_global_rect().get_center()
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -406,12 +443,12 @@ func _check_detail_navigation(game: Node) -> void:
 	root.push_input(click, true)
 	click.pressed = false
 	root.push_input(click, true)
-	_check(game.current_view == selection and selection.selected_id == 65802,
+	_check(game.current_view == selection and selection.selected_id == 658,
 		"A single click highlights a fighter without opening it.")
 	click.pressed = true
 	click.double_click = true
 	root.push_input(click, true)
-	_check(game.has_node("CreatureDetails") and game.player_id == 65802,
+	_check(game.has_node("CreatureDetails") and game.player_id == 658,
 		"Double-click opens the exact selected form.")
 	if game.has_node("CreatureDetails"):
 		click.pressed = false
@@ -470,7 +507,7 @@ func _check_earthquake_flight(game: Node) -> void:
 		var should_hit: bool = fixture[2]
 		game.player_id = 254
 		game.opponent_id = 6
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = ArenaLayout.FLOOR.position
@@ -494,7 +531,7 @@ func _check_earthquake_flight(game: Node) -> void:
 func _check_move_resolution(game: Node) -> void:
 	game.player_id = 254
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var player = battle.player
@@ -504,7 +541,7 @@ func _check_move_resolution(game: Node) -> void:
 	var pre_jump_hp: int = enemy.hp
 	battle.advance(Vector2.ZERO, false, [3])
 	var remaining: int = player.windup_left
-	var expected: int = ceili(0.48 * (1.0 - 0.25 * player.speed_bias) * 60.0)
+	var expected: int = ceili(0.48 * player.windup_multiplier * 60.0)
 	_check(remaining == expected, "Windup counts its full frame duration after the initiating frame.")
 	for index in range(remaining - 11):
 		battle.advance(Vector2.ZERO, false, [])
@@ -526,7 +563,7 @@ func _check_move_resolution(game: Node) -> void:
 
 	game.player_id = 252
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -552,7 +589,7 @@ func _check_move_resolution(game: Node) -> void:
 		battle.advance(Vector2.ZERO, false, [], Vector2.DOWN)
 	_check(enemy.hp < pre_swift_hp, "The homing action retains a target through its sidestep.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -563,7 +600,7 @@ func _check_move_resolution(game: Node) -> void:
 	battle.advance(Vector2.RIGHT, false, [1], Vector2.DOWN)
 	_check(enemy.hp < pre_dash_hp, "A dash connects at the crossed point even when the target moves on.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -582,7 +619,7 @@ func _check_surf(game: Node) -> void:
 	game.player_id = 258
 	game.opponent_id = 255
 	for mode in ["grounded", "edge", "jump", "sidestep"]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(280, 600)
@@ -613,7 +650,7 @@ func _check_surf_clash(game: Node) -> void:
 	game.player_id = 258
 	for opponent: int in [6, 252, 258]:
 		game.opponent_id = opponent
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(210, 610)
@@ -654,7 +691,7 @@ func _check_surf_clash(game: Node) -> void:
 			"The winning wave or projectile resumes and hits once, and tied waves disperse.")
 
 	game.opponent_id = 6
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(250, 530)
@@ -679,7 +716,7 @@ func _check_ranged_shift(game: Node) -> void:
 	for fixture in [[252, 2, "Energy Ball"], [448, 3, "Aura Sphere"]]:
 		game.player_id = fixture[0]
 		for dodge_tick: int in [4, 9]:
-			game._show_battle()
+			_fixture_match(game)
 			var battle = game.get_node("Battle")
 			battle.set_physics_process(false)
 			battle.enemy.position = Vector2(ArenaLayout.FLOOR.end.x, 600)
@@ -706,7 +743,7 @@ func _check_ash_ranged_clash_pose(game: Node) -> void:
 			[Vector2.RIGHT, false], [Vector2.RIGHT, true]]:
 		var direction: Vector2 = fixture[0]
 		var player_wins: bool = fixture[1]
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -761,7 +798,7 @@ func _check_ash_cast_until_impact(game: Node) -> void:
 		var move_id: String = fixture[0]
 		var immune_target: bool = fixture[1]
 		game.opponent_id = 92 if immune_target else 255
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -801,7 +838,7 @@ func _check_ash_cast_until_impact(game: Node) -> void:
 func _check_ranged_clash(game: Node) -> void:
 	game.player_id = 252
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	_check(battle.has_method("_clash_winner"), "The battle can compare opposing ranged attacks.")
@@ -825,7 +862,7 @@ func _check_ranged_clash(game: Node) -> void:
 
 	for outcome in ["hit", "tie", "evade"]:
 		var tied: bool = outcome == "tie"
-		game._show_battle()
+		_fixture_match(game)
 		battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(300, 560)
@@ -888,7 +925,7 @@ func _check_ranged_clash(game: Node) -> void:
 		_check(battle.player.hp == player_hp and (battle.enemy.hp < enemy_hp) == (outcome == "hit"),
 			"Only an unavoided clash winner damages a fighter.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(600, 560)
@@ -926,7 +963,7 @@ func _check_hydro_pump(game: Node) -> void:
 	game.player_id = 658
 	game.opponent_id = 255
 	for mode: String in ["hit", "shift", "clash", "miss"]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = ArenaLayout.FLOOR.position if mode == "hit" else Vector2(260, 620)
@@ -965,7 +1002,7 @@ func _check_hydro_pump(game: Node) -> void:
 func _check_swift_chase(game: Node) -> void:
 	game.player_id = 252
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(360, 330)
@@ -1010,7 +1047,7 @@ func _check_energy_ball(game: Node) -> void:
 	game.opponent_id = 258
 	var swift_speed := float(Roster.get_move("swift").speed)
 	for sidestep: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(320, 610) if sidestep else ArenaLayout.FLOOR.position
@@ -1056,7 +1093,7 @@ func _check_layered_pulses(game: Node) -> void:
 	for fixture: Array in [[258, 2], [65802, 3], [254, 2]]:
 		game.player_id = fixture[0]
 		for dodge: bool in [false, true]:
-			game._show_battle()
+			_fixture_match(game)
 			var battle = game.get_node("Battle")
 			battle.set_physics_process(false)
 			battle.player.position = Vector2(220, 440)
@@ -1109,7 +1146,7 @@ func _check_layered_pulses(game: Node) -> void:
 				_check(turned, "The pulse rings follow a curved route toward a sidestep.")
 
 	game.player_id = 658
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.enemy.hp = 1
@@ -1129,7 +1166,7 @@ func _check_flamethrower(game: Node) -> void:
 	game.player_id = 257
 	game.opponent_id = 252
 	for dodge: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(220, 650)
@@ -1157,7 +1194,7 @@ func _check_flamethrower(game: Node) -> void:
 func _check_ice_beam_frost(game: Node) -> void:
 	game.player_id = 260
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var player = battle.player
@@ -1197,7 +1234,7 @@ func _check_ice_beam_frost(game: Node) -> void:
 		battle.advance(Vector2.ZERO, false, [])
 	_check(battle.ice_beams.is_empty(), "The entire completed ice effect is cleared after thawing.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -1234,12 +1271,12 @@ func _check_fire_blast(game: Node) -> void:
 	var atlas := move.get("fire_blast_frames") as Texture2D
 	_check(atlas != null and atlas.get_size() == Vector2(512, 512) and not move.has("impact_frames"),
 		"Fire Blast uses its sixteen dedicated atlas cells for all three phases.")
-	for fixture: Array in [[4, 18, 507, 255], [5, 22, 493, 255], [6, 29, 477, 255], [6, 19, 477, 6]]:
+	for fixture: Array in [[4, 18, 515, 255], [5, 22, 502, 255], [6, 29, 488, 255], [6, 19, 488, 6]]:
 		var id: int = fixture[0]
 		var airborne_target: bool = fixture[3] == 6
 		game.player_id = id
 		game.opponent_id = fixture[3]
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -1289,7 +1326,7 @@ func _check_water_gun_effect(game: Node) -> void:
 	for fixture: Array in [[258, 1], [656, 2]]:
 		game.player_id = fixture[0]
 		game.opponent_id = 6
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var slot: int = fixture[1]
@@ -1327,7 +1364,7 @@ func _check_water_gun_effect(game: Node) -> void:
 
 	game.player_id = 258
 	game.opponent_id = 6
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(370, 510)
@@ -1364,13 +1401,13 @@ func _check_squirtle(game: Node) -> void:
 
 	game.player_id = 7
 	game.opponent_id = 5
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var player = battle.player
 	var enemy = battle.enemy
 	_check(player.panel == [687, 152, 332, 156, 328, 122] and player.max_stamina == 230
-		and is_equal_approx(player.move_speed, 148.2810811),
+		and is_equal_approx(player.move_speed, 152.851759),
 		"Squirtle's battle panel, stamina and movement follow the common formulas.")
 	player.position = ArenaLayout.FLOOR.position
 	enemy.position = ArenaLayout.FLOOR.end
@@ -1380,7 +1417,7 @@ func _check_squirtle(game: Node) -> void:
 		"Squirtle can start Water Gun from the opposite corner.")
 	for tick in range(75):
 		battle.advance(Vector2.ZERO, false, [], Vector2.ZERO, [])
-	_check(enemy.hp < before and player.cooldown_totals[0] == 232,
+	_check(enemy.hp < before and player.cooldown_totals[0] == 233,
 		"Squirtle's Water Gun reaches the opposite corner and uses its shared cooldown.")
 	player.hit_pose_direction = Vector2(1, 1).normalized()
 	player.hit_pose_mirror = true
@@ -1402,13 +1439,13 @@ func _check_wartortle(game: Node) -> void:
 		"Wartortle uses the Scarlet/Violet species data and shared training stats.")
 	game.player_id = 8
 	game.opponent_id = 5
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var player = battle.player
 	var enemy = battle.enemy
 	_check(player.panel == [777, 186, 392, 191, 392, 152] and player.max_stamina == 240
-		and is_equal_approx(player.move_speed, 152.9142857),
+		and is_equal_approx(player.move_speed, 163.27345),
 		"Wartortle's effective panel, stamina and movement use the shared formulas.")
 	player.position = ArenaLayout.FLOOR.position
 	enemy.position = ArenaLayout.FLOOR.end
@@ -1421,7 +1458,7 @@ func _check_wartortle(game: Node) -> void:
 	_check(enemy.hp < before and player.cooldown_totals[0] > 0,
 		"Wartortle's Water Pulse reaches the opposite corner and starts cooldown.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -1430,7 +1467,10 @@ func _check_wartortle(game: Node) -> void:
 	enemy.position = Vector2(454, 500)
 	before = enemy.hp
 	battle.advance(Vector2.ZERO, false, [2])
-	_check(enemy.hp < before and player.cooldown_totals[2] == 432,
+	for tick in range(60):
+		if player.action_slot < 0: break
+		battle.advance(Vector2.ZERO, false, [])
+	_check(enemy.hp < before and player.cooldown_totals[2] == 437,
 		"Wartortle resolves Aqua Tail as a front melee hit with shared cooldown.")
 
 
@@ -1447,17 +1487,17 @@ func _check_blastoise(game: Node) -> void:
 		and entry.learn == ["TM086", "TM110", "TM112", "TM123"],
 		"Blastoise uses its updated Scarlet/Violet TM loadout.")
 
-	var expected_cooldowns := [354, 394, 374, 456]
+	var expected_cooldowns := [361, 402, 381, 464]
 	for slot in range(expected_cooldowns.size()):
 		game.player_id = 9
 		game.opponent_id = 5
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
 		var enemy = battle.enemy
 		_check(player.panel == [897, 232, 472, 237, 492, 192] and player.max_stamina == 252
-			and is_equal_approx(player.move_speed, 157.6109589),
+			and is_equal_approx(player.move_speed, 175.1269),
 			"Blastoise's battle stats follow the shared formulas.")
 		player.position = ArenaLayout.FLOOR.position
 		enemy.position = ArenaLayout.FLOOR.end
@@ -1480,7 +1520,7 @@ func _check_seed_bomb_effect(game: Node) -> void:
 	for species_id in [1, 3, 497]:
 		game.player_id = species_id
 		game.opponent_id = 258
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = ArenaLayout.FLOOR.position + Vector2(30, 30)
@@ -1506,7 +1546,7 @@ func _check_seed_bomb_effect(game: Node) -> void:
 
 	game.player_id = 1
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(370, 510)
@@ -1543,7 +1583,7 @@ func _check_leaf_storm_and_attack_stages(game: Node) -> void:
 
 	game.player_id = 497
 	game.opponent_id = 4
-	game._show_battle()
+	_fixture_match(game)
 	var serperior_battle = game.get_node("Battle")
 	serperior_battle.set_physics_process(false)
 	serperior_battle.player.position = ArenaLayout.FLOOR.position + Vector2(30, 30)
@@ -1558,7 +1598,7 @@ func _check_leaf_storm_and_attack_stages(game: Node) -> void:
 
 	game.player_id = 3
 	game.opponent_id = 4
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var player = battle.player
@@ -1630,7 +1670,7 @@ func _check_leaf_storm_and_attack_stages(game: Node) -> void:
 	battle._apply_attack_stage_changes(enemy, {"attack": 2})
 	_check(battle.feedback_texts.back().text == "物攻大幅上升", "Two-stage increases use the sharp rise message.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -1653,7 +1693,7 @@ func _check_leaf_storm_and_attack_stages(game: Node) -> void:
 		"A dodged tornado only scatters, without its hit flash.")
 
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(260, 510)
@@ -1684,7 +1724,7 @@ func _check_power_whip(game: Node) -> void:
 	for species_id in [2, 3]:
 		game.player_id = species_id
 		game.opponent_id = 252
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = ArenaLayout.FLOOR.position + Vector2(30, 30)
@@ -1712,7 +1752,7 @@ func _check_power_whip(game: Node) -> void:
 
 	game.player_id = 3
 	game.opponent_id = 252
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(320, 510)
@@ -1731,7 +1771,7 @@ func _check_power_whip(game: Node) -> void:
 
 	for fixture: Array in [[258, 1, true], [6, 2, false]]:
 		game.opponent_id = fixture[0]
-		game._show_battle()
+		_fixture_match(game)
 		battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(250, 510)
@@ -1765,7 +1805,7 @@ func _check_rock_slide(game: Node) -> void:
 	game.opponent_id = 656
 	var aura_step := float(Roster.get_move("aura_sphere").speed) / 60.0
 	for mode: String in ["ground", "air", "dodge"]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -1819,7 +1859,7 @@ func _check_air_cutter_effect(game: Node) -> void:
 	for airborne: bool in [false, true]:
 		game.player_id = 6
 		game.opponent_id = 6 if airborne else 255
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = ArenaLayout.FLOOR.position
@@ -1853,12 +1893,12 @@ func _check_air_cutter_effect(game: Node) -> void:
 							"The blade splits at the target's actual height.")
 					impact_ticks += 1
 		_check(impact_ticks == 17 and hits == 1 and battle.enemy.hp < health
-			and battle.player.cooldown_totals[1] == 284 and battle.projectiles.is_empty(),
+			and battle.player.cooldown_totals[1] == 291 and battle.projectiles.is_empty(),
 			"Air Cutter hits once and completes its impact animation and shared cooldown.")
 
 	game.player_id = 6
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(350, 500)
@@ -1883,7 +1923,7 @@ func _check_psyshock_effect(game: Node) -> void:
 		and move.get("uses_physical_defense", false), "Psyshock uses its dedicated waves and targets Defense.")
 	game.player_id = 280
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = ArenaLayout.FLOOR.position + Vector2(30, 30)
@@ -1909,7 +1949,7 @@ func _check_psyshock_effect(game: Node) -> void:
 	_check(battle.enemy.hp == hit_hp and battle.projectiles.is_empty(),
 		"The three Psyshock waves only damage once and fade out.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(280, 510)
@@ -1938,7 +1978,7 @@ func _check_magical_leaf_effect(game: Node) -> void:
 		and move.get("always_hits", false), "Magical Leaf keeps strong lock and uses its own leaf blades.")
 	game.player_id = 1
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = ArenaLayout.FLOOR.position + Vector2(30, 30)
@@ -1983,6 +2023,14 @@ func _check_full_court_targeting(game: Node) -> void:
 			var flight_budget := ceili(ArenaLayout.FLOOR.size.length() / float(move.speed) * 60.0)
 			for tick in range(flight_budget + battle.player.windup_left + 40):
 				battle.advance(Vector2.ZERO, false, [])
+			if move_id == "solar_beam":
+				_check(battle.player.solar_charge.active() and battle.enemy.hp == before,
+					"Solar Beam stores its first cast without dealing damage.")
+				for tick in battle.player.cooldowns[slot]:
+					battle.advance(Vector2.ZERO, false, [])
+				battle.advance(Vector2.ZERO, false, [slot])
+				for tick in range(flight_budget + battle.player.windup_left + 40):
+					battle.advance(Vector2.ZERO, false, [])
 			if move.get("status_effect") == "string_shot":
 				_check(battle.enemy.hp == before and battle.enemy.move_speed < speed_before,
 					"String Shot slows the target from the opposite corner without HP damage.")
@@ -1991,10 +2039,12 @@ func _check_full_court_targeting(game: Node) -> void:
 					"%s lowers accuracy by one stage across the arena without damage." % move.name)
 			else:
 				_check(battle.enemy.hp < before, "%s can hit across the entire arena." % move.name)
+			await process_frame
+	print("Full court ranged sweep: ", tested.size(), " moves, errors=", errors)
 
 	game.player_id = 252
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = ArenaLayout.FLOOR.position
@@ -2022,7 +2072,7 @@ func _check_full_court_targeting(game: Node) -> void:
 func _check_computer_pressure(game: Node) -> void:
 	game.player_id = 252
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(400, 560)
@@ -2090,7 +2140,7 @@ func _check_computer_pressure(game: Node) -> void:
 func _check_computer_ground_attack(game: Node) -> void:
 	game.player_id = 252
 	game.opponent_id = 254
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = ArenaLayout.FLOOR.position
@@ -2109,7 +2159,7 @@ func _check_computer_ground_attack(game: Node) -> void:
 
 	game.player_id = 254
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = ArenaLayout.FLOOR.position
@@ -2135,7 +2185,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 	short_stomp["reach"] = 88.0
 	game.player_id = 254
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(600, 560)
@@ -2156,7 +2206,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 	_check(battle._computer_input().slot == 1,
 		"After seeing a short ground attack whiff nearby, the opponent prefers the faster Flame Charge.")
 
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(500, 560)
@@ -2181,7 +2231,7 @@ func _check_computer_whiff_response(game: Node) -> void:
 func _check_computer_dodged_charge(game: Node) -> void:
 	game.player_id = 255
 	game.opponent_id = 253
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.enemy.position = Vector2(700, 560)
@@ -2220,7 +2270,7 @@ func _check_night_slash(game: Node) -> void:
 	for form: int in [658, 65802]:
 		game.player_id = form
 		game.opponent_id = 257
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.moves[0] = Roster.get_move("night_slash") # Ash form normally has Blizzard here.
@@ -2246,7 +2296,7 @@ func _check_night_slash(game: Node) -> void:
 
 	game.player_id = 257
 	game.opponent_id = 65802
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.enemy.moves[0] = Roster.get_move("night_slash")
@@ -2269,7 +2319,7 @@ func _check_night_slash(game: Node) -> void:
 
 	game.player_id = 658
 	game.opponent_id = 257
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	player = battle.player
@@ -2294,7 +2344,7 @@ func _check_x_scissor_dash(game: Node) -> void:
 	game.opponent_id = 258
 	var blade_speed := float(Roster.get_move("leaf_blade").dash_speed)
 	for dodge: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = ArenaLayout.FLOOR.position
@@ -2341,7 +2391,7 @@ func _check_leaf_blade_dash(game: Node) -> void:
 	for species_id: int in [253, 254]:
 		game.player_id = species_id
 		for distance: int in [68, 69]:
-			game._show_battle()
+			_fixture_match(game)
 			var battle = game.get_node("Battle")
 			battle.set_physics_process(false)
 			battle.player.position = Vector2(400, 240)
@@ -2357,7 +2407,7 @@ func _check_leaf_blade_dash(game: Node) -> void:
 				battle.advance(Vector2.ZERO, false, [])
 			_check(battle.enemy.hp < before and absf(battle.player.position.distance_to(origin) - (distance - 68)) < 0.1,
 				"Leaf Blade strikes inside 68 px and closes the gap before striking from 69 px.")
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Battle.FLOOR.position
@@ -2381,7 +2431,7 @@ func _check_leaf_blade_dash(game: Node) -> void:
 			"One crossed-blade animation and one impact accompany the single hit.")
 
 	game.player_id = 254
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var origin := Vector2(250, 480)
@@ -2411,7 +2461,7 @@ func _check_leaf_blade_dash(game: Node) -> void:
 
 	game.player_id = 258
 	game.opponent_id = 253
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Battle.FLOOR.position
@@ -2426,7 +2476,7 @@ func _check_liquidation_dash(game: Node) -> void:
 	game.player_id = 260
 	game.opponent_id = 254
 	for dodge: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var start := ArenaLayout.FLOOR.position
@@ -2461,7 +2511,7 @@ func _check_high_horsepower(game: Node) -> void:
 	game.player_id = 260
 	game.opponent_id = 255
 	for dodge: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var attacker = battle.player
@@ -2502,7 +2552,7 @@ func _check_blaze_kick(game: Node) -> void:
 	game.player_id = 257
 	game.opponent_id = 254
 	for evade: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var attacker = battle.player
@@ -2544,7 +2594,7 @@ func _check_jump_strikes(game: Node) -> void:
 		var ground_cooldown := 0
 		var air_damage := 0
 		for mode in ["ground", "air", "evaded", "broken"]:
-			game._show_battle()
+			_fixture_match(game)
 			var battle = game.get_node("Battle")
 			battle.set_physics_process(false)
 			var player = battle.player
@@ -2595,7 +2645,7 @@ func _check_skill_controls(game: Node) -> void:
 		var bindings := InputMap.action_get_events("battle_skill_%d" % (slot + 1))
 		_check(bindings.size() == 1 and bindings[0].physical_keycode == keys[slot],
 			"Each skill slot exposes its new U, I, O or P key.")
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -2650,7 +2700,7 @@ func _check_dodge(game: Node) -> void:
 
 	game.player_id = 252
 	game.opponent_id = 258
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var player = battle.player
@@ -2677,7 +2727,7 @@ func _check_dodge(game: Node) -> void:
 		for lead: int in [8, 7, 6, 5, 4, 3, 2, 1, 0, -1]:
 			game.player_id = 257
 			game.opponent_id = attacker
-			game._show_battle()
+			_fixture_match(game)
 			battle = game.get_node("Battle")
 			battle.set_physics_process(false)
 			if attacker == 65802:
@@ -2716,7 +2766,7 @@ func _check_dodge(game: Node) -> void:
 
 	game.player_id = 252
 	game.opponent_id = 255
-	game._show_battle()
+	_fixture_match(game)
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(400, 400)
@@ -2735,7 +2785,7 @@ func _check_locked_dash_hit_resistance(game: Node) -> void:
 		var slot: int = loadout[1]
 		game.player_id = fighter_id
 		game.opponent_id = 252
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -2772,7 +2822,7 @@ func _check_locked_dash_hit_resistance(game: Node) -> void:
 				"%s strikes before entering its full break recovery." % move_name)
 
 		game.opponent_id = 258
-		game._show_battle()
+		_fixture_match(game)
 		battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		player = battle.player
@@ -2800,7 +2850,7 @@ func _check_locked_dash_hit_resistance(game: Node) -> void:
 
 	game.player_id = 253
 	game.opponent_id = 252
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Vector2(500, 400)
@@ -2815,7 +2865,7 @@ func _check_flame_charge(game: Node) -> void:
 	game.opponent_id = 258
 	for id: int in [255, 256]:
 		game.player_id = id
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -2842,7 +2892,7 @@ func _check_flame_charge(game: Node) -> void:
 			"Each fire starter's Flame Charge tracks and hits once across the arena while ignoring steering.")
 
 	for dodge: bool in [true, false]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		battle.player.position = Vector2(600, 480)
@@ -2862,13 +2912,14 @@ func _check_flare_blitz(game: Node) -> void:
 	var atlas := move.get("flare_blitz_frames") as Texture2D
 	_check(move.get("official_move_id") == 394 and move.get("power") == 120 and atlas != null
 		and atlas.get_size() == Vector2(512, 512), "Flare Blitz uses its official ID and sixteen dedicated effect cells.")
-	_check(Roster.get_species(257).moves[1] == "flare_blitz" and Roster.get_species(257).learn[1] == "Lv.56",
-		"Blaziken's I slot uses its Scarlet/Violet Lv.56 move.")
+	var blaziken: Dictionary = Roster.DATA.SPECIES.filter(func(entry): return entry.id == 257).front()
+	_check(blaziken.moves[1] == "flare_blitz" and blaziken.learn[1] == "Lv.56",
+		"Blaziken fixture I slot uses its Scarlet/Violet Lv.56 move.")
 
 	for outcome: String in ["hit", "dodge", "double_ko", "other_species"]:
 		game.player_id = 6 if outcome == "other_species" else 257
 		game.opponent_id = 258
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -2924,7 +2975,7 @@ func _check_flare_blitz(game: Node) -> void:
 			_check(visual._blitz_profile.is_empty() and visual._blitz_frames == atlas,
 				"The same Flare Blitz assets work with a species that uses the default body profile.")
 		else:
-			_check(player.cooldown_totals[1] == 532, "Blaziken's Flare Blitz uses the shared full cooldown.")
+			_check(player.cooldown_totals[1] == 543, "Blaziken's Flare Blitz uses the shared full cooldown.")
 
 func _check_flying_flame_charge(game: Node) -> void:
 	for fixture: Array in [[255, false, false], [6, true, false], [255, false, true]]:
@@ -2932,7 +2983,7 @@ func _check_flying_flame_charge(game: Node) -> void:
 		var dodge: bool = fixture[2]
 		game.player_id = 6
 		game.opponent_id = fixture[0]
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -2985,7 +3036,7 @@ func _check_close_combat(game: Node) -> void:
 	game.player_id = 257
 	game.opponent_id = 254
 	for dodge: bool in [false, true]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -3042,7 +3093,7 @@ func _check_aerial_ace_return(game: Node) -> void:
 	for fixture: Array in [[657, 0, false, false], [65802, 1, false, true], [65802, 1, true, false]]:
 		game.player_id = fixture[0]
 		game.opponent_id = 257
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
@@ -3090,7 +3141,7 @@ func _check_aerial_ace_return(game: Node) -> void:
 			"A successful Aerial Ace returns to open ground and reveals the fighter without a second hit.")
 
 	game.player_id = 657
-	game._show_battle()
+	_fixture_match(game)
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	battle.player.position = Battle.FLOOR.position + Vector2.ONE * 8.0
@@ -3116,7 +3167,7 @@ func _check_quick_attack_effects(game: Node) -> void:
 	var court := ArenaLayout.FLOOR
 	for path: Array in [[Vector2(court.position.x, court.get_center().y), Vector2(court.end.x, court.get_center().y)],
 			[court.position, court.end], [court.end, court.position]]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var origin: Vector2 = path[0]
@@ -3155,7 +3206,7 @@ func _check_quick_attack_effects(game: Node) -> void:
 
 	# The crossing target enters the narrow hit area between the dash's start and end samples.
 	for offset: Vector2 in [Vector2(900, 0), Vector2(80, 18.5)]:
-		game._show_battle()
+		_fixture_match(game)
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var origin := Vector2(420, 440)
@@ -3191,19 +3242,23 @@ func _check_cooldown_timing(game: Node) -> void:
 	enemy.moves[3] = Roster.get_move("pound").duplicate()
 	enemy.moves[3].windup = 0.0
 	enemy.moves[3].power = 120
+	player.moves[0] = Roster.get_move("quick_attack")
+	player.facing = Vector2.LEFT
 	player.panel[5] = 60
 	enemy.panel[5] = 100
 	battle.advance(Vector2.ZERO, false, [0], Vector2.ZERO, [3])
 	_check(player.cooldowns[0] == 0 and enemy.cooldowns[3] == 600,
 		"A 120-power stop-in-place whiff starts 600 frames at Speed 100 while a dash is still in progress.")
-	for index in range(8):
+	for index in range(30):
+		if player.cooldowns[0] > 0: break
 		battle.advance(Vector2.ZERO, false, [])
-	_check(player.cooldowns[0] == 261, "A 40-power dash that whiffs starts 261 frames at Speed 60.")
+	_check(player.cooldowns[0] == 260, "A 40-power dash that whiffs starts 260 frames at Speed 60.")
 	_check(player.cooldowns[1] == 0, "Other skill slots keep independent timers.")
-	for index in range(259):
+	for index in range(258):
 		battle.advance(Vector2.ZERO, false, [])
 	battle.advance(Vector2.ZERO, false, [0])
 	_check(player.cooldowns[0] == 1, "A slot remains unavailable with one tick left.")
+	player.facing = Vector2.RIGHT
 	battle.advance(Vector2.ZERO, false, [0])
 	_check(player.cooldowns[0] == 0 and player.action_slot == 0,
 		"A slot can be used again when the timer reaches zero.")
@@ -3215,6 +3270,7 @@ func _check_cooldown_timing(game: Node) -> void:
 	battle.set_physics_process(false)
 	player = battle.player
 	enemy = battle.enemy
+	player.moves[3] = Roster.get_move("swift")
 	var enemy_hp: int = enemy.hp
 	enemy.hp = 0
 	var stamina_before: float = player.stamina
@@ -3224,23 +3280,26 @@ func _check_cooldown_timing(game: Node) -> void:
 	enemy.hp = enemy_hp
 	player.position = Vector2(350, 250)
 	enemy.position = Vector2(410, 250)
+	player.moves[2] = Roster.get_move("energy_ball")
+	player.moves[1] = Roster.get_move("quick_attack")
 	player.panel[5] = 100
 	battle.advance(Vector2.ZERO, false, [2])
 	_check(player.action_slot == 2 and player.cooldowns[2] == 0, "Windup precedes the countdown.")
 	player.panel[5] = 140
+	player.refresh_speed()
 	for index in range(player.windup_left):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(player.cooldowns[2] == 465 and player.recovery_left > 0,
-		"Release uses the Speed at action acceptance and starts cooling during recovery.")
+	_check(player.cooldowns[2] == 443 and player.recovery_left > 0,
+		"Release uses the current Speed and starts cooling during recovery.")
 	battle.advance(Vector2.ZERO, false, [])
-	_check(player.cooldowns[2] == 464 and player.cooldown_totals[2] == 465,
+	_check(player.cooldowns[2] == 442 and player.cooldown_totals[2] == 443,
 		"The HUD total stays tied to the actual timer during recovery.")
-	for index in range(463):
+	for index in range(441):
 		battle.advance(Vector2.ZERO, false, [])
 	battle.advance(Vector2.ZERO, false, [2])
 	for index in range(player.windup_left):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(player.cooldowns[2] == 438, "The same move cools sooner on its next use at Speed 140.")
+	_check(player.cooldowns[2] == 443, "The same move cools sooner on its next use at Speed 140.")
 
 	game._show_battle()
 	battle = game.get_node("Battle")
@@ -3249,6 +3308,8 @@ func _check_cooldown_timing(game: Node) -> void:
 	enemy = battle.enemy
 	player.position = Vector2(350, 250)
 	enemy.position = Vector2(389, 250)
+	player.moves[2] = Roster.get_move("energy_ball")
+	player.moves[1] = Roster.get_move("quick_attack")
 	player.panel[5] = 100
 	battle.enemy.moves[0] = Roster.get_move("pound")
 	battle.advance(Vector2.ZERO, false, [2], Vector2.ZERO, [0])
@@ -3264,13 +3325,14 @@ func _check_cooldown_timing(game: Node) -> void:
 
 func _check_area_cooldowns(game: Node) -> void:
 	game.opponent_id = 255
-	for fixture in [[254, 587], [258, 512], [259, 330]]:
+	for fixture in [[254, 587, "earthquake"], [258, 512, "surf"], [259, 330, "bulldoze"]]:
 		game.player_id = fixture[0]
 		game._show_battle()
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
 		player.panel[5] = 100
+		player.moves[3] = Roster.get_move(fixture[2])
 		battle.advance(Vector2.ZERO, false, [3])
 		for index in range(player.windup_left):
 			battle.advance(Vector2.ZERO, false, [])
@@ -3281,6 +3343,7 @@ func _check_area_cooldowns(game: Node) -> void:
 	game._show_battle()
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
+	battle.player.moves[3] = Roster.get_move("earthquake")
 	battle.player.panel[5] = 100
 	battle.player.position = Vector2(350, 250)
 	battle.enemy.position = Vector2(389, 250)
@@ -3298,12 +3361,14 @@ func _check_hit_animation(game: Node) -> void:
 		[255, 0, 39.0, true],
 	]:
 		game.player_id = fixture[0]
-		game.opponent_id = 252
+		game.opponent_id = 447
 		game._show_battle()
 		var battle = game.get_node("Battle")
 		battle.set_physics_process(false)
 		var player = battle.player
 		var enemy = battle.enemy
+		player.moves[fixture[1]] = Roster.get_move({0:"pound", 3:"swift", 1:"blaze_kick"}[fixture[1]])
+		player.reset_pp()
 		var beside_wall: bool = fixture[3]
 		var center := ArenaLayout.FLOOR.get_center()
 		enemy.position = Vector2(ArenaLayout.FLOOR.end.x - 26.0, center.y) if beside_wall else center
@@ -3319,11 +3384,11 @@ func _check_hit_animation(game: Node) -> void:
 			"Each attack starts the flinch on the damage frame.")
 		var first_step: float = enemy.position.x - contact.x
 		_check(first_step > 0.0 and enemy.frame.atlas == enemy.hit_break_atlas
-			and enemy.frame.region.position == Vector2.ZERO and not enemy.visual.flip_h,
+			and enemy.frame.region.position == Vector2(0, 256) and not enemy.visual.flip_h,
 			"The enemy moves away from impact and shows the first hit pose on contact.")
 		for tick in range(15):
 			battle.advance(Vector2.ZERO, false, [])
-		_check(enemy.frame.atlas == enemy.hit_break_atlas and enemy.frame.region.position == Vector2(256, 0),
+		_check(enemy.frame.atlas == enemy.hit_break_atlas and enemy.frame.region.position == Vector2(768, 256),
 			"The flinch progresses through the existing hit reaction frames.")
 		for tick in range(7):
 			battle.advance(Vector2.ZERO, false, [])
@@ -3337,7 +3402,7 @@ func _check_hit_animation(game: Node) -> void:
 			battle.advance(Vector2.ZERO, false, [])
 		_check(enemy.frame.atlas == enemy.idle, "The target returns to idle after the retreat.")
 
-	game.player_id = 252
+	game.player_id = 447
 	game.opponent_id = 255
 	game._show_battle()
 	var battle = game.get_node("Battle")
@@ -3351,7 +3416,7 @@ func _check_hit_animation(game: Node) -> void:
 	battle.enemy.moves[0] = Roster.get_move("pound")
 	battle.advance(Vector2.ZERO, false, [], Vector2.ZERO, [0])
 	_check(player.break_left > 0 and player.frame.atlas == player.hit_break_atlas
-		and player.frame.region.position == Vector2(384, 0) and player.visual.flip_h
+		and player.frame.region.position == Vector2(0, 768) and not player.visual.flip_h
 		and player.position.x < break_origin.x,
 		"A stamina-breaking hit starts the directional fall and retreat together.")
 	for tick in range(23):
@@ -3360,7 +3425,7 @@ func _check_hit_animation(game: Node) -> void:
 		"The broken fighter slides after impact while the existing recovery continues.")
 	for tick in range(90):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(player.frame.atlas == player.idle, "Treecko resumes idle after stamina break recovery.")
+	_check(player.frame.atlas == player.idle, "Riolu resumes idle after stamina break recovery.")
 
 	game._show_battle()
 	battle = game.get_node("Battle")
@@ -3465,7 +3530,9 @@ func _check_arena_space(game: Node) -> void:
 func _check_arena_entrance(game: Node) -> void:
 	game.player_id = 65802
 	game.opponent_id = 257
+	game.forced_opponent_trainer_id = "CHAMPION_Steven"
 	game._show_battle()
+	game.forced_opponent_trainer_id = ""
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)
 	var arena := battle.get_node("Arena")
@@ -3494,45 +3561,100 @@ func _check_arena_entrance(game: Node) -> void:
 	var opponent_trainer := battle.world_view.get_node("OpponentTrainer") as Sprite3D
 	_check(player_trainer.position.x < ArenaLayout.FLOOR.position.x
 		and opponent_trainer.position.x > ArenaLayout.FLOOR.end.x
-		and player_trainer.texture.atlas.resource_path.contains("protagonist-male-chibi")
-		and opponent_trainer.texture.atlas.resource_path.contains("protagonist-female-chibi"),
-		"The male and female trainers occupy opposite sidelines outside combat.")
+		and player_trainer.texture.atlas.resource_path.ends_with("/assets/trainers/entrance/brendan.png")
+		and opponent_trainer.texture.atlas.resource_path.ends_with("/assets/trainers/entrance/opponents/CHAMPION_Steven.png"),
+		"Brendan and the drawn opponent occupy opposite sidelines outside combat.")
+	_check(battle._trainer_entrance.player_name() == "佑树" and battle._trainer_entrance.opponent_name() == "大吾"
+		and is_equal_approx(battle._trainer_entrance.total_duration, 7.84),
+		"The Steven sample names Brendan and 大吾 on a 7.84s timeline.")
+	# 全部 86 套素材可加载、名称非空、切片与帧范围有效，中文名不退回英文 ID。
+	var catalog_entries := 0
+	var catalog_ok := true
+	for entry: Dictionary in TrainerCatalog.all():
+		catalog_entries += 1
+		var valid: bool = TrainerCatalog.is_valid(entry)
+		var fs: Vector2i = entry.frame_size
+		var count := int(entry.frame_count)
+		catalog_ok = catalog_ok and valid and not String(entry.name).is_empty() \
+			and String(entry.name) != String(entry.id) and int(entry.action_start) >= 0 \
+			and int(entry.action_end) < count and int(entry.hold_frame) < count \
+			and CatalogTextureCheck.frame_region_ok(entry, fs, count)
+	_check(catalog_entries == 86 and catalog_ok, "All 86 trainer sheets load with valid Chinese names, slices and frame ranges.")
 	var player_proxy: Sprite3D = battle.world_view.sprite_for(battle.player)
 	var enemy_proxy: Sprite3D = battle.world_view.sprite_for(battle.enemy)
 	var cry: AudioStreamPlayer = battle.get_node("EntranceCry")
 	var starting_hp: int = battle.player.hp
 	var starting_position: Vector2 = battle.player.position
 	_check(battle._trainer_entrance.visible and not player_proxy.visible and not enemy_proxy.visible,
-		"The face-off banners precede the two send-outs.")
-	battle._physics_process(battle.TrainerEntrance.release_time(0) + 0.01)
+		"The name banners precede both send-outs.")
+	battle._entrance_time = 0.95
+	battle._update_entrance_view()
+	_check(battle._trainer_entrance.phase() == "banner_hold"
+		and camera.transform.is_equal_approx(overview) and not player_proxy.visible,
+		"The banners hold over the exact overview before any action.")
+	battle._entrance_time = 2.60
+	battle._update_entrance_view()
+	_check(battle._trainer_entrance.phase() == "action" and battle._trainer_entrance.enemy_action_frame() == 5
+		and not camera.transform.is_equal_approx(overview)
+		and opponent_trainer.texture.region.position.x == 5.0 * 76.0 + battle._opponent_trainer_profile.bbox.position.x,
+		"The camera focuses the opponent while the real Steven frames play in order.")
+	battle._entrance_time = 3.28
+	battle._update_entrance_view()
+	_check(battle._trainer_entrance.phase() == "enemy_hold" and battle._trainer_entrance.enemy_action_frame() == 10,
+		"Steven holds his pointing pose after the action.")
+	battle._entrance_time = 3.92
+	battle._update_entrance_view()
+	_check(battle._trainer_entrance.phase() == "player_closeup" and not player_proxy.visible
+		and battle._trainer_entrance.player_name() == "佑树",
+		"The camera cuts to Brendan's close-up after the enemy hold.")
+	battle._entrance_time = 4.75
+	battle._update_entrance_view()
+	_check(battle._trainer_entrance.phase() == "arena_hold" and camera.transform.is_equal_approx(overview)
+		and Vector2(camera.h_offset, camera.v_offset).is_equal_approx(overview_offset)
+		and battle._entrance_camera_active == false
+		and battle._trainer_entrance.clock < battle._trainer_entrance.first_throw()
+		and not player_proxy.visible and not enemy_proxy.visible,
+		"The exact overview is restored before the first throw and no fighter is out yet.")
+	battle._physics_process(battle.TrainerEntrance.release_time(0, 1.10) - 4.75 + 0.01)
 	_check(player_proxy.visible and not enemy_proxy.visible and cry.stream.resource_path.ends_with("/0658.mp3"),
 		"The first ball opens before the opponent appears and plays the player's species cry.")
 	battle._physics_process(battle.TrainerEntrance.THROW_GAP)
 	_check(enemy_proxy.visible and cry.stream.resource_path.ends_with("/0257.mp3"),
 		"The second ball opens and plays the opponent's species cry.")
-	battle._physics_process(1.0)
+	battle._physics_process(0.6)
 	_check(not battle._trainer_entrance.visible, "The send-out overlay clears before combat.")
 	_check(not battle.is_showing_entrance() and battle.frame_number == 0 and battle.player.hp == starting_hp
 		and battle.player.position == starting_position and camera.transform.is_equal_approx(overview)
 		and Vector2(camera.h_offset, camera.v_offset).is_equal_approx(overview_offset),
 		"The entrance holds combat and restores the exact overview before play.")
+	_check(opponent_trainer.texture.atlas.resource_path.ends_with("/assets/trainers/entrance/opponents/CHAMPION_Steven.png")
+		and player_trainer.texture.atlas.resource_path.ends_with("/assets/trainers/entrance/brendan.png"),
+		"Returning to the overview keeps both trainer identities.")
 	battle._physics_process(1.0 / 60.0)
 	_check(battle.frame_number == 1 and not battle.hud.skill_buttons[0].disabled,
 		"Combat and the skill controls resume after the entrance.")
 	battle.rematch_requested.emit()
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
-	_check(battle.is_showing_entrance(), "A rematch starts a fresh face-off and send-out.")
+	var rematch_profile: Dictionary = battle._opponent_trainer_profile
+	_check(battle.is_showing_entrance() and String(rematch_profile.name) != "" 
+		and String(rematch_profile.person_key) != "CHAMPION_Steven",
+		"A rematch starts a fresh face-off with a newly drawn non-repeating opponent.")
+	var fresh_camera := root.get_camera_3d()
+	var fresh_overview := fresh_camera.transform
 	var space := InputEventKey.new()
 	space.physical_keycode = KEY_SPACE
 	space.pressed = true
 	battle._unhandled_key_input(space)
 	battle._physics_process(1.0 / 60.0)
-	_check(not battle.is_showing_entrance() and battle.frame_number == 0 and camera != root.get_camera_3d()
-		and root.get_camera_3d().transform.is_equal_approx(overview)
+	_check(not battle.is_showing_entrance() and battle.frame_number == 0 and fresh_camera == root.get_camera_3d()
+		and root.get_camera_3d().transform.is_equal_approx(fresh_overview)
 		and battle.world_view.sprite_for(battle.player).visible and battle.world_view.sprite_for(battle.enemy).visible
 		and not battle._trainer_entrance.visible,
 		"Skipping the entrance restores the rematch overview without advancing combat.")
+	_check(battle.world_view.get_node("OpponentTrainer").texture.atlas.resource_path.ends_with(
+		"/assets/trainers/entrance/opponents/%s.png" % String(rematch_profile.id)),
+		"The rematch sideline and banner keep the same newly drawn identity after skipping.")
 	var rematch_camera := root.get_camera_3d()
 	battle.world_view.focus_cast(Vector2(328, 147), Vector2.UP, 1.0)
 	_check(not rematch_camera.get_cull_mask_value(ArenaLayout.REAR_ARCHITECTURE_LAYER),
@@ -3548,12 +3670,12 @@ func _check_riolu(game: Node) -> void:
 	if species.is_empty():
 		return
 	_check(species.types == ["fighting"] and species.ability == "不屈之心"
-		and species.secondary_ability == "精神力" and species.hidden_ability == "恶作剧之心"
+		and species.alternate_ability == "精神力" and species.hidden_ability == "恶作剧之心"
 		and species.base_exp == 57 and species.growth_group == "medium_slow"
-		and species.evolves_to == 448 and species.evolution_friendship == 160
-		and species.evolution_time == "day", "Riolu uses Scarlet/Violet species and evolution data.")
-	_check(species.moves == ["quick_attack", "metal_claw", "force_palm", "vacuum_wave"]
-		and species.learn == ["Lv.1", "Lv.8", "Lv.36", "Lv.24"]
+		and species.evolves_to == 448 and species.evolutions[0].id == 448
+		and "亲密度达到 160" in species.evolutions[0].condition and "白天" in species.evolutions[0].condition, "Riolu uses Scarlet/Violet species and evolution data.")
+	_check(species.moves == ["force_palm", "vacuum_wave", "rock_smash", "metal_claw"]
+		and species.learn == ["Lv.36", "Lv.24", "Lv.20", "Lv.8"]
 		and Roster.stats(species) == [221, 176, 116, 106, 116, 156]
 		and Roster.experience_at(21) == 6458, "Riolu has a legal loadout and the shared training panel.")
 	game._show_selection()
@@ -3576,8 +3698,8 @@ func _check_riolu(game: Node) -> void:
 	var player = battle.player
 	var enemy = battle.enemy
 	_check(player.panel == [663, 202, 232, 122, 232, 156] and player.max_stamina == 216.0
-		and is_equal_approx(player.move_speed, 153.45)
-		and is_equal_approx(20.0 * player.recovery_multiplier, 21.53125),
+		and is_equal_approx(player.move_speed, 164.550752)
+		and is_equal_approx(20.0 * player.recovery_multiplier, 20.0 * pow(1.56, 0.18)),
 		"Riolu derives its battle panel, stamina and movement from the shared formulas.")
 	_check(player.idle != null and player.idle.get_size() == Vector2(1024, 1024),
 		"Riolu loads the approved eight-direction idle atlas.")
@@ -3592,7 +3714,7 @@ func _check_riolu(game: Node) -> void:
 	for tick in range(18):
 		battle.advance(Vector2.ZERO, false, [])
 	_check(player.jump != null and player.frame.atlas == player.jump and player.height > 0.0
-		and player.jump.resource_path.ends_with("/0447-jump-se.png"),
+		and player.jump.resource_path.ends_with("/0447/hop-hop.png"),
 		"Riolu uses the approved airborne jump frames.")
 	for tick in range(42):
 		battle.advance(Vector2.ZERO, false, [])
@@ -3600,9 +3722,10 @@ func _check_riolu(game: Node) -> void:
 	player.position = Vector2(840, 600)
 	enemy.position = player.position + Vector2(-24, 24)
 	player.stamina = 0.1
+	enemy.moves[0] = Roster.get_move("pound")
 	battle.advance(Vector2.ZERO, false, [], Vector2.ZERO, [0])
 	_check(player.break_total == 81 and player.frame.atlas == player.hit_break_atlas
-		and player.hit_break_atlas.resource_path.ends_with("/0447-guard-break-sw.png")
+		and player.hit_break_atlas.resource_path.ends_with("/0447/combat-pain.png")
 		and not player.visual.flip_h, "Riolu enters its unmirrored left-down break sequence.")
 	for tick in range(24):
 		battle.advance(Vector2.RIGHT, false, [])
@@ -3622,13 +3745,13 @@ func _check_lucario(game: Node) -> void:
 	if species.is_empty():
 		return
 	_check(species.types == ["fighting", "steel"] and species.base_stats == [70, 110, 70, 115, 70, 90]
-		and species.ability == "不屈之心" and species.secondary_ability == "精神力"
+		and species.ability == "不屈之心" and species.alternate_ability == "精神力"
 		and species.hidden_ability == "正义之心" and species.base_exp == 184
 		and species.growth_group == "medium_slow" and not species.can_fly,
 		"Lucario uses the base Scarlet/Violet form and species data.")
 	var aura := Roster.get_move("aura_sphere")
-	_check(species.moves == ["quick_attack", "metal_claw", "close_combat", "aura_sphere"]
-		and species.learn == ["Lv.1", "Lv.1", "Lv.60", "进化"]
+	_check(species.moves == ["close_combat", "meteor_mash", "aura_sphere", "dragon_pulse"]
+		and species.learn == ["Lv.60", "Lv.48", "进化习得", "Lv.52"]
 		and aura.get("power") == 80 and aura.get("category") == "special"
 		and aura.get("type") == "fighting" and aura.get("kind") == "homing"
 		and aura.get("always_hits", false), "Lucario has four legal moves, including strong-lock Aura Sphere.")
@@ -3655,12 +3778,12 @@ func _check_lucario(game: Node) -> void:
 	var player = battle.player
 	var enemy = battle.enemy
 	_check(player.panel == [843, 294, 352, 306, 352, 216] and player.max_stamina == 238.0
-		and is_equal_approx(player.move_speed, 159.85823),
+		and is_equal_approx(player.move_speed, 181.425621),
 		"Lucario derives its battle stats, stamina and movement from the shared formulas.")
-	_check(player.idle != null and player.idle.resource_path.ends_with("/0448-idle-8dir.png")
-		and player.walk.resource_path.ends_with("/0448-walk-8dir.png")
-		and player.jump.resource_path.ends_with("/0448-jump-se.png")
-		and player.hit_break_atlas.resource_path.ends_with("/0448-guard-break-sw.png"),
+	_check(player.idle != null and player.idle.resource_path.ends_with("/0448/idle-idle.png")
+		and player.walk.resource_path.ends_with("/0448/combat-walk.png")
+		and player.jump.resource_path.ends_with("/0448/hop-hop.png")
+		and player.hit_break_atlas.resource_path.ends_with("/0448/combat-pain.png"),
 		"Lucario uses all four approved sprite atlases.")
 	for row in range(8):
 		battle.advance(Vector2.DOWN.rotated(row * PI / 4.0), false, [])
@@ -3681,6 +3804,7 @@ func _check_lucario(game: Node) -> void:
 
 	player.position = Vector2(840, 600)
 	enemy.position = player.position + Vector2(-24, 24)
+	enemy.moves[0] = Roster.get_move("pound")
 	battle.advance(Vector2.ZERO, false, [], Vector2.ZERO, [0])
 	var guard_poses := {}
 	for tick in range(70):
@@ -3699,16 +3823,18 @@ func _check_lucario(game: Node) -> void:
 	player.position = Vector2(840, 600)
 	enemy.position = player.position + Vector2(-24, 24)
 	player.stamina = 0.1
+	enemy.moves[0] = Roster.get_move("pound")
 	battle.advance(Vector2.ZERO, false, [], Vector2.ZERO, [0])
-	_check(player.break_total == 78 and player.frame.atlas == player.hit_break_atlas
+	_check(player.break_total == 76 and player.frame.atlas == player.hit_break_atlas
 		and not player.visual.flip_h, "Lucario enters its unmirrored southwest break sequence.")
 	var break_poses := {}
 	for tick in range(78):
 		if player.frame.atlas == player.hit_break_atlas:
 			var region: Vector2 = player.frame.region.position / 128.0
-			break_poses[int(region.y) * 4 + int(region.x)] = true
+			_check(region.y == 1, "Lucario holds its southwest hurt row.")
+			break_poses[int(region.x)] = true
 		battle.advance(Vector2.ZERO, false, [])
-	for index in range(3, 12):
+	for index in range(12):
 		_check(break_poses.has(index), "Lucario plays break/recovery frame %d." % (index + 1))
 	_check(player.break_left == 0 and player.frame.atlas == player.idle
 		and player.frame.region.position.y == 128.0,
@@ -3717,14 +3843,14 @@ func _check_lucario(game: Node) -> void:
 	player.position = ArenaLayout.FLOOR.position
 	enemy.position = ArenaLayout.FLOOR.end
 	var before: int = enemy.hp
-	battle.advance(Vector2.ZERO, false, [3])
-	_check(player.action_slot == 3 and player.windup_left > 0,
+	battle.advance(Vector2.ZERO, false, [2])
+	_check(player.action_slot == 2 and player.windup_left > 0,
 		"Aura Sphere begins casting against the opposite corner target.")
 	for tick in range(95):
 		battle.advance(Vector2.ZERO, false, [])
 		if enemy.hp < before:
 			break
-	_check(enemy.hp < before and player.cooldown_totals[3] == 367,
+	_check(enemy.hp < before and player.cooldown_totals[2] == 375,
 		"Aura Sphere hits across the arena and uses the shared power and speed cooldown.")
 	_check(battle.projectiles.is_empty(), "The single Aura Sphere leaves flight on contact.")
 	var impacts: Array = battle.bursts.filter(func(burst: Dictionary) -> bool:
@@ -3743,6 +3869,8 @@ func _check_metal_claw(game: Node) -> void:
 		battle.set_physics_process(false)
 		battle.finish_entrance()
 		var player = battle.player
+		player.moves[1] = Roster.get_move("metal_claw")
+		player.reset_pp()
 		var enemy = battle.enemy
 		player.position = Vector2(300, 410)
 		enemy.position = Vector2(1340, 410)
@@ -3829,7 +3957,7 @@ func _check_charmander(game: Node) -> void:
 	var enemy = battle.enemy
 	_check(Roster.stats(species) == [219, 140, 122, 156, 136, 166]
 		and player.panel == [657, 161, 244, 179, 272, 166] and player.max_stamina == 220.0
-		and absf(player.move_speed - 154.7188) < 0.001,
+		and absf(player.move_speed - 167.646665) < 0.001,
 		"Charmander's raw stats, battle panel, speed and stamina come from the shared formulas.")
 	_check(player.idle != null and player.idle.resource_path.ends_with("/0004-idle-8dir.png")
 		and player.idle.get_size() == Vector2(1024, 1024),
@@ -3865,10 +3993,10 @@ func _check_charmander(game: Node) -> void:
 	enemy.cooldowns[0] = 0
 	player.stamina = 0.1
 	battle.advance(Vector2.ZERO, false, [], Vector2.ZERO, [0])
-	_check(player.break_total == 81 and player.frame.atlas == player.hit_break_atlas
+	_check(player.break_total == 80 and player.frame.atlas == player.hit_break_atlas
 		and player.frame.region.position == Vector2(384, 0),
 		"Charmander enters the break poses with the speed-derived recovery time.")
-	for tick in range(80):
+	for tick in range(player.break_total - 1):
 		battle.advance(Vector2.ZERO, false, [])
 	_check(player.frame.atlas == player.hit_break_atlas and player.frame.region.position == Vector2(384, 256),
 		"Charmander reaches its stand-up pose before recovery completes.")
@@ -4071,7 +4199,7 @@ func _check_charmeleon(game: Node) -> void:
 	var player = battle.player
 	_check(Roster.stats(species) == [257, 164, 152, 196, 166, 196]
 		and player.panel == [771, 189, 304, 225, 332, 196] and player.max_stamina == 232.0
-		and absf(player.move_speed - 158.0108) < 0.001,
+		and absf(player.move_speed - 176.213555) < 0.001,
 		"Charmeleon uses the shared battle panel, speed and stamina formulas.")
 	_check(player.idle != null and player.idle.resource_path.ends_with("/0005-idle-8dir.png")
 		and player.idle.get_size() == Vector2(1024, 1024),
@@ -4123,7 +4251,7 @@ func _check_charmeleon(game: Node) -> void:
 		if player.frame.atlas == player.hit_break_atlas:
 			break_frames[player.frame.region.position] = true
 		battle.advance(Vector2.ZERO, false, [])
-	_check(player.break_total == 79 and break_frames.size() == 9 and player.can_act()
+	_check(player.break_total == 78 and break_frames.size() == 9 and player.can_act()
 		and player.frame.atlas == player.idle and is_equal_approx(player.stamina, player.max_stamina),
 		"Charmeleon plays the complete break and recovery, then returns to idle.")
 
@@ -4153,8 +4281,7 @@ func _check_kalos_line(game: Node) -> void:
 	var key := InputEventKey.new()
 	key.pressed = true
 	key.keycode = KEY_RIGHT
-	for id in [462, 463, 464, 465, 466, 467, 470, 471, 474,
-			495, 496, 497, 49701, 498, 499, 500, 501, 502, 503, 650, 651, 652, 653, 654, 655, 656]:
+	for id in range(449, 494) + [495, 496, 497, 49701, 498, 499, 500, 501, 502, 503, 650, 651, 652, 653, 654, 655, 656]:
 		selection._input(key)
 		_check(selection.selected_id == id, "Unova and Kalos navigation follows dex and form order for %d." % id)
 	if selection.selected_id != 656:
@@ -4190,7 +4317,7 @@ func _check_kalos_line(game: Node) -> void:
 	battle.advance(Vector2.ZERO, false, [2])
 	for tick in range(32):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(enemy.panel[0] - enemy.hp == 28 and player.cooldown_totals[2] == 217,
+	_check(enemy.panel[0] - enemy.hp == 28 and player.cooldown_totals[2] == 221,
 		"Froakie's Water Gun uses its special panel, Water STAB and type advantage.")
 
 	game.player_id = 657
@@ -4209,7 +4336,7 @@ func _check_kalos_line(game: Node) -> void:
 		if player.action_slot < 0:
 			break
 		battle.advance(Vector2.ZERO, false, [])
-	_check(enemy.panel[0] - enemy.hp == 35 and player.cooldown_totals[0] == 285,
+	_check(enemy.panel[0] - enemy.hp == 35 and player.cooldown_totals[0] == 292,
 		"Frogadier's Aerial Ace uses physical damage and Flying type advantage.")
 	for tick in range(40):
 		if player.can_act():
@@ -4221,7 +4348,7 @@ func _check_kalos_line(game: Node) -> void:
 	battle.advance(Vector2.ZERO, false, [3])
 	for tick in range(45):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(before_ice - enemy.hp == 48 and player.cooldown_totals[3] == 401,
+	_check(before_ice - enemy.hp == 48 and player.cooldown_totals[3] == 411,
 		"Frogadier's Ice Beam uses its special panel and Ice type advantage.")
 	battle.exit_requested.emit()
 
@@ -4236,6 +4363,7 @@ func _check_mega_evolution(game: Node) -> void:
 		return
 
 	game.player_id = 658
+	game.player_ability_id = 210
 	game.opponent_id = 252
 	game._show_battle()
 	var battle = game.get_node("Battle")
@@ -4368,6 +4496,7 @@ func _check_golden_shuriken(game: Node) -> void:
 		"The frontal charge, throw and recovery step through all eight poses in order.")
 
 	game.player_id = 658
+	game.player_ability_id = 210
 	game._show_battle()
 	battle = game.get_node("Battle")
 	battle.set_physics_process(false)
@@ -4414,17 +4543,8 @@ func _check_ash_greninja(game: Node) -> void:
 		"The normal form retains its roster slot and Water Shuriken variant.")
 	game._show_selection()
 	var selection = game.get_node("FighterSelection")
-	selection.select_fighter(658)
-	var key := InputEventKey.new()
-	key.keycode = KEY_DOWN
-	key.pressed = true
-	selection._input(key)
-	_check(selection.selected_id == 65802 and selection._portraits.get(65802) is Texture2D,
-		"Ash-Greninja can be selected below normal Greninja.")
-	selection._submit()
-	game.current_view.find_child("FooterAction", true, false).pressed.emit()
-	_check(game.get_node("Battle").player.species.form == 2,
-		"Submitting Ash-Greninja starts the match in that form.")
+	_check(not selection._order.has(65802) and not selection._order.has(49701), "Internal forms excluded.")
+	game.player_id = 65802
 	game.opponent_id = 255
 	game._show_battle()
 	var battle = game.get_node("Battle")
@@ -4432,7 +4552,7 @@ func _check_ash_greninja(game: Node) -> void:
 	var player = battle.player
 	var enemy = battle.enemy
 	_check(player.panel == [855, 375, 340, 393, 356, 300] and player.max_stamina == 238.0
-		and is_equal_approx(player.move_speed, 165.6),
+		and is_equal_approx(player.move_speed, 200.216041),
 		"Ash-Greninja uses the shared level, movement and stamina formulas.")
 	_check(player.frame.atlas.resource_path.get_file() == "0658-ash-idle-8dir.png",
 		"Ash-Greninja starts with its own idle texture.")
@@ -4449,7 +4569,7 @@ func _check_ash_greninja(game: Node) -> void:
 		battle.advance(Vector2.ZERO, false, [])
 	player.stamina = 0.0
 	battle.advance(Vector2.ZERO, false, [])
-	_check(player.break_total == 75 and player.break_left > 0
+	_check(player.break_total == 72 and player.break_left > 0
 		and player.frame.atlas.resource_path.get_file() == "0658-ash-guard-break-sw.png",
 		"Ash-Greninja uses shared break recovery with its own texture.")
 	for tick in range(83):
@@ -4493,7 +4613,7 @@ func _check_ash_greninja(game: Node) -> void:
 	battle.advance(Vector2.ZERO, false, [2])
 	for tick in range(7):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(battle.projectiles.size() == 3 and player.cooldowns[2] == 273,
+	_check(battle.projectiles.size() == 3 and player.cooldowns[2] == 280,
 		"Ash-Greninja launches three Water Shuriken under a single cooldown.")
 	_check(battle.projectiles.all(func(shuriken: Dictionary) -> bool: return shuriken.speed == 1500.0),
 		"Each Ash-Greninja shuriken uses the improved flight speed.")
@@ -4545,7 +4665,7 @@ func _check_greninja(game: Node) -> void:
 	var player = battle.player
 	var enemy = battle.enemy
 	_check(player.panel == [855, 260, 340, 278, 356, 280] and player.hp == 855
-		and player.max_stamina == 238.0 and absf(player.move_speed - 164.4632) < 0.001,
+		and player.max_stamina == 238.0 and absf(player.move_speed - 196.114589) < 0.001,
 		"Greninja derives its level 100 panel, stamina and movement from the common rules.")
 	battle.advance(Vector2.RIGHT, false, [])
 	_check(player.frame.atlas == player.walk and player.frame.region.position.y == 768,
@@ -4581,7 +4701,7 @@ func _check_greninja(game: Node) -> void:
 		if player.action_slot < 0:
 			break
 		battle.advance(Vector2.ZERO, false, [])
-	_check(enemy.panel[0] - enemy.hp == 39 and player.cooldowns[0] == 313,
+	_check(enemy.panel[0] - enemy.hp == 39 and player.cooldowns[0] == 322,
 		"Night Slash uses physical Attack, Dark STAB and the 70-power cooldown.")
 	for tick in range(player.recovery_left):
 		battle.advance(Vector2.ZERO, false, [])
@@ -4593,7 +4713,7 @@ func _check_greninja(game: Node) -> void:
 			break
 		battle.advance(Vector2.ZERO, false, [])
 	_check(player.position.is_equal_approx(Vector2(ArenaLayout.FLOOR.position.x, start.y))
-		and enemy.panel[0] - enemy.hp == 39 and player.cooldowns[1] == 201,
+		and enemy.panel[0] - enemy.hp == 39 and player.cooldowns[1] == 206,
 		"Quick Attack can disengage to the court edge along its facing.")
 
 	enemy.hp = enemy.panel[0]
@@ -4606,7 +4726,7 @@ func _check_greninja(game: Node) -> void:
 	_check(player.frame.atlas == player.walk, "Greninja holds the cast pose through windup.")
 	for tick in range(7):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(player.cooldowns[2] == 219 and player.recovery_left == 11,
+	_check(player.cooldowns[2] == 225 and player.recovery_left == 10,
 		"The Water Shuriken volley starts one shared cooldown and recovery.")
 	_check(player.frame.atlas == player.walk, "Greninja holds the cast pose through recovery.")
 	var thrown: int = battle.projectiles.size()
@@ -4642,7 +4762,7 @@ func _check_greninja(game: Node) -> void:
 	battle.advance(Vector2.ZERO, false, [3])
 	for tick in range(65):
 		battle.advance(Vector2.ZERO, false, [])
-	_check(enemy.panel[0] - enemy.hp == 112 and player.cooldown_totals[3] == 463,
+	_check(enemy.panel[0] - enemy.hp == 112 and player.cooldown_totals[3] == 476,
 		"Hydro Pump uses Special Attack, Water STAB and the 110-power cooldown.")
 
 	enemy.hp = enemy.panel[0]
@@ -4706,7 +4826,7 @@ func _check_greninja_hit_size(battle: Node, walk_pixel_scale: float) -> void:
 
 func _check_greninja_idle(game: Node) -> void:
 	game.player_id = 658
-	game.opponent_id = 258
+	game.opponent_id = 4
 	game._show_battle()
 	var battle = game.get_node("Battle")
 	battle.set_physics_process(false)

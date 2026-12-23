@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://iynrxa8fpgpt"
+
+[deps]
+
+files=["res://docs/自由对战登场候选.素材ID.translation", "res://docs/自由对战登场候选.归档名称（非UI文案）.translation", "res://docs/自由对战登场候选.版本.translation", "res://docs/自由对战登场候选.单帧边长.translation", "res://docs/自由对战登场候选.帧数.translation", "res://docs/自由对战登场候选.不同帧数.translation", "res://docs/自由对战登场候选.项目相对路径.translation"]
+
+source_file="res://docs/自由对战登场候选.csv"
+dest_files=["res://docs/自由对战登场候选.素材ID.translation", "res://docs/自由对战登场候选.归档名称（非UI文案）.translation", "res://docs/自由对战登场候选.版本.translation", "res://docs/自由对战登场候选.单帧边长.translation", "res://docs/自由对战登场候选.帧数.translation", "res://docs/自由对战登场候选.不同帧数.translation", "res://docs/自由对战登场候选.项目相对路径.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

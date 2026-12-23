@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+arena (122.0, 140.0) radius=675.031086891426 coverage=25.0%
+arena (900.0, 140.0) radius=477.319091118673 coverage=25.0000033589714%
+arena (900.0, 600.0) radius=337.515543445713 coverage=25.0%
+slam/diagonal #143 ok=true hits=1
+slam/near #143 ok=true hits=1
+slam/chase #143 ok=true hits=1
+slam/dodge #143 ok=true hits=0
+slam/late_shift #143 ok=true hits=1
+slam/early_shift #143 ok=true hits=1
+slam/cancel #143 ok=true hits=0
+slam/air_cancel #143 ok=true hits=0
+slam/interrupt #143 ok=true hits=0
+slam/swap #143 ok=true hits=0
+slam/post_swap #143 ok=true hits=1
+slam/incoming_inside #143 ok=true hits=1
+slam/incoming_outside #143 ok=true hits=0
+slam/substitute #143 ok=true hits=0
+slam/jump #143 ok=true hits=0
+slam/late_jump #143 ok=true hits=1
+slam/cpu #143 ok=true hits=1
+slam/status #143 ok=true hits=1
+slam/immune #143 ok=true hits=1
+slam/already_applied #143 ok=true hits=1
+slam/exit #143 ok=true hits=0
+slam/reenter #143 ok=true hits=1
+slam/rim #143 ok=true hits=1
+slam/outside #143 ok=true hits=0
+slam/fly #143 ok=true hits=0
+slam/ko #143 ok=true hits=0
+slam/caster_swap #143 ok=true hits=0
+slam/edge_rim #143 ok=true hits=1
+slam/edge_outside #143 ok=true hits=0
+slam/corner_rim #143 ok=true hits=1
+slam/corner_outside #143 ok=true hits=0
+slam/no_post_hit #143 ok=true hits=0
+slam/blocked_at_height #143 ok=true hits=0
+slam/no_target #143 ok=true hits=0
+slam/wave_interrupt #143 ok=true hits=0
+slam/dash_out #143 ok=true hits=0
+slam/pressure #143 ok=true hits=1
+slam/loadout #317 ok=true hits=1
+slam/loadout #321 ok=true hits=1
+slam/loadout #327 ok=true hits=1
+slam/loadout #364 ok=true hits=1
+slam/loadout #422 ok=true hits=1
+slam/loadout #432 ok=true hits=1
+slam/loadout #36 ok=true hits=1
+slam/loadout #39 ok=true hits=1
+slam/loadout #45 ok=true hits=1
+slam/loadout #53 ok=true hits=1
+slam/loadout #61 ok=true hits=1
+slam/loadout #143 ok=true hits=1
+slam/loadout #172 ok=true hits=1
+clash held=150 ready=150
+BODY SLAM RUNTIME cases=51 failures=0

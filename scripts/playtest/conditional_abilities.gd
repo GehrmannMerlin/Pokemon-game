@@ -14,7 +14,7 @@ const DETAILS := {
 	77: "带有混乱标记时，对手常规命中率 ×0.5。",
 	79: "同性目标威力 ×1.25，异性 ×0.75。任一方无性别则不变。",
 	80: "受到攻击并触发畏缩判定时，速度提高 1 级。",
-	83: "受到攻击并触发要害判定时，物攻升至 +6。",
+	83: "被击中要害后，物攻升至 +6（同帧多次触发只结算一次）。",
 	84: "在场期间失去携带物，速度翻倍，换下后解除。",
 	88: "出场时对方物防低于特防则物攻 +1，否则特攻 +1。",
 	94: "晴天特攻 ×1.5，每个晴天结算点损失最大 HP 的 1/8。",
@@ -28,7 +28,7 @@ const DETAILS := {
 	155: "受到虫、幽灵、恶属性攻击伤害或威吓时，速度提高 1 级。",
 	159: "沙暴中岩石、地面、钢属性招式威力 ×1.3，并免沙暴伤害。",
 	172: "对手实际降低自身能力时，特攻提高 2 级。",
-	210: "以招式击倒对手后，物攻、特攻、速度各 +1，每场一次。保留原有形态流程。",
+	210: "普通甲贺忍蛙可按 Enter 变身为小智版。用招式直接击倒对手后，攻击、特攻和速度各提高1级，变身前后合计每场一次。",
 }
 
 # PokeAPI pokemon_species.gender_rate, in eighths. Unlisted species use 4/8.
@@ -115,8 +115,7 @@ static func moody(stages: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 	return result
 
 
-static func reactive_stages(id: int, move: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
-	var number := int(move.get("official_move_id", 0))
+static func reactive_stages(id: int, move: Dictionary, _rng: RandomNumberGenerator) -> Dictionary:
 	match id:
 		133:
 			if move.category == "physical":
@@ -127,8 +126,4 @@ static func reactive_stages(id: int, move: Dictionary, rng: RandomNumberGenerato
 		155:
 			if move.type in ["dark", "bug", "ghost"]:
 				return {"speed": 1}
-		83:
-			var rank := int(move.get("official_secondary", {}).get("crit_rate", 1 if number in HIGH_CRIT else 0))
-			if rng.randi_range(1, [24, 8, 2, 1][clampi(rank, 0, 3)]) == 1:
-				return {"attack": 12}
 	return {}

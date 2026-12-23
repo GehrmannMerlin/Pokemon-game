@@ -1,0 +1,167 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK lifeorb PASS registered in HeldItems catalog
+ITEM_CHECK lifeorb PASS boosts damage (17 -> 21) and costs floor(max HP/10)=85 once, item kept
+ITEM_CHECK lifeorb PASS five hits in one cast pay the recoil once (events=1, hp=770)
+ITEM_CHECK lifeorb PASS hitting a substitute also pays once per cast
+ITEM_CHECK lifeorb PASS a missed move pays no Life Orb recoil
+ITEM_CHECK lifeorb PASS type immunity pays no recoil
+ITEM_CHECK lifeorb PASS Shift dodge pays no recoil
+ITEM_CHECK lifeorb PASS Magic Guard keeps the boost but ignores the recoil
+ITEM_CHECK lifeorb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK lifeorb PASS switch out/in clears temporary item state and keeps held item (held=lifeorb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK lifeorb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK lifeorb PASS Unnerve does not block a non-berry item
+ITEM_CHECK shellbell PASS registered in HeldItems catalog
+ITEM_CHECK shellbell PASS 11+9+15+12+13 cumulative restores 7 HP (hp=107)
+ITEM_CHECK shellbell PASS real hit heals floor(damage/8) at least 1 (loss=17 heal=2)
+ITEM_CHECK shellbell PASS full HP stores no overdue heal
+ITEM_CHECK shellbell PASS total 44 only pays the new 1/8 increment (hp=100)
+ITEM_CHECK shellbell PASS heal block stops the healing
+ITEM_CHECK shellbell PASS blocked shares are not paid later (hp=100)
+ITEM_CHECK shellbell PASS substitute HP does not count toward Shell Bell
+ITEM_CHECK shellbell PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK shellbell PASS switch out/in clears temporary item state and keeps held item (held=shellbell lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK shellbell PASS rematch restores configured item and clears temporary state
+ITEM_CHECK shellbell PASS Unnerve does not block a non-berry item
+ITEM_CHECK rockyhelmet PASS registered in HeldItems catalog
+ITEM_CHECK rockyhelmet PASS three contact hits on 600 HP attacker cost 300 total (hp=300)
+ITEM_CHECK rockyhelmet PASS one hit deducts exactly once (hp=500)
+ITEM_CHECK rockyhelmet PASS the hit that knocks out the holder still reflects helmet damage (f.hp=500)
+ITEM_CHECK rockyhelmet PASS ranged non-contact hit does not trigger the helmet
+ITEM_CHECK rockyhelmet PASS hitting a substitute does not trigger the helmet
+ITEM_CHECK rockyhelmet PASS Magic Guard blocks helmet recoil
+ITEM_CHECK rockyhelmet PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK rockyhelmet PASS switch out/in clears temporary item state and keeps held item (held=rockyhelmet lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK rockyhelmet PASS rematch restores configured item and clears temporary state
+ITEM_CHECK rockyhelmet PASS Unnerve does not block a non-berry item
+ITEM_CHECK protectivepads PASS registered in HeldItems catalog
+ITEM_CHECK protectivepads PASS pads block Rocky Helmet while the hit still lands
+ITEM_CHECK protectivepads PASS pads block contact passives (with=0 without=1 markers)
+ITEM_CHECK protectivepads PASS pads block Sticky Barb transfer
+ITEM_CHECK protectivepads PASS pads do not stop the move's own recoil
+ITEM_CHECK protectivepads PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK protectivepads PASS switch out/in clears temporary item state and keeps held item (held=protectivepads lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK protectivepads PASS rematch restores configured item and clears temporary state
+ITEM_CHECK protectivepads PASS Unnerve does not block a non-berry item
+ITEM_CHECK punchingglove PASS registered in HeldItems catalog
+ITEM_CHECK punchingglove PASS punch moves get x1.1 and lose contact; non-punch moves are unchanged
+ITEM_CHECK punchingglove PASS damage stacks with Iron Fist (15 -> 17 -> 19 -> 20)
+ITEM_CHECK punchingglove PASS Tough Claws uses actual contact with punchingglove (base=15 glove=17 observed=17)
+ITEM_CHECK punchingglove PASS Tough Claws uses actual contact with protectivepads (base=15 glove=17 observed=20)
+ITEM_CHECK punchingglove PASS punch move with glove does not trigger Rocky Helmet
+ITEM_CHECK punchingglove PASS non-punch contact still triggers Rocky Helmet (hp=500)
+ITEM_CHECK punchingglove PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK punchingglove PASS switch out/in clears temporary item state and keeps held item (held=punchingglove lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK punchingglove PASS rematch restores configured item and clears temporary state
+ITEM_CHECK punchingglove PASS Unnerve does not block a non-berry item
+ITEM_CHECK kingsrock PASS registered in HeldItems catalog
+ITEM_CHECK kingsrock PASS multi-hit cast rolls once and applies 30-frame flinch (markers=1 dur=30)
+ITEM_CHECK kingsrock PASS flinch protection lasts 90 frames
+ITEM_CHECK kingsrock PASS failed 10% roll adds nothing
+ITEM_CHECK kingsrock PASS the same cast never rolls a second time for the same target
+ITEM_CHECK kingsrock PASS a move that already flinches does not get an extra item roll
+ITEM_CHECK kingsrock PASS inner_focus blocks the extra flinch check
+ITEM_CHECK kingsrock PASS cloak blocks the extra flinch check
+ITEM_CHECK kingsrock PASS sleep blocks the extra flinch check
+ITEM_CHECK kingsrock PASS frozen blocks the extra flinch check
+ITEM_CHECK kingsrock PASS stench blocks the extra flinch check
+ITEM_CHECK kingsrock PASS already_flinched blocks the extra flinch check
+ITEM_CHECK kingsrock PASS guard blocks the extra flinch check
+ITEM_CHECK kingsrock PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK kingsrock PASS switch out/in clears temporary item state and keeps held item (held=kingsrock lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK kingsrock PASS rematch restores configured item and clears temporary state
+ITEM_CHECK kingsrock PASS Unnerve does not block a non-berry item
+ITEM_CHECK razorfang PASS registered in HeldItems catalog
+ITEM_CHECK razorfang PASS multi-hit cast rolls once and applies 30-frame flinch (markers=1 dur=30)
+ITEM_CHECK razorfang PASS flinch protection lasts 90 frames
+ITEM_CHECK razorfang PASS failed 10% roll adds nothing
+ITEM_CHECK razorfang PASS the same cast never rolls a second time for the same target
+ITEM_CHECK razorfang PASS a move that already flinches does not get an extra item roll
+ITEM_CHECK razorfang PASS inner_focus blocks the extra flinch check
+ITEM_CHECK razorfang PASS cloak blocks the extra flinch check
+ITEM_CHECK razorfang PASS sleep blocks the extra flinch check
+ITEM_CHECK razorfang PASS frozen blocks the extra flinch check
+ITEM_CHECK razorfang PASS stench blocks the extra flinch check
+ITEM_CHECK razorfang PASS already_flinched blocks the extra flinch check
+ITEM_CHECK razorfang PASS guard blocks the extra flinch check
+ITEM_CHECK razorfang PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK razorfang PASS switch out/in clears temporary item state and keeps held item (held=razorfang lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK razorfang PASS rematch restores configured item and clears temporary state
+ITEM_CHECK razorfang PASS Unnerve does not block a non-berry item
+ITEM_CHECK mirrorherb PASS registered in HeldItems catalog
+ITEM_CHECK mirrorherb PASS copies only the actual positive gains from Shell Smash and consumes (t stages={ "attack": 2, "defense": 0, "special_attack": 2, "special_defense": 0, "speed": 2, "accuracy": 0, "evasion": 0 })
+ITEM_CHECK mirrorherb PASS at +5 speed Agility only copies the actual +1; both holders do not recurse (f=2 t=6 f_item=mirrorherb)
+ITEM_CHECK mirrorherb PASS no room to copy means the herb is not consumed
+ITEM_CHECK mirrorherb PASS copies the +2 gained, not the target's total stage
+ITEM_CHECK mirrorherb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK mirrorherb PASS same-frame repeated consumption commits once
+ITEM_CHECK mirrorherb PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK mirrorherb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK mirrorherb PASS Unnerve does not block a non-berry item
+ITEM_CHECK covertcloak PASS registered in HeldItems catalog
+ITEM_CHECK covertcloak PASS blocks Bulldoze speed drop while damage still applies (dmg=34 speed=0)
+ITEM_CHECK covertcloak PASS blocks Thunder Punch's paralysis secondary
+ITEM_CHECK covertcloak PASS control without the cloak applies paralysis
+ITEM_CHECK covertcloak PASS blocks Bite's flinch secondary
+ITEM_CHECK covertcloak PASS status moves String Shot and Thunder Wave are not blocked (speed=-2 major=麻痹)
+ITEM_CHECK covertcloak PASS primary trapping survives Cloak and keeps Grip Claw duration
+ITEM_CHECK covertcloak PASS damage, stamina break and attacker's Life Orb cost remain (dmg=27 stamina=0.0 atk_hp=770)
+ITEM_CHECK covertcloak PASS does not suppress Rough Skin passive (indirect=75)
+ITEM_CHECK covertcloak PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK covertcloak PASS switch out/in clears temporary item state and keeps held item (held=covertcloak lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK covertcloak PASS rematch restores configured item and clears temporary state
+ITEM_CHECK covertcloak PASS Unnerve does not block a non-berry item
+ITEM_CHECK abilityshield PASS registered in HeldItems catalog
+ITEM_CHECK abilityshield PASS Mold Breaker bypasses Levitate only without the shield (with=0 without=34)
+ITEM_CHECK abilityshield PASS Ability Shield prevents Neutralizing Gas suppression
+ITEM_CHECK abilityshield PASS control: gas suppresses an unprotected ability
+ITEM_CHECK abilityshield PASS Trace cannot copy while the shield is held
+ITEM_CHECK abilityshield PASS Transform copies Levitate even while shielded
+ITEM_CHECK abilityshield PASS copied Levitate remains shielded against Mold Breaker
+ITEM_CHECK abilityshield PASS restore non-default shielded ability after Transform
+ITEM_CHECK abilityshield PASS control: Transform takes the opponent's ability
+ITEM_CHECK abilityshield PASS control: Trace copies Levitate
+ITEM_CHECK abilityshield PASS Dragon Tail vs Suction Cups shield=false
+ITEM_CHECK abilityshield PASS Perish Song vs Soundproof shield=false
+ITEM_CHECK abilityshield PASS Explosion vs Damp shield=false
+ITEM_CHECK abilityshield PASS roll 60 vs Wonder Skin shield=false
+ITEM_CHECK abilityshield PASS String Shot vs Clear Body shield=false
+ITEM_CHECK abilityshield PASS confusion vs Own Tempo shield=false
+ITEM_CHECK abilityshield PASS flinch vs Shield Dust shield=false
+ITEM_CHECK abilityshield PASS Dragon Tail vs Suction Cups shield=true
+ITEM_CHECK abilityshield PASS Perish Song vs Soundproof shield=true
+ITEM_CHECK abilityshield PASS Explosion vs Damp shield=true
+ITEM_CHECK abilityshield PASS roll 60 vs Wonder Skin shield=true
+ITEM_CHECK abilityshield PASS String Shot vs Clear Body shield=true
+ITEM_CHECK abilityshield PASS confusion vs Own Tempo shield=true
+ITEM_CHECK abilityshield PASS flinch vs Shield Dust shield=true
+ITEM_CHECK abilityshield PASS stage drops still apply (attack 0 -> -1)
+ITEM_CHECK abilityshield PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK abilityshield PASS switch out/in clears temporary item state and keeps held item (held=abilityshield lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK abilityshield PASS rematch restores configured item and clears temporary state
+ITEM_CHECK abilityshield PASS Unnerve does not block a non-berry item
+ITEM_CHECK loadeddice PASS registered in HeldItems catalog
+ITEM_CHECK loadeddice PASS Loaded Dice count helper: 4/5 override, fixed 3-hit stays 3, Skill Link stays 5
+ITEM_CHECK loadeddice PASS Water Shuriken roll branch 4 produced 4 and keeps the dice
+ITEM_CHECK loadeddice PASS Water Shuriken roll branch 5 produced 5 and keeps the dice
+ITEM_CHECK loadeddice PASS both 4-hit and 5-hit branches reachable
+ITEM_CHECK loadeddice PASS fixed 3-hit multi-hit move is unchanged by Loaded Dice
+ITEM_CHECK loadeddice PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK loadeddice PASS switch out/in clears temporary item state and keeps held item (held=loadeddice lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK loadeddice PASS rematch restores configured item and clears temporary state
+ITEM_CHECK loadeddice PASS Unnerve does not block a non-berry item
+
+三期批次B 实战矩阵：11/11 ID 已执行，checks=151 fails=0
+ITEM_RESULT lifeorb PASS checks=12 failures=0
+ITEM_RESULT shellbell PASS checks=12 failures=0
+ITEM_RESULT rockyhelmet PASS checks=11 failures=0
+ITEM_RESULT protectivepads PASS checks=9 failures=0
+ITEM_RESULT punchingglove PASS checks=11 failures=0
+ITEM_RESULT kingsrock PASS checks=17 failures=0
+ITEM_RESULT razorfang PASS checks=17 failures=0
+ITEM_RESULT mirrorherb PASS checks=10 failures=0
+ITEM_RESULT covertcloak PASS checks=13 failures=0
+ITEM_RESULT abilityshield PASS checks=29 failures=0
+ITEM_RESULT loadeddice PASS checks=10 failures=0
+held_item_phase3_b_test exit=0 errors=0

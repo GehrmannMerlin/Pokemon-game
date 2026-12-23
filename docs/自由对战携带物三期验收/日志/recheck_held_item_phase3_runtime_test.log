@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHOICE power=40 total=240 waited=240 movement=108.00 switch=true bypass=false
+CHOICE power=80 total=420 waited=420 movement=108.00 switch=true bypass=false
+CHOICE power=120 total=600 waited=600 movement=108.00 switch=true bypass=false
+DIAGONAL 水枪 AI=false range=1807.63 loss=24 orb=66
+DIAGONAL 水枪 AI=true range=1807.63 loss=6 orb=69
+DIAGONAL 高速星星 AI=false range=1807.63 loss=18 orb=66
+DIAGONAL 高速星星 AI=true range=1807.63 loss=18 orb=69
+CLASH duration=150 orb=0 heal=43
+GEM CLASH met=true items=normalgem/normalgem
+RING Ghost/Rock=8 Rock=8
+UNNERVE rechecked five flavor berries, Starf and Micle
+SWAP reverse=false card= pack=ejectpack
+SWAP reverse=true card= pack=ejectpack
+PRESSURE last 2 PP -> 10 CD=215
+GEM losses=[21, 21, 21, 21, 21]
+PIXILATE released=true loss=8 item=normalgem
+GUTS physical=17 -> 24
+ORB ability=62 status=灼伤 hp=500 speed=100 toxic=1
+ORB ability=95 status=灼伤 hp=500 speed=150 toxic=1
+ORB ability=90 status=剧毒 hp=600 speed=100 toxic=2
+DRAW result=平局 hp=0/0
+RUNTIME checks=47 failures=0
+held_item_phase3_runtime_test exit=0 errors=0

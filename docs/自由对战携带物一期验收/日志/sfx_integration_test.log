@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Sfx 常量 77 个，总时长 59.73s。
+WARNING: 招式没有专属音效，已静默跳过：刺耳声（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1841)
+       [4] _take_input (res://scenes/playtest/battle.gd:1653)
+       [5] advance (res://scenes/playtest/battle.gd:1123)
+       [6] _physics_process (res://scenes/playtest/battle.gd:1050)
+All sound effect checks passed.

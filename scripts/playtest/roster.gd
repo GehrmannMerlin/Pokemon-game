@@ -1,5 +1,6 @@
 extends RefCounted
 
+const TerrainMoves = preload("res://scripts/playtest/terrain_moves.gd")
 const DATA = preload("res://assets/pokemon/data/hoenn_sv.gd")
 const STARTERS = preload("res://assets/pokemon/data/starters_sv.gd")
 const KANTO = preload("res://assets/pokemon/data/kanto.gd")
@@ -21,8 +22,13 @@ const TYPE_NAMES := {
 }
 
 
+const BATTLE_MOVES_PATH := "res://assets/pokemon/data/battle_moves.json"
+
 static var _species: Array[Dictionary] = []
+static var _internal_forms: Dictionary = {}
 static var _species_ready := false
+static var _battle_moves: Dictionary = {}
+static var _battle_moves_ready := false
 
 
 static func all() -> Array[Dictionary]:
@@ -31,6 +37,9 @@ static func all() -> Array[Dictionary]:
 		var sources: Array = [GEN34.SPECIES, DATA.SPECIES, STARTERS.SPECIES, KANTO.SPECIES, EVOLUTION_DESCENDANTS.SPECIES, JOHTO.SPECIES]
 		for source: Array in sources:
 			for species: Dictionary in source:
+				if not species.get("catalog_visible",true):
+					_internal_forms[playtest_id(species)] = species
+					continue
 				var dex := int(species.get("id", 0))
 				if dex < 252 or dex > 493 or int(species.get("form", 0)) != 0:
 					_species.append(species)
@@ -51,7 +60,12 @@ static func get_species(id: int) -> Dictionary:
 	for species in all():
 		if playtest_id(species) == id:
 			return species
-	return {}
+	return _internal_forms.get(id,{})
+
+
+static func selectable(id: int) -> bool:
+	var species := get_species(id)
+	return not species.is_empty() and species.get("catalog_visible",true)
 
 
 static func portrait(species: Dictionary) -> Texture2D:
@@ -64,8 +78,31 @@ static func stats(species: Dictionary, level: int = PLAYTEST_LEVEL,
 	return Training.calculate(species.get("base_stats", []), level, PRESET_IVS, PRESET_EVS, nature)
 
 
+static func _ensure_battle_moves() -> void:
+	if _battle_moves_ready:
+		return
+	_battle_moves_ready = true
+	if not FileAccess.file_exists(BATTLE_MOVES_PATH):
+		return
+	var file := FileAccess.open(BATTLE_MOVES_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if parsed is Dictionary:
+		var raw: Variant = parsed.get("moves", {})
+		if raw is Dictionary:
+			_battle_moves = raw
+
+
 static func get_move(id: String) -> Dictionary:
-	return DATA.MOVES.get(id, KANTO.MOVES.get(id, JOHTO.MOVES.get(id, GEN34.MOVES.get(id, {}))))
+	if TerrainMoves.MOVES.has(id): return TerrainMoves.MOVES[id]
+	if DATA.MOVES.has(id): return DATA.MOVES[id]
+	if KANTO.MOVES.has(id): return KANTO.MOVES[id]
+	if JOHTO.MOVES.has(id): return JOHTO.MOVES[id]
+	if GEN34.MOVES.has(id): return GEN34.MOVES[id]
+	_ensure_battle_moves()
+	return _battle_moves.get(id, {})
 
 
 static func loadout(species: Dictionary) -> Array[Dictionary]:

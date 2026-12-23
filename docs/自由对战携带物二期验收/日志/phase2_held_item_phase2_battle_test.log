@@ -1,0 +1,732 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK cheriberry PASS registered in HeldItems catalog
+ITEM_CHECK cheriberry PASS real status application triggers and clears 麻痹
+ITEM_CHECK cheriberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK cheriberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK cheriberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK cheriberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK cheriberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK cheriberry PASS consumed holder switches out empty
+ITEM_CHECK cheriberry PASS consumed holder returns without restoring the item
+ITEM_CHECK cheriberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chestoberry PASS registered in HeldItems catalog
+ITEM_CHECK chestoberry PASS real status application triggers and clears 睡眠
+ITEM_CHECK chestoberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK chestoberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK chestoberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK chestoberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chestoberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chestoberry PASS consumed holder switches out empty
+ITEM_CHECK chestoberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chestoberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK pechaberry PASS registered in HeldItems catalog
+ITEM_CHECK pechaberry PASS real status application triggers and clears 中毒
+ITEM_CHECK pechaberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK pechaberry PASS Unnerve blocks 中毒 while the opposing holder is active
+ITEM_CHECK pechaberry PASS status berry retries after Unnerve source faints
+ITEM_CHECK pechaberry PASS Klutz suppresses status berry until the status remains eligible
+ITEM_CHECK pechaberry PASS Pecha Berry cures Toxic and resets its escalation counter
+ITEM_CHECK pechaberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK pechaberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK pechaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK pechaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK pechaberry PASS consumed holder switches out empty
+ITEM_CHECK pechaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK pechaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK rawstberry PASS registered in HeldItems catalog
+ITEM_CHECK rawstberry PASS real status application triggers and clears 灼伤
+ITEM_CHECK rawstberry PASS does not cure unrelated status 麻痹
+ITEM_CHECK rawstberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK rawstberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK rawstberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK rawstberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK rawstberry PASS consumed holder switches out empty
+ITEM_CHECK rawstberry PASS consumed holder returns without restoring the item
+ITEM_CHECK rawstberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK aspearberry PASS registered in HeldItems catalog
+ITEM_CHECK aspearberry PASS real status application triggers and clears 冰冻
+ITEM_CHECK aspearberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK aspearberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK aspearberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK aspearberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK aspearberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK aspearberry PASS consumed holder switches out empty
+ITEM_CHECK aspearberry PASS consumed holder returns without restoring the item
+ITEM_CHECK aspearberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK persimberry PASS registered in HeldItems catalog
+ITEM_CHECK persimberry PASS real status application triggers and clears 混乱
+ITEM_CHECK persimberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK persimberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK persimberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK persimberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK persimberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK persimberry PASS consumed holder switches out empty
+ITEM_CHECK persimberry PASS consumed holder returns without restoring the item
+ITEM_CHECK persimberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK lumberry PASS registered in HeldItems catalog
+ITEM_CHECK lumberry PASS real status application triggers and clears 灼伤
+ITEM_CHECK lumberry PASS does not consume while no curable status exists
+ITEM_CHECK lumberry PASS Unnerve blocks 灼伤 while the opposing holder is active
+ITEM_CHECK lumberry PASS status berry retries after Unnerve source faints
+ITEM_CHECK lumberry PASS Klutz suppresses status berry until the status remains eligible
+ITEM_CHECK lumberry PASS Lum Berry recognizes the simultaneous major status and confusion
+ITEM_CHECK lumberry PASS Lum clears both conditions and timers: held= major= effects=[] pulses=[] toxic=1 cures=["混乱", "剧毒"]
+ITEM_CHECK lumberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK lumberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK lumberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK lumberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK lumberry PASS consumed holder switches out empty
+ITEM_CHECK lumberry PASS consumed holder returns without restoring the item
+ITEM_CHECK lumberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK oranberry PASS registered in HeldItems catalog
+ITEM_CHECK oranberry PASS real low HP tick consumes and restores configured HP
+ITEM_CHECK oranberry PASS does not consume above configured HP threshold
+ITEM_CHECK oranberry PASS Klutz blocks recovery berry
+ITEM_CHECK oranberry PASS opposing Unnerve blocks recovery berry
+ITEM_CHECK oranberry PASS Klutz suppresses the qualifying recovery event
+ITEM_CHECK oranberry PASS Unnerve blocks this berry's recovery event
+ITEM_CHECK oranberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK oranberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK oranberry PASS consumed holder switches out empty
+ITEM_CHECK oranberry PASS consumed holder returns without restoring the item
+ITEM_CHECK oranberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK liechiberry PASS registered in HeldItems catalog
+ITEM_CHECK liechiberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK liechiberry PASS real battle tick consumes at the quarter HP threshold and raises attack
+ITEM_CHECK liechiberry PASS Gluttony consumes at the half HP boundary and raises attack
+ITEM_CHECK liechiberry PASS Klutz blocks low HP berry
+ITEM_CHECK liechiberry PASS opposing Unnerve blocks low HP berry
+ITEM_CHECK liechiberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK liechiberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK liechiberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK liechiberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK liechiberry PASS consumed holder switches out empty
+ITEM_CHECK liechiberry PASS consumed holder returns without restoring the item
+ITEM_CHECK liechiberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK ganlonberry PASS registered in HeldItems catalog
+ITEM_CHECK ganlonberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK ganlonberry PASS real battle tick consumes at the quarter HP threshold and raises defense
+ITEM_CHECK ganlonberry PASS Gluttony consumes at the half HP boundary and raises defense
+ITEM_CHECK ganlonberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK ganlonberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK ganlonberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK ganlonberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK ganlonberry PASS consumed holder switches out empty
+ITEM_CHECK ganlonberry PASS consumed holder returns without restoring the item
+ITEM_CHECK ganlonberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK salacberry PASS registered in HeldItems catalog
+ITEM_CHECK salacberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK salacberry PASS real battle tick consumes at the quarter HP threshold and raises speed
+ITEM_CHECK salacberry PASS Gluttony consumes at the half HP boundary and raises speed
+ITEM_CHECK salacberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK salacberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK salacberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK salacberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK salacberry PASS consumed holder switches out empty
+ITEM_CHECK salacberry PASS consumed holder returns without restoring the item
+ITEM_CHECK salacberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK petayaberry PASS registered in HeldItems catalog
+ITEM_CHECK petayaberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK petayaberry PASS real battle tick consumes at the quarter HP threshold and raises special_attack
+ITEM_CHECK petayaberry PASS Gluttony consumes at the half HP boundary and raises special_attack
+ITEM_CHECK petayaberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK petayaberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK petayaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK petayaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK petayaberry PASS consumed holder switches out empty
+ITEM_CHECK petayaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK petayaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK apicotberry PASS registered in HeldItems catalog
+ITEM_CHECK apicotberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK apicotberry PASS real battle tick consumes at the quarter HP threshold and raises special_defense
+ITEM_CHECK apicotberry PASS Gluttony consumes at the half HP boundary and raises special_defense
+ITEM_CHECK apicotberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK apicotberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK apicotberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK apicotberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK apicotberry PASS consumed holder switches out empty
+ITEM_CHECK apicotberry PASS consumed holder returns without restoring the item
+ITEM_CHECK apicotberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK weaknesspolicy PASS registered in HeldItems catalog
+ITEM_CHECK weaknesspolicy PASS super-effective fixture is valid
+ITEM_CHECK weaknesspolicy PASS real direct hit consumes and settles configured +2 attack stage(s)
+ITEM_CHECK weaknesspolicy PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK weaknesspolicy PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK weaknesspolicy PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK weaknesspolicy PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK weaknesspolicy PASS consumed holder switches out empty
+ITEM_CHECK weaknesspolicy PASS consumed holder returns without restoring the item
+ITEM_CHECK weaknesspolicy PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK absorbbulb PASS registered in HeldItems catalog
+ITEM_CHECK absorbbulb PASS fixture move matches registry trigger
+ITEM_CHECK absorbbulb PASS real direct hit consumes and settles configured +1 special_attack stage(s)
+ITEM_CHECK absorbbulb PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK absorbbulb PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK absorbbulb PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK absorbbulb PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK absorbbulb PASS consumed holder switches out empty
+ITEM_CHECK absorbbulb PASS consumed holder returns without restoring the item
+ITEM_CHECK absorbbulb PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK cellbattery PASS registered in HeldItems catalog
+ITEM_CHECK cellbattery PASS fixture move matches registry trigger
+ITEM_CHECK cellbattery PASS real direct hit consumes and settles configured +1 attack stage(s)
+ITEM_CHECK cellbattery PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK cellbattery PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK cellbattery PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK cellbattery PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK cellbattery PASS consumed holder switches out empty
+ITEM_CHECK cellbattery PASS consumed holder returns without restoring the item
+ITEM_CHECK cellbattery PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK luminousmoss PASS registered in HeldItems catalog
+ITEM_CHECK luminousmoss PASS fixture move matches registry trigger
+ITEM_CHECK luminousmoss PASS real direct hit consumes and settles configured +1 special_defense stage(s)
+ITEM_CHECK luminousmoss PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK luminousmoss PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK luminousmoss PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK luminousmoss PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK luminousmoss PASS consumed holder switches out empty
+ITEM_CHECK luminousmoss PASS consumed holder returns without restoring the item
+ITEM_CHECK luminousmoss PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK snowball PASS registered in HeldItems catalog
+ITEM_CHECK snowball PASS fixture move matches registry trigger
+ITEM_CHECK snowball PASS real direct hit consumes and settles configured +1 attack stage(s)
+ITEM_CHECK snowball PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK snowball PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK snowball PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK snowball PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK snowball PASS consumed holder switches out empty
+ITEM_CHECK snowball PASS consumed holder returns without restoring the item
+ITEM_CHECK snowball PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK keeberry PASS registered in HeldItems catalog
+ITEM_CHECK keeberry PASS fixture move matches registry trigger
+ITEM_CHECK keeberry PASS real direct hit consumes and settles configured +1 defense stage(s)
+ITEM_CHECK keeberry PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK keeberry PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK keeberry PASS Unnerve blocks this berry's real damage taken trigger
+ITEM_CHECK keeberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK keeberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK keeberry PASS consumed holder switches out empty
+ITEM_CHECK keeberry PASS consumed holder returns without restoring the item
+ITEM_CHECK keeberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK marangaberry PASS registered in HeldItems catalog
+ITEM_CHECK marangaberry PASS fixture move matches registry trigger
+ITEM_CHECK marangaberry PASS real direct hit consumes and settles configured +1 special_defense stage(s)
+ITEM_CHECK marangaberry PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK marangaberry PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK marangaberry PASS Unnerve blocks this berry's real damage taken trigger
+ITEM_CHECK marangaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK marangaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK marangaberry PASS consumed holder switches out empty
+ITEM_CHECK marangaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK marangaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK whiteherb PASS registered in HeldItems catalog
+ITEM_CHECK whiteherb PASS real externally caused stage drop consumes herb and restores negative stages
+ITEM_CHECK whiteherb PASS positive stage change does not consume herb
+ITEM_CHECK whiteherb PASS Contrary reverses the external batch, White Herb resets the resulting negative stage and preserves positive stages
+ITEM_CHECK whiteherb PASS without White Herb, Contrary keeps the resulting negative defense stage
+ITEM_CHECK whiteherb PASS Klutz suppresses stage restoration or immunity in a real stage change
+ITEM_CHECK whiteherb PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK whiteherb PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK whiteherb PASS consumed holder switches out empty
+ITEM_CHECK whiteherb PASS consumed holder returns without restoring the item
+ITEM_CHECK whiteherb PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK clearamulet PASS registered in HeldItems catalog
+ITEM_CHECK clearamulet PASS blocks an opponent-caused stat drop and keeps the amulet
+ITEM_CHECK clearamulet PASS does not block the holder's own stat cost
+ITEM_CHECK clearamulet PASS Klutz suppresses stage restoration or immunity in a real stage change
+ITEM_CHECK adrenalineorb PASS registered in HeldItems catalog
+ITEM_CHECK adrenalineorb PASS Intimidate entry event consumes orb and raises speed
+ITEM_CHECK adrenalineorb PASS ordinary entry without Intimidate does not consume orb
+ITEM_CHECK adrenalineorb PASS Clear Body's Intimidate immunity keeps the orb and prevents both changes
+ITEM_CHECK adrenalineorb PASS Intimidate still triggers the orb at the Attack stage floor
+ITEM_CHECK adrenalineorb PASS Speed stage cap prevents consuming an orb with no remaining increase
+ITEM_CHECK adrenalineorb PASS Rattled and Adrenaline Orb each apply their own Speed stage
+ITEM_CHECK adrenalineorb PASS Klutz suppresses the real Intimidate entry trigger
+ITEM_CHECK adrenalineorb PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK adrenalineorb PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK adrenalineorb PASS consumed holder switches out empty
+ITEM_CHECK adrenalineorb PASS consumed holder returns without restoring the item
+ITEM_CHECK adrenalineorb PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK throatspray PASS registered in HeldItems catalog
+ITEM_CHECK throatspray PASS successful damaging sound move consumes spray and raises special attack
+ITEM_CHECK throatspray PASS successful silent move does not trigger throat spray
+ITEM_CHECK throatspray PASS Klutz suppresses the successful sound move trigger
+ITEM_CHECK throatspray PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK throatspray PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK throatspray PASS consumed holder switches out empty
+ITEM_CHECK throatspray PASS consumed holder returns without restoring the item
+ITEM_CHECK throatspray PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK blunderpolicy PASS registered in HeldItems catalog
+ITEM_CHECK blunderpolicy PASS probability accuracy failure consumes policy and raises speed by two
+ITEM_CHECK blunderpolicy PASS guaranteed-hit move does not trigger blunder policy
+ITEM_CHECK blunderpolicy PASS Klutz suppresses a real probabilistic miss trigger
+ITEM_CHECK blunderpolicy PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK blunderpolicy PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK blunderpolicy PASS consumed holder switches out empty
+ITEM_CHECK blunderpolicy PASS consumed holder returns without restoring the item
+ITEM_CHECK blunderpolicy PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK eviolite PASS registered in HeldItems catalog
+ITEM_CHECK eviolite PASS eligible evolving species takes less physical damage with Eviolite
+ITEM_CHECK eviolite PASS eligible evolving species takes less special damage with Eviolite
+ITEM_CHECK eviolite PASS fully evolved Sceptile does not receive Eviolite defense
+ITEM_CHECK eviolite PASS Klutz prevents Eviolite's defensive multiplier in real damage
+ITEM_CHECK lightball PASS registered in HeldItems catalog
+ITEM_CHECK lightball PASS Pikachu's attack is doubled in real direct damage
+ITEM_CHECK lightball PASS Pikachu's special_attack is doubled in real direct damage
+ITEM_CHECK lightball PASS Raichu does not receive Pikachu's exclusive multiplier
+ITEM_CHECK lightball PASS Klutz prevents Light Ball's Attack multiplier in real damage
+ITEM_CHECK souldew PASS registered in HeldItems catalog
+ITEM_CHECK souldew PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK souldew PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK souldew PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK souldew PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK adamantorb PASS registered in HeldItems catalog
+ITEM_CHECK adamantorb PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK adamantorb PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK adamantorb PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK adamantorb PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK lustrousorb PASS registered in HeldItems catalog
+ITEM_CHECK lustrousorb PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK lustrousorb PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK lustrousorb PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK lustrousorb PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK griseousorb PASS registered in HeldItems catalog
+ITEM_CHECK griseousorb PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK griseousorb PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK griseousorb PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK griseousorb PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK brightpowder PASS registered in HeldItems catalog
+ITEM_CHECK brightpowder PASS probability accuracy is reduced to 90 and a 91 roll misses
+ITEM_CHECK brightpowder PASS the same 91 roll hits without BrightPowder
+ITEM_CHECK brightpowder PASS Klutz suppresses BrightPowder's real accuracy modifier
+ITEM_CHECK bigroot PASS registered in HeldItems catalog
+ITEM_CHECK bigroot PASS real draining hit records 30% more recovery (24 vs 19)
+ITEM_CHECK bigroot PASS ordinary damage has no drain recovery to amplify
+ITEM_CHECK bigroot PASS Big Root boosts Aqua Ring's actual residual recovery by 30%%
+ITEM_CHECK bigroot PASS Big Root does not amplify ordinary Heal Pulse recovery
+ITEM_CHECK bigroot PASS Big Root boosts Leech Seed's returned HP without changing seed damage
+ITEM_CHECK bigroot PASS Leech Seed returns only the HP it drains without Big Root
+ITEM_CHECK bigroot PASS Klutz prevents Big Root's drain multiplier on a real attack
+ITEM_CHECK floatstone PASS registered in HeldItems catalog
+ITEM_CHECK floatstone PASS integer boundary cases prove 4:1 baseline 100, user stone 60, target stone 120, both 100
+ITEM_CHECK floatstone PASS real selectable Aggron to Bastiodon Heavy Slam has 60 power
+ITEM_CHECK floatstone PASS actual Heavy Slam damage falls when its Aggron user holds Float Stone
+ITEM_CHECK floatstone PASS actual Heavy Slam power and damage rise when the target holds Float Stone
+ITEM_CHECK floatstone PASS both Float Stones change both weight reads and restore the 60-power matchup
+ITEM_CHECK floatstone PASS does not alter ordinary move damage
+ITEM_CHECK floatstone PASS Klutz prevents Float Stone's weight change in dynamic move power
+ITEM_CHECK safetygoggles PASS registered in HeldItems catalog
+ITEM_CHECK safetygoggles PASS blocks sleep powder during real hit status settlement
+ITEM_CHECK safetygoggles PASS sleep powder succeeds when goggles are absent
+ITEM_CHECK safetygoggles PASS Cotton Spore carries the source powder flag and its two-stage Speed drop
+ITEM_CHECK safetygoggles PASS Safety Goggles block Cotton Spore's real target stage event
+ITEM_CHECK safetygoggles PASS Cotton Spore lowers Speed when Safety Goggles are absent
+ITEM_CHECK safetygoggles PASS Klutz disables Safety Goggles against Cotton Spore
+ITEM_CHECK safetygoggles PASS Safety Goggles do not block a non-powder poison status
+ITEM_CHECK safetygoggles PASS Safety Goggles block Effect Spore on a real contact hit
+ITEM_CHECK safetygoggles PASS Effect Spore can trigger on a real contact hit without Goggles
+ITEM_CHECK safetygoggles PASS Klutz disables contact-spore protection
+ITEM_CHECK safetygoggles PASS blocks real sandstorm pulse damage
+ITEM_CHECK safetygoggles PASS sandstorm damages an unprotected holder
+ITEM_CHECK safetygoggles PASS Klutz disables Safety Goggles in a powder move event
+ITEM_CHECK safetygoggles PASS Klutz disables powder immunity in real status event (major=睡眠 effects=["睡眠"] blocked= ability=103)
+ITEM_CHECK focusband PASS registered in HeldItems catalog
+ITEM_CHECK focusband PASS successful Focus Band roll survives lethal real hit without consuming
+ITEM_CHECK focusband PASS controlled failed Focus Band roll does not prevent the lethal hit and keeps the band
+ITEM_CHECK focusband PASS Focus Band can pass a later lethal roll after an earlier failure
+ITEM_CHECK focusband PASS nonlethal hit does not activate Focus Band
+ITEM_CHECK focusband PASS Klutz disables the survival item on a lethal hit
+ITEM_CHECK focussash PASS registered in HeldItems catalog
+ITEM_CHECK focussash PASS full-HP Focus Sash consumes on a lethal direct hit and leaves 1 HP
+ITEM_CHECK focussash PASS Focus Sash does not rescue a holder below full HP
+ITEM_CHECK focussash PASS Klutz disables the survival item on a lethal hit
+ITEM_CHECK focussash PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK focussash PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK focussash PASS consumed holder switches out empty
+ITEM_CHECK focussash PASS consumed holder returns without restoring the item
+ITEM_CHECK focussash PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK occaberry PASS registered in HeldItems catalog
+ITEM_CHECK occaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK occaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK occaberry PASS real-hit audit captures holder/source, cast/hit IDs, type/category, effectiveness, substitute and HP outcome
+ITEM_CHECK occaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK occaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK occaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK occaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK occaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK occaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK occaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK occaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK occaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK occaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK occaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK occaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK occaberry PASS consumed holder switches out empty
+ITEM_CHECK occaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK occaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK passhoberry PASS registered in HeldItems catalog
+ITEM_CHECK passhoberry PASS test defender matches registry resistance requirement
+ITEM_CHECK passhoberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK passhoberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK passhoberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK passhoberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK passhoberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK passhoberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK passhoberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK passhoberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK passhoberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK passhoberry PASS opposing Unnerve blocks a resistance berry
+ITEM_CHECK passhoberry PASS Klutz disables resistance berry and the hit takes unhalved damage
+ITEM_CHECK passhoberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK passhoberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK passhoberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK passhoberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK passhoberry PASS consumed holder switches out empty
+ITEM_CHECK passhoberry PASS consumed holder returns without restoring the item
+ITEM_CHECK passhoberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK wacanberry PASS registered in HeldItems catalog
+ITEM_CHECK wacanberry PASS test defender matches registry resistance requirement
+ITEM_CHECK wacanberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK wacanberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK wacanberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK wacanberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK wacanberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK wacanberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK wacanberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK wacanberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK wacanberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK wacanberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK wacanberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK wacanberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK wacanberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK wacanberry PASS consumed holder switches out empty
+ITEM_CHECK wacanberry PASS consumed holder returns without restoring the item
+ITEM_CHECK wacanberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK rindoberry PASS registered in HeldItems catalog
+ITEM_CHECK rindoberry PASS test defender matches registry resistance requirement
+ITEM_CHECK rindoberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK rindoberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK rindoberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK rindoberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK rindoberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK rindoberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK rindoberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK rindoberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK rindoberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK rindoberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK rindoberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK rindoberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK rindoberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK rindoberry PASS consumed holder switches out empty
+ITEM_CHECK rindoberry PASS consumed holder returns without restoring the item
+ITEM_CHECK rindoberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK yacheberry PASS registered in HeldItems catalog
+ITEM_CHECK yacheberry PASS test defender matches registry resistance requirement
+ITEM_CHECK yacheberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK yacheberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK yacheberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK yacheberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK yacheberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK yacheberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK yacheberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK yacheberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK yacheberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK yacheberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK yacheberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK yacheberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK yacheberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK yacheberry PASS consumed holder switches out empty
+ITEM_CHECK yacheberry PASS consumed holder returns without restoring the item
+ITEM_CHECK yacheberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chopleberry PASS registered in HeldItems catalog
+ITEM_CHECK chopleberry PASS test defender matches registry resistance requirement
+ITEM_CHECK chopleberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK chopleberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK chopleberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK chopleberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK chopleberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK chopleberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK chopleberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK chopleberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK chopleberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK chopleberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK chopleberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK chopleberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chopleberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chopleberry PASS consumed holder switches out empty
+ITEM_CHECK chopleberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chopleberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK kebiaberry PASS registered in HeldItems catalog
+ITEM_CHECK kebiaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK kebiaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK kebiaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK kebiaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK kebiaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK kebiaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK kebiaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK kebiaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK kebiaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK kebiaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK kebiaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK kebiaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK kebiaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK kebiaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK kebiaberry PASS consumed holder switches out empty
+ITEM_CHECK kebiaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK kebiaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK shucaberry PASS registered in HeldItems catalog
+ITEM_CHECK shucaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK shucaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK shucaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK shucaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK shucaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK shucaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK shucaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK shucaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK shucaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK shucaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK shucaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK shucaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK shucaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK shucaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK shucaberry PASS consumed holder switches out empty
+ITEM_CHECK shucaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK shucaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK cobaberry PASS registered in HeldItems catalog
+ITEM_CHECK cobaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK cobaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK cobaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK cobaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK cobaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK cobaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK cobaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK cobaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK cobaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK cobaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK cobaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK cobaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK cobaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK cobaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK cobaberry PASS consumed holder switches out empty
+ITEM_CHECK cobaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK cobaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK payapaberry PASS registered in HeldItems catalog
+ITEM_CHECK payapaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK payapaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK payapaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK payapaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK payapaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK payapaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK payapaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK payapaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK payapaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK payapaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK payapaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK payapaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK payapaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK payapaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK payapaberry PASS consumed holder switches out empty
+ITEM_CHECK payapaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK payapaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK tangaberry PASS registered in HeldItems catalog
+ITEM_CHECK tangaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK tangaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK tangaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK tangaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK tangaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK tangaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK tangaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK tangaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK tangaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK tangaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK tangaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK tangaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK tangaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK tangaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK tangaberry PASS consumed holder switches out empty
+ITEM_CHECK tangaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK tangaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chartiberry PASS registered in HeldItems catalog
+ITEM_CHECK chartiberry PASS test defender matches registry resistance requirement
+ITEM_CHECK chartiberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK chartiberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK chartiberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK chartiberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK chartiberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK chartiberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK chartiberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK chartiberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK chartiberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK chartiberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK chartiberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK chartiberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chartiberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chartiberry PASS consumed holder switches out empty
+ITEM_CHECK chartiberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chartiberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK kasibberry PASS registered in HeldItems catalog
+ITEM_CHECK kasibberry PASS test defender matches registry resistance requirement
+ITEM_CHECK kasibberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK kasibberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK kasibberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK kasibberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK kasibberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK kasibberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK kasibberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK kasibberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK kasibberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK kasibberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK kasibberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK kasibberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK kasibberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK kasibberry PASS consumed holder switches out empty
+ITEM_CHECK kasibberry PASS consumed holder returns without restoring the item
+ITEM_CHECK kasibberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK habanberry PASS registered in HeldItems catalog
+ITEM_CHECK habanberry PASS test defender matches registry resistance requirement
+ITEM_CHECK habanberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK habanberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK habanberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK habanberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK habanberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK habanberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK habanberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK habanberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK habanberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK habanberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK habanberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK habanberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK habanberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK habanberry PASS consumed holder switches out empty
+ITEM_CHECK habanberry PASS consumed holder returns without restoring the item
+ITEM_CHECK habanberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK colburberry PASS registered in HeldItems catalog
+ITEM_CHECK colburberry PASS test defender matches registry resistance requirement
+ITEM_CHECK colburberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK colburberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK colburberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK colburberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK colburberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK colburberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK colburberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK colburberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK colburberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK colburberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK colburberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK colburberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK colburberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK colburberry PASS consumed holder switches out empty
+ITEM_CHECK colburberry PASS consumed holder returns without restoring the item
+ITEM_CHECK colburberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK babiriberry PASS registered in HeldItems catalog
+ITEM_CHECK babiriberry PASS test defender matches registry resistance requirement
+ITEM_CHECK babiriberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK babiriberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK babiriberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK babiriberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK babiriberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK babiriberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK babiriberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK babiriberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK babiriberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK babiriberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK babiriberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK babiriberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK babiriberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK babiriberry PASS consumed holder switches out empty
+ITEM_CHECK babiriberry PASS consumed holder returns without restoring the item
+ITEM_CHECK babiriberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK roseliberry PASS registered in HeldItems catalog
+ITEM_CHECK roseliberry PASS test defender matches registry resistance requirement
+ITEM_CHECK roseliberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK roseliberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK roseliberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK roseliberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK roseliberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK roseliberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK roseliberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK roseliberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK roseliberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK roseliberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK roseliberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK roseliberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK roseliberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK roseliberry PASS consumed holder switches out empty
+ITEM_CHECK roseliberry PASS consumed holder returns without restoring the item
+ITEM_CHECK roseliberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chilanberry PASS registered in HeldItems catalog
+ITEM_CHECK chilanberry PASS test defender matches registry resistance requirement
+ITEM_CHECK chilanberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK chilanberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK chilanberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK chilanberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK chilanberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK chilanberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK chilanberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK chilanberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK chilanberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK chilanberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK chilanberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK chilanberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chilanberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chilanberry PASS consumed holder switches out empty
+ITEM_CHECK chilanberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chilanberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+
+自由对战携带物二期实战矩阵：55/55 ID 已执行，checks=730 fails=0
+ITEM_RESULT cheriberry PASS checks=10 failures=0
+ITEM_RESULT chestoberry PASS checks=10 failures=0
+ITEM_RESULT pechaberry PASS checks=14 failures=0
+ITEM_RESULT rawstberry PASS checks=10 failures=0
+ITEM_RESULT aspearberry PASS checks=10 failures=0
+ITEM_RESULT persimberry PASS checks=10 failures=0
+ITEM_RESULT lumberry PASS checks=15 failures=0
+ITEM_RESULT oranberry PASS checks=12 failures=0
+ITEM_RESULT liechiberry PASS checks=13 failures=0
+ITEM_RESULT ganlonberry PASS checks=11 failures=0
+ITEM_RESULT salacberry PASS checks=11 failures=0
+ITEM_RESULT petayaberry PASS checks=11 failures=0
+ITEM_RESULT apicotberry PASS checks=11 failures=0
+ITEM_RESULT weaknesspolicy PASS checks=10 failures=0
+ITEM_RESULT absorbbulb PASS checks=10 failures=0
+ITEM_RESULT cellbattery PASS checks=10 failures=0
+ITEM_RESULT luminousmoss PASS checks=10 failures=0
+ITEM_RESULT snowball PASS checks=10 failures=0
+ITEM_RESULT keeberry PASS checks=11 failures=0
+ITEM_RESULT marangaberry PASS checks=11 failures=0
+ITEM_RESULT whiteherb PASS checks=11 failures=0
+ITEM_RESULT clearamulet PASS checks=4 failures=0
+ITEM_RESULT adrenalineorb PASS checks=13 failures=0
+ITEM_RESULT throatspray PASS checks=9 failures=0
+ITEM_RESULT blunderpolicy PASS checks=9 failures=0
+ITEM_RESULT eviolite PASS checks=5 failures=0
+ITEM_RESULT lightball PASS checks=5 failures=0
+ITEM_RESULT souldew PASS checks=5 failures=0
+ITEM_RESULT adamantorb PASS checks=5 failures=0
+ITEM_RESULT lustrousorb PASS checks=5 failures=0
+ITEM_RESULT griseousorb PASS checks=5 failures=0
+ITEM_RESULT brightpowder PASS checks=4 failures=0
+ITEM_RESULT bigroot PASS checks=8 failures=0
+ITEM_RESULT floatstone PASS checks=8 failures=0
+ITEM_RESULT safetygoggles PASS checks=15 failures=0
+ITEM_RESULT focusband PASS checks=6 failures=0
+ITEM_RESULT focussash PASS checks=9 failures=0
+ITEM_RESULT occaberry PASS checks=19 failures=0
+ITEM_RESULT passhoberry PASS checks=20 failures=0
+ITEM_RESULT wacanberry PASS checks=18 failures=0
+ITEM_RESULT rindoberry PASS checks=18 failures=0
+ITEM_RESULT yacheberry PASS checks=18 failures=0
+ITEM_RESULT chopleberry PASS checks=18 failures=0
+ITEM_RESULT kebiaberry PASS checks=18 failures=0
+ITEM_RESULT shucaberry PASS checks=18 failures=0
+ITEM_RESULT cobaberry PASS checks=18 failures=0
+ITEM_RESULT payapaberry PASS checks=18 failures=0
+ITEM_RESULT tangaberry PASS checks=18 failures=0
+ITEM_RESULT chartiberry PASS checks=18 failures=0
+ITEM_RESULT kasibberry PASS checks=18 failures=0
+ITEM_RESULT habanberry PASS checks=18 failures=0
+ITEM_RESULT colburberry PASS checks=18 failures=0
+ITEM_RESULT babiriberry PASS checks=18 failures=0
+ITEM_RESULT roseliberry PASS checks=18 failures=0
+ITEM_RESULT chilanberry PASS checks=18 failures=0

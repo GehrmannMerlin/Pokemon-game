@@ -11,6 +11,10 @@ const BUILDINGS := {
 	"verdanturf_house": Rect2i(16, 12, 4, 4),
 }
 const PORTAL := Vector2i(8, 1)
+const BLUFF_UPPER_LEVEL := 2.97
+const BLUFF_CAVE_LEVEL := 2.25
+const BLUFF_LOWER_LEVEL := 1.59
+const BLUFF_TOE_LEVEL := .49
 const BattleTent := preload("res://scenes/story/battle_tent_model.gd")
 # Stable aliases used by existing exterior-art probes.
 const TENT_AXIS := BattleTent.TENT_AXIS
@@ -224,9 +228,11 @@ func _meadow() -> void:
 				_sign(x, y)
 	_finish().name = "VerdanturfTurf"
 
-# Treat the two authored elevations as actual shelves. The broad tile
-# faces stay straight and level as in the source. Shallow rock wedges
-# create relief inside each front line, never move a walkable edge.
+# Build the bluff as four fixed-height shelves. The source layout's rows
+# define the ledges: one continuous upper ridge, the cave-bearing shelf,
+# its lower western bench, and the small toe at the west edge. A shelf's
+# height never changes with x, so its top remains a single plane through
+# straight runs and turns. Rock folds live only on exposed faces.
 func _ridge() -> void:
 	var elevations := {}
 	for cell: Vector2i in _terrain_groups.cliffs:
@@ -265,17 +271,17 @@ func _ridge() -> void:
 	_finish().name = "VerdanturfBluffs"
 
 func _ridge_height(cell: Vector2i) -> float:
-	if cell.y == 0 and cell.x <= 2:
-		return 2.97 # dark rise behind the pale west shelf
-	if cell.x < 6 and cell.y <= 2:
-		return 1.59
-	if cell == Vector2i(0, 3):
-		return .49
-	if cell.x in [6, 7, 8, 9, 10] and cell.y <= 1:
-		return 2.25 # full headroom over the original doorway
-	if cell.x >= 11:
-		return 1.59
-	return 1.16
+	match cell.y:
+		0:
+			return BLUFF_UPPER_LEVEL
+		1:
+			return BLUFF_CAVE_LEVEL
+		2:
+			return BLUFF_LOWER_LEVEL
+		3:
+			if cell.x == 0:
+				return BLUFF_TOE_LEVEL
+	return 0.0
 
 func _cliff_face(a: Vector2i, b: Vector2i, outward: Vector3, bottom: float, top: float, tex: Rect2) -> void:
 	var origin := Vector3(a.x, bottom, a.y)

@@ -2,8 +2,8 @@ extends CanvasLayer
 
 signal dismissed
 
-const FONT = preload("res://scripts/ui/ui_kit.gd").PIXEL_FONT
-const FRAME = preload("res://assets/ui/dialogue/panel-border-017.png")
+const UI := preload("res://scripts/ui/ui_kit.gd")
+const FONT = UI.PIXEL_FONT
 const PORTRAITS = {
 	"professor_birch": [preload("res://assets/ui/portraits/story-opening.png"), Rect2(36, 8, 120, 120)],
 	"home_mother": [preload("res://assets/maps/emerald/characters/actors/obj_event_gfx_woman_1_idle.png"), Rect2(52, 60, 24, 24)]
@@ -14,11 +14,9 @@ const SPEAKERS := {
 	"market_man": "镇民", "mart_clerk": "店员", "route_hiker": "登山客",
 	"route_youngster": "少年", "town_gardener": "园丁", "town_resident": "居民"
 }
-const INK := Color("#21384a")
-const TEAL := Color("#208d89")
-const PAPER := Color("#fffae8")
+var _paper := UI.card(8, UI.CARD_SOFT, UI.LINE, 5)
+var _portrait_plate := UI.sunken(8)
 var box := Control.new()
-var border := NinePatchRect.new()
 var body := Label.new()
 var speaker := Label.new()
 var portrait := TextureRect.new()
@@ -35,35 +33,24 @@ func _ready() -> void:
 	box.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(box)
 	box.draw.connect(_draw_box)
-	box.add_child(border)
-	border.texture = FRAME
-	border.modulate = Color("#98e7cf")
-	border.draw_center = false
-	border.z_index = 0
-	for side in 4:
-		border.set_patch_margin(side, 16)
 	for label in [body, speaker]:
 		label.add_theme_font_override("font", FONT)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(label)
-	body.add_theme_color_override("font_color", INK)
+	body.add_theme_color_override("font_color", UI.INK)
 	body.add_theme_constant_override("line_spacing", 6)
 	speaker.add_theme_color_override("font_color", Color.WHITE)
 	speaker.add_theme_font_size_override("font_size", 16)
 	speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	speaker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var tag := StyleBoxFlat.new()
-	tag.bg_color = Color("#126965")
-	tag.border_color = INK
-	tag.set_border_width_all(3)
-	tag.set_expand_margin_all(3)
+	var tag := UI.box(UI.ACCENT, UI.ACCENT_EDGE, 7, 1)
 	speaker.add_theme_stylebox_override("normal", tag)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	box.add_child(portrait)
 	box.add_child(arrow)
 	arrow.draw.connect(func():
 		for row in 4:
-			arrow.draw_rect(Rect2(row * 2, row * 2, 14 - row * 4, 2), Color("#dc4145"))
+			arrow.draw_rect(Rect2(row * 2, row * 2, 14 - row * 4, 2), UI.ACCENT)
 	)
 
 
@@ -88,8 +75,6 @@ func present(message: String, source: String, display_name: String) -> void:
 		pages.append("\n".join(lines.slice(i, i + 2)))
 	var height := (68 if lines.size() == 1 else 90) if compact else 116
 	box.size = Vector2(width, height)
-	border.position = Vector2(4, 4)
-	border.size = box.size - Vector2(8, 8)
 	box.position = Vector2((896 - width) / 2, 616 - height)
 	box.pivot_offset = Vector2(width * 0.5, height)
 	speaker.visible = not compact
@@ -120,15 +105,9 @@ func present(message: String, source: String, display_name: String) -> void:
 
 func _draw_box() -> void:
 	var bounds := Rect2(Vector2.ZERO, box.size)
-	box.draw_rect(Rect2(Vector2(0, 5), box.size), Color("#10213555"))
-	box.draw_rect(bounds, INK)
-	box.draw_rect(bounds.grow(-3), TEAL)
-	box.draw_rect(bounds.grow(-7), PAPER)
+	box.draw_style_box(_paper, bounds)
 	if portrait.visible:
-		var plate := Rect2(portrait.position, portrait.size)
-		box.draw_rect(plate.grow(3), TEAL)
-		box.draw_rect(plate, Color("#c4eddf"))
-
+		box.draw_style_box(_portrait_plate, Rect2(portrait.position, portrait.size).grow(3))
 
 
 func _next_page() -> void:

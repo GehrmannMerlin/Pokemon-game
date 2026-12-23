@@ -1,0 +1,331 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK choiceband PASS registered in HeldItems catalog
+ITEM_CHECK choiceband PASS physical damage x1.5 (17 -> 25), special unchanged (19 == 19), stat multipliers only attack
+WARNING: 招式没有专属音效，已静默跳过：三期讲究招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] test_choice_lock (res://tests/held_item_phase3_c_test.gd:283)
+       [7] run_batch (res://tests/held_item_phase3_c_test.gd:29)
+       [8] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choiceband PASS interrupting the windup does not lock a move
+ITEM_CHECK choiceband PASS release locks the first move and records the item
+ITEM_CHECK choiceband PASS other slots are blocked and the cooling locked slot does not fall back to Struggle (other=true cd=true)
+WARNING: 招式没有专属音效，已静默跳过：三期挥空招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_choice_lock (res://tests/held_item_phase3_c_test.gd:329)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:29)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choiceband PASS a missed move still pays PP and locks (damage=0 pp=20->19 lock=三期挥空招 slot=0)
+ITEM_CHECK choiceband PASS an empty locked slot uses Struggle, sets last_move=挣扎 and keeps the lock (last=挣扎 lock=三期讲究招)
+ITEM_CHECK choiceband PASS switching out clears the lock and keeps the slot cooldown (item=choiceband lock='' slot=-1 cd=414/414)
+ITEM_CHECK choiceband PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK choiceband PASS switch out/in clears temporary item state and keeps held item (held=choiceband lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK choiceband PASS rematch restores configured item and clears temporary state
+ITEM_CHECK choiceband PASS Unnerve does not block a non-berry item
+ITEM_CHECK choicescarf PASS registered in HeldItems catalog
+WARNING: 招式没有专属音效，已静默跳过：三期速度测试（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:152)
+       [7] test_choicescarf (res://tests/held_item_phase3_c_test.gd:215)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:31)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choicescarf PASS effective speed 100 -> 150 (100 -> 150), move speed 144.00 -> 162.63
+ITEM_CHECK choicescarf PASS 0.4s windup shortens 24 -> 23 frames with the higher speed (24 -> 23)
+WARNING: 招式没有专属音效，已静默跳过：三期冷却测试（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_choicescarf (res://tests/held_item_phase3_c_test.gd:241)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:31)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choicescarf PASS cooldown total 420 -> 396 frames (expected 420 -> 396)
+ITEM_CHECK choicescarf PASS paralysis slows and lengthens the cooldown, curing restores progress (390 -> 433 -> 390)
+ITEM_CHECK choicescarf PASS interrupting the windup does not lock a move
+ITEM_CHECK choicescarf PASS release locks the first move and records the item
+ITEM_CHECK choicescarf PASS other slots are blocked and the cooling locked slot does not fall back to Struggle (other=true cd=true)
+ITEM_CHECK choicescarf PASS a missed move still pays PP and locks (damage=0 pp=20->19 lock=三期挥空招 slot=0)
+ITEM_CHECK choicescarf PASS an empty locked slot uses Struggle, sets last_move=挣扎 and keeps the lock (last=挣扎 lock=三期讲究招)
+ITEM_CHECK choicescarf PASS switching out clears the lock and keeps the slot cooldown (item=choicescarf lock='' slot=-1 cd=390/390)
+ITEM_CHECK choicescarf PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK choicescarf PASS switch out/in clears temporary item state and keeps held item (held=choicescarf lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK choicescarf PASS rematch restores configured item and clears temporary state
+ITEM_CHECK choicescarf PASS Unnerve does not block a non-berry item
+ITEM_CHECK choicespecs PASS registered in HeldItems catalog
+ITEM_CHECK choicespecs PASS special damage x1.5 (19 -> 28), physical unchanged (17 == 17), stat multipliers only special_attack
+ITEM_CHECK choicespecs PASS interrupting the windup does not lock a move
+ITEM_CHECK choicespecs PASS release locks the first move and records the item
+ITEM_CHECK choicespecs PASS other slots are blocked and the cooling locked slot does not fall back to Struggle (other=true cd=true)
+ITEM_CHECK choicespecs PASS a missed move still pays PP and locks (damage=0 pp=20->19 lock=三期挥空招 slot=0)
+ITEM_CHECK choicespecs PASS an empty locked slot uses Struggle, sets last_move=挣扎 and keeps the lock (last=挣扎 lock=三期讲究招)
+ITEM_CHECK choicespecs PASS switching out clears the lock and keeps the slot cooldown (item=choicespecs lock='' slot=-1 cd=414/414)
+ITEM_CHECK choicespecs PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK choicespecs PASS switch out/in clears temporary item state and keeps held item (held=choicespecs lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK choicespecs PASS rematch restores configured item and clears temporary state
+ITEM_CHECK choicespecs PASS Unnerve does not block a non-berry item
+ITEM_CHECK assaultvest PASS registered in HeldItems catalog
+ITEM_CHECK assaultvest PASS special defense x1.5 lowers special damage (19 -> 12), physical unchanged (17 == 17)
+WARNING: 招式没有专属音效，已静默跳过：三期伤害（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1164)
+       [6] test_assaultvest (res://tests/held_item_phase3_c_test.gd:422)
+       [7] run_batch (res://tests/held_item_phase3_c_test.gd:37)
+       [8] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK assaultvest PASS status moves cannot be selected while damaging moves still start (blocked=true started=true pp=20->19)
+ITEM_CHECK assaultvest PASS all-status loadout opens Struggle (needs=true started=true released=true last=挣扎)
+ITEM_CHECK assaultvest PASS AI never picks status slots while wearing Assault Vest and uses damaging slots instead (attack=24/24)
+ITEM_CHECK assaultvest PASS AI uses Struggle (slot 0) when every move is status (seen=12)
+ITEM_CHECK assaultvest PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK assaultvest PASS switch out/in clears temporary item state and keeps held item (held=assaultvest lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK assaultvest PASS rematch restores configured item and clears temporary state
+ITEM_CHECK assaultvest PASS Unnerve does not block a non-berry item
+ITEM_CHECK metronome PASS registered in HeldItems catalog
+WARNING: 招式没有专属音效，已静默跳过：三期节拍招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:518)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:39)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS seven consecutive casts: tiers [0, 1, 2, 3, 4, 5, 5] mults [1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.0] damages [42, 50, 58, 66, 74, 83, 83]
+WARNING: 招式没有专属音效，已静默跳过：三期换招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:544)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:39)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS switching to another move resets the chain to x1.0 (tier=0)
+ITEM_CHECK metronome PASS moving and waiting preserve the chain (tiers 1 -> 2, damage 50 -> 58)
+ITEM_CHECK metronome PASS a missed cast breaks the chain (tier=0 open=false next=0)
+WARNING: 招式没有专属音效，已静默跳过：三期连发（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:603)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:39)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS a five-hit cast only advances one tier and keeps its starting multiplier (tier=1 dmg=70)
+ITEM_CHECK metronome PASS an unresolved previous cast cannot prepay the next multiplier (tier=0)
+WARNING: 招式没有专属音效，已静默跳过：三期换人招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:634)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:39)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS switching out resets the metronome chain and keeps the item
+ITEM_CHECK metronome PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK metronome PASS switch out/in clears temporary item state and keeps held item (held=metronome lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK metronome PASS rematch restores configured item and clears temporary state
+ITEM_CHECK metronome PASS Unnerve does not block a non-berry item
+ITEM_CHECK mentalherb PASS registered in HeldItems catalog
+ITEM_CHECK mentalherb PASS 着迷 is cured after consumption (effects_left=false cured=["着迷"] held='')
+ITEM_CHECK mentalherb PASS 挑衅 is cured after consumption (effects_left=false cured=["挑衅"] held='')
+ITEM_CHECK mentalherb PASS 再来一次 is cured after consumption (effects_left=false cured=["再来一次"] held='')
+ITEM_CHECK mentalherb PASS 无理取闹 is cured after consumption (effects_left=false cured=["无理取闹"] held='')
+ITEM_CHECK mentalherb PASS 定身法 is cured after consumption (effects_left=false cured=["定身法"] held='')
+ITEM_CHECK mentalherb PASS 回复封锁 is cured after consumption (effects_left=false cured=["回复封锁"] held='')
+ITEM_CHECK mentalherb PASS one trigger clears all six pre-existing conditions (cured=["着迷", "挑衅", "再来一次", "无理取闹", "定身法", "回复封锁"])
+ITEM_CHECK mentalherb PASS same-frame Taunt + Heal Block leaves neither effect (taunt=false block=false)
+ITEM_CHECK mentalherb PASS confusion and flinch do not consume the herb (confused=true flinched=true)
+ITEM_CHECK mentalherb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK mentalherb PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK mentalherb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK mentalherb PASS Unnerve does not block a non-berry item
+ITEM_CHECK powerherb PASS registered in HeldItems catalog
+ITEM_CHECK powerherb PASS Power Herb skips Solar Beam charge, pays PP/stamina/cooldown, logs once (pp=10->9 cd=600 frames=15 logs=1)
+ITEM_CHECK powerherb PASS the skipped Solar Beam still fires and damages the target (hp=4965)
+ITEM_CHECK powerherb PASS in sunlight Solar Beam fires without consuming Power Herb (held=powerherb logs=0)
+ITEM_CHECK powerherb PASS control without Power Herb stores the charge without paying PP (stored=true pp=10)
+ITEM_CHECK powerherb PASS Sky Attack skips its charge with Power Herb and lands (dmg=48 sky_slot=-1 logs=1)
+ITEM_CHECK powerherb PASS control without Power Herb stores Sky Attack in the sky slot (sky_slot=0)
+ITEM_CHECK powerherb PASS Phantom Force skips hiding with Power Herb and strikes (dmg=31 hidden=false slot=-1 logs=1)
+ITEM_CHECK powerherb PASS control without Power Herb first hides in phantom (hidden=true slot=0)
+ITEM_CHECK powerherb PASS cancelling after the start does not refund Power Herb
+WARNING: 招式没有专属音效，已静默跳过：三期长蓄（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:152)
+       [7] test_powerherb (res://tests/held_item_phase3_c_test.gd:858)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:43)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK powerherb PASS an ordinary long windup is not skipped by Power Herb (total=30 held=powerherb)
+ITEM_CHECK powerherb PASS Focus Punch keeps its charge and does not consume Power Herb (total=42)
+ITEM_CHECK powerherb PASS Hyper Beam is not skipped and keeps Power Herb (total=15 held=powerherb)
+ITEM_CHECK powerherb PASS Solar Blade has no move row in data; the shared charge rule would apply to id 76
+ITEM_CHECK powerherb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK powerherb PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK powerherb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK powerherb PASS Unnerve does not block a non-berry item
+ITEM_CHECK quickclaw PASS registered in HeldItems catalog
+WARNING: 招式没有专属音效，已静默跳过：三期重劈（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:152)
+       [7] test_quickclaw (res://tests/held_item_phase3_c_test.gd:899)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:45)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK quickclaw PASS 20% trigger shortens 24 -> 16 frames, sets notice and logs once (total=16 notice='先制之爪' logs=1)
+ITEM_CHECK quickclaw PASS a failed roll leaves the 24-frame windup untouched (total=24 logs=0)
+WARNING: 招式没有专属音效，已静默跳过：三期长劈（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:152)
+       [7] test_quickclaw (res://tests/held_item_phase3_c_test.gd:926)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:45)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK quickclaw PASS 60-frame windup is capped at -12 frames (total=48)
+ITEM_CHECK quickclaw PASS a mid-windup speed change retimes with the same cap and never grows (16 -> 12 -> 12, logs=1)
+ITEM_CHECK quickclaw PASS zero windup and locked dashes neither trigger nor consume a roll (0->0, locked->24)
+WARNING: 招式没有专属音效，已静默跳过：三期连抓（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:127)
+       [7] test_quickclaw (res://tests/held_item_phase3_c_test.gd:984)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:45)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK quickclaw PASS a multi-hit cast rolls Quick Claw once (logs=1 dmg=55)
+ITEM_CHECK quickclaw PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK quickclaw PASS switch out/in clears temporary item state and keeps held item (held=quickclaw lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK quickclaw PASS rematch restores configured item and clears temporary state
+ITEM_CHECK quickclaw PASS Unnerve does not block a non-berry item
+ITEM_CHECK laggingtail PASS registered in HeldItems catalog
+ITEM_CHECK laggingtail PASS 0.4s windup grows 24 -> 30 frames and speed stays 100 (total=30 speed=100)
+ITEM_CHECK laggingtail PASS 60-frame windup is capped at +12 frames (total=72)
+ITEM_CHECK laggingtail PASS zero windup (0) and locked dashes (24) are not extended
+ITEM_CHECK laggingtail PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK laggingtail PASS switch out/in clears temporary item state and keeps held item (held=laggingtail lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK laggingtail PASS rematch restores configured item and clears temporary state
+ITEM_CHECK laggingtail PASS Unnerve does not block a non-berry item
+ITEM_CHECK zoomlens PASS registered in HeldItems catalog
+ITEM_CHECK zoomlens PASS timing window: gap 0 miss, 1 hit, 120 hit, 121 miss (70%% vs 84%%)
+ITEM_CHECK zoomlens PASS the multiplier is applied and logged only inside the 120-frame window
+ITEM_CHECK zoomlens PASS evasion still applies before Zoom Lens (plain=false zoom=true)
+ITEM_CHECK zoomlens PASS always-hit moves bypass the check without logging Zoom Lens
+ITEM_CHECK zoomlens PASS release locks the bonus; a later target release during flight cannot remove it (bonus=true damaged=true)
+ITEM_CHECK zoomlens PASS control: a release outside the window stays unboosted during flight (bonus=false damaged=false misses=1)
+ITEM_CHECK zoomlens PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK zoomlens PASS switch out/in clears temporary item state and keeps held item (held=zoomlens lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK zoomlens PASS rematch restores configured item and clears temporary state
+ITEM_CHECK zoomlens PASS Unnerve does not block a non-berry item
+ITEM_CHECK custapberry PASS registered in HeldItems catalog
+ITEM_CHECK custapberry PASS 101/400 HP does not trigger Custap (total=24 held=custapberry)
+ITEM_CHECK custapberry PASS 100/400 HP consumes the berry and halves 24 -> 12 frames (total=12 logs=1)
+ITEM_CHECK custapberry PASS 60-frame windup is capped at -18 frames (total=42)
+ITEM_CHECK custapberry PASS Gluttony moves the threshold to 50% (201->24 held, 200->12)
+ITEM_CHECK custapberry PASS full HP does not consume the berry (total=24 held=custapberry)
+WARNING: 招式没有专属音效，已静默跳过：三期短招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1939)
+       [4] _take_input (res://scenes/playtest/battle.gd:1706)
+       [5] advance (res://scenes/playtest/battle.gd:1163)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:152)
+       [7] test_custapberry (res://tests/held_item_phase3_c_test.gd:1227)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:51)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK custapberry PASS a windup with no frame gain does not consume Custap (total=3 held=custapberry)
+ITEM_CHECK custapberry PASS locked dashes gain nothing from Custap (frames=24 held=custapberry)
+ITEM_CHECK custapberry PASS Unnerve blocks the berry and leaves the windup unchanged (total=24 held=custapberry)
+ITEM_CHECK custapberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK custapberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK custapberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK custapberry PASS opposing Unnerve marks the berry blocked
+
+三期批次C 实战矩阵：11/11 ID 已执行，checks=136 fails=0
+ITEM_RESULT choiceband PASS checks=12 failures=0
+ITEM_RESULT choicescarf PASS checks=15 failures=0
+ITEM_RESULT choicespecs PASS checks=12 failures=0
+ITEM_RESULT assaultvest PASS checks=10 failures=0
+ITEM_RESULT metronome PASS checks=12 failures=0
+ITEM_RESULT mentalherb PASS checks=14 failures=0
+ITEM_RESULT powerherb PASS checks=18 failures=0
+ITEM_RESULT quickclaw PASS checks=11 failures=0
+ITEM_RESULT laggingtail PASS checks=8 failures=0
+ITEM_RESULT zoomlens PASS checks=11 failures=0
+ITEM_RESULT custapberry PASS checks=13 failures=0

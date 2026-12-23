@@ -1,0 +1,151 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "0.7.0",
+  "params": {
+    "name": "cast",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": "20/1",
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": [
+      160,
+      160
+    ],
+    "sourceAnchor": [
+      80.0,
+      99.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "frame_0000.png",
+      "sha256": "09f8e11584bcbc210c8d739dbc44b746a9df5e5d46c1873bb3c272afdda8856b",
+      "bytes": 5921,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0001.png",
+      "sha256": "27fdfeed1639a9d3c2c73e75403974704665ae14f00fb592d4f62ae9f96b1c0f",
+      "bytes": 5841,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0002.png",
+      "sha256": "12f43b8e845ca7e94c86cf473ee85676ea75d4cdc0a606bd1598bdb6813cb963",
+      "bytes": 5664,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0003.png",
+      "sha256": "39fbbafe5997e29417a29727b54e94836092caf473352db640062c8d9f373269",
+      "bytes": 5614,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0004.png",
+      "sha256": "efb4281f02aef4c16ad938058300f215e15f8edb8818872bfacef72e121d9187",
+      "bytes": 5616,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0005.png",
+      "sha256": "0279832dacf04771ea23d30dcd6e63deb0f963545776ab083266fe26cc03baca",
+      "bytes": 5625,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0006.png",
+      "sha256": "2d42fed560e857c3ad829d9c7aed03cd2557a004724b5b30455067f22f078316",
+      "bytes": 5690,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0007.png",
+      "sha256": "1fd4e369b4f731aec357b78b2a875c7a08df872230ccd83f2bbc2d870a0fdf36",
+      "bytes": 5800,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0008.png",
+      "sha256": "06af664b4aa6a8202629db5d64bde29b1e47deb19b61d48224febaa78ecad86c",
+      "bytes": 5803,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0009.png",
+      "sha256": "43201d5e7ccecf8fb3fdffd31f8c0324ae9fdaff1aa10f1e5a03ca3cb0a639d4",
+      "bytes": 5948,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0010.png",
+      "sha256": "fe983baa71dc8b091e15da80958af502ecb527223e81d7f4b8360e812c58c69e",
+      "bytes": 6100,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0011.png",
+      "sha256": "eefc914fa21ac354d98c0a7c4c2be1d0fc1edf8e4486f7af09cdc2479a4cdfba",
+      "bytes": 6142,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0012.png",
+      "sha256": "db0d2688fb731cf04552a3fd1eaefe37f471e5bc8c318e293e9d61b26d92ee13",
+      "bytes": 6178,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0013.png",
+      "sha256": "e3899b54c7878aa29122c2c74639c76f86446919d23bb107bcce54dfd29687d3",
+      "bytes": 6051,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0014.png",
+      "sha256": "455da0d8b307332a5980e0ec389b52b996b7d57ed219aa25fd3734a2ea94279d",
+      "bytes": 5956,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0015.png",
+      "sha256": "bcafea18956d77414e125117fd55901a7c983af2a32d9d926582c243d30b2b53",
+      "bytes": 5931,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0016.png",
+      "sha256": "09f8e11584bcbc210c8d739dbc44b746a9df5e5d46c1873bb3c272afdda8856b",
+      "bytes": 5921,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0017.png",
+      "sha256": "09f8e11584bcbc210c8d739dbc44b746a9df5e5d46c1873bb3c272afdda8856b",
+      "bytes": 5921,
+      "role": "frame"
+    }
+  ],
+  "inputDigest": "7c60d90a1e1c0c69f139c253d58e56da7b0728e4e81de641b81a537ae36b6b2f",
+  "libraries": {
+    "forge_core": "1.1",
+    "forge_matte": "1.1",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../../frames/5/cast"
+}

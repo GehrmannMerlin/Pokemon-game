@@ -1,0 +1,2445 @@
+=== held_item_catalog ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: HeldItems: unknown held item 'not_a_real_item'; using no item.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] normalize_id (res://scripts/playtest/held_items.gd:744)
+       [1] _run (res://tests/held_item_catalog_test.gd:141)
+HELD ITEM CATALOG: 4926 checks, failures=0
+EXIT held_item_catalog 0
+=== held_item_rules ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Held item rules tests passed.
+EXIT held_item_rules 0
+=== held_item_picker ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HELD ITEM PICKER: 321 checks, failures=0
+EXIT held_item_picker 0
+=== held_item_battle ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+attribute matrix: 35 items, checks=196
+HELD ITEM BATTLE: checks=345 failures=0
+[ITEM][PASS] silkscarf    丝绸围巾   新增23 checks=9 fails=0 
+[ITEM][PASS] charcoal     木炭     新增23 checks=7 fails=0 
+[ITEM][PASS] mysticwater  神秘水滴   新增23 checks=5 fails=0 
+[ITEM][PASS] magnet       磁铁     新增23 checks=5 fails=0 
+[ITEM][PASS] miracleseed  奇迹种子   新增23 checks=5 fails=0 
+[ITEM][PASS] nevermeltice 不融冰    新增23 checks=5 fails=0 
+[ITEM][PASS] blackbelt    黑带     新增23 checks=7 fails=0 
+[ITEM][PASS] poisonbarb   毒针     新增23 checks=5 fails=0 
+[ITEM][PASS] softsand     柔软沙子   新增23 checks=5 fails=0 
+[ITEM][PASS] sharpbeak    锐利鸟嘴   新增23 checks=5 fails=0 
+[ITEM][PASS] twistedspoon 弯曲的汤匙  新增23 checks=6 fails=0 
+[ITEM][PASS] silverpowder 银粉     新增23 checks=5 fails=0 
+[ITEM][PASS] hardstone    硬石头    新增23 checks=5 fails=0 
+[ITEM][PASS] spelltag     咒术之符   新增23 checks=6 fails=0 
+[ITEM][PASS] dragonfang   龙之牙    新增23 checks=5 fails=0 
+[ITEM][PASS] blackglasses 黑色眼镜   新增23 checks=5 fails=0 
+[ITEM][PASS] metalcoat    金属膜    新增23 checks=5 fails=0 
+[ITEM][PASS] fairyfeather 妖精之羽   新增23 checks=5 fails=0 
+[ITEM][PASS] flameplate   火球石板   补全17 checks=11 fails=0 
+[ITEM][PASS] splashplate  水滴石板   补全17 checks=9 fails=0 
+[ITEM][PASS] zapplate     雷电石板   补全17 checks=9 fails=0 
+[ITEM][PASS] meadowplate  碧绿石板   补全17 checks=9 fails=0 
+[ITEM][PASS] icicleplate  冰柱石板   补全17 checks=9 fails=0 
+[ITEM][PASS] fistplate    拳头石板   补全17 checks=9 fails=0 
+[ITEM][PASS] toxicplate   剧毒石板   补全17 checks=9 fails=0 
+[ITEM][PASS] earthplate   大地石板   补全17 checks=9 fails=0 
+[ITEM][PASS] skyplate     蓝天石板   补全17 checks=9 fails=0 
+[ITEM][PASS] mindplate    神奇石板   补全17 checks=9 fails=0 
+[ITEM][PASS] insectplate  玉虫石板   补全17 checks=9 fails=0 
+[ITEM][PASS] stoneplate   岩石石板   补全17 checks=9 fails=0 
+[ITEM][PASS] spookyplate  妖怪石板   补全17 checks=9 fails=0 
+[ITEM][PASS] dracoplate   龙之石板   补全17 checks=9 fails=0 
+[ITEM][PASS] dreadplate   恶颜石板   补全17 checks=9 fails=0 
+[ITEM][PASS] ironplate    钢铁石板   补全17 checks=9 fails=0 
+[ITEM][PASS] pixieplate   妖精石板   补全17 checks=9 fails=0 
+[ITEM][PASS] muscleband   力量头带   新增23 checks=7 fails=0 
+[ITEM][PASS] wiseglasses  博识眼镜   新增23 checks=9 fails=0 
+[ITEM][PASS] expertbelt   达人带    新增23 checks=13 fails=0 
+[ITEM][SKIP] widelens     广角镜    新增23 checks=0 fails=0 not exercised in this file
+[ITEM][SKIP] lightclay    光之黏土   新增23 checks=0 fails=0 not exercised in this file
+[ITEM][PASS] heatrock     炽热岩石   保留5  checks=3 fails=0 
+[ITEM][PASS] damprock     潮湿岩石   保留5  checks=3 fails=0 
+[ITEM][PASS] smoothrock   沙沙岩石   保留5  checks=3 fails=0 
+[ITEM][PASS] icyrock      冰冷岩石   保留5  checks=3 fails=0 
+[ITEM][PASS] sitrusberry  文柚果    保留5  checks=17 fails=0 
+HELD ITEM BATTLE ITEMS: pass=43 fail=0 skip=2 total=45
+EXIT held_item_battle 0
+=== held_item_accuracy_screen ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HELD ITEM ACCURACY/SCREEN: checks=122 failures=0
+[ITEM][PASS] widelens   广角镜  新增23 checks=30 fails=0
+[ITEM][PASS] lightclay  光之黏土 新增23 checks=54 fails=0
+HELD ITEM ACCURACY/SCREEN ITEMS: pass=2 fail=0 (widelens, lightclay; other 43 covered by held_item_battle_test.gd)
+EXIT held_item_accuracy_screen 0
+=== held_item_phase2_battle ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK cheriberry PASS registered in HeldItems catalog
+ITEM_CHECK cheriberry PASS real status application triggers and clears 麻痹
+ITEM_CHECK cheriberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK cheriberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK cheriberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK cheriberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK cheriberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK cheriberry PASS consumed holder switches out empty
+ITEM_CHECK cheriberry PASS consumed holder returns without restoring the item
+ITEM_CHECK cheriberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chestoberry PASS registered in HeldItems catalog
+ITEM_CHECK chestoberry PASS real status application triggers and clears 睡眠
+ITEM_CHECK chestoberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK chestoberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK chestoberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK chestoberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chestoberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chestoberry PASS consumed holder switches out empty
+ITEM_CHECK chestoberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chestoberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK pechaberry PASS registered in HeldItems catalog
+ITEM_CHECK pechaberry PASS real status application triggers and clears 中毒
+ITEM_CHECK pechaberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK pechaberry PASS Unnerve blocks 中毒 while the opposing holder is active
+ITEM_CHECK pechaberry PASS status berry retries after Unnerve source faints
+ITEM_CHECK pechaberry PASS Klutz suppresses status berry until the status remains eligible
+ITEM_CHECK pechaberry PASS Pecha Berry cures Toxic and resets its escalation counter
+ITEM_CHECK pechaberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK pechaberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK pechaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK pechaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK pechaberry PASS consumed holder switches out empty
+ITEM_CHECK pechaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK pechaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK rawstberry PASS registered in HeldItems catalog
+ITEM_CHECK rawstberry PASS real status application triggers and clears 灼伤
+ITEM_CHECK rawstberry PASS does not cure unrelated status 麻痹
+ITEM_CHECK rawstberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK rawstberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK rawstberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK rawstberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK rawstberry PASS consumed holder switches out empty
+ITEM_CHECK rawstberry PASS consumed holder returns without restoring the item
+ITEM_CHECK rawstberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK aspearberry PASS registered in HeldItems catalog
+ITEM_CHECK aspearberry PASS real status application triggers and clears 冰冻
+ITEM_CHECK aspearberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK aspearberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK aspearberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK aspearberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK aspearberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK aspearberry PASS consumed holder switches out empty
+ITEM_CHECK aspearberry PASS consumed holder returns without restoring the item
+ITEM_CHECK aspearberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK persimberry PASS registered in HeldItems catalog
+ITEM_CHECK persimberry PASS real status application triggers and clears 混乱
+ITEM_CHECK persimberry PASS does not cure unrelated status 灼伤
+ITEM_CHECK persimberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK persimberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK persimberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK persimberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK persimberry PASS consumed holder switches out empty
+ITEM_CHECK persimberry PASS consumed holder returns without restoring the item
+ITEM_CHECK persimberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK lumberry PASS registered in HeldItems catalog
+ITEM_CHECK lumberry PASS real status application triggers and clears 灼伤
+ITEM_CHECK lumberry PASS does not consume while no curable status exists
+ITEM_CHECK lumberry PASS Unnerve blocks 灼伤 while the opposing holder is active
+ITEM_CHECK lumberry PASS status berry retries after Unnerve source faints
+ITEM_CHECK lumberry PASS Klutz suppresses status berry until the status remains eligible
+ITEM_CHECK lumberry PASS Lum Berry recognizes the simultaneous major status and confusion
+ITEM_CHECK lumberry PASS Lum clears both conditions and timers: held= major= effects=[] pulses=[] toxic=1 cures=["混乱", "剧毒"]
+ITEM_CHECK lumberry PASS Klutz suppresses the matching status cure event
+ITEM_CHECK lumberry PASS Unnerve blocks this berry during the matching status event
+ITEM_CHECK lumberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK lumberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK lumberry PASS consumed holder switches out empty
+ITEM_CHECK lumberry PASS consumed holder returns without restoring the item
+ITEM_CHECK lumberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK oranberry PASS registered in HeldItems catalog
+ITEM_CHECK oranberry PASS real low HP tick consumes and restores configured HP
+ITEM_CHECK oranberry PASS does not consume above configured HP threshold
+ITEM_CHECK oranberry PASS Klutz blocks recovery berry
+ITEM_CHECK oranberry PASS opposing Unnerve blocks recovery berry
+ITEM_CHECK oranberry PASS Klutz suppresses the qualifying recovery event
+ITEM_CHECK oranberry PASS Unnerve blocks this berry's recovery event
+ITEM_CHECK oranberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK oranberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK oranberry PASS consumed holder switches out empty
+ITEM_CHECK oranberry PASS consumed holder returns without restoring the item
+ITEM_CHECK oranberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK liechiberry PASS registered in HeldItems catalog
+ITEM_CHECK liechiberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK liechiberry PASS real battle tick consumes at the quarter HP threshold and raises attack
+ITEM_CHECK liechiberry PASS Gluttony consumes at the half HP boundary and raises attack
+ITEM_CHECK liechiberry PASS Klutz blocks low HP berry
+ITEM_CHECK liechiberry PASS opposing Unnerve blocks low HP berry
+ITEM_CHECK liechiberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK liechiberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK liechiberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK liechiberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK liechiberry PASS consumed holder switches out empty
+ITEM_CHECK liechiberry PASS consumed holder returns without restoring the item
+ITEM_CHECK liechiberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK ganlonberry PASS registered in HeldItems catalog
+ITEM_CHECK ganlonberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK ganlonberry PASS real battle tick consumes at the quarter HP threshold and raises defense
+ITEM_CHECK ganlonberry PASS Gluttony consumes at the half HP boundary and raises defense
+ITEM_CHECK ganlonberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK ganlonberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK ganlonberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK ganlonberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK ganlonberry PASS consumed holder switches out empty
+ITEM_CHECK ganlonberry PASS consumed holder returns without restoring the item
+ITEM_CHECK ganlonberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK salacberry PASS registered in HeldItems catalog
+ITEM_CHECK salacberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK salacberry PASS real battle tick consumes at the quarter HP threshold and raises speed
+ITEM_CHECK salacberry PASS Gluttony consumes at the half HP boundary and raises speed
+ITEM_CHECK salacberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK salacberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK salacberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK salacberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK salacberry PASS consumed holder switches out empty
+ITEM_CHECK salacberry PASS consumed holder returns without restoring the item
+ITEM_CHECK salacberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK petayaberry PASS registered in HeldItems catalog
+ITEM_CHECK petayaberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK petayaberry PASS real battle tick consumes at the quarter HP threshold and raises special_attack
+ITEM_CHECK petayaberry PASS Gluttony consumes at the half HP boundary and raises special_attack
+ITEM_CHECK petayaberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK petayaberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK petayaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK petayaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK petayaberry PASS consumed holder switches out empty
+ITEM_CHECK petayaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK petayaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK apicotberry PASS registered in HeldItems catalog
+ITEM_CHECK apicotberry PASS does not trigger just above the quarter HP threshold
+ITEM_CHECK apicotberry PASS real battle tick consumes at the quarter HP threshold and raises special_defense
+ITEM_CHECK apicotberry PASS Gluttony consumes at the half HP boundary and raises special_defense
+ITEM_CHECK apicotberry PASS Klutz suppresses the qualifying low HP stage event
+ITEM_CHECK apicotberry PASS Unnerve blocks this berry's low HP trigger
+ITEM_CHECK apicotberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK apicotberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK apicotberry PASS consumed holder switches out empty
+ITEM_CHECK apicotberry PASS consumed holder returns without restoring the item
+ITEM_CHECK apicotberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK weaknesspolicy PASS registered in HeldItems catalog
+ITEM_CHECK weaknesspolicy PASS super-effective fixture is valid
+ITEM_CHECK weaknesspolicy PASS real direct hit consumes and settles configured +2 attack stage(s)
+ITEM_CHECK weaknesspolicy PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK weaknesspolicy PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK weaknesspolicy PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK weaknesspolicy PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK weaknesspolicy PASS consumed holder switches out empty
+ITEM_CHECK weaknesspolicy PASS consumed holder returns without restoring the item
+ITEM_CHECK weaknesspolicy PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK absorbbulb PASS registered in HeldItems catalog
+ITEM_CHECK absorbbulb PASS fixture move matches registry trigger
+ITEM_CHECK absorbbulb PASS real direct hit consumes and settles configured +1 special_attack stage(s)
+ITEM_CHECK absorbbulb PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK absorbbulb PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK absorbbulb PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK absorbbulb PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK absorbbulb PASS consumed holder switches out empty
+ITEM_CHECK absorbbulb PASS consumed holder returns without restoring the item
+ITEM_CHECK absorbbulb PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK cellbattery PASS registered in HeldItems catalog
+ITEM_CHECK cellbattery PASS fixture move matches registry trigger
+ITEM_CHECK cellbattery PASS real direct hit consumes and settles configured +1 attack stage(s)
+ITEM_CHECK cellbattery PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK cellbattery PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK cellbattery PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK cellbattery PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK cellbattery PASS consumed holder switches out empty
+ITEM_CHECK cellbattery PASS consumed holder returns without restoring the item
+ITEM_CHECK cellbattery PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK luminousmoss PASS registered in HeldItems catalog
+ITEM_CHECK luminousmoss PASS fixture move matches registry trigger
+ITEM_CHECK luminousmoss PASS real direct hit consumes and settles configured +1 special_defense stage(s)
+ITEM_CHECK luminousmoss PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK luminousmoss PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK luminousmoss PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK luminousmoss PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK luminousmoss PASS consumed holder switches out empty
+ITEM_CHECK luminousmoss PASS consumed holder returns without restoring the item
+ITEM_CHECK luminousmoss PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK snowball PASS registered in HeldItems catalog
+ITEM_CHECK snowball PASS fixture move matches registry trigger
+ITEM_CHECK snowball PASS real direct hit consumes and settles configured +1 attack stage(s)
+ITEM_CHECK snowball PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK snowball PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK snowball PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK snowball PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK snowball PASS consumed holder switches out empty
+ITEM_CHECK snowball PASS consumed holder returns without restoring the item
+ITEM_CHECK snowball PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK keeberry PASS registered in HeldItems catalog
+ITEM_CHECK keeberry PASS fixture move matches registry trigger
+ITEM_CHECK keeberry PASS real direct hit consumes and settles configured +1 defense stage(s)
+ITEM_CHECK keeberry PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK keeberry PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK keeberry PASS Unnerve blocks this berry's real damage taken trigger
+ITEM_CHECK keeberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK keeberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK keeberry PASS consumed holder switches out empty
+ITEM_CHECK keeberry PASS consumed holder returns without restoring the item
+ITEM_CHECK keeberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK marangaberry PASS registered in HeldItems catalog
+ITEM_CHECK marangaberry PASS fixture move matches registry trigger
+ITEM_CHECK marangaberry PASS real direct hit consumes and settles configured +1 special_defense stage(s)
+ITEM_CHECK marangaberry PASS does not trigger for nonmatching weakness/type/category event
+ITEM_CHECK marangaberry PASS Klutz suppresses the matching incoming hit stage event
+ITEM_CHECK marangaberry PASS Unnerve blocks this berry's real damage taken trigger
+ITEM_CHECK marangaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK marangaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK marangaberry PASS consumed holder switches out empty
+ITEM_CHECK marangaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK marangaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK whiteherb PASS registered in HeldItems catalog
+ITEM_CHECK whiteherb PASS real externally caused stage drop consumes herb and restores negative stages
+ITEM_CHECK whiteherb PASS positive stage change does not consume herb
+ITEM_CHECK whiteherb PASS Contrary reverses the external batch, White Herb resets the resulting negative stage and preserves positive stages
+ITEM_CHECK whiteherb PASS without White Herb, Contrary keeps the resulting negative defense stage
+ITEM_CHECK whiteherb PASS Klutz suppresses stage restoration or immunity in a real stage change
+ITEM_CHECK whiteherb PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK whiteherb PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK whiteherb PASS consumed holder switches out empty
+ITEM_CHECK whiteherb PASS consumed holder returns without restoring the item
+ITEM_CHECK whiteherb PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK clearamulet PASS registered in HeldItems catalog
+ITEM_CHECK clearamulet PASS blocks an opponent-caused stat drop and keeps the amulet
+ITEM_CHECK clearamulet PASS does not block the holder's own stat cost
+ITEM_CHECK clearamulet PASS Klutz suppresses stage restoration or immunity in a real stage change
+ITEM_CHECK adrenalineorb PASS registered in HeldItems catalog
+ITEM_CHECK adrenalineorb PASS Intimidate entry event consumes orb and raises speed
+ITEM_CHECK adrenalineorb PASS ordinary entry without Intimidate does not consume orb
+ITEM_CHECK adrenalineorb PASS Oblivious blocks the Attack drop but still triggers Adrenaline Orb
+ITEM_CHECK adrenalineorb PASS Clear Body blocks the Attack stage change but still triggers Adrenaline Orb
+ITEM_CHECK adrenalineorb PASS Attack stage floor prevents both Rattled and Adrenaline Orb
+ITEM_CHECK adrenalineorb PASS Contrary Attack stage cap prevents consuming an orb without a boost
+ITEM_CHECK adrenalineorb PASS Speed stage cap prevents consuming an orb with no remaining increase
+ITEM_CHECK adrenalineorb PASS Rattled and Adrenaline Orb each apply their own Speed stage
+ITEM_CHECK adrenalineorb PASS Klutz suppresses the real Intimidate entry trigger
+ITEM_CHECK adrenalineorb PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK adrenalineorb PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK adrenalineorb PASS consumed holder switches out empty
+ITEM_CHECK adrenalineorb PASS consumed holder returns without restoring the item
+ITEM_CHECK adrenalineorb PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK throatspray PASS registered in HeldItems catalog
+ITEM_CHECK throatspray PASS successful damaging sound move consumes spray and raises special attack
+ITEM_CHECK throatspray PASS successful silent move does not trigger throat spray
+ITEM_CHECK throatspray PASS Klutz suppresses the successful sound move trigger
+ITEM_CHECK throatspray PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK throatspray PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK throatspray PASS consumed holder switches out empty
+ITEM_CHECK throatspray PASS consumed holder returns without restoring the item
+ITEM_CHECK throatspray PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK blunderpolicy PASS registered in HeldItems catalog
+ITEM_CHECK blunderpolicy PASS probability accuracy failure consumes policy and raises speed by two
+ITEM_CHECK blunderpolicy PASS guaranteed-hit move does not trigger blunder policy
+ITEM_CHECK blunderpolicy PASS Klutz suppresses a real probabilistic miss trigger
+ITEM_CHECK blunderpolicy PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK blunderpolicy PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK blunderpolicy PASS consumed holder switches out empty
+ITEM_CHECK blunderpolicy PASS consumed holder returns without restoring the item
+ITEM_CHECK blunderpolicy PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK eviolite PASS registered in HeldItems catalog
+ITEM_CHECK eviolite PASS eligible evolving species takes less physical damage with Eviolite
+ITEM_CHECK eviolite PASS eligible evolving species takes less special damage with Eviolite
+ITEM_CHECK eviolite PASS fully evolved Sceptile does not receive Eviolite defense
+ITEM_CHECK eviolite PASS Klutz prevents Eviolite's defensive multiplier in real damage
+ITEM_CHECK lightball PASS registered in HeldItems catalog
+ITEM_CHECK lightball PASS Pikachu's attack is doubled in real direct damage
+ITEM_CHECK lightball PASS Pikachu's special_attack is doubled in real direct damage
+ITEM_CHECK lightball PASS Raichu does not receive Pikachu's exclusive multiplier
+ITEM_CHECK lightball PASS Klutz prevents Light Ball's Attack multiplier in real damage
+ITEM_CHECK souldew PASS registered in HeldItems catalog
+ITEM_CHECK souldew PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK souldew PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK souldew PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK souldew PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK adamantorb PASS registered in HeldItems catalog
+ITEM_CHECK adamantorb PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK adamantorb PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK adamantorb PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK adamantorb PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK lustrousorb PASS registered in HeldItems catalog
+ITEM_CHECK lustrousorb PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK lustrousorb PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK lustrousorb PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK lustrousorb PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK griseousorb PASS registered in HeldItems catalog
+ITEM_CHECK griseousorb PASS matching legendary species does not boost a nonmatching move type
+ITEM_CHECK griseousorb PASS matching legendary species and move type receive the registry multiplier
+ITEM_CHECK griseousorb PASS wrong species with the same attack type does not receive the exclusive boost
+ITEM_CHECK griseousorb PASS Klutz prevents the matching species/type power multiplier in real damage
+ITEM_CHECK brightpowder PASS registered in HeldItems catalog
+ITEM_CHECK brightpowder PASS probability accuracy is reduced to 90 and a 91 roll misses
+ITEM_CHECK brightpowder PASS the same 91 roll hits without BrightPowder
+ITEM_CHECK brightpowder PASS Klutz suppresses BrightPowder's real accuracy modifier
+ITEM_CHECK bigroot PASS registered in HeldItems catalog
+ITEM_CHECK bigroot PASS real draining hit records 30% more recovery (24 vs 19)
+ITEM_CHECK bigroot PASS ordinary damage has no drain recovery to amplify
+ITEM_CHECK bigroot PASS Big Root boosts Aqua Ring's actual residual recovery by 30%%
+ITEM_CHECK bigroot PASS Big Root does not amplify ordinary Heal Pulse recovery
+ITEM_CHECK bigroot PASS Big Root boosts Leech Seed's returned HP without changing seed damage
+ITEM_CHECK bigroot PASS Leech Seed returns only the HP it drains without Big Root
+ITEM_CHECK bigroot PASS Klutz prevents Big Root's drain multiplier on a real attack
+ITEM_CHECK floatstone PASS registered in HeldItems catalog
+ITEM_CHECK floatstone PASS integer boundary cases prove 4:1 baseline 100, user stone 60, target stone 120, both 100
+ITEM_CHECK floatstone PASS real selectable Aggron to Bastiodon Heavy Slam has 60 power
+ITEM_CHECK floatstone PASS actual Heavy Slam damage falls when its Aggron user holds Float Stone
+ITEM_CHECK floatstone PASS actual Heavy Slam power and damage rise when the target holds Float Stone
+ITEM_CHECK floatstone PASS both Float Stones change both weight reads and restore the 60-power matchup
+ITEM_CHECK floatstone PASS does not alter ordinary move damage
+ITEM_CHECK floatstone PASS Klutz prevents Float Stone's weight change in dynamic move power
+ITEM_CHECK safetygoggles PASS registered in HeldItems catalog
+ITEM_CHECK safetygoggles PASS blocks sleep powder during real hit status settlement
+ITEM_CHECK safetygoggles PASS sleep powder succeeds when goggles are absent
+ITEM_CHECK safetygoggles PASS Cotton Spore carries the source powder flag and its two-stage Speed drop
+ITEM_CHECK safetygoggles PASS Safety Goggles block Cotton Spore's real target stage event
+ITEM_CHECK safetygoggles PASS Cotton Spore lowers Speed when Safety Goggles are absent
+ITEM_CHECK safetygoggles PASS Klutz disables Safety Goggles against Cotton Spore
+ITEM_CHECK safetygoggles PASS Safety Goggles do not block a non-powder poison status
+ITEM_CHECK safetygoggles PASS Safety Goggles block Effect Spore on a real contact hit
+ITEM_CHECK safetygoggles PASS Effect Spore can trigger on a real contact hit without Goggles
+ITEM_CHECK safetygoggles PASS Klutz disables contact-spore protection
+ITEM_CHECK safetygoggles PASS blocks real sandstorm pulse damage
+ITEM_CHECK safetygoggles PASS sandstorm damages an unprotected holder
+ITEM_CHECK safetygoggles PASS Klutz disables Safety Goggles in a powder move event
+ITEM_CHECK safetygoggles PASS Klutz disables powder immunity in real status event (major=睡眠 effects=["睡眠"] blocked= ability=103)
+ITEM_CHECK focusband PASS registered in HeldItems catalog
+ITEM_CHECK focusband PASS successful Focus Band roll survives lethal real hit without consuming
+ITEM_CHECK focusband PASS controlled failed Focus Band roll does not prevent the lethal hit and keeps the band
+ITEM_CHECK focusband PASS Focus Band can pass a later lethal roll after an earlier failure
+ITEM_CHECK focusband PASS nonlethal hit does not activate Focus Band
+ITEM_CHECK focusband PASS Klutz disables the survival item on a lethal hit
+ITEM_CHECK focussash PASS registered in HeldItems catalog
+ITEM_CHECK focussash PASS full-HP Focus Sash consumes on a lethal direct hit and leaves 1 HP
+ITEM_CHECK focussash PASS Focus Sash does not rescue a holder below full HP
+ITEM_CHECK focussash PASS Klutz disables the survival item on a lethal hit
+ITEM_CHECK focussash PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK focussash PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK focussash PASS consumed holder switches out empty
+ITEM_CHECK focussash PASS consumed holder returns without restoring the item
+ITEM_CHECK focussash PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK occaberry PASS registered in HeldItems catalog
+ITEM_CHECK occaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK occaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK occaberry PASS real-hit audit captures holder/source, cast/hit IDs, type/category, effectiveness, substitute and HP outcome
+ITEM_CHECK occaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK occaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK occaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK occaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK occaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK occaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK occaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK occaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK occaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK occaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK occaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK occaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK occaberry PASS consumed holder switches out empty
+ITEM_CHECK occaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK occaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK passhoberry PASS registered in HeldItems catalog
+ITEM_CHECK passhoberry PASS test defender matches registry resistance requirement
+ITEM_CHECK passhoberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK passhoberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK passhoberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK passhoberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK passhoberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK passhoberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK passhoberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK passhoberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK passhoberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK passhoberry PASS opposing Unnerve blocks a resistance berry
+ITEM_CHECK passhoberry PASS Klutz disables resistance berry and the hit takes unhalved damage
+ITEM_CHECK passhoberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK passhoberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK passhoberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK passhoberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK passhoberry PASS consumed holder switches out empty
+ITEM_CHECK passhoberry PASS consumed holder returns without restoring the item
+ITEM_CHECK passhoberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK wacanberry PASS registered in HeldItems catalog
+ITEM_CHECK wacanberry PASS test defender matches registry resistance requirement
+ITEM_CHECK wacanberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK wacanberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK wacanberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK wacanberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK wacanberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK wacanberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK wacanberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK wacanberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK wacanberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK wacanberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK wacanberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK wacanberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK wacanberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK wacanberry PASS consumed holder switches out empty
+ITEM_CHECK wacanberry PASS consumed holder returns without restoring the item
+ITEM_CHECK wacanberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK rindoberry PASS registered in HeldItems catalog
+ITEM_CHECK rindoberry PASS test defender matches registry resistance requirement
+ITEM_CHECK rindoberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK rindoberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK rindoberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK rindoberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK rindoberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK rindoberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK rindoberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK rindoberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK rindoberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK rindoberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK rindoberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK rindoberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK rindoberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK rindoberry PASS consumed holder switches out empty
+ITEM_CHECK rindoberry PASS consumed holder returns without restoring the item
+ITEM_CHECK rindoberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK yacheberry PASS registered in HeldItems catalog
+ITEM_CHECK yacheberry PASS test defender matches registry resistance requirement
+ITEM_CHECK yacheberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK yacheberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK yacheberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK yacheberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK yacheberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK yacheberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK yacheberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK yacheberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK yacheberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK yacheberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK yacheberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK yacheberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK yacheberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK yacheberry PASS consumed holder switches out empty
+ITEM_CHECK yacheberry PASS consumed holder returns without restoring the item
+ITEM_CHECK yacheberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chopleberry PASS registered in HeldItems catalog
+ITEM_CHECK chopleberry PASS test defender matches registry resistance requirement
+ITEM_CHECK chopleberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK chopleberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK chopleberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK chopleberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK chopleberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK chopleberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK chopleberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK chopleberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK chopleberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK chopleberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK chopleberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK chopleberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chopleberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chopleberry PASS consumed holder switches out empty
+ITEM_CHECK chopleberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chopleberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK kebiaberry PASS registered in HeldItems catalog
+ITEM_CHECK kebiaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK kebiaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK kebiaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK kebiaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK kebiaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK kebiaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK kebiaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK kebiaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK kebiaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK kebiaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK kebiaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK kebiaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK kebiaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK kebiaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK kebiaberry PASS consumed holder switches out empty
+ITEM_CHECK kebiaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK kebiaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK shucaberry PASS registered in HeldItems catalog
+ITEM_CHECK shucaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK shucaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK shucaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK shucaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK shucaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK shucaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK shucaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK shucaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK shucaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK shucaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK shucaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK shucaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK shucaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK shucaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK shucaberry PASS consumed holder switches out empty
+ITEM_CHECK shucaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK shucaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK cobaberry PASS registered in HeldItems catalog
+ITEM_CHECK cobaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK cobaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK cobaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK cobaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK cobaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK cobaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK cobaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK cobaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK cobaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK cobaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK cobaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK cobaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK cobaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK cobaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK cobaberry PASS consumed holder switches out empty
+ITEM_CHECK cobaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK cobaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK payapaberry PASS registered in HeldItems catalog
+ITEM_CHECK payapaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK payapaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK payapaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK payapaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK payapaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK payapaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK payapaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK payapaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK payapaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK payapaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK payapaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK payapaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK payapaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK payapaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK payapaberry PASS consumed holder switches out empty
+ITEM_CHECK payapaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK payapaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK tangaberry PASS registered in HeldItems catalog
+ITEM_CHECK tangaberry PASS test defender matches registry resistance requirement
+ITEM_CHECK tangaberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK tangaberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK tangaberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK tangaberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK tangaberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK tangaberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK tangaberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK tangaberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK tangaberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK tangaberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK tangaberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK tangaberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK tangaberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK tangaberry PASS consumed holder switches out empty
+ITEM_CHECK tangaberry PASS consumed holder returns without restoring the item
+ITEM_CHECK tangaberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chartiberry PASS registered in HeldItems catalog
+ITEM_CHECK chartiberry PASS test defender matches registry resistance requirement
+ITEM_CHECK chartiberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK chartiberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK chartiberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK chartiberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK chartiberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK chartiberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK chartiberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK chartiberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK chartiberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK chartiberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK chartiberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK chartiberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chartiberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chartiberry PASS consumed holder switches out empty
+ITEM_CHECK chartiberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chartiberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK kasibberry PASS registered in HeldItems catalog
+ITEM_CHECK kasibberry PASS test defender matches registry resistance requirement
+ITEM_CHECK kasibberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK kasibberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK kasibberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK kasibberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK kasibberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK kasibberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK kasibberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK kasibberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK kasibberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK kasibberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK kasibberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK kasibberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK kasibberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK kasibberry PASS consumed holder switches out empty
+ITEM_CHECK kasibberry PASS consumed holder returns without restoring the item
+ITEM_CHECK kasibberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK habanberry PASS registered in HeldItems catalog
+ITEM_CHECK habanberry PASS test defender matches registry resistance requirement
+ITEM_CHECK habanberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK habanberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK habanberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK habanberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK habanberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK habanberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK habanberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK habanberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK habanberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK habanberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK habanberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK habanberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK habanberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK habanberry PASS consumed holder switches out empty
+ITEM_CHECK habanberry PASS consumed holder returns without restoring the item
+ITEM_CHECK habanberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK colburberry PASS registered in HeldItems catalog
+ITEM_CHECK colburberry PASS test defender matches registry resistance requirement
+ITEM_CHECK colburberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK colburberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK colburberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK colburberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK colburberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK colburberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK colburberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK colburberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK colburberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK colburberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK colburberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK colburberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK colburberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK colburberry PASS consumed holder switches out empty
+ITEM_CHECK colburberry PASS consumed holder returns without restoring the item
+ITEM_CHECK colburberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK babiriberry PASS registered in HeldItems catalog
+ITEM_CHECK babiriberry PASS test defender matches registry resistance requirement
+ITEM_CHECK babiriberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK babiriberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK babiriberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK babiriberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK babiriberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK babiriberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK babiriberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK babiriberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK babiriberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK babiriberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK babiriberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK babiriberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK babiriberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK babiriberry PASS consumed holder switches out empty
+ITEM_CHECK babiriberry PASS consumed holder returns without restoring the item
+ITEM_CHECK babiriberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK roseliberry PASS registered in HeldItems catalog
+ITEM_CHECK roseliberry PASS test defender matches registry resistance requirement
+ITEM_CHECK roseliberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK roseliberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK roseliberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK roseliberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK roseliberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK roseliberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK roseliberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK roseliberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK roseliberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK roseliberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK roseliberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK roseliberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK roseliberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK roseliberry PASS consumed holder switches out empty
+ITEM_CHECK roseliberry PASS consumed holder returns without restoring the item
+ITEM_CHECK roseliberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+ITEM_CHECK chilanberry PASS registered in HeldItems catalog
+ITEM_CHECK chilanberry PASS test defender matches registry resistance requirement
+ITEM_CHECK chilanberry PASS real direct hit consumes the berry and reduces damage
+ITEM_CHECK chilanberry PASS matching hit damage is lower than the same hit without the berry
+ITEM_CHECK chilanberry PASS wrong attack type causes damage without consuming the berry
+ITEM_CHECK chilanberry PASS a substitute absorbs the matching attack without consuming the berry
+ITEM_CHECK chilanberry PASS an immune or non-super-effective matching-type event does not consume the berry
+ITEM_CHECK chilanberry PASS two real hit IDs on one cast receive exactly one resistance reduction
+ITEM_CHECK chilanberry PASS fixed-damage flag follows the battle path without consuming a resistance berry
+ITEM_CHECK chilanberry PASS fixed-damage events are not halved by the berry
+ITEM_CHECK chilanberry PASS weather, indirect, recoil, and reflected damage are rejected by the berry event rule
+ITEM_CHECK chilanberry PASS Klutz disables resistance berry on a matching direct attack
+ITEM_CHECK chilanberry PASS Unnerve blocks this resistance berry on a matching direct hit
+ITEM_CHECK chilanberry PASS shared battle consumer removes the successfully triggered consumable
+ITEM_CHECK chilanberry PASS duplicate trigger cannot consume or activate the same item twice
+ITEM_CHECK chilanberry PASS consumed holder switches out empty
+ITEM_CHECK chilanberry PASS consumed holder returns without restoring the item
+ITEM_CHECK chilanberry PASS new battle/rematch rebuilds the held item from the unchanged team configuration
+
+自由对战携带物二期实战矩阵：55/55 ID 已执行，checks=732 fails=0
+ITEM_RESULT cheriberry PASS checks=10 failures=0
+ITEM_RESULT chestoberry PASS checks=10 failures=0
+ITEM_RESULT pechaberry PASS checks=14 failures=0
+ITEM_RESULT rawstberry PASS checks=10 failures=0
+ITEM_RESULT aspearberry PASS checks=10 failures=0
+ITEM_RESULT persimberry PASS checks=10 failures=0
+ITEM_RESULT lumberry PASS checks=15 failures=0
+ITEM_RESULT oranberry PASS checks=12 failures=0
+ITEM_RESULT liechiberry PASS checks=13 failures=0
+ITEM_RESULT ganlonberry PASS checks=11 failures=0
+ITEM_RESULT salacberry PASS checks=11 failures=0
+ITEM_RESULT petayaberry PASS checks=11 failures=0
+ITEM_RESULT apicotberry PASS checks=11 failures=0
+ITEM_RESULT weaknesspolicy PASS checks=10 failures=0
+ITEM_RESULT absorbbulb PASS checks=10 failures=0
+ITEM_RESULT cellbattery PASS checks=10 failures=0
+ITEM_RESULT luminousmoss PASS checks=10 failures=0
+ITEM_RESULT snowball PASS checks=10 failures=0
+ITEM_RESULT keeberry PASS checks=11 failures=0
+ITEM_RESULT marangaberry PASS checks=11 failures=0
+ITEM_RESULT whiteherb PASS checks=11 failures=0
+ITEM_RESULT clearamulet PASS checks=4 failures=0
+ITEM_RESULT adrenalineorb PASS checks=15 failures=0
+ITEM_RESULT throatspray PASS checks=9 failures=0
+ITEM_RESULT blunderpolicy PASS checks=9 failures=0
+ITEM_RESULT eviolite PASS checks=5 failures=0
+ITEM_RESULT lightball PASS checks=5 failures=0
+ITEM_RESULT souldew PASS checks=5 failures=0
+ITEM_RESULT adamantorb PASS checks=5 failures=0
+ITEM_RESULT lustrousorb PASS checks=5 failures=0
+ITEM_RESULT griseousorb PASS checks=5 failures=0
+ITEM_RESULT brightpowder PASS checks=4 failures=0
+ITEM_RESULT bigroot PASS checks=8 failures=0
+ITEM_RESULT floatstone PASS checks=8 failures=0
+ITEM_RESULT safetygoggles PASS checks=15 failures=0
+ITEM_RESULT focusband PASS checks=6 failures=0
+ITEM_RESULT focussash PASS checks=9 failures=0
+ITEM_RESULT occaberry PASS checks=19 failures=0
+ITEM_RESULT passhoberry PASS checks=20 failures=0
+ITEM_RESULT wacanberry PASS checks=18 failures=0
+ITEM_RESULT rindoberry PASS checks=18 failures=0
+ITEM_RESULT yacheberry PASS checks=18 failures=0
+ITEM_RESULT chopleberry PASS checks=18 failures=0
+ITEM_RESULT kebiaberry PASS checks=18 failures=0
+ITEM_RESULT shucaberry PASS checks=18 failures=0
+ITEM_RESULT cobaberry PASS checks=18 failures=0
+ITEM_RESULT payapaberry PASS checks=18 failures=0
+ITEM_RESULT tangaberry PASS checks=18 failures=0
+ITEM_RESULT chartiberry PASS checks=18 failures=0
+ITEM_RESULT kasibberry PASS checks=18 failures=0
+ITEM_RESULT habanberry PASS checks=18 failures=0
+ITEM_RESULT colburberry PASS checks=18 failures=0
+ITEM_RESULT babiriberry PASS checks=18 failures=0
+ITEM_RESULT roseliberry PASS checks=18 failures=0
+ITEM_RESULT chilanberry PASS checks=18 failures=0
+EXIT held_item_phase2_battle 0
+=== held_item_phase3_core ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Micle 70% x1.2, roll 84, passed=true
+PASS Micle 70% x1.2, roll 84, passed=true
+PASS Micle 70% x1.2, roll 85, passed=false
+PASS Micle one activation
+PASS Custap preserved at 5.6 variable frames
+PASS Fury Attack uses one Loaded Dice roll
+PASS Fury Attack one final event
+PASS Outrage one cast with distinct hits (2)
+PASS Outrage 855 -> 770, PP spent 1
+PASS Outrage ends once
+PASS Geometric whiff closes Metronome
+PASS Interrupted wind-up closes unlocked
+PASS Recoil before Shell Bell, no revival
+PASS lifeorb projectile launched
+PASS lifeorb released before withdrawal, owner HP 500 -> 415
+PASS lifeorb replacement unaffected
+PASS lifeorb projectile closes once
+PASS lifeorb keeps the original side and slot
+PASS shellbell projectile launched
+PASS shellbell released before withdrawal, owner HP 500 -> 502
+PASS shellbell replacement unaffected
+PASS shellbell projectile closes once
+PASS shellbell keeps the original side and slot
+PASS Independent same-frame Red Cards both switch
+PASS Expected immune, ended ["immune"], HP 855
+PASS Expected accuracy_miss, ended ["accuracy_miss"], HP 855
+PASS Expected target_lost, ended ["target_lost"], HP 855
+PASS Expected dodged, ended ["dodged"], HP 855
+PASS Expected clash_dissipated, ended ["clash_dissipated", "clash_dissipated"], HP 855
+PASS Bullet Seed dodged then connected, one result and one cost
+Core held-item integration: checks=30 fails=0
+EXIT held_item_phase3_core 0
+=== held_item_phase3_a ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK leftovers PASS registered in HeldItems catalog
+ITEM_CHECK leftovers PASS no heal at frame 599
+ITEM_CHECK leftovers PASS heals floor(855/16)=53 at frame 600 (hp=808)
+ITEM_CHECK leftovers PASS not consumed by periodic heal
+ITEM_CHECK leftovers PASS full HP skips heal and keeps no stored charges
+ITEM_CHECK leftovers PASS item clock continues on same holder after switching out and back
+ITEM_CHECK leftovers PASS second stint settles at frame 600 total (hp=808)
+ITEM_CHECK leftovers PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK leftovers PASS switch out/in clears temporary item state and keeps held item (held=leftovers lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK leftovers PASS rematch restores configured item and clears temporary state
+ITEM_CHECK leftovers PASS Unnerve does not block a non-berry item
+ITEM_CHECK blacksludge PASS registered in HeldItems catalog
+ITEM_CHECK blacksludge PASS poison holder heals floor(855/16)=53
+ITEM_CHECK blacksludge PASS non-poison holder loses floor(855/8)=106 (hp=649)
+ITEM_CHECK blacksludge PASS type change before the tick uses the new actual type
+ITEM_CHECK blacksludge PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK blacksludge PASS switch out/in clears temporary item state and keeps held item (held=blacksludge lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK blacksludge PASS rematch restores configured item and clears temporary state
+ITEM_CHECK blacksludge PASS Unnerve does not block a non-berry item
+ITEM_CHECK flameorb PASS registered in HeldItems catalog
+ITEM_CHECK flameorb PASS no status attempt at frame 179
+ITEM_CHECK flameorb PASS first in-battle attempt at frame 180 applies 灼伤
+ITEM_CHECK flameorb PASS does not overwrite an existing major status
+ITEM_CHECK flameorb PASS type immunity blocks the status without consuming
+ITEM_CHECK flameorb PASS retry only after the full 600 frame interval
+ITEM_CHECK flameorb PASS retry at +600 frames applies 灼伤
+ITEM_CHECK flameorb PASS keeps existing burn
+ITEM_CHECK flameorb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK flameorb PASS switch out/in clears temporary item state and keeps held item (held=flameorb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK flameorb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK flameorb PASS Unnerve does not block a non-berry item
+ITEM_CHECK toxicorb PASS registered in HeldItems catalog
+ITEM_CHECK toxicorb PASS no status attempt at frame 179
+ITEM_CHECK toxicorb PASS first in-battle attempt at frame 180 applies 剧毒
+ITEM_CHECK toxicorb PASS does not overwrite an existing major status
+ITEM_CHECK toxicorb PASS type immunity blocks the status without consuming
+ITEM_CHECK toxicorb PASS retry only after the full 600 frame interval
+ITEM_CHECK toxicorb PASS retry at +600 frames applies 剧毒
+ITEM_CHECK toxicorb PASS periodic retry does not reset toxic escalation
+ITEM_CHECK toxicorb PASS fresh application resets toxic counter (hp 855 -> 855)
+ITEM_CHECK toxicorb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK toxicorb PASS switch out/in clears temporary item state and keeps held item (held=toxicorb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK toxicorb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK toxicorb PASS Unnerve does not block a non-berry item
+ITEM_CHECK stickybarb PASS registered in HeldItems catalog
+ITEM_CHECK stickybarb PASS tick loses floor(855/8)=106
+ITEM_CHECK stickybarb PASS bare-handed real contact transfers the Sticky Barb
+ITEM_CHECK stickybarb PASS original holder gets Unburden after losing the item
+ITEM_CHECK stickybarb PASS new holder settles after 600 frames from zero
+ITEM_CHECK stickybarb PASS attacker holding any item does not take it
+ITEM_CHECK stickybarb PASS non-contact move does not transfer
+ITEM_CHECK stickybarb PASS Protective Pads prevents contact transfer
+ITEM_CHECK stickybarb PASS at most one transfer per cast
+ITEM_CHECK stickybarb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK stickybarb PASS switch out/in clears temporary item state and keeps held item (held=stickybarb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK stickybarb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK stickybarb PASS Unnerve does not block a non-berry item
+ITEM_CHECK leppaberry PASS registered in HeldItems catalog
+ITEM_CHECK leppaberry PASS last PP depleted then Leppa restores 10 up to max (pp=10, held=)
+ITEM_CHECK leppaberry PASS PP restore does not refresh the cooldown
+ITEM_CHECK leppaberry PASS restored PP is checked before Struggle
+ITEM_CHECK leppaberry PASS restore is capped at move max PP
+ITEM_CHECK leppaberry PASS does not consume when no slot reaches zero
+ITEM_CHECK leppaberry PASS prefers the slot that just reached zero over an earlier empty slot
+ITEM_CHECK leppaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK leppaberry PASS same-frame repeated consumption commits once
+ITEM_CHECK leppaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK leppaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK leppaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK normalgem PASS registered in HeldItems catalog
+ITEM_CHECK normalgem PASS first qualifying Normal hit consumes and boosts (17 -> 21)
+ITEM_CHECK normalgem PASS normal gem boost event is recorded
+ITEM_CHECK normalgem PASS later hits in the same cast keep the gem multiplier
+ITEM_CHECK normalgem PASS type immunity does not consume
+ITEM_CHECK normalgem PASS miss does not consume
+ITEM_CHECK normalgem PASS status move does not consume
+ITEM_CHECK normalgem PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK normalgem PASS same-frame repeated consumption commits once
+ITEM_CHECK normalgem PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK normalgem PASS rematch restores configured item and clears temporary state
+ITEM_CHECK normalgem PASS Unnerve does not block a non-berry item
+ITEM_CHECK micleberry PASS registered in HeldItems catalog
+ITEM_CHECK micleberry PASS above quarter HP does not ready Micle
+ITEM_CHECK micleberry PASS quarter HP consumes and grants one pending use
+ITEM_CHECK micleberry PASS roll 75 passes 84% boosted threshold and consumes the pending effect
+ITEM_CHECK micleberry PASS failed boosted roll still consumes the effect
+ITEM_CHECK micleberry PASS always-hit move keeps Micle pending
+ITEM_CHECK micleberry PASS status/self move keeps Micle pending
+ITEM_CHECK micleberry PASS one cast shares a single Micle boost and cached accuracy
+ITEM_CHECK micleberry PASS switching out clears pending Micle
+ITEM_CHECK micleberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK micleberry PASS same-frame repeated consumption commits once
+ITEM_CHECK micleberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK micleberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK micleberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK figyberry PASS registered in HeldItems catalog
+ITEM_CHECK figyberry PASS flavor matches original nature penalty attack
+ITEM_CHECK figyberry PASS nature tables provide disagreeing and neutral flavours for attack
+ITEM_CHECK figyberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK figyberry PASS 600 HP: 150 + 200 once, actual=350
+ITEM_CHECK figyberry PASS matching lowered-stat nature confuses after healing (calm)
+ITEM_CHECK figyberry PASS other nature heals without confusion
+ITEM_CHECK figyberry PASS does not trigger above quarter HP
+ITEM_CHECK figyberry PASS Gluttony triggers at half HP
+ITEM_CHECK figyberry PASS Heal Block prevents consumption
+ITEM_CHECK figyberry PASS consumes after Heal Block ends
+ITEM_CHECK figyberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK figyberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK figyberry PASS same-frame repeated consumption commits once
+ITEM_CHECK figyberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK figyberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK figyberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK wikiberry PASS registered in HeldItems catalog
+ITEM_CHECK wikiberry PASS flavor matches original nature penalty special_attack
+ITEM_CHECK wikiberry PASS nature tables provide disagreeing and neutral flavours for special_attack
+ITEM_CHECK wikiberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK wikiberry PASS 600 HP: 150 + 200 once, actual=350
+ITEM_CHECK wikiberry PASS matching lowered-stat nature confuses after healing (careful)
+ITEM_CHECK wikiberry PASS other nature heals without confusion
+ITEM_CHECK wikiberry PASS does not trigger above quarter HP
+ITEM_CHECK wikiberry PASS Gluttony triggers at half HP
+ITEM_CHECK wikiberry PASS Heal Block prevents consumption
+ITEM_CHECK wikiberry PASS consumes after Heal Block ends
+ITEM_CHECK wikiberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK wikiberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK wikiberry PASS same-frame repeated consumption commits once
+ITEM_CHECK wikiberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK wikiberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK wikiberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK magoberry PASS registered in HeldItems catalog
+ITEM_CHECK magoberry PASS flavor matches original nature penalty speed
+ITEM_CHECK magoberry PASS nature tables provide disagreeing and neutral flavours for speed
+ITEM_CHECK magoberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK magoberry PASS 600 HP: 150 + 200 once, actual=350
+ITEM_CHECK magoberry PASS matching lowered-stat nature confuses after healing (sassy)
+ITEM_CHECK magoberry PASS other nature heals without confusion
+ITEM_CHECK magoberry PASS does not trigger above quarter HP
+ITEM_CHECK magoberry PASS Gluttony triggers at half HP
+ITEM_CHECK magoberry PASS Heal Block prevents consumption
+ITEM_CHECK magoberry PASS consumes after Heal Block ends
+ITEM_CHECK magoberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK magoberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK magoberry PASS same-frame repeated consumption commits once
+ITEM_CHECK magoberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK magoberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK magoberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK aguavberry PASS registered in HeldItems catalog
+ITEM_CHECK aguavberry PASS flavor matches original nature penalty special_defense
+ITEM_CHECK aguavberry PASS nature tables provide disagreeing and neutral flavours for special_defense
+ITEM_CHECK aguavberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK aguavberry PASS 600 HP: 150 + 200 once, actual=350
+ITEM_CHECK aguavberry PASS matching lowered-stat nature confuses after healing (rash)
+ITEM_CHECK aguavberry PASS other nature heals without confusion
+ITEM_CHECK aguavberry PASS does not trigger above quarter HP
+ITEM_CHECK aguavberry PASS Gluttony triggers at half HP
+ITEM_CHECK aguavberry PASS Heal Block prevents consumption
+ITEM_CHECK aguavberry PASS consumes after Heal Block ends
+ITEM_CHECK aguavberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK aguavberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK aguavberry PASS same-frame repeated consumption commits once
+ITEM_CHECK aguavberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK aguavberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK aguavberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK iapapaberry PASS registered in HeldItems catalog
+ITEM_CHECK iapapaberry PASS flavor matches original nature penalty defense
+ITEM_CHECK iapapaberry PASS nature tables provide disagreeing and neutral flavours for defense
+ITEM_CHECK iapapaberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK iapapaberry PASS 600 HP: 150 + 200 once, actual=350
+ITEM_CHECK iapapaberry PASS matching lowered-stat nature confuses after healing (gentle)
+ITEM_CHECK iapapaberry PASS other nature heals without confusion
+ITEM_CHECK iapapaberry PASS does not trigger above quarter HP
+ITEM_CHECK iapapaberry PASS Gluttony triggers at half HP
+ITEM_CHECK iapapaberry PASS Heal Block prevents consumption
+ITEM_CHECK iapapaberry PASS consumes after Heal Block ends
+ITEM_CHECK iapapaberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK iapapaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK iapapaberry PASS same-frame repeated consumption commits once
+ITEM_CHECK iapapaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK iapapaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK iapapaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK starfberry PASS registered in HeldItems catalog
+ITEM_CHECK starfberry PASS only speed below cap gets picked and is clamped to +6
+ITEM_CHECK starfberry PASS all stats capped does not consume
+ITEM_CHECK starfberry PASS random pick among uncapped stats applies up to +2 with stage clamp (4,6)
+ITEM_CHECK starfberry PASS speed boost is applied and refreshes effective speed (176 -> 352)
+ITEM_CHECK starfberry PASS above quarter HP does not consume
+ITEM_CHECK starfberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK starfberry PASS same-frame repeated consumption commits once
+ITEM_CHECK starfberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK starfberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK starfberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK enigmaberry PASS registered in HeldItems catalog
+ITEM_CHECK enigmaberry PASS super-effective body hit survives and heals 1/4 max HP (hp=462 loss=38 heal=200)
+ITEM_CHECK enigmaberry PASS neutral hit does not consume
+ITEM_CHECK enigmaberry PASS substitute hit consumes neither berry nor holder
+ITEM_CHECK enigmaberry PASS fainted holder does not heal or consume
+ITEM_CHECK enigmaberry PASS Heal Block leaves berry unconsumed
+ITEM_CHECK enigmaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK enigmaberry PASS same-frame repeated consumption commits once
+ITEM_CHECK enigmaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK enigmaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK enigmaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK jabocaberry PASS registered in HeldItems catalog
+ITEM_CHECK jabocaberry PASS qualifying hit consumes berry and deals floor(600/8)=75 (attacker hp=525)
+ITEM_CHECK jabocaberry PASS other damage category does not trigger
+ITEM_CHECK jabocaberry PASS multi-hit cast triggers only once
+ITEM_CHECK jabocaberry PASS Magic Guard prevents retaliate recoil
+ITEM_CHECK jabocaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK jabocaberry PASS same-frame repeated consumption commits once
+ITEM_CHECK jabocaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK jabocaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK jabocaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK rowapberry PASS registered in HeldItems catalog
+ITEM_CHECK rowapberry PASS qualifying hit consumes berry and deals floor(600/8)=75 (attacker hp=525)
+ITEM_CHECK rowapberry PASS other damage category does not trigger
+ITEM_CHECK rowapberry PASS multi-hit cast triggers only once
+ITEM_CHECK rowapberry PASS Magic Guard prevents retaliate recoil
+ITEM_CHECK rowapberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK rowapberry PASS same-frame repeated consumption commits once
+ITEM_CHECK rowapberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK rowapberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK rowapberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK destinyknot PASS registered in HeldItems catalog
+ITEM_CHECK destinyknot PASS infatuated holder reflects infatuation to the source and keeps its own
+ITEM_CHECK destinyknot PASS single reflection event recorded
+ITEM_CHECK destinyknot PASS both holding Destiny Knot reflects at most once
+ITEM_CHECK destinyknot PASS same gender does not infatuate or reflect
+ITEM_CHECK destinyknot PASS genderless holder does not reflect
+ITEM_CHECK destinyknot PASS Oblivious blocks infatuation and reflection
+ITEM_CHECK destinyknot PASS Klutz suppresses Destiny Knot reflection
+ITEM_CHECK destinyknot PASS cannot stack the same infatuation twice
+ITEM_CHECK destinyknot PASS switch out clears the reflected infatuation from the opponent
+ITEM_CHECK destinyknot PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK destinyknot PASS switch out/in clears temporary item state and keeps held item (held=destinyknot lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK destinyknot PASS rematch restores configured item and clears temporary state
+ITEM_CHECK destinyknot PASS Unnerve does not block a non-berry item
+
+三期批次A 实战矩阵：18/18 ID 已执行，checks=236 fails=0
+ITEM_RESULT leftovers PASS checks=11 failures=0
+ITEM_RESULT blacksludge PASS checks=8 failures=0
+ITEM_RESULT flameorb PASS checks=12 failures=0
+ITEM_RESULT toxicorb PASS checks=13 failures=0
+ITEM_RESULT stickybarb PASS checks=13 failures=0
+ITEM_RESULT leppaberry PASS checks=12 failures=0
+ITEM_RESULT normalgem PASS checks=12 failures=0
+ITEM_RESULT micleberry PASS checks=14 failures=0
+ITEM_RESULT figyberry PASS checks=17 failures=0
+ITEM_RESULT wikiberry PASS checks=17 failures=0
+ITEM_RESULT magoberry PASS checks=17 failures=0
+ITEM_RESULT aguavberry PASS checks=17 failures=0
+ITEM_RESULT iapapaberry PASS checks=17 failures=0
+ITEM_RESULT starfberry PASS checks=11 failures=0
+ITEM_RESULT enigmaberry PASS checks=11 failures=0
+ITEM_RESULT jabocaberry PASS checks=10 failures=0
+ITEM_RESULT rowapberry PASS checks=10 failures=0
+ITEM_RESULT destinyknot PASS checks=14 failures=0
+EXIT held_item_phase3_a 0
+=== held_item_phase3_b ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK lifeorb PASS registered in HeldItems catalog
+ITEM_CHECK lifeorb PASS boosts damage (17 -> 21) and costs floor(max HP/10)=85 once, item kept
+ITEM_CHECK lifeorb PASS five hits in one cast pay the recoil once (events=1, hp=770)
+ITEM_CHECK lifeorb PASS hitting a substitute also pays once per cast
+ITEM_CHECK lifeorb PASS a missed move pays no Life Orb recoil
+ITEM_CHECK lifeorb PASS type immunity pays no recoil
+ITEM_CHECK lifeorb PASS Shift dodge pays no recoil
+ITEM_CHECK lifeorb PASS Magic Guard keeps the boost but ignores the recoil
+ITEM_CHECK lifeorb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK lifeorb PASS switch out/in clears temporary item state and keeps held item (held=lifeorb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK lifeorb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK lifeorb PASS Unnerve does not block a non-berry item
+ITEM_CHECK shellbell PASS registered in HeldItems catalog
+ITEM_CHECK shellbell PASS 11+9+15+12+13 cumulative restores 7 HP (hp=107)
+ITEM_CHECK shellbell PASS real hit heals floor(damage/8) at least 1 (loss=17 heal=2)
+ITEM_CHECK shellbell PASS full HP stores no overdue heal
+ITEM_CHECK shellbell PASS total 44 only pays the new 1/8 increment (hp=100)
+ITEM_CHECK shellbell PASS heal block stops the healing
+ITEM_CHECK shellbell PASS blocked shares are not paid later (hp=100)
+ITEM_CHECK shellbell PASS substitute HP does not count toward Shell Bell
+ITEM_CHECK shellbell PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK shellbell PASS switch out/in clears temporary item state and keeps held item (held=shellbell lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK shellbell PASS rematch restores configured item and clears temporary state
+ITEM_CHECK shellbell PASS Unnerve does not block a non-berry item
+ITEM_CHECK rockyhelmet PASS registered in HeldItems catalog
+ITEM_CHECK rockyhelmet PASS three contact hits on 600 HP attacker cost 300 total (hp=300)
+ITEM_CHECK rockyhelmet PASS one hit deducts exactly once (hp=500)
+ITEM_CHECK rockyhelmet PASS the hit that knocks out the holder still reflects helmet damage (f.hp=500)
+ITEM_CHECK rockyhelmet PASS ranged non-contact hit does not trigger the helmet
+ITEM_CHECK rockyhelmet PASS hitting a substitute does not trigger the helmet
+ITEM_CHECK rockyhelmet PASS Magic Guard blocks helmet recoil
+ITEM_CHECK rockyhelmet PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK rockyhelmet PASS switch out/in clears temporary item state and keeps held item (held=rockyhelmet lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK rockyhelmet PASS rematch restores configured item and clears temporary state
+ITEM_CHECK rockyhelmet PASS Unnerve does not block a non-berry item
+ITEM_CHECK protectivepads PASS registered in HeldItems catalog
+ITEM_CHECK protectivepads PASS pads block Rocky Helmet while the hit still lands
+ITEM_CHECK protectivepads PASS pads block contact passives (with=0 without=1 markers)
+ITEM_CHECK protectivepads PASS pads block Sticky Barb transfer
+ITEM_CHECK protectivepads PASS pads do not stop the move's own recoil
+ITEM_CHECK protectivepads PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK protectivepads PASS switch out/in clears temporary item state and keeps held item (held=protectivepads lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK protectivepads PASS rematch restores configured item and clears temporary state
+ITEM_CHECK protectivepads PASS Unnerve does not block a non-berry item
+ITEM_CHECK punchingglove PASS registered in HeldItems catalog
+ITEM_CHECK punchingglove PASS punch moves get x1.1 and lose contact; non-punch moves are unchanged
+ITEM_CHECK punchingglove PASS damage stacks with Iron Fist (15 -> 17 -> 19 -> 20)
+ITEM_CHECK punchingglove PASS Tough Claws uses actual contact with punchingglove (base=15 glove=17 observed=17)
+ITEM_CHECK punchingglove PASS Tough Claws uses actual contact with protectivepads (base=15 glove=17 observed=20)
+ITEM_CHECK punchingglove PASS punch move with glove does not trigger Rocky Helmet
+ITEM_CHECK punchingglove PASS non-punch contact still triggers Rocky Helmet (hp=500)
+ITEM_CHECK punchingglove PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK punchingglove PASS switch out/in clears temporary item state and keeps held item (held=punchingglove lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK punchingglove PASS rematch restores configured item and clears temporary state
+ITEM_CHECK punchingglove PASS Unnerve does not block a non-berry item
+ITEM_CHECK kingsrock PASS registered in HeldItems catalog
+ITEM_CHECK kingsrock PASS multi-hit cast rolls once and applies 30-frame flinch (markers=1 dur=30)
+ITEM_CHECK kingsrock PASS flinch protection lasts 90 frames
+ITEM_CHECK kingsrock PASS failed 10% roll adds nothing
+ITEM_CHECK kingsrock PASS the same cast never rolls a second time for the same target
+ITEM_CHECK kingsrock PASS a move that already flinches does not get an extra item roll
+ITEM_CHECK kingsrock PASS inner_focus blocks the extra flinch check
+ITEM_CHECK kingsrock PASS cloak blocks the extra flinch check
+ITEM_CHECK kingsrock PASS sleep blocks the extra flinch check
+ITEM_CHECK kingsrock PASS frozen blocks the extra flinch check
+ITEM_CHECK kingsrock PASS stench blocks the extra flinch check
+ITEM_CHECK kingsrock PASS already_flinched blocks the extra flinch check
+ITEM_CHECK kingsrock PASS guard blocks the extra flinch check
+ITEM_CHECK kingsrock PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK kingsrock PASS switch out/in clears temporary item state and keeps held item (held=kingsrock lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK kingsrock PASS rematch restores configured item and clears temporary state
+ITEM_CHECK kingsrock PASS Unnerve does not block a non-berry item
+ITEM_CHECK razorfang PASS registered in HeldItems catalog
+ITEM_CHECK razorfang PASS multi-hit cast rolls once and applies 30-frame flinch (markers=1 dur=30)
+ITEM_CHECK razorfang PASS flinch protection lasts 90 frames
+ITEM_CHECK razorfang PASS failed 10% roll adds nothing
+ITEM_CHECK razorfang PASS the same cast never rolls a second time for the same target
+ITEM_CHECK razorfang PASS a move that already flinches does not get an extra item roll
+ITEM_CHECK razorfang PASS inner_focus blocks the extra flinch check
+ITEM_CHECK razorfang PASS cloak blocks the extra flinch check
+ITEM_CHECK razorfang PASS sleep blocks the extra flinch check
+ITEM_CHECK razorfang PASS frozen blocks the extra flinch check
+ITEM_CHECK razorfang PASS stench blocks the extra flinch check
+ITEM_CHECK razorfang PASS already_flinched blocks the extra flinch check
+ITEM_CHECK razorfang PASS guard blocks the extra flinch check
+ITEM_CHECK razorfang PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK razorfang PASS switch out/in clears temporary item state and keeps held item (held=razorfang lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK razorfang PASS rematch restores configured item and clears temporary state
+ITEM_CHECK razorfang PASS Unnerve does not block a non-berry item
+ITEM_CHECK mirrorherb PASS registered in HeldItems catalog
+ITEM_CHECK mirrorherb PASS copies only the actual positive gains from Shell Smash and consumes (t stages={ "attack": 2, "defense": 0, "special_attack": 2, "special_defense": 0, "speed": 2, "accuracy": 0, "evasion": 0 })
+ITEM_CHECK mirrorherb PASS at +5 speed Agility only copies the actual +1; both holders do not recurse (f=2 t=6 f_item=mirrorherb)
+ITEM_CHECK mirrorherb PASS no room to copy means the herb is not consumed
+ITEM_CHECK mirrorherb PASS copies the +2 gained, not the target's total stage
+ITEM_CHECK mirrorherb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK mirrorherb PASS same-frame repeated consumption commits once
+ITEM_CHECK mirrorherb PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK mirrorherb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK mirrorherb PASS Unnerve does not block a non-berry item
+ITEM_CHECK covertcloak PASS registered in HeldItems catalog
+ITEM_CHECK covertcloak PASS blocks Bulldoze speed drop while damage still applies (dmg=34 speed=0)
+ITEM_CHECK covertcloak PASS blocks Thunder Punch's paralysis secondary
+ITEM_CHECK covertcloak PASS control without the cloak applies paralysis
+ITEM_CHECK covertcloak PASS blocks Bite's flinch secondary
+ITEM_CHECK covertcloak PASS status moves String Shot and Thunder Wave are not blocked (speed=-2 major=麻痹)
+ITEM_CHECK covertcloak PASS primary trapping survives Cloak and keeps Grip Claw duration
+ITEM_CHECK covertcloak PASS damage, stamina break and attacker's Life Orb cost remain (dmg=27 stamina=0.0 atk_hp=770)
+ITEM_CHECK covertcloak PASS does not suppress Rough Skin passive (indirect=75)
+ITEM_CHECK covertcloak PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK covertcloak PASS switch out/in clears temporary item state and keeps held item (held=covertcloak lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK covertcloak PASS rematch restores configured item and clears temporary state
+ITEM_CHECK covertcloak PASS Unnerve does not block a non-berry item
+ITEM_CHECK abilityshield PASS registered in HeldItems catalog
+ITEM_CHECK abilityshield PASS Mold Breaker bypasses Levitate only without the shield (with=0 without=34)
+ITEM_CHECK abilityshield PASS Ability Shield prevents Neutralizing Gas suppression
+ITEM_CHECK abilityshield PASS control: gas suppresses an unprotected ability
+ITEM_CHECK abilityshield PASS Trace cannot copy while the shield is held
+ITEM_CHECK abilityshield PASS Transform copies Levitate even while shielded
+ITEM_CHECK abilityshield PASS copied Levitate remains shielded against Mold Breaker
+ITEM_CHECK abilityshield PASS restore non-default shielded ability after Transform
+ITEM_CHECK abilityshield PASS control: Transform takes the opponent's ability
+ITEM_CHECK abilityshield PASS control: Trace copies Levitate
+ITEM_CHECK abilityshield PASS Dragon Tail vs Suction Cups shield=false
+ITEM_CHECK abilityshield PASS Perish Song vs Soundproof shield=false
+ITEM_CHECK abilityshield PASS Explosion vs Damp shield=false
+ITEM_CHECK abilityshield PASS roll 60 vs Wonder Skin shield=false
+ITEM_CHECK abilityshield PASS String Shot vs Clear Body shield=false
+ITEM_CHECK abilityshield PASS confusion vs Own Tempo shield=false
+ITEM_CHECK abilityshield PASS flinch vs Shield Dust shield=false
+ITEM_CHECK abilityshield PASS Dragon Tail vs Suction Cups shield=true
+ITEM_CHECK abilityshield PASS Perish Song vs Soundproof shield=true
+ITEM_CHECK abilityshield PASS Explosion vs Damp shield=true
+ITEM_CHECK abilityshield PASS roll 60 vs Wonder Skin shield=true
+ITEM_CHECK abilityshield PASS String Shot vs Clear Body shield=true
+ITEM_CHECK abilityshield PASS confusion vs Own Tempo shield=true
+ITEM_CHECK abilityshield PASS flinch vs Shield Dust shield=true
+ITEM_CHECK abilityshield PASS stage drops still apply (attack 0 -> -1)
+ITEM_CHECK abilityshield PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK abilityshield PASS switch out/in clears temporary item state and keeps held item (held=abilityshield lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK abilityshield PASS rematch restores configured item and clears temporary state
+ITEM_CHECK abilityshield PASS Unnerve does not block a non-berry item
+ITEM_CHECK loadeddice PASS registered in HeldItems catalog
+ITEM_CHECK loadeddice PASS Loaded Dice count helper: 4/5 override, fixed 3-hit stays 3, Skill Link stays 5
+ITEM_CHECK loadeddice PASS Water Shuriken roll branch 4 produced 4 and keeps the dice
+ITEM_CHECK loadeddice PASS Water Shuriken roll branch 5 produced 5 and keeps the dice
+ITEM_CHECK loadeddice PASS both 4-hit and 5-hit branches reachable
+ITEM_CHECK loadeddice PASS fixed 3-hit multi-hit move is unchanged by Loaded Dice
+ITEM_CHECK loadeddice PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK loadeddice PASS switch out/in clears temporary item state and keeps held item (held=loadeddice lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK loadeddice PASS rematch restores configured item and clears temporary state
+ITEM_CHECK loadeddice PASS Unnerve does not block a non-berry item
+
+三期批次B 实战矩阵：11/11 ID 已执行，checks=151 fails=0
+ITEM_RESULT lifeorb PASS checks=12 failures=0
+ITEM_RESULT shellbell PASS checks=12 failures=0
+ITEM_RESULT rockyhelmet PASS checks=11 failures=0
+ITEM_RESULT protectivepads PASS checks=9 failures=0
+ITEM_RESULT punchingglove PASS checks=11 failures=0
+ITEM_RESULT kingsrock PASS checks=17 failures=0
+ITEM_RESULT razorfang PASS checks=17 failures=0
+ITEM_RESULT mirrorherb PASS checks=10 failures=0
+ITEM_RESULT covertcloak PASS checks=13 failures=0
+ITEM_RESULT abilityshield PASS checks=29 failures=0
+ITEM_RESULT loadeddice PASS checks=10 failures=0
+EXIT held_item_phase3_b 0
+=== held_item_phase3_c ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK choiceband PASS registered in HeldItems catalog
+ITEM_CHECK choiceband PASS physical damage x1.5 (17 -> 25), special unchanged (19 == 19), stat multipliers only attack
+WARNING: 招式没有专属音效，已静默跳过：三期讲究招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] test_choice_lock (res://tests/held_item_phase3_c_test.gd:286)
+       [7] run_batch (res://tests/held_item_phase3_c_test.gd:29)
+       [8] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choiceband PASS interrupting the windup does not lock a move
+ITEM_CHECK choiceband PASS release locks the first move and records the item
+ITEM_CHECK choiceband PASS other slots are blocked and the cooling locked slot does not fall back to Struggle (other=true cd=true)
+WARNING: 招式没有专属音效，已静默跳过：三期挥空招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_choice_lock (res://tests/held_item_phase3_c_test.gd:332)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:29)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choiceband PASS a missed move still pays PP and locks (damage=0 pp=20->19 lock=三期挥空招 slot=0)
+ITEM_CHECK choiceband PASS an empty locked slot uses Struggle, sets last_move=挣扎 and keeps the lock (last=挣扎 lock=三期讲究招)
+ITEM_CHECK choiceband PASS switching out clears the lock and keeps the slot cooldown (item=choiceband lock='' slot=-1 cd=414/414)
+ITEM_CHECK choiceband PASS CHOICE_WAIT base=4s expected=240 elapsed=240 move_px=12.00 switch_available_and_no_struggle=true
+ITEM_CHECK choiceband PASS CHOICE_WAIT base=7s expected=420 elapsed=420 move_px=12.00 switch_available_and_no_struggle=true
+ITEM_CHECK choiceband PASS CHOICE_WAIT base=10s expected=600 elapsed=600 move_px=12.00 switch_available_and_no_struggle=true
+ITEM_CHECK choiceband PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK choiceband PASS switch out/in clears temporary item state and keeps held item (held=choiceband lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK choiceband PASS rematch restores configured item and clears temporary state
+ITEM_CHECK choiceband PASS Unnerve does not block a non-berry item
+ITEM_CHECK choicescarf PASS registered in HeldItems catalog
+WARNING: 招式没有专属音效，已静默跳过：三期速度测试（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:155)
+       [7] test_choicescarf (res://tests/held_item_phase3_c_test.gd:218)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:32)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choicescarf PASS effective speed 100 -> 150 (100 -> 150), move speed 144.00 -> 162.63
+ITEM_CHECK choicescarf PASS 0.4s windup shortens 24 -> 23 frames with the higher speed (24 -> 23)
+WARNING: 招式没有专属音效，已静默跳过：三期冷却测试（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_choicescarf (res://tests/held_item_phase3_c_test.gd:244)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:32)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK choicescarf PASS cooldown total 420 -> 396 frames (expected 420 -> 396)
+ITEM_CHECK choicescarf PASS paralysis slows and lengthens the cooldown, curing restores progress (390 -> 433 -> 390)
+ITEM_CHECK choicescarf PASS interrupting the windup does not lock a move
+ITEM_CHECK choicescarf PASS release locks the first move and records the item
+ITEM_CHECK choicescarf PASS other slots are blocked and the cooling locked slot does not fall back to Struggle (other=true cd=true)
+ITEM_CHECK choicescarf PASS a missed move still pays PP and locks (damage=0 pp=20->19 lock=三期挥空招 slot=0)
+ITEM_CHECK choicescarf PASS an empty locked slot uses Struggle, sets last_move=挣扎 and keeps the lock (last=挣扎 lock=三期讲究招)
+ITEM_CHECK choicescarf PASS switching out clears the lock and keeps the slot cooldown (item=choicescarf lock='' slot=-1 cd=390/390)
+ITEM_CHECK choicescarf PASS CHOICE_WAIT base=4s expected=226 elapsed=226 move_px=13.55 switch_available_and_no_struggle=true
+ITEM_CHECK choicescarf PASS CHOICE_WAIT base=7s expected=396 elapsed=396 move_px=13.55 switch_available_and_no_struggle=true
+ITEM_CHECK choicescarf PASS CHOICE_WAIT base=10s expected=565 elapsed=565 move_px=13.55 switch_available_and_no_struggle=true
+ITEM_CHECK choicescarf PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK choicescarf PASS switch out/in clears temporary item state and keeps held item (held=choicescarf lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK choicescarf PASS rematch restores configured item and clears temporary state
+ITEM_CHECK choicescarf PASS Unnerve does not block a non-berry item
+ITEM_CHECK choicespecs PASS registered in HeldItems catalog
+ITEM_CHECK choicespecs PASS special damage x1.5 (19 -> 28), physical unchanged (17 == 17), stat multipliers only special_attack
+ITEM_CHECK choicespecs PASS interrupting the windup does not lock a move
+ITEM_CHECK choicespecs PASS release locks the first move and records the item
+ITEM_CHECK choicespecs PASS other slots are blocked and the cooling locked slot does not fall back to Struggle (other=true cd=true)
+ITEM_CHECK choicespecs PASS a missed move still pays PP and locks (damage=0 pp=20->19 lock=三期挥空招 slot=0)
+ITEM_CHECK choicespecs PASS an empty locked slot uses Struggle, sets last_move=挣扎 and keeps the lock (last=挣扎 lock=三期讲究招)
+ITEM_CHECK choicespecs PASS switching out clears the lock and keeps the slot cooldown (item=choicespecs lock='' slot=-1 cd=414/414)
+ITEM_CHECK choicespecs PASS CHOICE_WAIT base=4s expected=240 elapsed=240 move_px=12.00 switch_available_and_no_struggle=true
+ITEM_CHECK choicespecs PASS CHOICE_WAIT base=7s expected=420 elapsed=420 move_px=12.00 switch_available_and_no_struggle=true
+ITEM_CHECK choicespecs PASS CHOICE_WAIT base=10s expected=600 elapsed=600 move_px=12.00 switch_available_and_no_struggle=true
+ITEM_CHECK choicespecs PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK choicespecs PASS switch out/in clears temporary item state and keeps held item (held=choicespecs lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK choicespecs PASS rematch restores configured item and clears temporary state
+ITEM_CHECK choicespecs PASS Unnerve does not block a non-berry item
+ITEM_CHECK assaultvest PASS registered in HeldItems catalog
+ITEM_CHECK assaultvest PASS special defense x1.5 lowers special damage (19 -> 12), physical unchanged (17 == 17)
+WARNING: 招式没有专属音效，已静默跳过：三期伤害（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1286)
+       [6] test_assaultvest (res://tests/held_item_phase3_c_test.gd:425)
+       [7] run_batch (res://tests/held_item_phase3_c_test.gd:40)
+       [8] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK assaultvest PASS status moves cannot be selected while damaging moves still start (blocked=true started=true pp=20->19)
+ITEM_CHECK assaultvest PASS all-status loadout opens Struggle (needs=true started=true released=true last=挣扎)
+ITEM_CHECK assaultvest PASS AI never picks status slots while wearing Assault Vest and uses damaging slots instead (attack=24/24)
+ITEM_CHECK assaultvest PASS AI uses Struggle (slot 0) when every move is status (seen=12)
+ITEM_CHECK assaultvest PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK assaultvest PASS switch out/in clears temporary item state and keeps held item (held=assaultvest lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK assaultvest PASS rematch restores configured item and clears temporary state
+ITEM_CHECK assaultvest PASS Unnerve does not block a non-berry item
+ITEM_CHECK metronome PASS registered in HeldItems catalog
+WARNING: 招式没有专属音效，已静默跳过：三期节拍招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:521)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:42)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS seven consecutive casts: tiers [0, 1, 2, 3, 4, 5, 5] mults [1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.0] damages [42, 50, 58, 66, 74, 83, 83]
+WARNING: 招式没有专属音效，已静默跳过：三期换招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:547)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:42)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS switching to another move resets the chain to x1.0 (tier=0)
+ITEM_CHECK metronome PASS moving and waiting preserve the chain (tiers 1 -> 2, damage 50 -> 58)
+ITEM_CHECK metronome PASS a missed cast breaks the chain (tier=0 open=false next=0)
+WARNING: 招式没有专属音效，已静默跳过：三期连发（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:606)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:42)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS a five-hit cast only advances one tier and keeps its starting multiplier (tier=1 dmg=70)
+ITEM_CHECK metronome PASS an unresolved previous cast cannot prepay the next multiplier (tier=0)
+WARNING: 招式没有专属音效，已静默跳过：三期换人招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_metronome (res://tests/held_item_phase3_c_test.gd:637)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:42)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK metronome PASS switching out resets the metronome chain and keeps the item
+ITEM_CHECK metronome PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK metronome PASS switch out/in clears temporary item state and keeps held item (held=metronome lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK metronome PASS rematch restores configured item and clears temporary state
+ITEM_CHECK metronome PASS Unnerve does not block a non-berry item
+ITEM_CHECK mentalherb PASS registered in HeldItems catalog
+ITEM_CHECK mentalherb PASS 着迷 is cured after consumption (effects_left=false cured=["着迷"] held='')
+ITEM_CHECK mentalherb PASS 挑衅 is cured after consumption (effects_left=false cured=["挑衅"] held='')
+ITEM_CHECK mentalherb PASS 再来一次 is cured after consumption (effects_left=false cured=["再来一次"] held='')
+ITEM_CHECK mentalherb PASS 无理取闹 is cured after consumption (effects_left=false cured=["无理取闹"] held='')
+ITEM_CHECK mentalherb PASS 定身法 is cured after consumption (effects_left=false cured=["定身法"] held='')
+ITEM_CHECK mentalherb PASS 回复封锁 is cured after consumption (effects_left=false cured=["回复封锁"] held='')
+ITEM_CHECK mentalherb PASS one trigger clears all six pre-existing conditions (cured=["着迷", "挑衅", "再来一次", "无理取闹", "定身法", "回复封锁"])
+ITEM_CHECK mentalherb PASS same-frame Taunt + Heal Block leaves neither effect (taunt=false block=false)
+ITEM_CHECK mentalherb PASS confusion and flinch do not consume the herb (confused=true flinched=true)
+ITEM_CHECK mentalherb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK mentalherb PASS same-frame repeated consumption commits once
+ITEM_CHECK mentalherb PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK mentalherb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK mentalherb PASS Unnerve does not block a non-berry item
+ITEM_CHECK powerherb PASS registered in HeldItems catalog
+ITEM_CHECK powerherb PASS Power Herb skips Solar Beam charge, pays PP/stamina/cooldown, logs once (pp=10->9 cd=600 frames=15 logs=1)
+ITEM_CHECK powerherb PASS the skipped Solar Beam still fires and damages the target (hp=4965)
+ITEM_CHECK powerherb PASS in sunlight Solar Beam fires without consuming Power Herb (held=powerherb logs=0)
+ITEM_CHECK powerherb PASS control without Power Herb stores the charge without paying PP (stored=true pp=10)
+ITEM_CHECK powerherb PASS Sky Attack skips its charge with Power Herb and lands (dmg=73 sky_slot=-1 logs=1)
+ITEM_CHECK powerherb PASS control without Power Herb stores Sky Attack in the sky slot (sky_slot=0)
+ITEM_CHECK powerherb PASS Phantom Force skips hiding with Power Herb and strikes (dmg=31 hidden=false slot=-1 logs=1)
+ITEM_CHECK powerherb PASS control without Power Herb first hides in phantom (hidden=true slot=0)
+ITEM_CHECK powerherb PASS cancelling after the start does not refund Power Herb
+WARNING: 招式没有专属音效，已静默跳过：三期长蓄（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:155)
+       [7] test_powerherb (res://tests/held_item_phase3_c_test.gd:861)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:46)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK powerherb PASS an ordinary long windup is not skipped by Power Herb (total=30 held=powerherb)
+ITEM_CHECK powerherb PASS Focus Punch keeps its charge and does not consume Power Herb (total=42)
+ITEM_CHECK powerherb PASS Hyper Beam is not skipped and keeps Power Herb (total=15 held=powerherb)
+WARNING: 招式没有专属音效，已静默跳过：日光刃（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_powerherb (res://tests/held_item_phase3_c_test.gd:898)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:46)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK powerherb PASS Solar Blade 669 herb damage=32 PP=9 CD=623 skip=1
+ITEM_CHECK powerherb PASS Solar Blade 669 sun damage=32 PP=9 CD=623 skip=0
+ITEM_CHECK powerherb PASS Solar Blade 669 stores without herb or sun
+ITEM_CHECK powerherb PASS Solar Blade 669 control damage=32 PP=9 CD=623 skip=0
+ITEM_CHECK powerherb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK powerherb PASS same-frame repeated consumption commits once
+ITEM_CHECK powerherb PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK powerherb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK powerherb PASS Unnerve does not block a non-berry item
+ITEM_CHECK quickclaw PASS registered in HeldItems catalog
+WARNING: 招式没有专属音效，已静默跳过：三期重劈（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:155)
+       [7] test_quickclaw (res://tests/held_item_phase3_c_test.gd:923)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:48)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK quickclaw PASS 20% trigger shortens 24 -> 16 frames, sets notice and logs once (total=16 notice='先制之爪' logs=1)
+ITEM_CHECK quickclaw PASS a failed roll leaves the 24-frame windup untouched (total=24 logs=0)
+WARNING: 招式没有专属音效，已静默跳过：三期长劈（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:155)
+       [7] test_quickclaw (res://tests/held_item_phase3_c_test.gd:950)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:48)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK quickclaw PASS 60-frame windup is capped at -12 frames (total=48)
+ITEM_CHECK quickclaw PASS a mid-windup speed change retimes with the same cap and never grows (16 -> 12 -> 12, logs=1)
+ITEM_CHECK quickclaw PASS zero windup and locked dashes neither trigger nor consume a roll (0->0, locked->24)
+WARNING: 招式没有专属音效，已静默跳过：三期连抓（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_c_test.gd:130)
+       [7] test_quickclaw (res://tests/held_item_phase3_c_test.gd:1008)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:48)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK quickclaw PASS a multi-hit cast rolls Quick Claw once (logs=1 dmg=55)
+ITEM_CHECK quickclaw PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK quickclaw PASS switch out/in clears temporary item state and keeps held item (held=quickclaw lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK quickclaw PASS rematch restores configured item and clears temporary state
+ITEM_CHECK quickclaw PASS Unnerve does not block a non-berry item
+ITEM_CHECK laggingtail PASS registered in HeldItems catalog
+ITEM_CHECK laggingtail PASS 0.4s windup grows 24 -> 30 frames and speed stays 100 (total=30 speed=100)
+ITEM_CHECK laggingtail PASS 60-frame windup is capped at +12 frames (total=72)
+ITEM_CHECK laggingtail PASS zero windup (0) and locked dashes (24) are not extended
+ITEM_CHECK laggingtail PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK laggingtail PASS switch out/in clears temporary item state and keeps held item (held=laggingtail lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK laggingtail PASS rematch restores configured item and clears temporary state
+ITEM_CHECK laggingtail PASS Unnerve does not block a non-berry item
+ITEM_CHECK zoomlens PASS registered in HeldItems catalog
+ITEM_CHECK zoomlens PASS timing window: gap 0 miss, 1 hit, 120 hit, 121 miss (70%% vs 84%%)
+ITEM_CHECK zoomlens PASS the multiplier is applied and logged only inside the 120-frame window
+ITEM_CHECK zoomlens PASS evasion still applies before Zoom Lens (plain=false zoom=true)
+ITEM_CHECK zoomlens PASS always-hit moves bypass the check without logging Zoom Lens
+ITEM_CHECK zoomlens PASS release locks the bonus; a later target release during flight cannot remove it (bonus=true damaged=true)
+ITEM_CHECK zoomlens PASS control: a release outside the window stays unboosted during flight (bonus=false damaged=false misses=1)
+ITEM_CHECK zoomlens PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK zoomlens PASS switch out/in clears temporary item state and keeps held item (held=zoomlens lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK zoomlens PASS rematch restores configured item and clears temporary state
+ITEM_CHECK zoomlens PASS Unnerve does not block a non-berry item
+ITEM_CHECK custapberry PASS registered in HeldItems catalog
+ITEM_CHECK custapberry PASS 101/400 HP does not trigger Custap (total=24 held=custapberry)
+ITEM_CHECK custapberry PASS 100/400 HP consumes the berry and halves 24 -> 12 frames (total=12 logs=1)
+ITEM_CHECK custapberry PASS 60-frame windup is capped at -18 frames (total=42)
+ITEM_CHECK custapberry PASS Gluttony moves the threshold to 50% (201->24 held, 200->12)
+ITEM_CHECK custapberry PASS full HP does not consume the berry (total=24 held=custapberry)
+WARNING: 招式没有专属音效，已静默跳过：三期短招（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _start_windup_probe (res://tests/held_item_phase3_c_test.gd:155)
+       [7] test_custapberry (res://tests/held_item_phase3_c_test.gd:1251)
+       [8] run_batch (res://tests/held_item_phase3_c_test.gd:54)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK custapberry PASS a windup with no frame gain does not consume Custap (total=3 held=custapberry)
+ITEM_CHECK custapberry PASS locked dashes gain nothing from Custap (frames=24 held=custapberry)
+ITEM_CHECK custapberry PASS Unnerve blocks the berry and leaves the windup unchanged (total=24 held=custapberry)
+ITEM_CHECK custapberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK custapberry PASS same-frame repeated consumption commits once
+ITEM_CHECK custapberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK custapberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK custapberry PASS opposing Unnerve marks the berry blocked
+
+三期批次C 实战矩阵：11/11 ID 已执行，checks=151 fails=0
+ITEM_RESULT choiceband PASS checks=15 failures=0
+ITEM_RESULT choicescarf PASS checks=18 failures=0
+ITEM_RESULT choicespecs PASS checks=15 failures=0
+ITEM_RESULT assaultvest PASS checks=10 failures=0
+ITEM_RESULT metronome PASS checks=12 failures=0
+ITEM_RESULT mentalherb PASS checks=15 failures=0
+ITEM_RESULT powerherb PASS checks=22 failures=0
+ITEM_RESULT quickclaw PASS checks=11 failures=0
+ITEM_RESULT laggingtail PASS checks=8 failures=0
+ITEM_RESULT zoomlens PASS checks=11 failures=0
+ITEM_RESULT custapberry PASS checks=14 failures=0
+EXIT held_item_phase3_c 0
+=== held_item_phase3_d ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK redcard PASS registered in HeldItems catalog
+ITEM_CHECK redcard PASS a direct hit queues Red Card without consuming it immediately
+ITEM_CHECK redcard PASS Red Card is consumed and forces the attacker to a random living bench slot (slot=1 held= cd=180 logs=1)
+ITEM_CHECK redcard PASS the forced switch animation completes on the picked slot (slot=1)
+ITEM_CHECK redcard PASS fixed seed reproduces the same random bench pick (1 == 1)
+ITEM_CHECK redcard PASS no living bench member leaves Red Card unconsumed
+ITEM_CHECK redcard PASS an attacker with roots is not forced out and Red Card is kept
+ITEM_CHECK redcard PASS Suction Cups blocks the forced switch and keeps Red Card
+ITEM_CHECK redcard PASS a knocked-out Red Card holder does not force a switch or consume the item
+ITEM_CHECK redcard PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK redcard PASS same-frame repeated consumption commits once
+ITEM_CHECK redcard PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK redcard PASS rematch restores configured item and clears temporary state
+ITEM_CHECK redcard PASS Unnerve does not block a non-berry item
+ITEM_CHECK ejectbutton PASS registered in HeldItems catalog
+ITEM_CHECK ejectbutton PASS Eject Button queues on direct damage without leaving the field mid-cast
+ITEM_CHECK ejectbutton PASS the switch waits while the multi-hit cast is still resolving
+ITEM_CHECK ejectbutton PASS later segments of the same cast do not queue a second request
+ITEM_CHECK ejectbutton PASS after the cast ends Eject Button is consumed and picks the next living slot, skipping the fainted one (slot=2 cd=180)
+ITEM_CHECK ejectbutton PASS after the automatic switch, voluntary switching waits at least 180 frames (switched=43 ready=180)
+ITEM_CHECK ejectbutton PASS cyclic search wraps from the last slot back to slot 0 and skips fainted slots (slot=0)
+ITEM_CHECK ejectbutton PASS break_left prevents the Eject Button switch and keeps the item
+ITEM_CHECK ejectbutton PASS recharge_left prevents the Eject Button switch and keeps the item
+ITEM_CHECK ejectbutton PASS a knocked-out Eject Button holder does not switch or consume it
+ITEM_CHECK ejectbutton PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ejectbutton PASS same-frame repeated consumption commits once
+ITEM_CHECK ejectbutton PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ejectbutton PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ejectbutton PASS Unnerve does not block a non-berry item
+ITEM_CHECK ejectpack PASS registered in HeldItems catalog
+ITEM_CHECK ejectpack PASS a self stat drop batch queues Eject Pack exactly once (requests=1)
+ITEM_CHECK ejectpack PASS Eject Pack consumes and schedules the next living member once (slot=1 cd=180)
+ITEM_CHECK ejectpack PASS the Eject Pack switch animation completes on slot 1
+ITEM_CHECK ejectpack PASS a stat drop blocked by Clear Body leaves Eject Pack unconsumed
+ITEM_CHECK ejectpack PASS stat drops at the -6 floor do not trigger Eject Pack
+ITEM_CHECK ejectpack PASS a zeroing reset is not treated as a negative drop and keeps Eject Pack
+ITEM_CHECK ejectpack PASS entry Intimidate triggers one Eject Pack request on the holder
+ITEM_CHECK ejectpack PASS entry Intimidate produces a single switch with no chained loop (switches=1 slot=1 same=true requests=0 held=避难背包)
+ITEM_CHECK ejectpack PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ejectpack PASS same-frame repeated consumption commits once
+ITEM_CHECK ejectpack PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ejectpack PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ejectpack PASS Unnerve does not block a non-berry item
+ITEM_CHECK shedshell PASS registered in HeldItems catalog
+ITEM_CHECK shedshell PASS a bound holder cannot switch without Shed Shell
+ITEM_CHECK shedshell PASS Shed Shell allows switching out of binding while the 3-second slow stays active
+ITEM_CHECK shedshell PASS binding's 30% movement slow still applies with Shed Shell (1.991 vs 1.990)
+ITEM_CHECK shedshell PASS binding damage still ticks with Shed Shell held (hp=525)
+ITEM_CHECK shedshell PASS Shed Shell performs the voluntary switch while bound
+ITEM_CHECK shedshell PASS Shed Shell also bypasses Mean Look trapping
+ITEM_CHECK shedshell PASS Shed Shell does not bypass switch cooldown, break or recharge lock (cd=true break=true recharge=true)
+ITEM_CHECK shedshell PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK shedshell PASS switch out/in clears temporary item state and keeps held item (held=shedshell lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK shedshell PASS rematch restores configured item and clears temporary state
+ITEM_CHECK shedshell PASS Unnerve does not block a non-berry item
+ITEM_CHECK bindingband PASS registered in HeldItems catalog
+ITEM_CHECK bindingband PASS Binding Band keeps the random bind duration and 3-second slow (duration=2400/2400 slow=180)
+ITEM_CHECK bindingband PASS periodic bind damage is 600/6=100 with Binding Band versus 600/8=75 (band=500 plain=525)
+ITEM_CHECK bindingband PASS the second 10-second bind tick repeats 1/6 damage with Binding Band (hp=400)
+ITEM_CHECK bindingband PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK bindingband PASS switch out/in clears temporary item state and keeps held item (held=bindingband lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK bindingband PASS rematch restores configured item and clears temporary state
+ITEM_CHECK bindingband PASS Unnerve does not block a non-berry item
+ITEM_CHECK gripclaw PASS registered in HeldItems catalog
+GRIPCLAW_CONTRAST default duration=4200 first_switch_frame=4200 bind_end_frame=4200 total_damage=700 slow_frames=180 ticks=7 hp_after=100
+GRIPCLAW_CONTRAST contrast duration=4200 first_switch_frame=3000 bind_end_frame=4200 total_damage=700 slow_frames=180 ticks=7 hp_after=100
+GRIPCLAW_FRAME 3000 default={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": false } contrast={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": true }
+GRIPCLAW_FRAME 3001 default={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": false } contrast={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": true }
+GRIPCLAW_FRAME 4199 default={ "bound": true, "dots": 6, "hp": 200, "slow": 0, "can_switch": false } contrast={ "bound": true, "dots": 6, "hp": 200, "slow": 0, "can_switch": true }
+GRIPCLAW_FRAME 4200 default={ "bound": false, "dots": 7, "hp": 100, "slow": 0, "can_switch": true } contrast={ "bound": false, "dots": 7, "hp": 100, "slow": 0, "can_switch": true }
+ITEM_CHECK gripclaw PASS Grip Claw deals damage over 4200 frames in both modes (4200/4200)
+ITEM_CHECK gripclaw PASS default binding tick count at 3000/3001/4199/4200 is 5/5/6/7 with the seventh tick on the expiry frame
+ITEM_CHECK gripclaw PASS frame 3000: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS frame 3001: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS frame 4199: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS frame 4200: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS binding slow lasts exactly 180 frames (3 seconds) in both configurations (180/180)
+ITEM_CHECK gripclaw PASS first voluntary switch frame 4200 default / 3000 contrast with total damage 700/700
+ITEM_CHECK gripclaw PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK gripclaw PASS switch out/in clears temporary item state and keeps held item (held=gripclaw lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK gripclaw PASS rematch restores configured item and clears temporary state
+ITEM_CHECK gripclaw PASS Unnerve does not block a non-berry item
+ITEM_CHECK airballoon PASS registered in HeldItems catalog
+ITEM_CHECK airballoon PASS Air Balloon grants ground immunity without popping and makes the holder float
+ITEM_CHECK airballoon PASS direct damage pops the balloon and the next segment of the same cast can hit with Ground (first=12 second=34)
+ITEM_CHECK airballoon PASS direct damage to the substitute pops the Air Balloon
+ITEM_CHECK airballoon PASS after the balloon pops the same cast's Ground hit reaches the substitute
+ITEM_CHECK airballoon PASS weather chip damage does not pop the Air Balloon (hp=750)
+ITEM_CHECK airballoon PASS a Shift dodge neither damages the holder nor pops the Air Balloon
+ITEM_CHECK airballoon PASS after popping, groundedness follows the holder's real height
+ITEM_CHECK airballoon PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK airballoon PASS same-frame repeated consumption commits once
+ITEM_CHECK airballoon PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK airballoon PASS rematch restores configured item and clears temporary state
+ITEM_CHECK airballoon PASS Unnerve does not block a non-berry item
+ITEM_CHECK ironball PASS registered in HeldItems catalog
+ITEM_CHECK ironball PASS speed 300 -> 150 through the shared multiplier without writing a -2 stage (150, stage=0)
+ITEM_CHECK ironball PASS a can_fly species cannot stay aloft with Iron Ball but keeps a short jump (peak=37.9 grounded=true)
+ITEM_CHECK ironball PASS Shift dodge is still usable while holding Iron Ball (dodge=0)
+ITEM_CHECK ironball PASS gaining Iron Ball mid-flight uses the normal descent and prevents further sustained flight
+ITEM_CHECK ironball PASS forced grounding removes the Flying-type Ground immunity (0 -> 17)
+ITEM_CHECK ironball PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ironball PASS switch out/in clears temporary item state and keeps held item (held=ironball lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ironball PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ironball PASS Unnerve does not block a non-berry item
+ITEM_CHECK ringtarget PASS registered in HeldItems catalog
+ITEM_CHECK ringtarget PASS Ring Target removes the Ghost-type Normal immunity (0 -> 17)
+ITEM_CHECK ringtarget PASS secondary type multiplier is preserved (Psychic vs Ghost/Poison 38 == 38)
+ITEM_CHECK ringtarget PASS Levitate still blocks Ground moves even with Ring Target
+ITEM_CHECK ringtarget PASS Volt Absorb still negates the Electric hit and heals even though Ring Target removed the Ground-type immunity (hp=300)
+WARNING: 招式没有专属音效，已静默跳过：三期地面波（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _swing (res://tests/held_item_phase3_d_test.gd:156)
+       [7] test_ringtarget (res://tests/held_item_phase3_d_test.gd:913)
+       [8] run_batch (res://tests/held_item_phase3_d_test.gd:41)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK ringtarget PASS Ring Target does not let an area Ground move hit a jumping target, but hits when standing (air=0 ground=31)
+ITEM_CHECK ringtarget PASS a Shift dodge still evades the hit even with Ring Target
+ITEM_CHECK ringtarget PASS Substitute still takes the hit instead of the holder even when Ring Target allows the type
+ITEM_CHECK ringtarget PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ringtarget PASS switch out/in clears temporary item state and keeps held item (held=ringtarget lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ringtarget PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ringtarget PASS Unnerve does not block a non-berry item
+ITEM_CHECK utilityumbrella PASS registered in HeldItems catalog
+ITEM_CHECK utilityumbrella PASS sun fire: only the defender's umbrella neutralizes the weather modifier while field weather stays sun (base=14 atk=14 def=9)
+ITEM_CHECK utilityumbrella PASS sun water: only the defender's umbrella neutralizes the weather modifier while field weather stays sun (base=19 atk=19 def=38)
+ITEM_CHECK utilityumbrella PASS rain fire: only the defender's umbrella neutralizes the weather modifier while field weather stays rain (base=4 atk=4 def=9)
+ITEM_CHECK utilityumbrella PASS rain water: only the defender's umbrella neutralizes the weather modifier while field weather stays rain (base=57 atk=57 def=38)
+ITEM_CHECK utilityumbrella PASS 打雷 sun holder=none roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 打雷 sun holder=source roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 打雷 sun holder=target roll=60 hit=true
+ITEM_CHECK utilityumbrella PASS 打雷 rain holder=none roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 打雷 rain holder=source roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 打雷 rain holder=target roll=80 hit=false
+ITEM_CHECK utilityumbrella PASS 暴风 sun holder=none roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 暴风 sun holder=source roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 暴风 sun holder=target roll=60 hit=true
+ITEM_CHECK utilityumbrella PASS 暴风 rain holder=none roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 暴风 rain holder=source roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 暴风 rain holder=target roll=80 hit=false
+ITEM_CHECK utilityumbrella PASS Leaf Guard in sun holder=false
+ITEM_CHECK utilityumbrella PASS sun freeze check holder=false
+ITEM_CHECK utilityumbrella PASS Leaf Guard in sun holder=true
+ITEM_CHECK utilityumbrella PASS sun freeze check holder=true
+ITEM_CHECK utilityumbrella PASS umbrella holder still charges Solar Beam in sun (charge 29 frames vs fire 11 frames)
+ITEM_CHECK utilityumbrella PASS umbrella holder's Solar Beam is not halved in rain (10 -> 21)
+ITEM_CHECK utilityumbrella PASS Dry Skin sun chip is prevented by Utility Umbrella (100 -> 0)
+ITEM_CHECK utilityumbrella PASS Rain Dish rain healing is prevented by Utility Umbrella (50 -> 0)
+ITEM_CHECK utilityumbrella PASS Dry Skin rain healing is prevented by Utility Umbrella (100 -> 0)
+ITEM_CHECK utilityumbrella PASS Hydration cures status in rain without umbrella but not for an umbrella holder
+ITEM_CHECK utilityumbrella PASS Solar Power sun attack boost is ignored for an umbrella holder (28 vs 19)
+ITEM_CHECK utilityumbrella PASS Solar Power sun HP loss is prevented by Utility Umbrella (100 -> 0)
+ITEM_CHECK utilityumbrella PASS Chlorophyll speed doubling in sun is ignored by Utility Umbrella (200 -> 100)
+ITEM_CHECK utilityumbrella PASS umbrella holder with Swift Swim stays at 100 while a non-holder on the same field still doubles to 200
+ITEM_CHECK utilityumbrella PASS Slush Rush in snow is unaffected by Utility Umbrella (200)
+ITEM_CHECK utilityumbrella PASS Sand Rush in sand is unaffected by Utility Umbrella (200)
+ITEM_CHECK utilityumbrella PASS sandstorm chip still applies to an umbrella holder (800 -> 750)
+ITEM_CHECK utilityumbrella PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK utilityumbrella PASS switch out/in clears temporary item state and keeps held item (held=utilityumbrella lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK utilityumbrella PASS rematch restores configured item and clears temporary state
+ITEM_CHECK utilityumbrella PASS Unnerve does not block a non-berry item
+
+三期批次D 实战矩阵：10/10 ID 已执行，checks=149 fails=0
+ITEM_RESULT redcard PASS checks=14 failures=0
+ITEM_RESULT ejectbutton PASS checks=15 failures=0
+ITEM_RESULT ejectpack PASS checks=14 failures=0
+ITEM_RESULT shedshell PASS checks=12 failures=0
+ITEM_RESULT bindingband PASS checks=8 failures=0
+ITEM_RESULT gripclaw PASS checks=13 failures=0
+ITEM_RESULT airballoon PASS checks=13 failures=0
+ITEM_RESULT ironball PASS checks=10 failures=0
+ITEM_RESULT ringtarget PASS checks=12 failures=0
+ITEM_RESULT utilityumbrella PASS checks=38 failures=0
+EXIT held_item_phase3_d 0
+=== held_item_phase3_runtime ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHOICE power=40 total=240 waited=240 movement=108.00 switch=true bypass=false
+CHOICE power=80 total=420 waited=420 movement=108.00 switch=true bypass=false
+CHOICE power=120 total=600 waited=600 movement=108.00 switch=true bypass=false
+DIAGONAL 水枪 AI=false range=1807.63 loss=37 orb=66
+DIAGONAL 水枪 AI=true range=1807.63 loss=6 orb=69
+DIAGONAL 高速星星 AI=false range=1807.63 loss=18 orb=66
+DIAGONAL 高速星星 AI=true range=1807.63 loss=18 orb=69
+CLASH duration=150 orb=0 heal=43
+GEM CLASH met=true items=normalgem/normalgem
+RING Ghost/Rock=8 Rock=8
+UNNERVE rechecked five flavor berries, Starf and Micle
+SWAP reverse=false card= pack=ejectpack
+SWAP reverse=true card= pack=ejectpack
+PRESSURE last 2 PP -> 10 CD=215
+GEM losses=[21, 21, 21, 21, 21]
+PIXILATE released=true loss=8 item=normalgem
+GUTS physical=17 -> 24
+ORB ability=62 status=灼伤 hp=500 speed=100 toxic=1
+ORB ability=95 status=灼伤 hp=500 speed=150 toxic=1
+ORB ability=90 status=剧毒 hp=600 speed=100 toxic=2
+DRAW result=平局 hp=0/0
+RUNTIME checks=47 failures=0
+EXIT held_item_phase3_runtime 0
+=== held_item_phase3_ui ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+UI_P3_CHECK PASS registered HUD effect quickclaw
+UI_P3_CHECK PASS registered HUD effect laggingtail
+UI_P3_CHECK PASS registered HUD effect zoomlens
+UI_P3_CHECK PASS registered HUD effect powerherb
+UI_P3_CHECK PASS registered HUD effect mentalherb
+UI_P3_CHECK PASS registered HUD effect kingsrock
+UI_P3_CHECK PASS registered HUD effect razorfang
+UI_P3_CHECK PASS leftovers countdown starts at 10.0s
+UI_P3_CHECK PASS leftovers countdown updates to 5.0s at 300 frames
+UI_P3_CHECK PASS Black Sludge non-poison countdown shows damage
+UI_P3_CHECK PASS Black Sludge poison countdown shows healing
+UI_P3_CHECK PASS Flame Orb first attempt countdown is 3.0s
+UI_P3_CHECK PASS Flame Orb retry countdown uses the 10s period
+UI_P3_CHECK PASS Flame Orb shows the applied status
+UI_P3_CHECK PASS Sticky Barb shows the next 10s damage tick
+UI_P3_CHECK PASS Metronome starts at layer 0 x1.0
+UI_P3_CHECK PASS Metronome tracks layer 2 x1.4
+UI_P3_CHECK PASS Metronome caps at layer 5 x2.0
+UI_P3_CHECK PASS Micle Berry shows waiting-for-low-HP state
+UI_P3_CHECK PASS Micle Berry ready state persists after the berry is consumed
+UI_P3_CHECK PASS Air Balloon shows floating state
+UI_P3_CHECK PASS Air Balloon shows broken state after popping
+UI_P3_CHECK PASS Sticky Barb transfer clears the old holder and restarts the 10s clock on the new holder
+UI_P3_CHECK PASS Eject Button preview names the next living slot (2)
+UI_P3_CHECK PASS Eject Button preview skips a knocked-out slot and names slot 3
+UI_P3_CHECK PASS Eject Pack uses the same next-member preview
+UI_P3_CHECK PASS Red Card shows only the random-switch hint without a fixed target
+UI_P3_CHECK PASS Quick Claw trigger notice is shown while active
+UI_P3_CHECK PASS Choice lock disables every non-locked skill slot in the HUD
+UI_P3_CHECK PASS Choice lock footer names the locked move
+UI_P3_CHECK PASS Assault Vest disables status move slots and leaves damaging slots enabled in the HUD
+UI_P3_CHECK PASS Assault Vest status is shown in the HUD footer
+UI_P3_CHECK PASS Assault Vest with all status moves displays usable Struggle instead of four disabled slots
+UI_P3_CHECK PASS removing Assault Vest re-enables the status slot
+UI_P3_CHECK PASS enemy Eject Button preview shows the enemy's next living slot
+UI_P3_CHECK PASS enemy Red Card shows only the random-switch hint
+三期 HUD 检查：checks=36 fails=0
+EXIT held_item_phase3_ui 0
+=== battle_status ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Battle status tests passed.
+EXIT battle_status 0
+=== weather_timing ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Weather timing, immunities, equipment and battle checks passed.
+EXIT weather_timing 0
+=== advanced_abilities ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+46 ability checks and entry interactions passed.
+EXIT advanced_abilities 0
+=== conditional_abilities ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+All 29 conditional ability checks passed.
+EXIT conditional_abilities 0
+=== ability_next_batch ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+All next-wave ability checks passed.
+EXIT ability_next_batch 0
+=== tempo_abilities ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+tempo_abilities_test checks=133 failures=0
+EXIT tempo_abilities 0
+=== critical_hit ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] paint (res://scenes/playtest/brick_break_art.gd:98)
+       [1] draw (res://scenes/playtest/martial_effect.gd:138)
+       [2] _draw_orb_effects (res://scenes/playtest/battle.gd:7160)
+critical_hit_test checks=105 failures=0
+EXIT critical_hit 0
+=== switch_trap_abilities ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+switch_trap_abilities_test checks=144 failures=0
+EXIT switch_trap_abilities 0
+=== entry_scout_abilities ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+entry_scout_abilities_test checks=154 failures=0
+EXIT entry_scout_abilities 0
+=== legendary_plates ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+JUDGMENT PLATES: 144 checks, failures=0 vs Grass={ "": 54, "火球石板": 129, "水滴石板": 32 } vs Ghost=[0, 177]
+EXIT legendary_plates 0
+=== pokemon_weights ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+EVOLUTION DATA: eligible=258 ineligible=278 unknown=0
+POKEMON WEIGHTS: 567 checks, failures=0
+EXIT pokemon_weights 0
+=== smoke ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Live roster checked: 536 forms, errors=0
+WARNING: 招式没有专属音效，已静默跳过：终极吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：超级吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：大声咆哮（dark）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：毒液冲击（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：预知未来（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：食梦（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：吵闹（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：掷泥（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：回声（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：爆音波（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：虫之抵抗（bug）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：花瓣舞（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：打嗝（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：酸液炸弹（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：大地之力（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：喷烟（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：烧净（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：烈火深渊（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：轮唱（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：祸不单行（ghost）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：黑夜魔影（ghost）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：冰息（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：冷冻干燥（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：细雪（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：打鼾（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：潮旋（water）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：薄雾球（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：洁净光芒（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：破灭之愿（steel）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：精神突进（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：火焰旋涡（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：搏命（fighting）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：伏特替换（electric）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：气象球（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：喋喋不休（flying）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：青草搅拌器（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：清除之烟（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：神秘之力（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+WARNING: 招式没有专属音效，已静默跳过：种子闪光（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2073)
+       [4] _take_input (res://scenes/playtest/battle.gd:1838)
+       [5] advance (res://scenes/playtest/battle.gd:1285)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:2009)
+Full court ranged sweep: 124 moves, errors=0
+All playtest checks passed.
+EXIT smoke 0
+BASELINE_DONE fail=0

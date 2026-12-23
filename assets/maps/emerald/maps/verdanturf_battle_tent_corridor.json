@@ -637,7 +637,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_B_TOWER_RS",
-	"name": "绿荫镇 · 对战帐篷走廊（预览）",
+	"name": "绿荫镇  对战帐篷走廊（预览）",
 	"npc_events": [
 		{
 			"cell": {

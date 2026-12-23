@@ -43,7 +43,7 @@ func _ready() -> void:
 	_fill(canvas, Rect2(MARGIN_X, HEADER_RULE_Y - 1.0, 64.0, 4.0), ACCENT, 2)
 	_build_tabs()
 	_footer_rule()
-	_button(canvas, "BackToSelection", "返回 · Esc", Rect2(MARGIN_X, 556, 132, 44),
+	_button(canvas, "BackToSelection", "返回  Esc", Rect2(MARGIN_X, 556, 132, 44),
 		_request_back, &"secondary", UI.SIZE_XS)
 	_hints(canvas, ["Q / E", "切换栏目", "↑ ↓", "查看招式详情"], Rect2(184, FOOTER_Y, 420, 28))
 

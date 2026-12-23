@@ -7,10 +7,8 @@ const Forest := preload("res://scenes/story/verdanturf_forest.gd")
 const CoastalCliff := preload("res://scenes/story/coastal_cliff.gd")
 const SAND := -.105
 const SOUTH_SAND := -.025
-const BANK := .44
-# The authored 5/3 lookout has a single connected half-tile L-shaped crest.
-# Reuse the shared ledge model above the level-5 grass, not under it.
-const LOOKOUT_LIP_RISE := .24
+const NORTH_BANK := .44
+const BANK := .70
 const LOOKOUT_LIP_Z := 71
 const STEP := .72
 const MOUTH := Vector2i(27,37)
@@ -26,9 +24,9 @@ const SAND_ART := [284,292,317]
 const RAIL := [313,320,328,329]
 # Top and bottom of each two-wide flight. The NW stairs are two rows deep.
 const FLIGHTS := [
-	[18,12,BANK+2*STEP,BANK+STEP], [18,13,BANK+STEP,BANK],
-	[27,12,BANK+2*STEP,BANK+STEP], [11,33,BANK,SAND],
-	[24,42,STEP*2,STEP], [16,46,0.0,SAND], [26,48,STEP,0.0], [10,70,BANK,SOUTH_SAND],
+	[18,12,NORTH_BANK+2*STEP,NORTH_BANK+STEP], [18,13,NORTH_BANK+STEP,NORTH_BANK],
+	[27,12,NORTH_BANK+2*STEP,NORTH_BANK+STEP], [11,33,NORTH_BANK,SAND],
+	[24,42,BANK+STEP*2,BANK+STEP], [16,46,BANK,SAND], [26,48,BANK+STEP,BANK], [10,70,BANK,SOUTH_SAND],
 ]
 var _stairs := {}
 var _shelves := {}
@@ -78,8 +76,12 @@ func _build_environment() -> void:
 				continue
 			elif t in PEAK or (t==3 and y==38):
 				_limestone[p] = t
-				_shelves[p] = _shelf(p,t)
+				_shelves[p] = _shelf(p,t) + (BANK if y >= 30 else 0.0)
 				if inside and t in [595,597]: _stones.append(p)
+			elif t in RED_BANK and ((x >= 18 and x <= 21 and y >= 46 and y <= 60)
+					or (x == 15 and y >= 39 and y <= 46)):
+				# Sand under the opposing cape, including the two inside corners.
+				_shelves[p] = _sand_elevation(p)
 			elif t in RED_BANK:
 				_red[p] = t
 				_shelves[p] = _bank_height(p)
@@ -103,20 +105,25 @@ func _build_environment() -> void:
 	_boulders()
 	_walkway()
 	ledges.append_array(_rock_steps)
+	var plateau: Array[Vector2i] = []
 	var lookout: Array[Vector2i] = []
 	for idx in range(ledges.size() - 1, -1, -1):
 		var p := ledges[idx]
 		if _lookout_ledge(p):
 			lookout.append(p)
 			ledges.remove_at(idx)
+		elif _height(p) == BANK:
+			plateau.append(p)
+			ledges.remove_at(idx)
 	_ledges(ledges)
+	if not plateau.is_empty():
+		_ledges(plateau,-.013)
+		terrain.get_child(-1).position.y = BANK
 	if not lookout.is_empty():
-		# The wall foot remains sunk below the lower landing while the west
-		# arm is naturally buried up to the upper grass on both sides.
-		_ledges(lookout, -.013 - LOOKOUT_LIP_RISE)
+		_ledges(lookout, -.013)
 		var lip := terrain.get_child(-1) as MeshInstance3D
 		lip.name = &"LookoutLedge"
-		lip.position.y += LOOKOUT_LIP_RISE
+		lip.position.y = BANK
 	_grass_field()
 	_trees115()
 
@@ -131,15 +138,14 @@ func _sand_elevation(p: Vector2i) -> float:
 
 func _land(p: Vector2i,t: int) -> float:
 	if t in SAND_ART: return _sand_elevation(p)
-	if p.y<=32: return BANK
-	if p.y>=61 and p.y<71 and p.x<=21:
-		var row: Array = town.map_data.grid[p.y]
-		if int(row[p.x].elevation)==5 or (p.x<21 and p.x>=12 and p.y<=68 and t not in [133,141,254]) or (p.x==15 and p.y>=68):
-			return BANK
+	if p.y<=32: return NORTH_BANK
+	if p.x >= 16 and p.y >= 40 and p.y < 61: return BANK
+	if p.y >= 61 and p.x >= 10:
+		return _south_level(p.y+.5)
 	return 0.0
 
 func _bank_height(p: Vector2i) -> float:
-	return BANK+.08 if p.y<=33 or (p.y>=61 and p.y<=70 and p.x<17) else .12
+	return NORTH_BANK+.08 if p.y<=33 else .12
 
 # Terrace breaks surveyed on the source. In particular neither the stair
 # landing nor the smooth rock under the doorway may inherit a noisy height
@@ -163,10 +169,10 @@ func _shelf(p: Vector2i,t: int) -> float:
 		if y==2 and t==572: n=4
 		if x==32 and y>=7: n=3
 		if x>=32 and y>=11 and x<=36: n=3
-		if t==232: return BANK+STEP*2.0+STEP*(10-y)*.5
+		if t==232: return NORTH_BANK+STEP*2.0+STEP*(10-y)*.5
 		if t in [810,811,818,819]: n=3
 		if t==520 or (y in [7,8] and x in [22,23,24]): n=3
-		return BANK+n*STEP
+		return NORTH_BANK+n*STEP
 	if y<30:
 		var n := 1
 		if y>=17 and y<=18 and x in [20,21,22]: n=2
@@ -182,7 +188,7 @@ func _shelf(p: Vector2i,t: int) -> float:
 		if y>=24 and x<20: n=2
 		if y>=28 and x>=26: n=4
 		if y==13 and x<=17: n=1
-		return BANK+n*STEP
+		return NORTH_BANK+n*STEP
 	if y<=37:
 		# Reading south from the high country, each front rim stops at
 		# the matching brown face in the sprite, including the two
@@ -213,25 +219,10 @@ func _height(p: Vector2i) -> float:
 func _tile_paint(id: int) -> Rect2:
 	return Rect2(_sources[id], Vector2(16,16)).grow(-.17)
 
-# Two neutral elevation cells on the western lookout admit the trainer
-# from either direction. Join them with one diagonal transition, not a
-# teleport between the grass levels. Keep the crest and foot planar.
-func _apron_ramp(p: Vector2i) -> bool:
-	return p in [Vector2i(21,69),Vector2i(20,70),Vector2i(20,71),Vector2i(21,70)]
-
-func _ramp_level(point: Vector2) -> float:
-	return BANK*clampf(92.0-point.x-point.y,0.0,1.0)
-
-func _draw_ramp(p: Vector2i,uv: Rect2,paint: Color) -> void:
-	var corners := PackedVector3Array()
-	for d: Vector2i in [Vector2i.RIGHT,Vector2i.ONE,Vector2i.DOWN,Vector2i.ZERO]:
-		var q := p+d
-		corners.append(Vector3(q.x,_ramp_level(Vector2(q))-.012,q.y))
-	_patch(uv,corners[0],corners[1],corners[2],corners[3],paint)
-	if p==Vector2i(21,69):
-		_patch(_tile_paint(124),corners[0],corners[1],corners[1],corners[0]-Vector3.UP*BANK)
-	if p==Vector2i(20,71):
-		_patch(_tile_paint(124),corners[3],corners[2],corners[2],corners[3]-Vector3.UP*BANK)
+# Both sides of the jump ledges sit on the same lawn. Return to city
+# grade between the last two rows of ledges, clear of their footprints.
+func _south_level(z: float) -> float:
+	return BANK * clampf((75.0-z)*.5,0.0,1.0)
 
 # Coordinates are scoped to this original Emerald lookout, then checked
 # against the same directional markers used by GridActor.
@@ -249,53 +240,22 @@ func _lookout_ledge(p: Vector2i) -> bool:
 		return false
 	return int(data.get("collision", 0)) != 0
 
-func _lookout_grass(p: Vector2i, uv: Rect2, paint: Color) -> void:
-	# Extend the upper floor to the shoulder inside the rock. This replaces
-	# the old bare retaining wall a half-tile behind the rendered ledge.
-	# Both halves are part of a blocked ledge cell, never a new landing.
-	var crest := Vector3(p.x, BANK - .012, p.y)
-	var foot := Vector3(p.x, -.012, p.y)
-	var cut := Vector3.BACK * .5
-	var high_uv := Rect2(uv.position, Vector2(uv.size.x, uv.size.y * .5))
-	var low_uv := Rect2(uv.position + Vector2(0, uv.size.y * .5), high_uv.size)
-	_patch(high_uv, crest, crest + Vector3.RIGHT, crest + Vector3.RIGHT + cut, crest + cut, paint)
-	_patch(low_uv, foot + cut, foot + Vector3.RIGHT + cut, foot + Vector3.RIGHT + Vector3.BACK, foot + Vector3.BACK, paint)
-
-# West of the L bend the source shows tree cover, not a continuation of
-# the stone bank. Bring the two grass levels together inside the blocked
-# tree margin rather than drawing another exposed retaining strip.
-func _lookout_tree_margin(p: Vector2i) -> bool:
-	if p.y != LOOKOUT_LIP_Z or p.x < 13 or p.x > 14:
-		return false
-	var tile: Dictionary = town.map_data.grid[p.y][p.x]
-	return int(tile.get("collision", 0)) != 0 and int(tile.get("metatile_id", 0)) in [470,471]
-
-func _lookout_tree_grade(p: Vector2i, uv: Rect2, paint: Color) -> void:
-	for i in 4:
-		var z0 := i * .25
-		var z1 := (i + 1) * .25
-		var h0 := BANK * (1.0 - smoothstep(0.0, 1.0, z0))
-		var h1 := BANK * (1.0 - smoothstep(0.0, 1.0, z1))
-		var a := Vector3(p.x, h0 - .012, p.y + z0)
-		var b := Vector3(p.x, h1 - .012, p.y + z1)
-		var ink := Rect2(uv.position + Vector2(0, uv.size.y * z0), Vector2(uv.size.x, uv.size.y * .25))
-		_patch(ink, a, a + Vector3.RIGHT, b + Vector3.RIGHT, b, paint)
-
 func _ground115() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for p: Vector2i in _shelves:
-		if _southern_cliffs.has(p): continue
+		if _southern_cliffs.has(p) and p.y >= 65: continue
 		var high := _height(p)
 		var a := Vector3(p.x,high-.012,p.y)
 		var uv := Rect2(art_margin_x,0,16,16).grow(-.2)
 		var paint := Color(.83,.88,.89)
 		var t := int(town.map_data.grid[p.y][p.x].metatile_id) if p.y>=0 and p.x<map_width else _apron(p)
+		if _southern_cliffs.has(p) or (t in RED_BANK and high < 0):
+			high = _sand_elevation(p)
+			a.y = high - .012
+			t = 292
 		if t==232:
 			var z := float(p.y)
 			_strip(_tile_paint(232),p.x,1,Vector2(high,z),Vector2(high-STEP*.5,z+1))
-			continue
-		if _apron_ramp(p):
-			_draw_ramp(p,uv,paint)
 			continue
 		if _limestone.has(p):
 			uv = _tile_paint(577)
@@ -310,11 +270,9 @@ func _ground115() -> void:
 			uv = Rect2(art_margin_x,64,32,32).grow(-.22)
 		elif shadows.has(p):
 			uv.position += Vector2(0,64)+Vector2(p-shadows[p])*16
-		if _lookout_tree_margin(p):
-			_lookout_tree_grade(p, uv, paint)
-			continue
-		if p.y == LOOKOUT_LIP_Z and _lookout_ledge(p):
-			_lookout_grass(p, uv, paint)
+		if p.y in [73,74] and p.x >= 13:
+			_strip(uv,p.x,1,Vector2(_south_level(p.y)-.012,p.y),
+				Vector2(_south_level(p.y+1)-.012,p.y+1),paint)
 			continue
 		_patch(uv,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,paint)
 		if t in PATH_ART or t in [259,260,261]:
@@ -336,11 +294,7 @@ func _heights() -> void:
 				var ends: Vector2 = _stairs[neighbor]
 				low = ends.y-.012
 			if low>=h-.001 or (cell==MOUTH and i==2): continue
-			if i == 2 and neighbor.y == LOOKOUT_LIP_Z:
-				if _lookout_ledge(neighbor) or _lookout_tree_margin(neighbor):
-					continue  # The ledge or the graded ground already closes the drop.
-			if _apron_ramp(cell) and (_apron_ramp(neighbor) or i in [1,2]): continue
-			if _apron_ramp(neighbor) and i==2: continue
+			if i==2 and cell.x>=13 and cell.y in [72,73,74]: continue
 			if _limestone.get(cell,0)==232 and i==2: continue
 			var s: Vector2i = cell+CORNERS[(i+1)%4]
 			var e: Vector2i = cell+CORNERS[i]
@@ -377,7 +331,7 @@ func _rim(a: Vector3,b: Vector3,low: float,normal: Vector3,id: int) -> void:
 ## blocked metatile. Adjacent sections share their rows all the way around
 ## the bends. Land-side filling returns to the original collision footprint.
 func _south_coast_course(west: bool) -> void:
-	var first := 64.0 if west else 70.0
+	var first := 65.0 if west else 70.0
 	var last := 71.0 if west else float(map_height)
 	var previous := PackedVector3Array()
 	var count := roundi((last - first) * 8.0)
@@ -389,7 +343,7 @@ func _south_coast_course(west: bool) -> void:
 		var x := 9.0 if west else 12.0
 		var floor_y := SOUTH_SAND
 		var crest := BANK
-		var back_y := BANK - .010
+		var back_y := BANK - .012
 		var retreat := 0.0
 		if west:
 			retreat = smoothstep(70.30, 71.0, z)
@@ -399,7 +353,7 @@ func _south_coast_course(west: bool) -> void:
 		else:
 			floor_y = lerpf(BANK, SOUTH_SAND, clampf(z - 70.0, 0.0, 1.0))
 			floor_y = lerpf(floor_y, WATER_LEVEL, smoothstep(73.65, 74.50, z))
-			back_y = lerpf(BANK - .010, -.012, smoothstep(70.9, 71.65, z))
+			back_y = _south_level(z) - .012
 			crest = lerpf(crest, .46, seam)
 		var toe := lerpf(floor_y - .025, -.23, seam)
 		var relief := sin((z - first) * TAU * .95) * .018 * (1.0 - retreat) * (1.0 - seam)
@@ -420,6 +374,8 @@ func _south_coast_course(west: bool) -> void:
 			for j in 4:
 				var uv := Rect2(ink + Vector2(3 + 3 * j, ((i - 1) % 8) * 2), Vector2(3, 2)).grow(-.06)
 				_patch(uv, previous[j], previous[j + 1], ring[j + 1], ring[j])
+			if west:
+				_sand_contact(previous[0], ring[0], Vector3.LEFT * .16)
 			if west and retreat > 0.0:
 				# The sculpted toe rounds back from a formerly all-rock tile.
 				# Extend the adjoining sand to it so the corner cannot expose
@@ -442,38 +398,112 @@ func _south_coast_course(west: bool) -> void:
 					var a := Vector3(edge, bank_floor, previous[4].z)
 					var b := Vector3(edge, bank_floor, ring[4].z)
 					_patch(grass_uv, previous[4], a, b, ring[4], Color(.83,.88,.89))
-		if i == 0 and west:
-			var ink: Vector2 = _sources[128]
-			for j in 4:
-				_patch(Rect2(ink + Vector2(4, 3), Vector2(3, 6)), ring[j], ring[j + 1],
-					Vector3(ring[j + 1].x, toe, z), Vector3(ring[j].x, toe, z))
 		previous = ring
 
-func _coast_course_cell(p: Vector2i) -> bool:
-	return (
-		(p.x == 9 and p.y >= 64 and p.y <= 70)
-		or (p.x == 12 and p.y >= 70 and p.y <= 75)
-		or (p.x == 11 and p.y >= 76 and p.y <= 78)
-		or (p.x == CoastalCliff.JOIN_X and p.y == map_height - 1)
-	)
+# A narrow two-tone contact shadow on dry sand. Follow the actual toe,
+# including the rounded strip beside the bottom tread.
+func _sand_contact(a: Vector3, b: Vector3, outward: Vector3) -> void:
+	var sand := Rect2(_sources[292]+Vector2(5,5),Vector2(3,3))
+	a.y += .016
+	b.y += .016
+	var mid := outward * .38
+	_patch(sand,a+outward,a+mid,b+mid,b+outward,Color(.94,.90,.84))
+	_patch(sand,a+mid,a,b,b+mid,Color(.80,.71,.67))
+
+# Sweep from the sand to the exact polygon of the grass floor. Each bend
+# follows a quadratic arc outside and converges to the grid corner inside.
+# Offsets are diagonal so a horizontal shelf and a vertical face share
+# the same vertices even where the source has no horizontal rock tiles.
+func _cape_wall(path: PackedVector2Array, facing_south: bool) -> void:
+	var previous := PackedVector3Array()
+	var distance := 0.0
+	var offset := Vector2(-1, 1 if facing_south else -.48)
+	var depths := [0.0, .12, .40, .65, 1.0]
+	var shades := [.62, .81, .97, 1.06]
+	var ink: Vector2 = _sources[137]
+	for k in range(path.size() - 1):
+		var axis := (path[k + 1] - path[k]).normalized()
+		var length := path[k].distance_to(path[k + 1])
+		var incoming := (path[k] - path[k - 1]).normalized() if k > 0 else axis
+		var steps := roundi(length * 8)
+		# Extra samples around the elbow leave a straight middle even
+		# on the one-cell return. The inner edge stays on the grass grid.
+		for n in range(-5 if k > 0 else 0, steps + 1):
+			var center := path[k] + axis * (maxi(n, 0) / 8.0)
+			var toe := center + offset
+			var radius := .40
+			if n <= 0 and k > 0:
+				var f := (n + 6) / 6.0
+				toe += (-incoming * (1.0-f) * (1.0-f) + axis * f * f) * radius
+			else:
+				var start := radius if k > 0 else 0.0
+				var end := length - (radius if k < path.size()-2 else 0.0)
+				toe = path[k] + offset + axis * lerpf(start, end, float(n)/steps)
+			if k == 0 and facing_south:
+				toe.y -= 1.0 - smoothstep(46.0,48.0,center.y)
+			elif k == 0:
+				toe.x += maxf(0.0,1.0-(22.0-center.x)*.5)
+			if k == path.size()-2:
+				toe.y = lerpf(toe.y, center.y, smoothstep(length-1.0,length,center.y-path[k].y))
+			var sand := lerpf(SAND, SOUTH_SAND, smoothstep(59.0,60.0,center.y))
+			var top := BANK
+			var back := BANK - .012
+			if facing_south:
+				var level := BANK
+				if center.x == 16.0:
+					level *= smoothstep(39.0,40.0,center.y)
+					var turn := smoothstep(46.35,47.0,center.y)
+					toe.x += turn*.34
+					level = lerpf(level,SAND,turn)
+				back = level-.012
+				top = level + .035
+			var ring := PackedVector3Array()
+			var levels := [sand-.025, lerpf(sand,top,.28), lerpf(sand,top,.76), top, back]
+			if not facing_south:
+				# Keep a sunlit shoulder visible on the camera-away runs.
+				var north := 1.0 - absf(axis.y) if n >= 0 else lerpf(absf(incoming.x),absf(axis.x),(n+6.0)/6.0)
+				levels[2] = lerpf(levels[2],top-.018,north)
+			for j in 5:
+				var depth: float = depths[j]
+				if facing_south:
+					depth = [0.0,.075,.24,.61,1.0][j]
+					if j in [2,3]: depth += .032*sin(distance*TAU)
+				var pos := toe.lerp(center, depth)
+				ring.append(Vector3(pos.x, levels[j], pos.y))
+			# Break up the turf line in eighth-cell tufts, sharing the
+			# underlying stone vertices instead of overlaying a decal.
+			var fringe := .20 + .14 * sin(center.x*37.0 + center.y*23.0)
+			ring.insert(4,ring[4].lerp(ring[3],fringe))
+			if not previous.is_empty():
+				var turf := Rect2(art_margin_x+2,2,2,2)
+				_patch(turf,previous[4],previous[5],ring[5],ring[4],Color(.70,.78,.75))
+				if not facing_south:
+					_sand_contact(previous[0],ring[0],Vector3(-.16,0,-.08))
+				elif center.y < 55.0:
+					_sand_contact(previous[0],ring[0],Vector3(-.16,0,.16))
+				var span := previous[2].distance_to(ring[2])
+				for j in 4:
+					var uv := Rect2(ink + Vector2(3+3*j, fposmod(distance,1.0)*13.0),
+						Vector2(3,clampf(span*16.0,.3,3.0))).grow(-.06)
+					var light: float = shades[j]
+					_patch(uv,previous[j],previous[j+1],ring[j+1],ring[j],Color(light,light,light))
+				distance += span
+			if (k == 0 and n == 0) or (facing_south and k == path.size()-2 and n == steps):
+				for j in range(ring.size()-1):
+					var a := ring[j]
+					var b := ring[j+1]
+					_patch(Rect2(ink+Vector2(4,3),Vector2(3,6)),a,b,
+						Vector3(b.x,sand-.025,b.z),Vector3(a.x,sand-.025,a.z))
+			previous = ring
 
 func _south_cliff_mesh() -> void:
 	if _southern_cliffs.is_empty(): return
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for p: Vector2i in _southern_cliffs:
-		if _coast_course_cell(p): continue
-		# Anchor the back of the buttress to the walkable inner shelf,
-		# not the rock metatile’s wildcard elevation (0). The foot lines
-		# up with the beach and reaches below water on exposed segments.
-		var high := _height(p)
-		var outer := p + Vector2i.LEFT
-		var low := _height(outer) if _height(outer) < high and not _sea.has(outer) else WATER_LEVEL
-		var sample: Vector2 = _sources[137]
-		var relief := .55 if p.y < 79 else 1.0
-		var lip := 0.0 if p.y < 79 else -.08
-		var start := not _southern_cliffs.has(p + Vector2i.UP) or not is_equal_approx(_height(p + Vector2i.UP), high)
-		var finish := not _southern_cliffs.has(p + Vector2i.DOWN) or not is_equal_approx(_height(p + Vector2i.DOWN), high)
-		CoastalCliff.emit(_patch, Vector3(p.x, high, p.y), sample, low - .02 - high, relief, lip, start, finish)
+	_cape_wall(PackedVector2Array([Vector2(22,61),Vector2(15,61),Vector2(15,62),
+		Vector2(12,62),Vector2(12,64),Vector2(10,64),Vector2(10,65)]),false)
+	_cape_wall(PackedVector2Array([Vector2(16,39),Vector2(16,47)]),true)
+	_cape_wall(PackedVector2Array([Vector2(19,46),Vector2(19,52),Vector2(20,52),
+		Vector2(20,53),Vector2(22,53),Vector2(22,61)]),true)
 	_south_coast_course(true)
 	_south_coast_course(false)
 	_finish().name = "SouthCoastalCliff"
@@ -487,8 +517,19 @@ func _treads() -> void:
 			var y := lerpf(ends.x,ends.y,i*.25)
 			var bottom := lerpf(ends.x,ends.y,(i+1)*.25)
 			var z := p.y+i*.25
-			_strip(Rect2(src+Vector2(0,i*4),Vector2(16,3)).grow(-.06),p.x,1,Vector2(y,z),Vector2(y,z+.25))
-			_strip(Rect2(src+Vector2(0,i*4+3),Vector2(16,1)).grow(-.06),p.x,1,Vector2(y,z+.25),Vector2(bottom-.012,z+.25))
+			if p.y not in [42,46,48,70]:
+				_strip(Rect2(src+Vector2(0,i*4),Vector2(16,3)).grow(-.06),p.x,1,Vector2(y,z),Vector2(y,z+.25))
+				_strip(Rect2(src+Vector2(0,i*4+3),Vector2(16,1)).grow(-.06),p.x,1,Vector2(y,z+.25),Vector2(bottom-.012,z+.25))
+			else:
+				# Four stone slabs. Each nose projects past its recessed riser.
+				var tread := Rect2(src+Vector2(0,i*4),Vector2(16,2)).grow(-.10)
+				var face := Rect2(src+Vector2(0,i*4+2),Vector2(16,2)).grow(-.10)
+				var edge := z+.25
+				var lip := minf(.038,(y-bottom)*.28)
+				_strip(tread,p.x,1,Vector2(y,z),Vector2(y,edge+.025))
+				_strip(tread,p.x,1,Vector2(y,edge+.025),Vector2(y-lip,edge+.025),Color(.89,.88,.86))
+				_strip(face,p.x,1,Vector2(y-lip,edge+.025),Vector2(y-lip,edge),Color(.46,.43,.43))
+				_strip(face,p.x,1,Vector2(y-lip,edge),Vector2(bottom-.012,edge),Color(.81,.79,.78))
 			for side: int in [-1,1]:
 				if _stairs.has(p+Vector2i(side,0)): continue
 				var a := Vector3(p.x+(.0 if side<0 else 1.0),y,z)
@@ -616,7 +657,7 @@ func _walkway() -> void:
 	var foot := Rect2(_sources[329]+Vector2(3,13),Vector2.ONE)
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for p in _posts:
-		var pos := Vector3(p.x+.5,0,p.y+.5)
+		var pos := Vector3(p.x+.5,_height(p),p.y+.5)
 		_block(pos+Vector3.UP*.33,Vector3(.20,.72,.20),paint,foot)
 		_block(pos+Vector3.UP*.72,Vector3(.22,.065,.22),light,light)
 		for dir: Vector2i in [Vector2i.RIGHT,Vector2i.DOWN]:
@@ -631,7 +672,7 @@ func _walkway() -> void:
 		var board := _finish()
 		board.position.y=_height(sign_cell)
 		board.name="TrailSign%d"%sign_cell.x
-	for zone in [0.0,BANK]:
+	for zone in [0.0,NORTH_BANK,BANK]:
 		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for p: Vector2i in _shelves:
 			if _height(p)==zone and p.y>=0 and p.x<map_width and int(town.map_data.grid[p.y][p.x].metatile_id)==4:
@@ -642,22 +683,37 @@ func _trees115() -> void:
 	Forest.build_small(self,_saplings,_margin,"Narrow","NorthGrove")
 	for child in terrain.get_children():
 		if child is MultiMeshInstance3D and (child.name.begins_with("Narrow") or child.name.begins_with("NorthGrove")):
-			child.position.y=BANK
+			child.position.y=NORTH_BANK
 	var upper: Array[Vector2i] = []
 	var lower: Array[Vector2i] = []
+	var lookout: Array[Vector2i] = []
+	var slope: Array[Vector2i] = []
 	for p in trees:
-		if _height(p)>0: upper.append(p)
+		if p.y == 73:
+			slope.append(p)
+			continue
+		if p.y >= 74:
+			lower.append(p)
+			continue
+		if _height(p)==BANK: lookout.append(p)
+		elif _height(p)>0: upper.append(p)
 		else: lower.append(p)
+	Forest.build_broad(self,slope,"SouthGrade")
+	Forest.build_broad(self,lookout,"LookoutRound")
 	Forest.build_broad(self,lower,"Round")
 	Forest.build_broad(self,upper,"UpperRound")
 	Forest.build_broad(self,_fringe,"Fringe")
 	Forest.build_broad(self,[Vector2i(7,19)],"Hideaway")
 	for child in terrain.get_children():
-		if child is MultiMeshInstance3D and (child.name.begins_with("UpperRound") or child.name.begins_with("Hideaway")):
+		if child is MultiMeshInstance3D and child.name.begins_with("SouthGrade"):
+			child.position.y=_south_level(74.5)
+		elif child is MultiMeshInstance3D and child.name.begins_with("LookoutRound"):
 			child.position.y=BANK
+		elif child is MultiMeshInstance3D and (child.name.begins_with("UpperRound") or child.name.begins_with("Hideaway")):
+			child.position.y=NORTH_BANK
 	for child in terrain.get_children():
 		if child is MultiMeshInstance3D and child.name.begins_with("Route101Grass"):
-			child.position.y=BANK
+			child.position.y=NORTH_BANK
 
 func _sync_terrain(focus: Vector2) -> void:
 	super(focus)
@@ -665,10 +721,7 @@ func _sync_terrain(focus: Vector2) -> void:
 		if not actors.has(actor) or not actors[actor].visible: continue
 		var pos: Vector2 = actor.position/16.0
 		var cell := Vector2i(pos.floor())
-		if actor is GridActor and actor.is_jumping and _lookout_ledge((actor.cell + actor.target_cell) / 2):
-			# The ledge tile isn't a standing surface. Interpolate the visual
-			# baseline between the actual landings; the sprite still uses its
-			# original Jump2 arc, distance, timing and collision checks.
+		if actor is GridActor and actor.is_jumping and actor.cell.y >= 68:
 			var origin := Vector2(actor.cell) + Vector2(.5, .5)
 			var destination := Vector2(actor.target_cell) + Vector2(.5, .5)
 			var t := clampf((pos - origin).dot(destination - origin) / origin.distance_squared_to(destination), 0.0, 1.0)
@@ -676,8 +729,8 @@ func _sync_terrain(focus: Vector2) -> void:
 		elif _stairs.has(cell):
 			var flight: Vector2 = _stairs[cell]
 			actors[actor].position.y=lerpf(flight.x,flight.y,fposmod(pos.y,1.0))
-		elif _apron_ramp(cell):
-			actors[actor].position.y=_ramp_level(pos)
+		elif cell.y in [73,74] and cell.x >= 13:
+			actors[actor].position.y=_south_level(pos.y)
 		elif _limestone.get(cell,0)==232:
 			actors[actor].position.y=_height(cell)-fposmod(pos.y,1.0)*STEP*.5
 		elif cell==MOUTH:

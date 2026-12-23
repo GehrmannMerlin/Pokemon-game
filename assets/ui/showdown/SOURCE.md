@@ -128,3 +128,30 @@ Gen 5 风格素材按 `dir` 字段选择普通或异色目录。小图标位置�
 ## 剧情地图菜单
 
 menu/ 的七张原始 PNG 来自 https://play.pokemonshowdown.com/sprites/itemicons/ ，文件名与来源一致。按图鉴、地图、背包、卡片、设置、存档、退出依次使用 poke-radar、town-map、explorer-kit、pass、vs-recorder、journal、eject-button。
+
+## 自由对战携带道具图标（一期 45 件）
+
+`items/<id>.png` 的 45 张图标原样取自 `docs/reference/pokemonshowdown_items/` 的道具图标归档（该目录带 `.gdignore`，运行时禁止引用）。按 `清单/道具资源清单.csv` 的 `道具ID` 匹配同行的“本地路径”，逐字节复制为 `assets/ui/showdown/items/<id>.png`，未缩放、未重绘、未改透明通道；全部为 24×24 RGBA PNG。Godot 以无损纹理导入（`compress/mode=0`、`mipmaps/generate=false`），界面绘制使用 `TEXTURE_FILTER_NEAREST`，按 24×24、48×48（列表放大，若采用）、72×72 整数倍显示。
+
+- 数据源：`https://play.pokemonshowdown.com/sprites/itemicons-sheet.png?v1`（Showdown 道具图标雪碧图），逐件核对入口见归档说明 `docs/reference/pokemonshowdown_items/README.md`。
+- 用途与引用：仅用于自由对战组队界面的携带道具选择面板和队伍槽回显；注册表 `scripts/playtest/held_items.gd` 通过 `icon` 字段提供路径，逐件校验见 `tests/held_item_catalog_test.gd`。
+- 映射：`<id>` 为 Showdown 道具 ID，对应关系与中文名、分类、效果见 `scripts/playtest/held_items.gd` 与 `docs/自由对战携带物接入建议.md`。
+- 覆盖：18 件属性增强道具、17 块属性石板、4 块天气岩石、力量头带、博识眼镜、达人带、广角镜、光之黏土、文柚果，共 45 件。
+
+## 自由对战携带道具图标（二期新增 55 件）
+
+二期在一期 45 件基础上新增以下 55 张图标。每张原图均按 `docs/reference/pokemonshowdown_items/清单/道具资源清单.csv` 的 `道具ID` 找到同行“本地路径”，逐字节复制到 `items/<id>.png`；没有改色、缩放、裁切或重绘。归档保留原始 24×24 RGBA PNG，运行时只引用本地 `assets/ui/showdown/items/`，不依赖带 `.gdignore` 的参考目录。每张图均有 Godot texture `.import` 元数据，采用无损压缩并关闭 mipmap。
+
+| 组别 | 新增 ID |
+| --- | --- |
+| 树果：解除异常与回复 | `cheriberry`, `chestoberry`, `pechaberry`, `rawstberry`, `aspearberry`, `persimberry`, `lumberry`, `oranberry` |
+| 树果：低血强化与受击强化 | `liechiberry`, `ganlonberry`, `salacberry`, `petayaberry`, `apicotberry`, `keeberry`, `marangaberry` |
+| 树果：抗性 | `occaberry`, `passhoberry`, `wacanberry`, `rindoberry`, `yacheberry`, `chopleberry`, `kebiaberry`, `shucaberry`, `cobaberry`, `payapaberry`, `tangaberry`, `chartiberry`, `kasibberry`, `habanberry`, `colburberry`, `babiriberry`, `roseliberry`, `chilanberry` |
+| 辅助 | `weaknesspolicy`, `absorbbulb`, `cellbattery`, `luminousmoss`, `snowball`, `whiteherb`, `clearamulet`, `adrenalineorb`, `throatspray`, `blunderpolicy`, `brightpowder`, `bigroot`, `floatstone`, `safetygoggles`, `focusband`, `focussash` |
+| 专属 | `eviolite`, `lightball`, `souldew`, `adamantorb`, `lustrousorb`, `griseousorb` |
+
+图标雪碧图地址、Showdown 道具页和每个条目的本地归档路径仍以 CSV 行记录为准；原始图像与运行时副本由扩展后的 `tests/held_item_catalog_test.gd` 校验尺寸、可加载性和字节一致性。注册表最终覆盖 100 件：属性 18、石板 17、增伤 3、辅助 18、天气 4、树果 34、专属 6。
+
+## 自由对战携带物三期
+
+沿用前两期的 Showdown 本地归档。新增 50 张 24×24 透明 PNG，文件名为稳定 ID，原图路径、来源页面、雪碧图位置及运行时文件 SHA-256 见[150 件图标核对表](../../../docs/自由对战携带物三期验收/图标核对.csv)。每张图片与清单指定原图逐字节相同。未重新绘制或二次编码。三期完成后共 150 件，属性 18、石板 17、增伤 10、辅助 48、天气 5、树果 46、专属 6。

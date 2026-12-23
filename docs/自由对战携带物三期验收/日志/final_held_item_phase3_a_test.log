@@ -1,0 +1,236 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK leftovers PASS registered in HeldItems catalog
+ITEM_CHECK leftovers PASS no heal at frame 599
+ITEM_CHECK leftovers PASS heals floor(855/16)=53 at frame 600 (hp=808)
+ITEM_CHECK leftovers PASS not consumed by periodic heal
+ITEM_CHECK leftovers PASS full HP skips heal and keeps no stored charges
+ITEM_CHECK leftovers PASS item clock continues on same holder after switching out and back
+ITEM_CHECK leftovers PASS second stint settles at frame 600 total (hp=808)
+ITEM_CHECK leftovers PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK leftovers PASS switch out/in clears temporary item state and keeps held item (held=leftovers lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK leftovers PASS rematch restores configured item and clears temporary state
+ITEM_CHECK leftovers PASS Unnerve does not block a non-berry item
+ITEM_CHECK blacksludge PASS registered in HeldItems catalog
+ITEM_CHECK blacksludge PASS poison holder heals floor(855/16)=53
+ITEM_CHECK blacksludge PASS non-poison holder loses floor(855/8)=106 (hp=649)
+ITEM_CHECK blacksludge PASS type change before the tick uses the new actual type
+ITEM_CHECK blacksludge PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK blacksludge PASS switch out/in clears temporary item state and keeps held item (held=blacksludge lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK blacksludge PASS rematch restores configured item and clears temporary state
+ITEM_CHECK blacksludge PASS Unnerve does not block a non-berry item
+ITEM_CHECK flameorb PASS registered in HeldItems catalog
+ITEM_CHECK flameorb PASS no status attempt at frame 179
+ITEM_CHECK flameorb PASS first in-battle attempt at frame 180 applies 灼伤
+ITEM_CHECK flameorb PASS does not overwrite an existing major status
+ITEM_CHECK flameorb PASS type immunity blocks the status without consuming
+ITEM_CHECK flameorb PASS retry only after the full 600 frame interval
+ITEM_CHECK flameorb PASS retry at +600 frames applies 灼伤
+ITEM_CHECK flameorb PASS keeps existing burn
+ITEM_CHECK flameorb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK flameorb PASS switch out/in clears temporary item state and keeps held item (held=flameorb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK flameorb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK flameorb PASS Unnerve does not block a non-berry item
+ITEM_CHECK toxicorb PASS registered in HeldItems catalog
+ITEM_CHECK toxicorb PASS no status attempt at frame 179
+ITEM_CHECK toxicorb PASS first in-battle attempt at frame 180 applies 剧毒
+ITEM_CHECK toxicorb PASS does not overwrite an existing major status
+ITEM_CHECK toxicorb PASS type immunity blocks the status without consuming
+ITEM_CHECK toxicorb PASS retry only after the full 600 frame interval
+ITEM_CHECK toxicorb PASS retry at +600 frames applies 剧毒
+ITEM_CHECK toxicorb PASS periodic retry does not reset toxic escalation
+ITEM_CHECK toxicorb PASS fresh application resets toxic counter (hp 855 -> 855)
+ITEM_CHECK toxicorb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK toxicorb PASS switch out/in clears temporary item state and keeps held item (held=toxicorb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK toxicorb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK toxicorb PASS Unnerve does not block a non-berry item
+ITEM_CHECK stickybarb PASS registered in HeldItems catalog
+ITEM_CHECK stickybarb PASS tick loses floor(855/8)=106
+ITEM_CHECK stickybarb PASS bare-handed real contact transfers the Sticky Barb
+ITEM_CHECK stickybarb PASS original holder gets Unburden after losing the item
+ITEM_CHECK stickybarb PASS new holder settles after 600 frames from zero
+ITEM_CHECK stickybarb PASS attacker holding any item does not take it
+ITEM_CHECK stickybarb PASS non-contact move does not transfer
+ITEM_CHECK stickybarb PASS Protective Pads prevents contact transfer
+ITEM_CHECK stickybarb PASS at most one transfer per cast
+ITEM_CHECK stickybarb PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK stickybarb PASS switch out/in clears temporary item state and keeps held item (held=stickybarb lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK stickybarb PASS rematch restores configured item and clears temporary state
+ITEM_CHECK stickybarb PASS Unnerve does not block a non-berry item
+ITEM_CHECK leppaberry PASS registered in HeldItems catalog
+ITEM_CHECK leppaberry PASS last PP depleted then Leppa restores 10 up to max (pp=10, held=)
+ITEM_CHECK leppaberry PASS PP restore does not refresh the cooldown
+ITEM_CHECK leppaberry PASS restored PP is checked before Struggle
+ITEM_CHECK leppaberry PASS restore is capped at move max PP
+ITEM_CHECK leppaberry PASS does not consume when no slot reaches zero
+ITEM_CHECK leppaberry PASS prefers the slot that just reached zero over an earlier empty slot
+ITEM_CHECK leppaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK leppaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK leppaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK leppaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK normalgem PASS registered in HeldItems catalog
+ITEM_CHECK normalgem PASS first qualifying Normal hit consumes and boosts (17 -> 21)
+ITEM_CHECK normalgem PASS normal gem boost event is recorded
+ITEM_CHECK normalgem PASS later hits in the same cast keep the gem multiplier
+ITEM_CHECK normalgem PASS type immunity does not consume
+ITEM_CHECK normalgem PASS miss does not consume
+ITEM_CHECK normalgem PASS status move does not consume
+ITEM_CHECK normalgem PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK normalgem PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK normalgem PASS rematch restores configured item and clears temporary state
+ITEM_CHECK normalgem PASS Unnerve does not block a non-berry item
+ITEM_CHECK micleberry PASS registered in HeldItems catalog
+ITEM_CHECK micleberry PASS above quarter HP does not ready Micle
+ITEM_CHECK micleberry PASS quarter HP consumes and grants one pending use
+ITEM_CHECK micleberry PASS roll 75 passes 84% boosted threshold and consumes the pending effect
+ITEM_CHECK micleberry PASS failed boosted roll still consumes the effect
+ITEM_CHECK micleberry PASS always-hit move keeps Micle pending
+ITEM_CHECK micleberry PASS status/self move keeps Micle pending
+ITEM_CHECK micleberry PASS one cast shares a single Micle boost and cached accuracy
+ITEM_CHECK micleberry PASS switching out clears pending Micle
+ITEM_CHECK micleberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK micleberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK micleberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK micleberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK figyberry PASS registered in HeldItems catalog
+ITEM_CHECK figyberry PASS nature tables provide disagreeing and neutral flavours for attack
+ITEM_CHECK figyberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK figyberry PASS matching lowered-stat nature confuses after healing (calm)
+ITEM_CHECK figyberry PASS other nature heals without confusion
+ITEM_CHECK figyberry PASS does not trigger above quarter HP
+ITEM_CHECK figyberry PASS Gluttony triggers at half HP
+ITEM_CHECK figyberry PASS Heal Block prevents consumption
+ITEM_CHECK figyberry PASS consumes after Heal Block ends
+ITEM_CHECK figyberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK figyberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK figyberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK figyberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK figyberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK wikiberry PASS registered in HeldItems catalog
+ITEM_CHECK wikiberry PASS nature tables provide disagreeing and neutral flavours for special_attack
+ITEM_CHECK wikiberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK wikiberry PASS matching lowered-stat nature confuses after healing (careful)
+ITEM_CHECK wikiberry PASS other nature heals without confusion
+ITEM_CHECK wikiberry PASS does not trigger above quarter HP
+ITEM_CHECK wikiberry PASS Gluttony triggers at half HP
+ITEM_CHECK wikiberry PASS Heal Block prevents consumption
+ITEM_CHECK wikiberry PASS consumes after Heal Block ends
+ITEM_CHECK wikiberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK wikiberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK wikiberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK wikiberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK wikiberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK magoberry PASS registered in HeldItems catalog
+ITEM_CHECK magoberry PASS nature tables provide disagreeing and neutral flavours for speed
+ITEM_CHECK magoberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK magoberry PASS matching lowered-stat nature confuses after healing (sassy)
+ITEM_CHECK magoberry PASS other nature heals without confusion
+ITEM_CHECK magoberry PASS does not trigger above quarter HP
+ITEM_CHECK magoberry PASS Gluttony triggers at half HP
+ITEM_CHECK magoberry PASS Heal Block prevents consumption
+ITEM_CHECK magoberry PASS consumes after Heal Block ends
+ITEM_CHECK magoberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK magoberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK magoberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK magoberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK magoberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK aguavberry PASS registered in HeldItems catalog
+ITEM_CHECK aguavberry PASS nature tables provide disagreeing and neutral flavours for special_defense
+ITEM_CHECK aguavberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK aguavberry PASS matching lowered-stat nature confuses after healing (rash)
+ITEM_CHECK aguavberry PASS other nature heals without confusion
+ITEM_CHECK aguavberry PASS does not trigger above quarter HP
+ITEM_CHECK aguavberry PASS Gluttony triggers at half HP
+ITEM_CHECK aguavberry PASS Heal Block prevents consumption
+ITEM_CHECK aguavberry PASS consumes after Heal Block ends
+ITEM_CHECK aguavberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK aguavberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK aguavberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK aguavberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK aguavberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK iapapaberry PASS registered in HeldItems catalog
+ITEM_CHECK iapapaberry PASS nature tables provide disagreeing and neutral flavours for defense
+ITEM_CHECK iapapaberry PASS neutral nature heals 1/3 max HP without confusion
+ITEM_CHECK iapapaberry PASS matching lowered-stat nature confuses after healing (gentle)
+ITEM_CHECK iapapaberry PASS other nature heals without confusion
+ITEM_CHECK iapapaberry PASS does not trigger above quarter HP
+ITEM_CHECK iapapaberry PASS Gluttony triggers at half HP
+ITEM_CHECK iapapaberry PASS Heal Block prevents consumption
+ITEM_CHECK iapapaberry PASS consumes after Heal Block ends
+ITEM_CHECK iapapaberry PASS Own Tempo immunity blocks the confusion after healing
+ITEM_CHECK iapapaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK iapapaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK iapapaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK iapapaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK starfberry PASS registered in HeldItems catalog
+ITEM_CHECK starfberry PASS only speed below cap gets picked and is clamped to +6
+ITEM_CHECK starfberry PASS all stats capped does not consume
+ITEM_CHECK starfberry PASS random pick among uncapped stats applies up to +2 with stage clamp (4,6)
+ITEM_CHECK starfberry PASS speed boost is applied and refreshes effective speed (176 -> 352)
+ITEM_CHECK starfberry PASS above quarter HP does not consume
+ITEM_CHECK starfberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK starfberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK starfberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK starfberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK enigmaberry PASS registered in HeldItems catalog
+ITEM_CHECK enigmaberry PASS super-effective body hit survives and heals 1/4 max HP (hp=462 loss=38 heal=200)
+ITEM_CHECK enigmaberry PASS neutral hit does not consume
+ITEM_CHECK enigmaberry PASS substitute hit consumes neither berry nor holder
+ITEM_CHECK enigmaberry PASS fainted holder does not heal or consume
+ITEM_CHECK enigmaberry PASS Heal Block leaves berry unconsumed
+ITEM_CHECK enigmaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK enigmaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK enigmaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK enigmaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK jabocaberry PASS registered in HeldItems catalog
+ITEM_CHECK jabocaberry PASS qualifying hit consumes berry and deals floor(600/8)=75 (attacker hp=525)
+ITEM_CHECK jabocaberry PASS other damage category does not trigger
+ITEM_CHECK jabocaberry PASS multi-hit cast triggers only once
+ITEM_CHECK jabocaberry PASS Magic Guard prevents retaliate recoil
+ITEM_CHECK jabocaberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK jabocaberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK jabocaberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK jabocaberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK rowapberry PASS registered in HeldItems catalog
+ITEM_CHECK rowapberry PASS qualifying hit consumes berry and deals floor(600/8)=75 (attacker hp=525)
+ITEM_CHECK rowapberry PASS other damage category does not trigger
+ITEM_CHECK rowapberry PASS multi-hit cast triggers only once
+ITEM_CHECK rowapberry PASS Magic Guard prevents retaliate recoil
+ITEM_CHECK rowapberry PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK rowapberry PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK rowapberry PASS rematch restores configured item and clears temporary state
+ITEM_CHECK rowapberry PASS opposing Unnerve marks the berry blocked
+ITEM_CHECK destinyknot PASS registered in HeldItems catalog
+ITEM_CHECK destinyknot PASS infatuated holder reflects infatuation to the source and keeps its own
+ITEM_CHECK destinyknot PASS single reflection event recorded
+ITEM_CHECK destinyknot PASS both holding Destiny Knot reflects at most once
+ITEM_CHECK destinyknot PASS same gender does not infatuate or reflect
+ITEM_CHECK destinyknot PASS genderless holder does not reflect
+ITEM_CHECK destinyknot PASS Oblivious blocks infatuation and reflection
+ITEM_CHECK destinyknot PASS Klutz suppresses Destiny Knot reflection
+ITEM_CHECK destinyknot PASS cannot stack the same infatuation twice
+ITEM_CHECK destinyknot PASS switch out clears the reflected infatuation from the opponent
+ITEM_CHECK destinyknot PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK destinyknot PASS switch out/in clears temporary item state and keeps held item (held=destinyknot lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK destinyknot PASS rematch restores configured item and clears temporary state
+ITEM_CHECK destinyknot PASS Unnerve does not block a non-berry item
+
+三期批次A 实战矩阵：18/18 ID 已执行，checks=214 fails=0
+ITEM_RESULT leftovers PASS checks=11 failures=0
+ITEM_RESULT blacksludge PASS checks=8 failures=0
+ITEM_RESULT flameorb PASS checks=12 failures=0
+ITEM_RESULT toxicorb PASS checks=13 failures=0
+ITEM_RESULT stickybarb PASS checks=13 failures=0
+ITEM_RESULT leppaberry PASS checks=11 failures=0
+ITEM_RESULT normalgem PASS checks=11 failures=0
+ITEM_RESULT micleberry PASS checks=13 failures=0
+ITEM_RESULT figyberry PASS checks=14 failures=0
+ITEM_RESULT wikiberry PASS checks=14 failures=0
+ITEM_RESULT magoberry PASS checks=14 failures=0
+ITEM_RESULT aguavberry PASS checks=14 failures=0
+ITEM_RESULT iapapaberry PASS checks=14 failures=0
+ITEM_RESULT starfberry PASS checks=10 failures=0
+ITEM_RESULT enigmaberry PASS checks=10 failures=0
+ITEM_RESULT jabocaberry PASS checks=9 failures=0
+ITEM_RESULT rowapberry PASS checks=9 failures=0
+ITEM_RESULT destinyknot PASS checks=14 failures=0

@@ -1,0 +1,4326 @@
+{
+  "schema": 1,
+  "world_height": 170.0,
+  "entries": [
+    {
+      "id": "brendan",
+      "name": "佑树",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/主角/brendan_佑树/地图/Rogue_brendan_walking.png",
+      "file": "res://assets/trainers/battle_field/sprites/brendan.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 1,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "benga",
+      "name": "蕃石郎",
+      "source": "BW2",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/benga_蕃石郎/地图/BW2_282.png",
+      "file": "res://assets/trainers/battle_field/sprites/benga.png",
+      "frame_index": 6,
+      "source_facing": "left",
+      "order": 2,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        7,
+        2,
+        28,
+        31
+      ],
+      "foot_anchor": [
+        15.0,
+        31.0
+      ]
+    },
+    {
+      "id": "alder",
+      "name": "阿戴克",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/alder_阿戴克/地图/RogueNPC_unova_alder.png",
+      "file": "res://assets/trainers/battle_field/sprites/alder.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 3,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "cynthia",
+      "name": "竹兰",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/cynthia_竹兰/地图/RogueNPC_sinnoh_cynthia.png",
+      "file": "res://assets/trainers/battle_field/sprites/cynthia.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 4,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.0,
+        31.0
+      ]
+    },
+    {
+      "id": "iris",
+      "name": "艾莉丝",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/iris_艾莉丝/地图/RogueNPC_unova_iris.png",
+      "file": "res://assets/trainers/battle_field/sprites/iris.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 5,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "steven",
+      "name": "大吾",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/steven_大吾/地图/Rogue_people_steven.png",
+      "file": "res://assets/trainers/battle_field/sprites/steven.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 6,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "bertha",
+      "name": "菊野",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/bertha_菊野/地图/RogueNPC_sinnoh_bertha.png",
+      "file": "res://assets/trainers/battle_field/sprites/bertha.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 7,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "bruno",
+      "name": "希巴",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/bruno_希巴/地图/HGSS_bruno.png",
+      "file": "res://assets/trainers/battle_field/sprites/bruno.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 8,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        4,
+        22,
+        30
+      ],
+      "foot_anchor": [
+        14.5,
+        30.0
+      ]
+    },
+    {
+      "id": "caitlin",
+      "name": "嘉德丽雅",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/caitlin_嘉德丽雅/地图/RogueNPC_unova_caitlin.png",
+      "file": "res://assets/trainers/battle_field/sprites/caitlin.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 9,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "flint",
+      "name": "大叶",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/flint_大叶/地图/RogueNPC_sinnoh_flint.png",
+      "file": "res://assets/trainers/battle_field/sprites/flint.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 10,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "grimsley",
+      "name": "越橘",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/grimsley_越橘/地图/RogueNPC_unova_grimsly.png",
+      "file": "res://assets/trainers/battle_field/sprites/grimsley.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 11,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "karen",
+      "name": "梨花",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/karen_梨花/地图/HGSS_karen.png",
+      "file": "res://assets/trainers/battle_field/sprites/karen.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 12,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        10,
+        6,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "lance",
+      "name": "渡",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/lance_渡/地图/HGSS_lance.png",
+      "file": "res://assets/trainers/battle_field/sprites/lance.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 13,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        4,
+        26,
+        30
+      ],
+      "foot_anchor": [
+        17.5,
+        30.0
+      ]
+    },
+    {
+      "id": "lucian",
+      "name": "悟松",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/lucian_悟松/地图/RogueNPC_sinnoh_lucian.png",
+      "file": "res://assets/trainers/battle_field/sprites/lucian.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 14,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "marshal",
+      "name": "连武",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/marshal_连武/地图/RogueNPC_unova_marshal.png",
+      "file": "res://assets/trainers/battle_field/sprites/marshal.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 15,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        13,
+        13,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "shauntal",
+      "name": "婉龙",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/shauntal_婉龙/地图/RogueNPC_unova_shauntal.png",
+      "file": "res://assets/trainers/battle_field/sprites/shauntal.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 16,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "will",
+      "name": "一树",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/will_一树/地图/HGSS_will.png",
+      "file": "res://assets/trainers/battle_field/sprites/will.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 17,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        6,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        16.5,
+        30.0
+      ]
+    },
+    {
+      "id": "argenta",
+      "name": "青葙",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/argenta_青葙/地图/HGSS_argenta.png",
+      "file": "res://assets/trainers/battle_field/sprites/argenta.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 18,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        6,
+        26,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "dahlia",
+      "name": "大丽",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/dahlia_大丽/地图/HGSS_dahlia.png",
+      "file": "res://assets/trainers/battle_field/sprites/dahlia.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 19,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        5,
+        28,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "darach",
+      "name": "石兰",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/darach_石兰/地图/HGSS_darach.png",
+      "file": "res://assets/trainers/battle_field/sprites/darach.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 20,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        6,
+        29,
+        30
+      ],
+      "foot_anchor": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "id": "palmer",
+      "name": "桄榔",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/palmer_桄榔/地图/HGSS_palmer.png",
+      "file": "res://assets/trainers/battle_field/sprites/palmer.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 21,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        4,
+        26,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "thorton",
+      "name": "捩木",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/thorton_捩木/地图/HGSS_thorton.png",
+      "file": "res://assets/trainers/battle_field/sprites/thorton.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 22,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        5,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "cyrus",
+      "name": "赤日",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/cyrus_赤日/地图/RogueNPC_team_galactic_cyrus.png",
+      "file": "res://assets/trainers/battle_field/sprites/cyrus.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 23,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "blaine",
+      "name": "夏伯",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/blaine_夏伯/地图/HGSS_blaine.png",
+      "file": "res://assets/trainers/battle_field/sprites/blaine.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 24,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        5,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "brawly",
+      "name": "藤树",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/brawly_藤树/地图/Rogue_gym_leaders_brawly.png",
+      "file": "res://assets/trainers/battle_field/sprites/brawly.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 25,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "brock",
+      "name": "小刚",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/brock_小刚/地图/HGSS_brock.png",
+      "file": "res://assets/trainers/battle_field/sprites/brock.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 26,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        4,
+        26,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "brycen",
+      "name": "哈奇库",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/brycen_哈奇库/地图/RogueNPC_unova_brycen.png",
+      "file": "res://assets/trainers/battle_field/sprites/brycen.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 27,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        6.0,
+        31.0
+      ]
+    },
+    {
+      "id": "bugsy",
+      "name": "阿笔",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/bugsy_阿笔/地图/HGSS_bugsy.png",
+      "file": "res://assets/trainers/battle_field/sprites/bugsy.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 28,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        7,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "burgh",
+      "name": "亚堤",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/burgh_亚堤/地图/RogueNPC_unova_burgh.png",
+      "file": "res://assets/trainers/battle_field/sprites/burgh.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 29,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "byron",
+      "name": "东瓜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/byron_东瓜/地图/RogueNPC_sinnoh_byron.png",
+      "file": "res://assets/trainers/battle_field/sprites/byron.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 30,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        9.5,
+        31.0
+      ]
+    },
+    {
+      "id": "candice",
+      "name": "小菘",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/candice_小菘/地图/RogueNPC_sinnoh_candice.png",
+      "file": "res://assets/trainers/battle_field/sprites/candice.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 31,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "cheren",
+      "name": "黑连",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/cheren_黑连/地图/RogueNPC_rival_cheren.png",
+      "file": "res://assets/trainers/battle_field/sprites/cheren.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 32,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "chili",
+      "name": "伯特",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/chili_伯特/地图/RogueNPC_unova_chili.png",
+      "file": "res://assets/trainers/battle_field/sprites/chili.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 33,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        3,
+        10,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "chuck",
+      "name": "阿四",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/chuck_阿四/地图/HGSS_chuck.png",
+      "file": "res://assets/trainers/battle_field/sprites/chuck.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 34,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        3,
+        24,
+        30
+      ],
+      "foot_anchor": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "id": "cilan",
+      "name": "天桐",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/cilan_天桐/地图/RogueNPC_unova_cilan.png",
+      "file": "res://assets/trainers/battle_field/sprites/cilan.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 35,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        3,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "clair",
+      "name": "小椿",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/clair_小椿/地图/Rogue_johto_clair.png",
+      "file": "res://assets/trainers/battle_field/sprites/clair.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 36,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        10.0,
+        31.0
+      ]
+    },
+    {
+      "id": "clay",
+      "name": "菊老大",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/clay_菊老大/地图/RogueNPC_unova_clay.png",
+      "file": "res://assets/trainers/battle_field/sprites/clay.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 37,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "cress",
+      "name": "寇恩",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/cress_寇恩/地图/RogueNPC_unova_cress.png",
+      "file": "res://assets/trainers/battle_field/sprites/cress.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 38,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "drayden",
+      "name": "夏卡",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/drayden_夏卡/地图/RogueNPC_unova_drayden.png",
+      "file": "res://assets/trainers/battle_field/sprites/drayden.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 39,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "elesa",
+      "name": "小菊儿",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/elesa_小菊儿/地图/RogueNPC_unova_elesa.png",
+      "file": "res://assets/trainers/battle_field/sprites/elesa.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 40,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "erika",
+      "name": "莉佳",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/erika_莉佳/地图/HGSS_erika.png",
+      "file": "res://assets/trainers/battle_field/sprites/erika.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 41,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        5,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "id": "falkner",
+      "name": "阿速",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/falkner_阿速/地图/HGSS_falkner.png",
+      "file": "res://assets/trainers/battle_field/sprites/falkner.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 42,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        7,
+        5,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "fantina",
+      "name": "梅丽莎",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/fantina_梅丽莎/地图/RogueNPC_sinnoh_fantina.png",
+      "file": "res://assets/trainers/battle_field/sprites/fantina.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 43,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        16,
+        32
+      ],
+      "foot_anchor": [
+        6.5,
+        32.0
+      ]
+    },
+    {
+      "id": "flannery",
+      "name": "亚莎",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/flannery_亚莎/地图/Rogue_gym_leaders_flannery.png",
+      "file": "res://assets/trainers/battle_field/sprites/flannery.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 44,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "gardenia",
+      "name": "菜种",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/gardenia_菜种/地图/RogueNPC_sinnoh_gardenia.png",
+      "file": "res://assets/trainers/battle_field/sprites/gardenia.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 45,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "giovanni",
+      "name": "坂木",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/giovanni_坂木/地图/Rogue_kanto_giovanni.png",
+      "file": "res://assets/trainers/battle_field/sprites/giovanni.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 46,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "jasmine",
+      "name": "阿蜜",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/jasmine_阿蜜/地图/HGSS_jasmine.png",
+      "file": "res://assets/trainers/battle_field/sprites/jasmine.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 47,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        10,
+        8,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "juan",
+      "name": "亚当",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/juan_亚当/地图/Rogue_gym_leaders_juan.png",
+      "file": "res://assets/trainers/battle_field/sprites/juan.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 48,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "lenora",
+      "name": "芦荟",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/lenora_芦荟/地图/RogueNPC_unova_lenora.png",
+      "file": "res://assets/trainers/battle_field/sprites/lenora.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 49,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        6.0,
+        31.0
+      ]
+    },
+    {
+      "id": "liza",
+      "name": "南",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/liza_南/地图/Rogue_gym_leaders_liza.png",
+      "file": "res://assets/trainers/battle_field/sprites/liza.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 50,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "maylene",
+      "name": "阿李",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/maylene_阿李/地图/RogueNPC_sinnoh_maylene.png",
+      "file": "res://assets/trainers/battle_field/sprites/maylene.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 51,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "misty",
+      "name": "小霞",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/misty_小霞/地图/HGSS_misty.png",
+      "file": "res://assets/trainers/battle_field/sprites/misty.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 52,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        4,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "morty",
+      "name": "松叶",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/morty_松叶/地图/HGSS_morty.png",
+      "file": "res://assets/trainers/battle_field/sprites/morty.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 53,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        5,
+        24,
+        30
+      ],
+      "foot_anchor": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "id": "norman",
+      "name": "千里",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/norman_千里/地图/Rogue_gym_leaders_norman.png",
+      "file": "res://assets/trainers/battle_field/sprites/norman.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 54,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "pryce",
+      "name": "柳伯",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/pryce_柳伯/地图/HGSS_pryce.png",
+      "file": "res://assets/trainers/battle_field/sprites/pryce.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 55,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        4,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "id": "roark",
+      "name": "瓢太",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/roark_瓢太/地图/RogueNPC_sinnoh_roark.png",
+      "file": "res://assets/trainers/battle_field/sprites/roark.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 56,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "roxanne",
+      "name": "杜娟",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/roxanne_杜娟/地图/Rogue_gym_leaders_roxanne.png",
+      "file": "res://assets/trainers/battle_field/sprites/roxanne.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 57,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "roxie",
+      "name": "霍米加",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/roxie_霍米加/地图/RogueNPC_unova_roxie.png",
+      "file": "res://assets/trainers/battle_field/sprites/roxie.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 58,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "sabrina",
+      "name": "娜姿",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/sabrina_娜姿/地图/HGSS_sabrina.png",
+      "file": "res://assets/trainers/battle_field/sprites/sabrina.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 59,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        6,
+        26,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "skyla",
+      "name": "风露",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/skyla_风露/地图/RogueNPC_unova_skyla.png",
+      "file": "res://assets/trainers/battle_field/sprites/skyla.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 60,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        8,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "surge",
+      "name": "马志士",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/surge_马志士/地图/Rogue_kanto_lt_surge.png",
+      "file": "res://assets/trainers/battle_field/sprites/surge.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 61,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "tate",
+      "name": "枫",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/tate_枫/地图/Rogue_gym_leaders_tate.png",
+      "file": "res://assets/trainers/battle_field/sprites/tate.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 62,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "volkner",
+      "name": "电次",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/volkner_电次/地图/RogueNPC_sinnoh_volkner.png",
+      "file": "res://assets/trainers/battle_field/sprites/volkner.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 63,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "wake",
+      "name": "吉宪",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/wake_吉宪/地图/RogueNPC_sinnoh_crasher_wake.png",
+      "file": "res://assets/trainers/battle_field/sprites/wake.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 64,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        32
+      ],
+      "foot_anchor": [
+        7.0,
+        32.0
+      ]
+    },
+    {
+      "id": "wallace",
+      "name": "米可利",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/wallace_米可利/地图/Rogue_people_wallace.png",
+      "file": "res://assets/trainers/battle_field/sprites/wallace.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 65,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "wattson",
+      "name": "铁旋",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/wattson_铁旋/地图/Rogue_gym_leaders_wattson.png",
+      "file": "res://assets/trainers/battle_field/sprites/wattson.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 66,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        9.0,
+        31.0
+      ]
+    },
+    {
+      "id": "whitney",
+      "name": "小茜",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/whitney_小茜/地图/HGSS_whitney.png",
+      "file": "res://assets/trainers/battle_field/sprites/whitney.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 67,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        7,
+        27,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "winona",
+      "name": "娜琪",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/winona_娜琪/地图/Rogue_gym_leaders_winona.png",
+      "file": "res://assets/trainers/battle_field/sprites/winona.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 68,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "ghetsis",
+      "name": "魁奇思",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/ghetsis_魁奇思/地图/RogueNPC_team_plasma_ghetsis.png",
+      "file": "res://assets/trainers/battle_field/sprites/ghetsis.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 69,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        15,
+        30
+      ],
+      "foot_anchor": [
+        9.0,
+        30.0
+      ]
+    },
+    {
+      "id": "barry",
+      "name": "阿驯",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/barry_阿驯/地图/RogueNPC_rival_barry.png",
+      "file": "res://assets/trainers/battle_field/sprites/barry.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 70,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "bianca",
+      "name": "白露",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/bianca_白露/地图/RogueNPC_rival_bianca.png",
+      "file": "res://assets/trainers/battle_field/sprites/bianca.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 71,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "buck",
+      "name": "麦可",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/buck_麦可/地图/HGSS_buck.png",
+      "file": "res://assets/trainers/battle_field/sprites/buck.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 72,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        10,
+        6,
+        27,
+        30
+      ],
+      "foot_anchor": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "id": "colress",
+      "name": "阿克罗玛",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/colress_阿克罗玛/地图/RogueNPC_team_neo_plasma_colress.png",
+      "file": "res://assets/trainers/battle_field/sprites/colress.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 73,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "hugh",
+      "name": "阿修",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/hugh_阿修/地图/RogueNPC_rival_hugh.png",
+      "file": "res://assets/trainers/battle_field/sprites/hugh.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 74,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "marley",
+      "name": "米依",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/marley_米依/地图/HGSS_marley.png",
+      "file": "res://assets/trainers/battle_field/sprites/marley.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 75,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        7,
+        27,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "mira",
+      "name": "麦儿",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/mira_麦儿/地图/HGSS_mira.png",
+      "file": "res://assets/trainers/battle_field/sprites/mira.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 76,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        10,
+        9,
+        24,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "n",
+      "name": "N",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/n_N/地图/RogueNPC_rival_n.png",
+      "file": "res://assets/trainers/battle_field/sprites/n.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 77,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "red",
+      "name": "赤红",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/主角/red_赤红/地图/Rogue_red_walking.png",
+      "file": "res://assets/trainers/battle_field/sprites/red.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 78,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "riley",
+      "name": "亚玄",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/riley_亚玄/地图/HGSS_riley.png",
+      "file": "res://assets/trainers/battle_field/sprites/riley.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 79,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        7,
+        6,
+        28,
+        30
+      ],
+      "foot_anchor": [
+        15.5,
+        30.0
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "银",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/silver_银/地图/RogueNPC_rival_silver.png",
+      "file": "res://assets/trainers/battle_field/sprites/silver.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 80,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "emmet",
+      "name": "南厦",
+      "source": "BW2",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/emmet_南厦/地图/BW2_113.png",
+      "file": "res://assets/trainers/battle_field/sprites/emmet.png",
+      "frame_index": 6,
+      "source_facing": "left",
+      "order": 81,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        7,
+        2,
+        25,
+        31
+      ],
+      "foot_anchor": [
+        16.0,
+        31.0
+      ]
+    },
+    {
+      "id": "ingo",
+      "name": "北尚",
+      "source": "BW2",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/ingo_北尚/地图/BW2_185.png",
+      "file": "res://assets/trainers/battle_field/sprites/ingo.png",
+      "frame_index": 6,
+      "source_facing": "left",
+      "order": 82,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        7,
+        2,
+        25,
+        31
+      ],
+      "foot_anchor": [
+        16.0,
+        31.0
+      ]
+    },
+    {
+      "id": "rood",
+      "name": "罗德",
+      "source": "BW2",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/rood_罗德/地图/BW2_172.png",
+      "file": "res://assets/trainers/battle_field/sprites/rood.png",
+      "frame_index": 4,
+      "source_facing": "left",
+      "order": 83,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        2,
+        25,
+        31
+      ],
+      "foot_anchor": [
+        17.0,
+        31.0
+      ]
+    },
+    {
+      "id": "zinzolin",
+      "name": "维奥",
+      "source": "BW2",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/zinzolin_维奥/地图/BW2_173.png",
+      "file": "res://assets/trainers/battle_field/sprites/zinzolin.png",
+      "frame_index": 6,
+      "source_facing": "left",
+      "order": 84,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        2,
+        26,
+        31
+      ],
+      "foot_anchor": [
+        17.0,
+        31.0
+      ]
+    },
+    {
+      "id": "agatha",
+      "name": "菊子",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/agatha_菊子/地图/Rogue_kanto_agatha.png",
+      "file": "res://assets/trainers/battle_field/sprites/agatha.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 85,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "blue",
+      "name": "青绿",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/blue_青绿/地图/Rogue_kanto_blue.png",
+      "file": "res://assets/trainers/battle_field/sprites/blue.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 86,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "koga",
+      "name": "阿桔",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/koga_阿桔/地图/HGSS_koga.png",
+      "file": "res://assets/trainers/battle_field/sprites/koga.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 87,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        8,
+        5,
+        24,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "lorelei",
+      "name": "科拿",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/lorelei_科拿/地图/Rogue_kanto_lorelei.png",
+      "file": "res://assets/trainers/battle_field/sprites/lorelei.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 88,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "oak",
+      "name": "大木博士",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第1世代/重要NPC/oak_大木博士/地图/Rogue_kanto_prof_oak.png",
+      "file": "res://assets/trainers/battle_field/sprites/oak.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 89,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "elm",
+      "name": "空木博士",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第2世代/重要NPC/elm_空木博士/地图/RogueNPC_misc_professor_elm.png",
+      "file": "res://assets/trainers/battle_field/sprites/elm.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 90,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "anabel",
+      "name": "莉拉",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/anabel_莉拉/地图/Rogue_frontier_brains_anabel.png",
+      "file": "res://assets/trainers/battle_field/sprites/anabel.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 91,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "archie",
+      "name": "水梧桐",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/archie_水梧桐/地图/Rogue_team_aqua_archie.png",
+      "file": "res://assets/trainers/battle_field/sprites/archie.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 92,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "birch",
+      "name": "小田卷博士",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/birch_小田卷博士/地图/Rogue_people_prof_birch.png",
+      "file": "res://assets/trainers/battle_field/sprites/birch.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 93,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "brandon",
+      "name": "神代",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/brandon_神代/地图/Rogue_frontier_brains_brandon.png",
+      "file": "res://assets/trainers/battle_field/sprites/brandon.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 94,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "drake",
+      "name": "源治",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/drake_源治/地图/Rogue_elite_four_drake.png",
+      "file": "res://assets/trainers/battle_field/sprites/drake.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 95,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "glacia",
+      "name": "波妮",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/glacia_波妮/地图/Rogue_elite_four_glacia.png",
+      "file": "res://assets/trainers/battle_field/sprites/glacia.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 96,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "greta",
+      "name": "黄瓜香",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/greta_黄瓜香/地图/Rogue_frontier_brains_greta.png",
+      "file": "res://assets/trainers/battle_field/sprites/greta.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 97,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "lucy",
+      "name": "小蓟",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/lucy_小蓟/地图/Rogue_frontier_brains_lucy.png",
+      "file": "res://assets/trainers/battle_field/sprites/lucy.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 98,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "maxie",
+      "name": "赤焰松",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/maxie_赤焰松/地图/Rogue_team_magma_maxie.png",
+      "file": "res://assets/trainers/battle_field/sprites/maxie.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 99,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "noland",
+      "name": "达拉",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/noland_达拉/地图/Rogue_frontier_brains_noland.png",
+      "file": "res://assets/trainers/battle_field/sprites/noland.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 100,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "phoebe",
+      "name": "芙蓉",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/phoebe_芙蓉/地图/Rogue_elite_four_phoebe.png",
+      "file": "res://assets/trainers/battle_field/sprites/phoebe.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 101,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "sidney",
+      "name": "花月",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/sidney_花月/地图/Rogue_elite_four_sidney.png",
+      "file": "res://assets/trainers/battle_field/sprites/sidney.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 102,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "spenser",
+      "name": "宇康",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/spenser_宇康/地图/Rogue_frontier_brains_spenser.png",
+      "file": "res://assets/trainers/battle_field/sprites/spenser.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 103,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "tucker",
+      "name": "希尔斯",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/tucker_希尔斯/地图/Rogue_frontier_brains_tucker.png",
+      "file": "res://assets/trainers/battle_field/sprites/tucker.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 104,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "wally",
+      "name": "满充",
+      "source": "Rogue",
+      "source_path": "美术资源归档/历代训练家/第3世代/重要NPC/wally_满充/地图/Rogue_people_wally.png",
+      "file": "res://assets/trainers/battle_field/sprites/wally.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 105,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "aaron",
+      "name": "阿柳",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/aaron_阿柳/地图/RogueNPC_sinnoh_aaron.png",
+      "file": "res://assets/trainers/battle_field/sprites/aaron.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 106,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "archer",
+      "name": "阿波罗",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/archer_阿波罗/地图/RogueNPC_team_rocket_archer.png",
+      "file": "res://assets/trainers/battle_field/sprites/archer.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 107,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "ariana",
+      "name": "雅典娜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/ariana_雅典娜/地图/RogueNPC_team_rocket_ariana.png",
+      "file": "res://assets/trainers/battle_field/sprites/ariana.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 108,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "cheryl",
+      "name": "芽米",
+      "source": "HGSS",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/cheryl_芽米/地图/HGSS_cheryl.png",
+      "file": "res://assets/trainers/battle_field/sprites/cheryl.png",
+      "frame_index": 8,
+      "source_facing": "left",
+      "order": 109,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        9,
+        6,
+        25,
+        30
+      ],
+      "foot_anchor": [
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "id": "looker",
+      "name": "帅哥",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/looker_帅哥/地图/RogueNPC_misc_looker.png",
+      "file": "res://assets/trainers/battle_field/sprites/looker.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 110,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "petrel",
+      "name": "拉姆达",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/petrel_拉姆达/地图/RogueNPC_team_rocket_petrel.png",
+      "file": "res://assets/trainers/battle_field/sprites/petrel.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 111,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "proton",
+      "name": "兰斯",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第4世代/重要NPC/proton_兰斯/地图/RogueNPC_team_rocket_proton.png",
+      "file": "res://assets/trainers/battle_field/sprites/proton.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 112,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "juniper",
+      "name": "红豆杉博士",
+      "source": "BW2",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/juniper_红豆杉博士/地图/BW2_111.png",
+      "file": "res://assets/trainers/battle_field/sprites/juniper.png",
+      "frame_index": 6,
+      "source_facing": "left",
+      "order": 113,
+      "frame_size": [
+        32,
+        32
+      ],
+      "bbox": [
+        7,
+        2,
+        27,
+        31
+      ],
+      "foot_anchor": [
+        15.5,
+        31.0
+      ]
+    },
+    {
+      "id": "marlon",
+      "name": "西子伊",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第5世代/重要NPC/marlon_西子伊/地图/RogueNPC_unova_marlon.png",
+      "file": "res://assets/trainers/battle_field/sprites/marlon.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 114,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        9,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "clemont",
+      "name": "希特隆",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/clemont_希特隆/地图/RogueNPC_kalos_clement.png",
+      "file": "res://assets/trainers/battle_field/sprites/clemont.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 115,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "diantha",
+      "name": "卡露乃",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/diantha_卡露乃/地图/RogueNPC_kalos_diantha.png",
+      "file": "res://assets/trainers/battle_field/sprites/diantha.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 116,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "drasna",
+      "name": "朵拉塞娜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/drasna_朵拉塞娜/地图/RogueNPC_kalos_drasna.png",
+      "file": "res://assets/trainers/battle_field/sprites/drasna.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 117,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "grant",
+      "name": "查克洛",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/grant_查克洛/地图/RogueNPC_kalos_grant.png",
+      "file": "res://assets/trainers/battle_field/sprites/grant.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 118,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "korrina",
+      "name": "可尔妮",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/korrina_可尔妮/地图/RogueNPC_kalos_korrina.png",
+      "file": "res://assets/trainers/battle_field/sprites/korrina.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 119,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "lysandre",
+      "name": "弗拉达利",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/lysandre_弗拉达利/地图/RogueNPC_team_flare_lysander.png",
+      "file": "res://assets/trainers/battle_field/sprites/lysandre.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 120,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "malva",
+      "name": "帕琦拉",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/malva_帕琦拉/地图/RogueNPC_kalos_malva.png",
+      "file": "res://assets/trainers/battle_field/sprites/malva.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 121,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.0,
+        31.0
+      ]
+    },
+    {
+      "id": "olympia",
+      "name": "葛吉花",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/olympia_葛吉花/地图/RogueNPC_kalos_olympia.png",
+      "file": "res://assets/trainers/battle_field/sprites/olympia.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 122,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "ramos",
+      "name": "福爷",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/ramos_福爷/地图/RogueNPC_kalos_ramos.png",
+      "file": "res://assets/trainers/battle_field/sprites/ramos.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 123,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "shauna",
+      "name": "莎娜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/shauna_莎娜/地图/RogueNPC_rival_shauna.png",
+      "file": "res://assets/trainers/battle_field/sprites/shauna.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 124,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "siebold",
+      "name": "志米",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/siebold_志米/地图/RogueNPC_kalos_siebold.png",
+      "file": "res://assets/trainers/battle_field/sprites/siebold.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 125,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "tierno",
+      "name": "提耶鲁",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/tierno_提耶鲁/地图/RogueNPC_rival_tierno.png",
+      "file": "res://assets/trainers/battle_field/sprites/tierno.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 126,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "trevor",
+      "name": "多罗巴",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/trevor_多罗巴/地图/RogueNPC_rival_trevor.png",
+      "file": "res://assets/trainers/battle_field/sprites/trevor.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 127,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "valerie",
+      "name": "玛绣",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/valerie_玛绣/地图/RogueNPC_kalos_valerie.png",
+      "file": "res://assets/trainers/battle_field/sprites/valerie.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 128,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "viola",
+      "name": "紫罗兰",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/viola_紫罗兰/地图/RogueNPC_kalos_viola.png",
+      "file": "res://assets/trainers/battle_field/sprites/viola.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 129,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        12,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "wikstrom",
+      "name": "雁铠",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/wikstrom_雁铠/地图/RogueNPC_kalos_wikstrom.png",
+      "file": "res://assets/trainers/battle_field/sprites/wikstrom.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 130,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        13,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "wulfric",
+      "name": "得抚",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第6世代/重要NPC/wulfric_得抚/地图/RogueNPC_kalos_wulfric.png",
+      "file": "res://assets/trainers/battle_field/sprites/wulfric.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 131,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "acerola",
+      "name": "阿塞萝拉",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/acerola_阿塞萝拉/地图/RogueNPC_alola_acerola.png",
+      "file": "res://assets/trainers/battle_field/sprites/acerola.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 132,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        6.0,
+        31.0
+      ]
+    },
+    {
+      "id": "gladion",
+      "name": "格拉吉欧",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/gladion_格拉吉欧/地图/RogueNPC_rival_gladion.png",
+      "file": "res://assets/trainers/battle_field/sprites/gladion.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 133,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        9,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "hala",
+      "name": "哈拉",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/hala_哈拉/地图/RogueNPC_alola_hala.png",
+      "file": "res://assets/trainers/battle_field/sprites/hala.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 134,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "hapu",
+      "name": "哈普乌",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/hapu_哈普乌/地图/RogueNPC_alola_hapu.png",
+      "file": "res://assets/trainers/battle_field/sprites/hapu.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 135,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        12,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "hau",
+      "name": "哈乌",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/hau_哈乌/地图/RogueNPC_rival_hau.png",
+      "file": "res://assets/trainers/battle_field/sprites/hau.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 136,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "ilima",
+      "name": "伊利马",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/ilima_伊利马/地图/RogueNPC_alola_ilima.png",
+      "file": "res://assets/trainers/battle_field/sprites/ilima.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 137,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "kahili",
+      "name": "卡希丽",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/kahili_卡希丽/地图/RogueNPC_alola_kahili.png",
+      "file": "res://assets/trainers/battle_field/sprites/kahili.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 138,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "kiawe",
+      "name": "卡奇",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/kiawe_卡奇/地图/RogueNPC_alola_kiawe.png",
+      "file": "res://assets/trainers/battle_field/sprites/kiawe.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 139,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        8,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "kukui",
+      "name": "库库伊博士",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/kukui_库库伊博士/地图/RogueNPC_alola_kukui.png",
+      "file": "res://assets/trainers/battle_field/sprites/kukui.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 140,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "lana",
+      "name": "水莲",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/lana_水莲/地图/RogueNPC_alola_lana.png",
+      "file": "res://assets/trainers/battle_field/sprites/lana.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 141,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "mallow",
+      "name": "玛奥",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/mallow_玛奥/地图/RogueNPC_alola_mallow.png",
+      "file": "res://assets/trainers/battle_field/sprites/mallow.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 142,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        12,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "mina",
+      "name": "茉莉",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/mina_茉莉/地图/RogueNPC_alola_mina.png",
+      "file": "res://assets/trainers/battle_field/sprites/mina.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 143,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "molayne",
+      "name": "马睿因",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/molayne_马睿因/地图/RogueNPC_alola_molayne.png",
+      "file": "res://assets/trainers/battle_field/sprites/molayne.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 144,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "nanu",
+      "name": "默丹",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/nanu_默丹/地图/RogueNPC_alola_nanu.png",
+      "file": "res://assets/trainers/battle_field/sprites/nanu.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 145,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "olivia",
+      "name": "丽姿",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/olivia_丽姿/地图/RogueNPC_alola_olivia.png",
+      "file": "res://assets/trainers/battle_field/sprites/olivia.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 146,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        6.5,
+        31.0
+      ]
+    },
+    {
+      "id": "sophocles",
+      "name": "马玛内",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第7世代/重要NPC/sophocles_马玛内/地图/RogueNPC_alola_sophocles.png",
+      "file": "res://assets/trainers/battle_field/sprites/sophocles.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 147,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "allister",
+      "name": "欧尼奥",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/allister_欧尼奥/地图/RogueNPC_galar_allister.png",
+      "file": "res://assets/trainers/battle_field/sprites/allister.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 148,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "avery",
+      "name": "赛宝利",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/avery_赛宝利/地图/RogueNPC_rival_avery.png",
+      "file": "res://assets/trainers/battle_field/sprites/avery.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 149,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "ballguy",
+      "name": "球球",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/ballguy_球球/地图/RogueNPC_misc_ball_guy.png",
+      "file": "res://assets/trainers/battle_field/sprites/ballguy.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 150,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        7,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "bea",
+      "name": "彩豆",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/bea_彩豆/地图/RogueNPC_galar_bea.png",
+      "file": "res://assets/trainers/battle_field/sprites/bea.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 151,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "bede",
+      "name": "彼特",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/bede_彼特/地图/RogueNPC_rival_bede.png",
+      "file": "res://assets/trainers/battle_field/sprites/bede.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 152,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "gordie",
+      "name": "玛瓜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/gordie_玛瓜/地图/RogueNPC_galar_gordie.png",
+      "file": "res://assets/trainers/battle_field/sprites/gordie.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 153,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "hop",
+      "name": "赫普",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/hop_赫普/地图/RogueNPC_rival_hop.png",
+      "file": "res://assets/trainers/battle_field/sprites/hop.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 154,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "kabu",
+      "name": "卡芜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/kabu_卡芜/地图/RogueNPC_galar_kabu.png",
+      "file": "res://assets/trainers/battle_field/sprites/kabu.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 155,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "klara",
+      "name": "克拉拉",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/klara_克拉拉/地图/RogueNPC_rival_klara.png",
+      "file": "res://assets/trainers/battle_field/sprites/klara.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 156,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "leon",
+      "name": "丹帝",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/leon_丹帝/地图/RogueNPC_galar_leon.png",
+      "file": "res://assets/trainers/battle_field/sprites/leon.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 157,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        9.5,
+        31.0
+      ]
+    },
+    {
+      "id": "marnie",
+      "name": "玛俐",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/marnie_玛俐/地图/RogueNPC_rival_marnie.png",
+      "file": "res://assets/trainers/battle_field/sprites/marnie.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 158,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "melony",
+      "name": "美蓉",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/melony_美蓉/地图/RogueNPC_galar_melony.png",
+      "file": "res://assets/trainers/battle_field/sprites/melony.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 159,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "milo",
+      "name": "亚洛",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/milo_亚洛/地图/RogueNPC_galar_milo.png",
+      "file": "res://assets/trainers/battle_field/sprites/milo.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 160,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "nessa",
+      "name": "露璃娜",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/nessa_露璃娜/地图/RogueNPC_galar_nessa.png",
+      "file": "res://assets/trainers/battle_field/sprites/nessa.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 161,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.0,
+        31.0
+      ]
+    },
+    {
+      "id": "opal",
+      "name": "波普菈",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/opal_波普菈/地图/RogueNPC_galar_opal.png",
+      "file": "res://assets/trainers/battle_field/sprites/opal.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 162,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        13,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        10.5,
+        31.0
+      ]
+    },
+    {
+      "id": "peonia",
+      "name": "夏科娅",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/peonia_夏科娅/地图/RogueNPC_misc_peonia.png",
+      "file": "res://assets/trainers/battle_field/sprites/peonia.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 163,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "piers",
+      "name": "聂梓",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/piers_聂梓/地图/RogueNPC_galar_piers.png",
+      "file": "res://assets/trainers/battle_field/sprites/piers.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 164,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "raihan",
+      "name": "奇巴纳",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第8世代/重要NPC/raihan_奇巴纳/地图/RogueNPC_galar_raihan.png",
+      "file": "res://assets/trainers/battle_field/sprites/raihan.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 165,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "arven",
+      "name": "派帕",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/arven_派帕/地图/RogueNPC_rival_arven.png",
+      "file": "res://assets/trainers/battle_field/sprites/arven.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 166,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "brassius",
+      "name": "寇沙",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/brassius_寇沙/地图/RogueNPC_paldea_Brassius.png",
+      "file": "res://assets/trainers/battle_field/sprites/brassius.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 167,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "geeta",
+      "name": "也慈",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/geeta_也慈/地图/RogueNPC_paldea_geeta.png",
+      "file": "res://assets/trainers/battle_field/sprites/geeta.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 168,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "grusha",
+      "name": "古鲁夏",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/grusha_古鲁夏/地图/RogueNPC_paldea_Grusha.png",
+      "file": "res://assets/trainers/battle_field/sprites/grusha.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 169,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "hassel",
+      "name": "八朔",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/hassel_八朔/地图/RogueNPC_paldea_hassel.png",
+      "file": "res://assets/trainers/battle_field/sprites/hassel.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 170,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "iono",
+      "name": "奇树",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/iono_奇树/地图/RogueNPC_paldea_Iono.png",
+      "file": "res://assets/trainers/battle_field/sprites/iono.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 171,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        8.5,
+        31.0
+      ]
+    },
+    {
+      "id": "katy",
+      "name": "阿枫",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/katy_阿枫/地图/RogueNPC_paldea_Katy.png",
+      "file": "res://assets/trainers/battle_field/sprites/katy.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 172,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        10,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "kofu",
+      "name": "海岱",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/kofu_海岱/地图/RogueNPC_paldea_Kofu.png",
+      "file": "res://assets/trainers/battle_field/sprites/kofu.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 173,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "larry",
+      "name": "青木",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/larry_青木/地图/RogueNPC_paldea_Larry.png",
+      "file": "res://assets/trainers/battle_field/sprites/larry.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 174,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        9,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "nemona",
+      "name": "妮莫",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/nemona_妮莫/地图/RogueNPC_rival_nemona.png",
+      "file": "res://assets/trainers/battle_field/sprites/nemona.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 175,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "penny",
+      "name": "牡丹",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/penny_牡丹/地图/RogueNPC_rival_penny.png",
+      "file": "res://assets/trainers/battle_field/sprites/penny.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 176,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        12,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "poppy",
+      "name": "波琵",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/poppy_波琵/地图/RogueNPC_paldea_poppy.png",
+      "file": "res://assets/trainers/battle_field/sprites/poppy.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 177,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        2,
+        12,
+        14,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    },
+    {
+      "id": "rika",
+      "name": "辛俐",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/rika_辛俐/地图/RogueNPC_paldea_rika.png",
+      "file": "res://assets/trainers/battle_field/sprites/rika.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 178,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        1,
+        11,
+        15,
+        31
+      ],
+      "foot_anchor": [
+        9.0,
+        31.0
+      ]
+    },
+    {
+      "id": "ryme",
+      "name": "莱姆",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/ryme_莱姆/地图/RogueNPC_paldea_Ryme.png",
+      "file": "res://assets/trainers/battle_field/sprites/ryme.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 179,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.0,
+        31.0
+      ]
+    },
+    {
+      "id": "tulip",
+      "name": "莉普",
+      "source": "RogueNPC",
+      "source_path": "美术资源归档/历代训练家/第9世代/重要NPC/tulip_莉普/地图/RogueNPC_paldea_Tulip.png",
+      "file": "res://assets/trainers/battle_field/sprites/tulip.png",
+      "frame_index": 2,
+      "source_facing": "left",
+      "order": 180,
+      "frame_size": [
+        16,
+        32
+      ],
+      "bbox": [
+        0,
+        11,
+        16,
+        31
+      ],
+      "foot_anchor": [
+        7.5,
+        31.0
+      ]
+    }
+  ]
+}

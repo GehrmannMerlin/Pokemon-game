@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>丰缘  大厅选景</title>
+<style>*{box-sizing:border-box}body{background:#191918;color:#f7f5ef;font:15px "Microsoft YaHei",sans-serif;margin:0 auto;padding:20px;max-width:1420px}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:21px;margin:0 auto 0 0}main{display:grid;grid-template-columns: minmax(0,896px) 1fr;gap:24px;margin-top:18px}button,a{background:#302f2c;color:inherit;border:1px solid #46443e;padding:9px 14px;border-radius:8px;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover{background:#49443d}button.on{border-color:#eca184;background:#50362b}#stage{aspect-ratio:7/5;position:relative;overflow:hidden;touch-action:none;cursor:grab;background:#121211}img{image-rendering:pixelated;pointer-events:none}#stage>*{position:absolute;inset:0;width:100%;height:100%}#shade{background:#0a0a0d}#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;max-height:82vh;align-content:start}#grid button{padding:6px;text-align:left;font-size:13px}#grid img{width:100%;height:86px;object-fit:cover;display:block;margin-bottom:5px}nav{margin:14px 0}input{accent-color:#d97757;width:110px}p,small{color:#bdbbb4}#info{color:#eca184}#stage.full #map{object-fit:contain}#stage.full #shade,#stage.full #front{display:none}@media(max-width:1050px){main{display:block}#grid{grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}}</style>
+<header><h1>丰缘  大厅选景</h1><small>绿宝石  2D 像素地图</small><button id="prev">←</button><b id="info"></b><button id="next">→</button></header>
+<main><section><div id="stage"><img id="map"><div id="shade"></div><img id="front" src="lobby.png"></div>
+<nav><button id="mode">查看全图</button><button id="reset">重置取景</button><label>压暗 <input type="range" id="dim" value="39" max="80"></label><label>放大 <input type="range" id="zoom" value="100" min="100" max="300"></label></nav>
+<p>拖动地图调整取景，按 ← → 切换场景。预览使用静态瓦片，不含 NPC 和事件。</p><small id="details"></small></section><div id="grid"></div></main>
+<script>
+const data=[["LittlerootTown","未白镇",0.5,0.34],["PetalburgWoods","橙华森林",0.8,0.24],["Route104","104号道路",0.4,0.84],["VerdanturfTown","绿荫镇",0.4,0.32],["FortreeCity","茵郁市",0.13,0],["FarawayIsland_Interior","遥远的孤岛",0.5,0.45],["SlateportCity","凯那市",0.26,0.6],["Route109","109号海滩",0.46,0.23],["LilycoveCity","水静市",0.69,0.5],["MossdeepCity","绿岭市",0.94,0.5],["PacifidlogTown","暮水镇",0.32,0.46],["SootopolisCity","琉璃市",0.5,0.48],["EverGrandeCity","彩幽市",0.5,0.02],["BattleFrontier_OutsideEast","对战开拓区东部",0.5,0.43],["BattleFrontier_OutsideWest","对战开拓区西部",0.52,0.31],["EverGrandeCity_ChampionsRoom","冠军房间",0.5,0.23],["EverGrandeCity_HallOfFame","名人堂",0.5,0.17],["LittlerootTown_ProfessorBirchsLab","小田卷研究所",0.5,0.22],["SkyPillar_Top","天空之柱顶层",0.5,0.12],["MtChimney","烟囱山",0.5,0.23],["MtPyre_Summit","送神山山顶",0.5,0.12],["MeteorFalls_1F_1R","流星瀑布",0.5,0.41],["Route111","111号道路",0.8,0.42],["Route120","120号道路",0.22,0.31]], $=id=>document.getElementById(id), stage=$('stage'),pic=$('map'),grid=$('grid'),dim=$('dim'),zoom=$('zoom');
+let i=0,x,y,w,h,drag;
+const label=k=>String(k+1).padStart(2,'0')+'  '+data[k][1];
+function paint(){
+ if(!pic.naturalWidth)return;
+ let a=pic.naturalWidth,b=pic.naturalHeight,z=Math.ceil(Math.max(896/a,640/b))*zoom.value/100;
+ w=a*z/896;h=b*z/640;
+ pic.style.cssText=stage.classList.contains('full')?'':'width:'+w*100+'%;height:'+h*100+'%;left:'+((1-w)*100*x)+'%;top:'+((1-h)*100*y)+'%';
+ $('shade').style.opacity=dim.value/100;
+ $('details').textContent=data[i][0]+'  /  '+a+' × '+b+' px  /  取景 '+Math.round(100*x)+'%, '+Math.round(100*y)+'%  /  放大 '+zoom.value+'%  /  压暗 '+dim.value+'%';
+}
+function select(k){i=(k+data.length)%data.length;x=data[i][2];y=data[i][3];zoom.value=100;$('info').textContent=label(i);pic.src=data[i][0]+'.png';[...grid.children].forEach((el,j)=>el.classList.toggle('on',i===j));grid.children[i].scrollIntoView({block:'nearest'});paint()}
+data.forEach(([id,name,a,b],j)=>{let btn=document.createElement('button');btn.innerHTML='<img src="'+id+'.png" style="object-position:'+a*100+'% '+b*100+'%">'+label(j);btn.onclick=()=>select(j);grid.append(btn)});
+pic.onload=paint;dim.oninput=zoom.oninput=paint;$('prev').onclick=()=>select(i-1);$('next').onclick=()=>select(i+1);$('reset').onclick=()=>{dim.value=39;select(i)};
+$('mode').onclick=()=>{$('mode').textContent=stage.classList.toggle('full')?'返回大厅':'查看全图';paint()};
+document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))select(i+(e.key==='ArrowLeft'?-1:1))};
+stage.onpointerdown=e=>{if(stage.classList.contains('full'))return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y]};
+stage.onlostpointercapture=()=>drag=null;
+stage.onpointermove=e=>{if(!drag)return;let clamp=v=>Math.max(0,Math.min(1,v));x=w>1?clamp(drag[2]-(e.clientX-drag[0])/((w-1)*stage.clientWidth)):x;y=h>1?clamp(drag[3]-(e.clientY-drag[1])/((h-1)*stage.clientHeight)):y;paint()};select(0)
+</script></html>

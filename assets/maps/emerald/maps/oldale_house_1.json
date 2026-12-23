@@ -1332,7 +1332,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_OLDALE",
-	"name": "古玫镇 · 民宅",
+	"name": "古玫镇  民宅",
 	"npc_events": [
 		{
 			"cell": {

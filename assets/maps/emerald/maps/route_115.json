@@ -713,16 +713,6 @@
 	],
 	"coord_events": [
 		{
-			"id": "route_115_npc_9",
-			"type": "pickup",
-			"cell": {
-				"x": 20.0,
-				"y": 60.0
-			},
-			"item_id": "super_potion",
-			"display_name": "好伤药"
-		},
-		{
 			"id": "route_115_npc_10",
 			"type": "pickup",
 			"cell": {
@@ -1052,37 +1042,6 @@
 				"trainer_type": "TRAINER_TYPE_NORMAL",
 				"x": 24.0,
 				"y": 62.0
-			},
-			"type": "npc"
-		},
-		{
-			"cell": {
-				"x": 20.0,
-				"y": 60.0
-			},
-			"elevation": 3.0,
-			"event_index": "9",
-			"flag": "FLAG_ITEM_ROUTE_115_SUPER_POTION",
-			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-			"id": "npc_9",
-			"movement_range": {
-				"x": 0.0,
-				"y": 0.0
-			},
-			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-			"script_ref": "Route115_EventScript_ItemSuperPotion",
-			"source": {
-				"elevation": 3.0,
-				"flag": "FLAG_ITEM_ROUTE_115_SUPER_POTION",
-				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-				"movement_range_x": 0.0,
-				"movement_range_y": 0.0,
-				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-				"script": "Route115_EventScript_ItemSuperPotion",
-				"trainer_sight_or_berry_tree_id": "0",
-				"trainer_type": "TRAINER_TYPE_NONE",
-				"x": 20.0,
-				"y": 60.0
 			},
 			"type": "npc"
 		},
@@ -43898,37 +43857,6 @@
 			"dialogue": [
 				"这里是115公路，慢慢探索周围吧。"
 			]
-		},
-		{
-			"cell": {
-				"x": 20.0,
-				"y": 60.0
-			},
-			"elevation": 3.0,
-			"event_index": "9",
-			"flag": "FLAG_ITEM_ROUTE_115_SUPER_POTION",
-			"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-			"id": "npc_9",
-			"movement_range": {
-				"x": 0.0,
-				"y": 0.0
-			},
-			"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-			"script_ref": "Route115_EventScript_ItemSuperPotion",
-			"source": {
-				"elevation": 3.0,
-				"flag": "FLAG_ITEM_ROUTE_115_SUPER_POTION",
-				"graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-				"movement_range_x": 0.0,
-				"movement_range_y": 0.0,
-				"movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-				"script": "Route115_EventScript_ItemSuperPotion",
-				"trainer_sight_or_berry_tree_id": "0",
-				"trainer_type": "TRAINER_TYPE_NONE",
-				"x": 20.0,
-				"y": 60.0
-			},
-			"type": "npc"
 		},
 		{
 			"cell": {

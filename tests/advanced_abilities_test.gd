@@ -35,7 +35,7 @@ func run():
 	var available := {}
 	for species in R.all():
 		for id in A.slots_for(species).values(): available[id] = true
-	check(Rules.DETAILS.size()==46,"count")
+	check(Rules.DETAILS.size()==47,"count")
 	for id in Rules.DETAILS:
 		check(available.has(id) and A.detail_for(id) == Rules.DETAILS[id],"registered %d" % id)
 	setup()
@@ -69,7 +69,7 @@ func move(name:="拍击",kind:="normal"):
 	return {"name":name,"type":kind,"category":"physical","kind":"melee","accuracy":0,"power":50,"interrupt":false}
 
 func hit(m):
-	var event={"source":f,"target":t,"move":m,"cast":{}}
+	var event={"source":f,"target":t,"move":m,"cast":{},"critical_result":_no_crit()}
 	var before=t.hp
 	if b._apply_hit(event,false,f.hp): b._queue_hit_stages(event)
 	b._apply_frame_effects()
@@ -170,13 +170,13 @@ func guard():
 	for id in [0,203,6,98]:
 		reset(id,106)
 		t.hp=1
-		var e={"source":f,"target":t,"move":move()}
+		var e={"source":f,"target":t,"move":move(),"critical_result":_no_crit()}
 		b._apply_hit(e,false,f.hp)
 		check(e.has("indirect") == (id==0),"aftermath %d" % id)
 	reset(0,64)
 	var drain=move()
 	drain.drain_fraction=0.5
-	var e={"source":f,"target":t,"move":drain}
+	var e={"source":f,"target":t,"move":drain,"critical_result":_no_crit()}
 	b._apply_hit(e,false,f.hp)
 	check(e.has("indirect") and not e.has("drained_hp"),"ooze")
 	reset(156,156)
@@ -208,7 +208,7 @@ func special():
 	m.accuracy=1
 	m.kind="projectile"
 	check(hit(m)>0,"no guard")
-	check(not b._apply_hit({"source":f,"target":t,"move":m},false,f.hp,true),"dodge survives")
+	check(not b._apply_hit({"source":f,"target":t,"move":m,"critical_result":_no_crit()},false,f.hp,true),"dodge survives")
 	reset(0,147)
 	m.category="status"
 	m.accuracy=100
@@ -299,3 +299,8 @@ func field_checks():
 	b._apply_attack_stage_changes(t,{"special_attack":-2})
 	check(t.stages.special_attack==2,"restored Contrary")
 	return true
+
+
+func _no_crit() -> Dictionary:
+	return {"eligible": true, "critical": false, "crit_rank": 0, "crit_multiplier": 1.0,
+		"crit_blocked": false, "rolled": false, "roll": 0}

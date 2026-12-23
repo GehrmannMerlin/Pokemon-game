@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 const Game := preload("res://scenes/story/startup.tscn")
 const Route111 := preload("res://scenes/story/route_111_view.gd")
 const Maps := preload("res://scripts/maps/map_catalog.gd")
@@ -34,13 +35,12 @@ func _run() -> void:
 
 	_check(data.connections.size() == 1 and data.connections[0].map == CITY
 		and data.connections[0].direction == "down" and int(data.connections[0].offset) == 0, "Only the real Mauville seam opens")
-	_check(data.warp_events.size() == 1 and data.warp_events[0].target_map == HOUSE
-		and Vector2i(data.warp_events[0].cell.x,data.warp_events[0].cell.y) == DOOR, "Original house threshold only")
+	_check(data.warp_events.size() == 2 and data.warp_events[1].target_map == "trainer_hill_entrance" and data.warp_events[0].target_map == HOUSE
+		and Vector2i(data.warp_events[0].cell.x,data.warp_events[0].cell.y) == DOOR, "House and Trainer Hill thresholds")
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton",true,false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld") as MapManager
 	await _wait_for(&"starter_town")
 	manager.set_physics_process(false)
@@ -124,6 +124,27 @@ func _audit_stair_shoulders() -> void:
 		view.town = manager.current_map_view
 		view.world = temporary
 		temporary.add_child(view)
+	_audit_tree_beds(view)
+	# The rock pixels live in two different overlay layers. A ground-only
+	# read would leave the reconstructed meshes with a single dark color.
+	for offset in [0,32,48]:
+		var inks := {}
+		var size := 32 if offset==0 else 16
+		for y in size:
+			for x in size:
+				var pixel: Color = view.art.get_pixel(view.art_margin_x+offset+x,Route111.ROCK_ATLAS_Y+y)
+				inks[pixel.to_html(false)]=true
+		_check(inks.size()>=(6 if offset!=48 else 4),"Rock highlights and clefts at atlas offset %d"%offset)
+	# Three two-by-two rocks in the fork are independent of the two
+	# Rock Smash actors. One is assembled from two different substrates.
+	for anchor in [Vector2i(16,4),Vector2i(20,3),Vector2i(17,7)]:
+		_check(view._boulders.count(anchor)==1,"One junction boulder at %s"%anchor)
+		for delta in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+			_check(not view._height_map.has(anchor+delta),"No plateau beneath %s"%[anchor+delta])
+	for anchor in [Vector2i(8,3),Vector2i(13,4),Vector2i(24,1)]:
+		var top: float = view._height_map[anchor]
+		for delta in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+			_check(is_equal_approx(top,view._height_map[anchor+delta]),"Flat rock support at %s"%anchor)
 	var cliff := view.terrain.get_node("SandstoneTerraces") as MeshInstance3D
 	var faces := cliff.mesh.get_faces()
 	for z: int in [26,29]:
@@ -148,10 +169,14 @@ func _audit_stair_shoulders() -> void:
 						corner_square = true
 					if offset.x > .001 and offset.y > .001 and offset.x < .18 and offset.y < .18:
 						arc[offset] = true
-					straight_edges[0] = straight_edges[0] or offset.distance_to(Vector2(1,0)) < .001
-					straight_edges[1] = straight_edges[1] or offset.distance_to(Vector2(0,1)) < .001
-			_check(not corner_square and arc.size() >= 3 and straight_edges.all(func(v): return v),
-				"Only the inner end of sandstone cheek %s is rounded; both long edges stay straight" % cell)
+					straight_edges[0] = straight_edges[0] or offset.distance_to(Vector2(.17,0)) < .001
+					straight_edges[1] = straight_edges[1] or offset.distance_to(Vector2(0,.17)) < .001
+			if cell in [Vector2i(24,26),Vector2i(20,29)]:
+				_check(is_equal_approx(h,view._height_map[cell+Vector2i.DOWN]) and corner_square and arc.is_empty(),
+					"Continuous straight shoulder without a single raised block at %s" % cell)
+			else:
+				_check(not corner_square and arc.size()>=5 and straight_edges.all(func(v): return v),
+					"Rounded stair turn meets both tangents at %s" % cell)
 			var lane := Vector2i(21 if x==20 else 23,z)
 			_check(not manager.player.can_enter(lane,cell),"Rounded rock stays blocked at %s" % cell)
 		for x in range(21,24):
@@ -162,7 +187,37 @@ func _audit_stair_shoulders() -> void:
 	if temporary != null:
 		temporary.queue_free()
 	if issues.size()==before:
-		print("Four rounded sandstone shoulders; six original stair lanes stay bidirectional.")
+		print("Two continuous shoulders and two rounded stair turns; six original stair lanes stay bidirectional.")
+
+func _audit_tree_beds(view: CanvasLayer) -> void:
+	var roots := {}
+	# The dummy renderer returns identity for all MultiMesh reads.
+	# Check generation inputs there and actual trunk transforms on GPU.
+	if not native:
+		for cell in view._pinery:
+			_check(not roots.has(cell),"Duplicate tree input at %s"%cell)
+			roots[cell]=view._level(cell)
+	for child in view.terrain.get_children():
+		if not native: break
+		if not child is MultiMeshInstance3D or not String(child.name).begins_with("Route111Saplings") or not "Trunks" in String(child.name):
+			continue
+		for i in child.multimesh.instance_count:
+			var foot: Vector3 = child.transform*child.multimesh.get_instance_transform(i).origin
+			var cell := Vector2i(floori(foot.x),floori(foot.z))
+			_check(not roots.has(cell),"Duplicate tree at %s"%cell)
+			roots[cell]=foot.y
+	var expected := 0
+	for y in 44:
+		for x in 40:
+			var p := Vector2i(x,y)
+			if view._tile(p) not in [22,23,198,199]: continue
+			expected+=1
+			_check(roots.has(p) and is_equal_approx(roots[p],view._level(p)),"Source tree rooted on terrace %s"%p)
+	_check(roots.size()==expected,"All original tree roots represented exactly once")
+	for p in [Vector2i(18,30),Vector2i(9,34),Vector2i(12,36),Vector2i(30,35),Vector2i(34,36)]:
+		_check(view._green.has(p) and roots.has(p) and roots[p]>0 and roots[p]>=view._height_map.get(p+Vector2i.DOWN,0.0)-.001,
+			"Tree above its front wall at %s"%p)
+	print("Route 111 tree positions: %d source, %d modeled."%[expected,roots.size()])
 
 func _audit_source(data: Dictionary, source: Variant) -> bool:
 	if not source is Dictionary or int(source.get("width",0)) != 40 or int(source.get("height",0)) < 140:

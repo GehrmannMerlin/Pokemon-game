@@ -1,6 +1,5 @@
 extends "res://scenes/story/route_104_view.gd"
-## Render the original track at the foot of the ridge. Elevation 4 and 5
-## remain the only walkable terraces; the rest is authored collision.
+## Terrace heights are visual. Route 116 owns passage, elevation and warps.
 ## Never add a path from Route 116 to Verdanturf through the mountain.
 const RISE := .68
 const ROCK := [104,105,107,109,112,113,114,115,116,117,120,121,123,124,125,137,
@@ -11,7 +10,7 @@ const CORNERS := [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.ONE,Vector2i.DOWN]
 var _ridge := {}
 var _steps := {}
 var _levels := {}
-var _distance := {}
+
 var _cut := {}
 var _ridge_occlusion: ShaderMaterial
 
@@ -70,7 +69,7 @@ func _build_environment() -> void:
 				_patch(Rect2(_sources[113],Vector2(16,16)).grow(-.16),lower,lower+Vector3.RIGHT,
 					lower+Vector3(1,0,1),lower+Vector3.BACK,Color(.70,.63,.65))
 				if tile==175:
-					_steps[cell] = RISE if x==53 else 0.0
+					_steps[cell] = RISE if cell in [Vector2i(53,8),Vector2i(72,8)] else 0.0
 				elif tile==167:
 					_cut[cell] = true
 				else:
@@ -107,80 +106,51 @@ func _build_environment() -> void:
 	_grass_field()
 	_forest()
 
+# Inclusive east end and layer of each run, traced from Route116's
+# metatile rims. Only rock cells consume the runs. Doorways and stairs
+# are separate openings. The switchback at x55 stays one full cell wide.
+const RIDGE_ROWS := [
+	[41,2,43,3,46,4,71,5,81,6],
+	[41,2,43,3,46,4,71,5,81,6],
+	[41,2,44,3,47,4,75,5,80,6],
+	[42,2,44,3,47,4,68,5,70,4,76,5,80,6],
+	[42,2,44,3,46,4,51,4,54,5,67,5,69,4,74,3,77,4,81,5],
+	[42,2,45,3,53,4,68,5,70,3,73,2,76,3,83,4],
+	[44,2,57,3,66,5,70,3,75,2,82,3],
+	[44,2,51,3,56,2,57,3,64,4,68,3,81,2],
+	[50,2,56,2,57,3,60,4,68,3,81,2],
+	[55,1,56,2,57,3,60,4,61,3,69,2,74,1,81,2],
+	[55,1,56,2,57,3,60,4,62,3,68,2,77,1,81,2],
+	[55,1,56,2,57,3,60,4,62,3,63,2,80,1,81,2],
+	[55,1,56,2,62,3,63,2,80,1,81,2],
+	[55,1,60,2,62,3,63,2,80,1,81,2],
+	[59,1,63,2,80,1,81,2],
+	[61,1,80,1,81,2],
+	[61,1,80,1,81,2],
+	[61,1,80,1,81,2],
+]
+
+func _tier(c: Vector2i) -> int:
+	if c.y < 0: return 5 if c.x < 72 else 6
+	if c.y < RIDGE_ROWS.size():
+		var runs: Array = RIDGE_ROWS[c.y]
+		for i in range(0,runs.size(),2):
+			if c.x <= runs[i]: return runs[i+1]
+	return 4
+
+func _turf(c: Vector2i) -> bool:
+	if c.x < 64:
+		return c.x <= 46 or c.y <= 7 or (c.y == 8 and c.x >= 51) or _tier(c) >= 3 or (c.x >= 56 and _tier(c)==2)
+	return c.x < 82 and _tier(c) >= 2
+
 func _relief() -> void:
-	# Distance bands supply the shape of the unwalkable mountain behind
-	# the source rims. Walkable heights still come directly from the grid.
-	var todo: Array[Vector2i] = []
 	for cell: Vector2i in _ridge:
-		var tile := int(_ridge[cell])
-		var actual := _elevation(cell)
-		if tile==113 and actual>0:
-			_levels[cell] = _lift(actual)
-		for step: Vector2i in FACES:
-			var neighbor := cell+step
-			if not _ridge.has(neighbor) or _elevation(neighbor)>0:
-				_distance[cell] = 0
-				todo.append(cell)
-				break
-	var i := 0
-	while i<todo.size():
-		var cell := todo[i]
-		i += 1
-		for step: Vector2i in FACES:
-			var next := cell+step
-			if _ridge.has(next) and not _distance.has(next):
-				_distance[next] = int(_distance[cell])+1
-				todo.append(next)
-	for cell: Vector2i in _ridge:
-		if _levels.has(cell): continue
-		var tier := int(_distance.get(cell,8))
-		var tile := int(_ridge[cell])
-		var h := 1.15+.62*floorf(minf(tier,9)*.68)
-		if tile==159:
-			h = 1.68
-		elif tile in [225,147,148,155,156]:
-			h = .75 if cell.x>=65 or cell.x in [42,43] else 1.34
-		# Line the true landing areas with a raised shoulder, not a
-		# high column whose front might hide the treads entirely.
-		for step: Vector2i in FACES:
-			var n := cell+step
-			if _steps.has(n):
-				h = maxf(float(_steps[n])+RISE,.78)
-			elif _elevation(n)>=4:
-				h = _lift(_elevation(n))+.43
-		if tile==159:
-			h = 1.74
-		_levels[cell] = h
-	var summit: Vector2 = _sources[113]
-	var stratum: Vector2 = _sources[121]
+		_levels[cell] = _tier(cell)*RISE
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_smooth_group(-1)
 	surface.set_uv2(Vector2.ZERO)
 	for cell: Vector2i in _ridge:
-		var h: float = _levels[cell]
-		var tile: int = _ridge[cell]
-		var cap := Rect2(summit+Vector2(.12,.12),Vector2(15.76,15.76))
-		if tile in [113,182,190,191] and cell.x<map_width and cell.y>=0:
-			cap.position = Vector2(cell)*16+Vector2(.12,.12)
-		if tile in [190,191]:
-			cap = Rect2(summit+Vector2(.12,.12),Vector2(15.76,15.76))
-		var a := Vector3(cell.x,h,cell.y)
-		var shade := .94-.07*sin(cell.x*.19+cell.y*.7) if _elevation(cell)==0 else .97
-		var tint := Color(shade,shade,shade)
-		_patch(cap,a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,tint)
-		for face in 4:
-			var n: Vector2i = cell+FACES[face]
-			var below: float = _levels.get(n,0.0)
-			if _steps.has(n): below = float(_steps[n])
-			if _cut.has(n) and face==2: below = 1.36
-			if below>=h-.005: continue
-			var s: Vector2i = cell+CORNERS[face]
-			var e: Vector2i = cell+CORNERS[(face+1)%4]
-			var upper := Vector3(s.x,h,s.y)
-			var end := Vector3(e.x,h,e.y)
-			# Only fully opaque rock samples. Edge sprite pixels with
-			# baked turf would cut cyan holes through the mountain.
-			var side_uv: Vector2 = _sources.get(tile,stratum) if tile in [121,124,137,169] else stratum
-			_fold_rock(upper,end,below,side_uv,face)
+		_terrace(cell)
 	var ridge := _finish()
 	ridge.name = "Terraces"
 	_ridge_occlusion = ShaderMaterial.new()
@@ -193,11 +163,11 @@ uniform vec2 focus_xz;
 uniform float foot_height;
 varying vec3 location;
 varying float rock_y;
-varying vec2 rock_xz;
+
 void vertex() {
 	location = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	rock_y = VERTEX.y;
-	rock_xz = VERTEX.xz;
+
 }
 void fragment() {
 	vec2 d = location.xz - focus_xz;
@@ -205,7 +175,7 @@ void fragment() {
 	// trainer's body; preserve the actual cliff when walking above it.
 	float view_offset = location.y - foot_height - 0.73*d.y;
 	float outline = length(vec2(d.x / 1.0, (view_offset - .44) / .88));
-	if (d.y > .06 && d.y < 4.0 && outline < 1.0) {
+	if (view_offset > 0.0 && d.y > .06 && d.y < 4.0 && outline < 1.0) {
 		float stipple = mod(floor(FRAGCOORD.x) + 2.0*floor(FRAGCOORD.y), 7.0);
 		if (stipple > floor(smoothstep(.65, 1.0, outline) * 4.0))
 			discard;
@@ -216,17 +186,13 @@ void fragment() {
 	float bed_height = UV2.x - UV2.y;
 	if (bed_height > .001) {
 		float d = clamp((UV2.x - rock_y) / bed_height, 0.0, 1.0);
-		float ridge = sin(dot(rock_xz, vec2(4.18, -3.33)) + 0.75 * sin(rock_xz.x * 7.3 + rock_xz.y * 5.93));
-		float broken_edge = .50 + .075 * ridge + .035 * sin(rock_xz.x*10.82 - rock_xz.y*11.65);
-		float cleavage = 1.0 - smoothstep(.015, .10, abs(d - broken_edge));
-		float lip = 1.0 - smoothstep(.012, .075, abs(d - broken_edge + .098));
-		float recess = smoothstep(.052, .16,d) * (1.0 - smoothstep(.32,.47,d));
-		float toe = smoothstep(.71, 1.0, d);
-		float strength = smoothstep(.12,.58,bed_height);
-		float shade = 1.0 + strength * (
-			.104 * lip * (.82 + .18 * ridge) - .14 * recess - .135 * cleavage - .235 * toe
-		);
-		ink *= vec3(shade,shade,shade);
+		// Preserve the pixel clusters in the atlas. Bright facets catch
+		// warm light, while cracks retain their cooler violet shadows.
+		float value = dot(ink, vec3(.32,.55,.13));
+		float light = smoothstep(.10,.36,value);
+		vec3 pigment = mix(vec3(.79,.77,.91),vec3(1.04,1.01,1.0),light);
+		float toe = smoothstep(.72,1.0,d);
+		ink *= pigment * (1.02 - .22*toe);
 	}
 	ALBEDO = ink;
 	ROUGHNESS = 1.0;
@@ -235,35 +201,150 @@ void fragment() {
 	_ridge_occlusion.set_shader_parameter("atlas",material.albedo_texture)
 	ridge.material_override = _ridge_occlusion
 
-func _fold_rock(a: Vector3,b: Vector3,base: float,origin: Vector2,edge: int) -> void:
-	# Slanted shelves and inset belts avoid a checkerboard of solid cubes.
-	var depth := a.y-base
-	var normal := Vector3(FACES[edge].x,0,FACES[edge].y)
-	var step := Vector3.DOWN * depth
-	var toe := normal * minf(.10,depth*.10)
-	var rim := minf(.1,depth*.20)
-	var t0 := Vector3.DOWN*rim
-	var t1 := step+Vector3.UP*minf(.19,depth*.24)
-	# Material metadata only: don't move a vertex or change a source UV.
-	surface.set_uv2(Vector2(a.y,base))
-	_patch(Rect2(origin,Vector2(16,3)).grow(-.1),b,a,a+t0,b+t0,Color(.9,.87,.86))
-	_patch(Rect2(origin+Vector2(0,3),Vector2(16,10)).grow(-.1),b+t0,a+t0,a+t1+toe,b+t1+toe)
-	_patch(Rect2(origin+Vector2(0,13),Vector2(16,3)).grow(-.1),b+t1+toe,a+t1+toe,a+step,b+step,Color(.79,.74,.73))
-	surface.set_uv2(Vector2.ZERO)
+func _neighbor_floor(c: Vector2i) -> float:
+	if _cut.has(c): return 2*RISE
+	if _steps.has(c): return float(_steps[c])+RISE
+	return _levels.get(c,-.012)
 
-func _elevation(cell: Vector2i) -> int:
-	if not Rect2i(0,0,map_width,map_height).has_point(cell): return 0
-	return int(town.map_data.grid[cell.y][cell.x].elevation)
+# Each end of a boundary segment is one half of a quadratic corner.
+# A convex turn cuts into the upper bank. A reentrant turn bends around
+# the opposite (lower) quadrant. Both adjoining runs meet at t=.5.
+func _rim_sample(cell: Vector2i, face: int, t: float, inset: float) -> Vector2:
+	var start := Vector2(cell+CORNERS[face])
+	var tangent := Vector2(CORNERS[(face+1)%4]-CORNERS[face])
+	var out := Vector2(FACES[face])
+	var point := start+tangent*t
+	var h: float = _levels[cell]
+	var exposed := _neighbor_floor(cell+FACES[face]) < h
+	var first := t < .5
+	var along := tangent if first else -tangent
+	var side := -Vector2i(along)
+	var convex := _neighbor_floor(cell+side) < h
+	var concave := not convex and _neighbor_floor(cell+side+FACES[face]) >= h
+	var dist := minf(t,1.0-t)
+	var shift := inset if exposed else 0.0
+	var reach := .49
+	var corner := start if first else start+tangent
+	if not exposed:
+		# All three upper quadrants must end at the same arc midpoint.
+		# Otherwise the cap leaves a thin triangular crack at the return.
+		var diagonal_low := _neighbor_floor(cell+side+FACES[face]) < h
+		if convex != diagonal_low:
+			var toward_low := -along + (out if diagonal_low else -out)
+			point += toward_low*(.25*reach-.75*inset)*(1.0-2.0*dist)
+		elif convex:
+			point += along*inset*(1.0-2.0*dist)
+		return point
+	point -= out*shift
+	if not convex and not concave: return point
+	if dist >= reach: return point
+	var sign_turn := 1.0 if convex else -1.0
+	var control := corner-out*shift+along*shift*sign_turn
+	var a := corner+along*reach-out*shift
+	var b := corner-out*reach*sign_turn+along*shift*sign_turn
+	return a.bezier_interpolate(a.lerp(control,2.0/3.0),b.lerp(control,2.0/3.0),b,.5*(1.0-dist/reach))
 
-func _lift(elevation: int) -> float:
-	return maxf(elevation-3,0)*RISE
+# Distance across the bank, then drop from the lawn. Keep most of the
+# width in exposed stone, with a shallow shoulder and a flared foot.
+const BANK_PROFILE := [
+	Vector2(0,0),Vector2(.065,.009),Vector2(.35,.065),
+	Vector2(.59,.29),Vector2(.69,.55),Vector2(.86,.80),Vector2(1,1),
+]
+const BANK_SHADE := [1.0,1.13,1.04,.94,1.0,.82]
+const ROCK_ROWS := [0,1,4,7,10,13,16]
+
+# Project a skewed stone joint through the shoulder and lower face.
+# Displace only interior samples: endpoints shared by two runs, the
+# grass silhouette, stair openings and the rock foot stay registered.
+func _facet_ring(inside: Vector2, outside: Vector2, h: float, depth: float,
+		t: float, phase: float) -> PackedVector3Array:
+	var ring := PackedVector3Array()
+	var weight := minf(1.0,minf(t,1.0-t)*5.0)
+	for f: Vector2 in BANK_PROFILE:
+		var u := f.x
+		var drop := f.y
+		if u > .06 and u < 1.0 and weight > 0.0:
+			var joint := absf(fposmod(t*1.65 + drop*.56 + phase,1.0)-.5)*2.0
+			var fold := clampf(1.5-3.4*joint,-.8,1.0)
+			var strength := weight * minf(1.0,minf(u*3.0,(1.0-u)*4.0))
+			u += .087*strength*fold
+			drop += strength * (.043*joint-.028*fold)
+		var v := inside.lerp(outside,u)
+		ring.append(Vector3(v.x,h-depth*drop,v.y))
+	return ring
+
+func _terrace(cell: Vector2i) -> void:
+	var h: float = _levels[cell]
+	var grass := _turf(cell)
+	var base := Vector2(art_margin_x,0) if grass else Vector2(_sources[113])
+	var tint := Color(.86,.93,.85) if grass else Color(1.08,1.01,.89)
+	var center := Vector2(cell)+Vector2(.5,.5)
+	var mid := Vector3(center.x,h,center.y)
+	var ink: Vector2 = _sources[124]
+	# Interior cells need no edge profile.
+	var interior := true
+	for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN,Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1),Vector2i(1,1)]:
+		if _neighbor_floor(cell+d)<h:
+			interior = false
+			break
+	if interior:
+		var a := Vector3(cell.x,h,cell.y)
+		_patch(Rect2(base,Vector2(16,16)).grow(-.24),a,a+Vector3.RIGHT,a+Vector3(1,0,1),a+Vector3.BACK,tint)
+		return
+	for face in 4:
+		var neighbor: Vector2i = cell+FACES[face]
+		var low := _neighbor_floor(neighbor)
+		var wall := low < h-.001
+		var last := PackedVector3Array()
+		var count := 8 if wall else 2
+		var phase := fposmod(cell.x*.38197+cell.y*.61803+face*.23,1.0)
+		var side := face in [1,3]
+		var origin: Vector2 = _sources[115 if face==3 else 117] if side else ink
+		for n in range(count+1):
+			var t := float(n)/count
+			var inside := _rim_sample(cell,face,t,.435)
+			var outside := _rim_sample(cell,face,t,-.14)
+			var ring := _facet_ring(inside,outside,h,h-low,t,phase) if wall else PackedVector3Array([Vector3(inside.x,h,inside.y)])
+			if n > 0:
+				for pt: Vector3 in [mid,last[0],ring[0]]:
+					var local := (Vector2(pt.x,pt.z)-Vector2(cell)).clamp(Vector2(.015,.015),Vector2(.985,.985))
+					surface.set_color(tint)
+					surface.set_uv((base+local*16.0)/Vector2(art.get_size()))
+					surface.add_vertex(pt)
+				if wall:
+					surface.set_uv2(Vector2(h,low))
+					for k in BANK_SHADE.size():
+						var shade: float = BANK_SHADE[k]
+						var color := Color(shade,shade*.98,shade*.96)
+						var row: int = ROCK_ROWS[k]
+						var span: int = ROCK_ROWS[k+1]-row
+						var strip := 2*(n-1)
+						if k==0 and grass:
+							_patch(Rect2(base+Vector2(n,2),Vector2(2,2)),ring[k],last[k],last[k+1],ring[k+1],Color(.79,.88,.76))
+						elif side:
+							color *= .78 if face==3 else .95
+							var x := 16-row-span if face==3 else row
+							var uv := Rect2(origin+Vector2(x,16-strip-2 if face==3 else strip),Vector2(span,2)).grow(-.06)
+							if face==3:
+								_patch(uv,ring[k+1],ring[k],last[k],last[k+1],color)
+							else:
+								_patch(uv,last[k],last[k+1],ring[k+1],ring[k],color)
+						else:
+							var uv := Rect2(origin+Vector2(14-strip,row),Vector2(2,span)).grow(-.06)
+							_patch(uv,ring[k],last[k],last[k+1],ring[k+1],color)
+					surface.set_uv2(Vector2.ZERO)
+			last = ring
 
 func _stairways() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var uv: Vector2 = _sources[175]
 	for cell: Vector2i in _steps:
 		var low: float = _steps[cell]
-		var rise := RISE if cell.x<54 else .5
+		var rise := RISE
+		for x in [cell.x,cell.x+1]:
+			var a := Vector3(x,low+rise,cell.y)
+			var b := a+Vector3.BACK
+			_patch(Rect2(_sources[121],Vector2(16,16)).grow(-.15),a,b,b-Vector3.UP*rise,a-Vector3.UP*rise)
 		for i in 5:
 			var hi := low+rise*(5-i)/5.0
 			var start := cell.y+i*.2
@@ -272,30 +353,31 @@ func _stairways() -> void:
 	_finish().name = "Stairways"
 
 func _mouth(cell: Vector2i) -> void:
-	# The cavity recedes inside the rock. Two jutting cheeks and a cut
-	# lintel replace the original black sprite, keeping the portal centred.
-	var frame: Vector2 = _sources[167]
-	var rock: Vector2 = _sources[145]
-	var dark := Rect2(frame+Vector2(7,10),Vector2.ONE)
-	var stone := Rect2(rock,Vector2(16,16)).grow(-.18)
 	var p := Vector3(cell.x+.5,0,cell.y+1)
-	var steps := [Vector2(-.35,0),Vector2(-.35,.82),Vector2(-.24,1.07),Vector2(.23,1.07),Vector2(.35,.82),Vector2(.35,0)]
+	var frame: Vector2 = _sources[167]
+	var dark := Rect2(frame+Vector2(7,10),Vector2.ONE)
+	var stone := Rect2(_sources[121]+Vector2(1,2),Vector2(13,11))
+	var arch := [Vector2(-.43,0),Vector2(-.43,.76),Vector2(-.36,.96),
+		Vector2(-.21,1.10),Vector2(0,1.15),Vector2(.21,1.10),
+		Vector2(.36,.96),Vector2(.43,.76),Vector2(.43,0)]
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 5:
-		var a: Vector2 = steps[i]
-		var b: Vector2 = steps[i+1]
-		var q := p+Vector3(a.x,a.y,-.16)
-		var r := p+Vector3(b.x,b.y,-.16)
-		var s := p+Vector3(a.x*1.53,a.y+.3,-.045)
-		var t := p+Vector3(b.x*1.53,b.y+.3,-.045)
-		if i in [0,4]:
-			s.y -= .3 if i==0 else 0.0
-			t.y -= .3 if i==4 else 0.0
-		_patch(stone,s,t,r,q)
-		_patch(stone,q,r,r-Vector3.BACK*.72,q-Vector3.BACK*.72,Color(.62,.59,.63))
-	_patch(dark,p+Vector3(-.39,1.2,-.88),p+Vector3(.39,1.2,-.88),p+Vector3(.39,0,-.88),p+Vector3(-.39,0,-.88))
-	_strip(stone,cell.x,1,Vector2(.001,cell.y),Vector2(.001,cell.y+1))
-	_strip(stone,cell.x-.075,1.15,Vector2(1.52,cell.y),Vector2(1.36,cell.y+.954))
+	var prev := PackedVector3Array()
+	for i in arch.size():
+		var v: Vector2 = arch[i]
+		var x := clampf(v.x*1.5,-.5,.5)
+		var outer := p+Vector3(x,0.0 if i in [0,8] else 2*RISE,0)
+		var lip := p+Vector3(v.x*1.16,v.y*1.095,.085)
+		var edge := p+Vector3(v.x,v.y,.05)
+		var inner := edge+Vector3.FORWARD*.66
+		if i>0:
+			_patch(stone,prev[0],outer,lip,prev[1])
+			_patch(stone,prev[1],lip,edge,prev[2],Color(1.15,1.04,.94))
+			_patch(stone,prev[2],edge,inner,prev[3],Color(.42,.36,.39))
+		prev = PackedVector3Array([outer,lip,edge,inner])
+	_patch(dark,p+Vector3(-.5,1.3,-.61),p+Vector3(.5,1.3,-.61),p+Vector3(.5,0,-.61),p+Vector3(-.5,0,-.61),Color(.16,.13,.18))
+	_strip(dark,cell.x,1,Vector2(.004,cell.y),Vector2(.004,cell.y+1.04),Color(.34,.29,.34))
+	var roof := Vector2(art_margin_x,0) if cell.x==65 else Vector2(_sources[113])
+	_strip(Rect2(roof,Vector2(16,16)).grow(-.2),cell.x,1,Vector2(2*RISE,cell.y),Vector2(2*RISE,cell.y+1),Color(.76,.81,.75) if cell.x==65 else Color(.96,.89,.79))
 	_finish().name = "Mouth%d" % cell.x
 
 func _sync_terrain(focus: Vector2) -> void:
@@ -304,15 +386,15 @@ func _sync_terrain(focus: Vector2) -> void:
 		if not actors.has(actor) or not actors[actor].visible: continue
 		var pos: Vector2 = actor.position/16.0
 		var cell := Vector2i(pos.floor())
-		if _steps.has(cell) and cell.x<54:
+		if _steps.has(cell):
 			actors[actor].position.y = float(_steps[cell])+RISE*(1.0-fposmod(pos.y,1.0))
 		else:
-			actors[actor].position.y = _lift(_elevation(cell))
+			actors[actor].position.y = float(_levels.get(cell,0.0))
 	_ridge_occlusion.set_shader_parameter("focus_xz",focus)
 	var local := focus - Vector2(terrain.position.x,terrain.position.z)
 	var player_cell := Vector2i(local.floor())
-	var feet := _lift(_elevation(player_cell))
-	if _steps.has(player_cell) and player_cell.x<54:
+	var feet := float(_levels.get(player_cell,0.0))
+	if _steps.has(player_cell):
 		feet = float(_steps[player_cell])+RISE*(1.0-fposmod(local.y,1.0))
 	_ridge_occlusion.set_shader_parameter("foot_height",feet)
 
@@ -343,6 +425,18 @@ func _landmarks(stones: Array[Vector2i], secrets: Array[Vector2i]) -> void:
 		for i in 8:
 			_patch(Rect2(light,Vector2(13,13)),prior[i],prior[(i+1)%8],p+Vector3.UP*size*.9,p+Vector3.UP*size*.9)
 	_finish().name = "RidgeBoulders"
+	# Small flower heads on the high, inaccessible garden above the bend.
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var petal := Rect2(_sources[175]+Vector2(4,1),Vector2.ONE)
+	for spot: Vector2 in [Vector2(58.95,9.45),Vector2(60.05,9.45),Vector2(59.5,9.88),
+			Vector2(58.95,10.36),Vector2(60.05,10.36),Vector2(59.5,10.8)]:
+		var root := Vector3(spot.x,_levels[Vector2i(spot)],spot.y)
+		for offset: Vector2 in [Vector2(-.09,0),Vector2(.09,0),Vector2(0,-.09),Vector2(0,.09),Vector2.ZERO]:
+			var bud := root+Vector3(offset.x,.08,offset.y)
+			var color := Color(1.5,1.1,.34) if offset==Vector2.ZERO else Color(1.42,.43,.36)
+			_patch(petal,bud+Vector3(-.065,.04,-.07),bud+Vector3(.065,.04,-.07),
+				bud+Vector3(.065,-.04,.07),bud+Vector3(-.065,-.04,.07),color)
+	_finish().name = "TerraceFlowers"
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var uv: Vector2 = _sources[432]
 	var hole := Rect2(uv+Vector2(6,5),Vector2(5,6))

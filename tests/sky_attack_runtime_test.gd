@@ -64,8 +64,13 @@ func _run() -> void:
 	var roll := RandomNumberGenerator.new()
 	for trial in 1000:
 		roll.seed = trial
-		if roll.randi_range(1,100) <= 30 and roll.randi_range(1,8) == 1:
+		if roll.randi_range(1,100) <= 30:
 			b.condition_rng.seed = trial
+			break
+	for trial in 1000:
+		roll.seed = trial
+		if roll.randi_range(1,8) == 1:
+			b.crit_rng.seed = trial
 			break
 	b.enemy.ability_id = 83
 	_press(b)

@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Use the live Story map, meshes and actors. On headless, attach only the
 ## presentation layer that the display driver normally instantiates.
 const GAME := preload("res://scenes/story/startup.tscn")
@@ -27,9 +28,9 @@ func _run() -> void:
 		quit(1)
 		return
 	var game := GAME.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"): game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton",true,false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	var manager := game.get_node("EmeraldWorld") as MapManager
 	for i in 180:
 		if manager.current_map_id==&"starter_town" and not manager.is_transitioning(): break

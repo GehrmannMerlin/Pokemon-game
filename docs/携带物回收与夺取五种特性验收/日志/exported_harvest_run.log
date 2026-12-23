@@ -1,0 +1,42 @@
+HARVEST_ATTEMPT_BEGIN 1
+launched pid 19648 window 3017960 title=丰缘对战 · 试玩版 client=(896, 640)
+added index 382
+added index 101
+added index 506
+added index 272
+added index 421
+added index 254
+ability slot 1 chosen with 3 downs
+ability slot 2 chosen with 3 downs
+ability slot 3 chosen with 4 downs
+item sitrusberry configured on slot 1
+item leftovers configured on slot 4
+item leftovers configured on slot 5
+HARVEST[1]: battle view at t=5.51s, switching to Exeggcute (baseline=170.1)
+SHOT exported_12a_harvest_lead_before.png
+HARVEST[1]: Exeggcute on field with berry footer at t=6.63s
+HARVEST[1]: footer absent at t=41.70s (consumed)
+SHOT exported_12a_harvest_before.png
+SHOT exported_12_harvest_consumed.png
+SHOT exported_12b_harvest_consumed_0120ms.png
+SHOT exported_12b_harvest_consumed_0300ms.png
+SHOT exported_12b_harvest_consumed_0600ms.png
+SHOT exported_12b_harvest_consumed_1000ms.png
+SHOT exported_12b_harvest_consumed_2000ms.png
+HARVEST[1]: footer restored 4.45s after consumption (t=46.15s)
+SHOT exported_13_harvest_restored.png
+SHOT exported_13_restored_0100ms.png
+SHOT exported_13_restored_0200ms.png
+SHOT exported_13_restored_0300ms.png
+SHOT exported_13_restored_0400ms.png
+SHOT exported_13_restored_0500ms.png
+SHOT exported_13_restored_0600ms.png
+SHOT exported_13_restored_0700ms.png
+SHOT exported_13_restored_0800ms.png
+SHOT exported_13_restored_0900ms.png
+SHOT exported_13_restored_1000ms.png
+HARVEST[1]: gap=4.45s footer_text_diff=0.00 hud_name_diff=0.00
+SHOT zoom_12a_footer_before.png
+SHOT zoom_12_footer_consumed.png
+SHOT zoom_13_footer_restored.png
+HARVEST_ATTEMPT_RESULT SUCCESS

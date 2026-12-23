@@ -5,6 +5,7 @@ const Battle = preload("res://scenes/playtest/battle.tscn")
 const Roster = preload("res://scripts/playtest/roster.gd")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
 const TypeArt = preload("res://scripts/playtest/type_art.gd")
+const HeldItems = preload("res://scripts/playtest/held_items.gd")
 var checks := 0
 var fails := 0
 
@@ -45,6 +46,7 @@ func _picker() -> void:
 	var ids: Array[int] = [493,252,255,258,1,4]
 	menu.set_team(ids)
 	menu.select_fighter(493)
+	var picker = menu._held_picker
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_RIGHT
 	click.pressed = true
@@ -53,41 +55,84 @@ func _picker() -> void:
 	root.push_input(click, true)
 	await process_frame
 	var popup: PopupMenu = menu._rock_menu
-	var sub := _plates(popup)
-	_check(sub != null and sub.item_count == 17, "right-click Arceus shows 17 Plates")
-	if sub == null:
-		main.queue_free()
-		await process_frame
-		return
-	popup.hide()
-	click.pressed = false
-	root.push_input(click, true)
-	click.pressed = true
+	_check(popup.item_count >= 2 and popup.get_item_text(0).contains("携带道具") and popup.get_item_id(0) == 0,
+		"right-click Arceus shows single held-item entry")
+	popup.id_pressed.emit(0)
+	await process_frame
+	_check(picker != null and picker.is_active() and picker.holder_id == 493,
+		"held item picker opens for Arceus")
+	picker._tab_buttons["plate"].pressed.emit()
+	await process_frame
+	_check(picker.filtered_ids().size() == 17, "plate category lists 17 Plates")
+	var plates: Array[String] = []
+	for id in picker.filtered_ids():
+		plates.append(id)
+	_check(plates.size() == 17, "17 unique plate ids enumerated")
+	picker._cancel()
+	await process_frame
+	_check(not picker.is_active(), "cancel closes picker")
+
+	# 逐块石板：在面板中预览并确认，队伍槽与预览属性同步
 	var selected := {}
-	for i in sub.item_count:
-		var label := sub.get_item_text(i)
-		var plate := label.left(4)
-		sub.id_pressed.emit(sub.get_item_id(i))
-		_check(menu.weather_items.get(493) == plate and plate.ends_with("石板"), "picker equips " + label)
-		_check(sub.get_item_icon(i) != null, "plate type icon: " + label)
-		selected[plate] = i
-	_check(selected.size() == 17 and selected.has("火球石板") and selected.has("妖精石板"), "unique plate choices")
-	if not selected.has("火球石板"):
-		main.queue_free()
+	for id in plates:
+		menu._open_held_picker(0)
 		await process_frame
-		return
-	var fire: int = selected["火球石板"]
-	sub.id_pressed.emit(sub.get_item_id(fire))
-	menu._open_rock_menu(click, 0)
-	_check(sub.is_item_checked(fire) and not popup.is_item_checked(0), "checked active plate on reopen")
+		var cell = picker._grid_buttons.get(id)
+		_check(cell != null, "plate cell exists: " + id)
+		if cell == null:
+			continue
+		cell.pressed.emit()
+		await process_frame
+		var plate_name := HeldItems.canonical_name(id)
+		_check(picker.preview_id() == id and picker._detail_name.text == plate_name,
+			"preview shows plate " + plate_name)
+		_check(HeldItems.icon(id) != null, "plate icon available: " + plate_name)
+		picker._confirm()
+		await process_frame
+		_check(menu.weather_items.get(493) == plate_name and plate_name.ends_with("石板"),
+			"picker equips " + plate_name)
+		var element := String(HeldItems.entry(id).get("type", ""))
+		_check(menu._types_holder.get_child(0).texture == TypeArt.badge(element),
+			"preview badge matches " + element + " after " + plate_name)
+		selected[plate_name] = id
+	_check(selected.size() == 17 and selected.has("火球石板") and selected.has("妖精石板"), "unique plate choices")
+
+	# 重新打开显示已装备；取消不修改
+	menu._open_held_picker(0)
+	await process_frame
+	_check(picker.equipped_id() == "pixieplate" and picker.preview_id() == "pixieplate",
+		"reopen shows currently equipped plate")
+	picker._cancel()
+	await process_frame
+	_check(menu.weather_items.get(493) == "妖精石板", "cancel keeps previous plate")
+
+	# 选回火球石板作为进入战斗的最终选择
+	menu._open_held_picker(0)
+	await process_frame
+	picker._grid_buttons["flameplate"].pressed.emit()
+	await process_frame
+	picker._confirm()
+	await process_frame
+	_check(menu.weather_items.get(493) == "火球石板", "flame plate equipped")
 	_check(button.tooltip_text.contains("火球石板"), "party slot displays selected plate")
 	_check(menu._types_holder.get_child(0).texture == TypeArt.badge("fire"), "selected preview shows fire badge")
-	popup.hide()
-	menu._open_rock_menu(click, 1)
-	_check(_plates(popup) == null, "no plate submenu for unconnected species")
-	popup.hide()
-	sub.id_pressed.emit(sub.get_item_id(fire))
-	_check(not menu.weather_items.has(252), "stale plate signal cannot affect a different member")
+
+	# 普通成员也可以携带石板，且不影响阿尔宙斯
+	menu._open_held_picker(1)
+	await process_frame
+	_check(picker.is_active() and picker.holder_id == 252, "ordinary member opens picker")
+	picker._grid_buttons["splashplate"].pressed.emit()
+	await process_frame
+	picker._confirm()
+	await process_frame
+	_check(menu.weather_items.get(252) == "水滴石板" and menu.weather_items.get(493) == "火球石板",
+		"ordinary member can equip a plate without touching Arceus")
+	_check(menu._types_holder.get_child(0).texture == TypeArt.badge("fire"),
+		"Arceus preview stays fire after other member equips")
+	menu._on_picker_confirmed(999, "妖精石板")
+	_check(not menu.weather_items.has(999) and menu.weather_items.get(493) == "火球石板",
+		"stale holder signal cannot overwrite members")
+
 	menu._confirm_team()
 	var b = main.current_view
 	b.set_physics_process(false)
@@ -129,11 +174,18 @@ func _picker() -> void:
 	_check(f.move_at(1).get("struggle",false), "Struggle override unaffected")
 	f.action_move_override = {}
 	b.exit_requested.emit()
+	await process_frame
 	menu = main.current_view
 	_check(menu.weather_items.get(493) == "火球石板", "return kept original selection, not live item mutations")
-	menu._open_rock_menu(click, 0)
-	menu._rock_menu.hide()
-	menu._rock_menu.id_pressed.emit(0)
+	menu.select_fighter(493)
+	menu._open_held_picker(0)
+	await process_frame
+	var p2 = menu._held_picker
+	p2._unequip_button.pressed.emit()
+	await process_frame
+	_check(p2.preview_id() == "" and p2._preview_label.text.contains("未携带"), "unequip previews empty first")
+	p2._confirm()
+	await process_frame
 	_check(not menu.weather_items.has(493) and menu._types_holder.get_child(0).texture == TypeArt.badge("normal"), "clear item and normal badge")
 	main.queue_free()
 	await process_frame

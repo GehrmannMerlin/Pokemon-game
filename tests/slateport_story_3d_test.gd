@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Real Story route, no F5 hops along the way. Optional screenshot directory: -- <path>.
 const Game := preload("res://scenes/story/startup.tscn")
 const Maps := preload("res://scripts/maps/map_catalog.gd")
@@ -38,10 +39,9 @@ func _run() -> void:
 	_check(south_passes == [15,16,17,18,19], "Southern seam keeps the actual ground apertures")
 
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld") as MapManager
 	await _wait_for(&"starter_town")
 	manager.set_physics_process(false)

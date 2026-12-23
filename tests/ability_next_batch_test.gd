@@ -89,7 +89,7 @@ func make_move(name := "测试招式", kind := "normal", power := 50.0, category
 
 
 func apply(source, target, move: Dictionary, flags := {}) -> Dictionary:
-	var event := {"source": source, "target": target, "move": move, "cast": {}}
+	var event := {"source": source, "target": target, "move": move, "cast": {}, "critical_result": _no_crit()}
 	event.merge(flags)
 	b._apply_hit(event, false, source.hp)
 	return event
@@ -106,7 +106,8 @@ func details() -> bool:
 			58, 74, 73, 86, 137, 138, 96, 127, 103, 25, 24, 16, 90, 123]:
 		check(not A.detail_for(id).is_empty() and not A.detail_for(id).contains("未接入"),
 			"detail missing for %d" % id)
-	check(A.detail_for(4).contains("未接入"), "unimplemented detail must stay marked")
+	check(not A.detail_for(4).contains("未接入") and A.detail_for(4).contains("要害"),
+		"implemented Battle Armor detail describes critical immunity")
 	return true
 
 
@@ -332,3 +333,8 @@ func status_rules() -> bool:
 		b._tick_conditions()
 	check(t.hp == before, "bad dreams magic guard")
 	return true
+
+
+func _no_crit() -> Dictionary:
+	return {"eligible": true, "critical": false, "crit_rank": 0, "crit_multiplier": 1.0,
+		"crit_blocked": false, "rolled": false, "roll": 0}

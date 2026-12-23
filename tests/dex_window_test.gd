@@ -28,8 +28,8 @@ func _check_window(page: Selection) -> void:
 		if inside:
 			var icon := page._portraits.get(id) as Texture2D
 			_expect(row.visible and is_equal_approx(row.position.y, y), "Visible row %d at %s" % [id, y])
-			var expected := "selected" if id == page.selected_id else "plain"
-			_expect(row.get_theme_stylebox("normal") == page._row_style(expected), "Correct highlight %d" % id)
+			var expected: bool = id == page.selected_id
+			_expect(row.has_theme_stylebox_override("normal") == expected, "Correct highlight %d" % id)
 			_expect(icon != null and icon.resource_path.ends_with("/icon/%d.png" % id), "Correct icon %d" % id)
 	_expect(active > 0 and active <= 16, "Only one viewport of rows may be active; got %d" % active)
 
@@ -73,12 +73,14 @@ func _run() -> void:
 		page._set_scroll(index * (Selection.ROW_HEIGHT + Selection.ROW_GAP))
 		_check_window(page)
 	_expect(page._portraits.size() == page._rows.size(), "All entries acquire their own icon when revealed")
-	page.select_fighter(65802)
+	_expect(not page._order.has(65802) and not page._order.has(49701), "No alternate rows in dex")
+	_expect(page._order.has(658) and page._order.has(497), "Base forms retained")
+	page.select_fighter(658)
 	_check_window(page)
 	page._submit()
 	dex.current_view.back_requested.emit()
 	page = dex.current_view
-	_expect(page.selected_id == 65802, "Details return restores form selection")
+	_expect(page.selected_id == 658, "Details return restores form selection")
 	_check_window(page)
 	page._request_launcher()
 	await process_frame
@@ -87,7 +89,7 @@ func _run() -> void:
 	var game = Playtest.instantiate()
 	game.allow_launcher_return = true
 	game.player_id = 1
-	var chosen: Array[int] = [7, 252, 263, 447, 65802, 818]
+	var chosen: Array[int] = [7, 252, 263, 447, 658, 818]
 	game.player_team_ids = chosen.duplicate()
 	root.add_child(game)
 	page = game.current_view

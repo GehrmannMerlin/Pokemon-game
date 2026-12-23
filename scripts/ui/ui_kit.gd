@@ -1,35 +1,29 @@
 extends RefCounted
-## 全局 UI 视觉规范：色板、字号、按钮与面板样式、背景绘制。
-##
-## 所有界面（标题、主菜单、剧情、选人、详情、城镇 HUD、战斗 HUD）都只从这里取样式，
-## 整套 UI 因此是同一套视觉语言。基调：晴空蓝渐变背景 + 白色圆角卡片 + 深蓝墨色文字。
-##
-## 硬性约束：任何界面都不允许整屏深色底（墨绿、纯黑）。卡片以外一律用晴空背景，
-## 战斗内短暂的电影遮罩不算界面底色，但也不得铺满整屏。
+## 浅色菜单与 HUD 共享色板。深色流程使用 lobby_skin.gd。
 
 const PIXEL_FONT: FontFile = preload("res://assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.ttf")
 
 # ── 色板 ─────────────────────────────────────────────
-const SKY_TOP := Color("#7cc8ff")
-const SKY_BOTTOM := Color("#e6f7ff")
+const SKY_TOP := Color("#f9f9f7")
+const SKY_BOTTOM := Color("#f9f9f7")
 const CARD := Color("#ffffff")
-const CARD_SOFT := Color("#f4f9fe")
-const CARD_SUNKEN := Color("#e9f2fb")
-const INK := Color("#17283c")
-const INK_SOFT := Color("#47607a")
-const INK_FAINT := Color("#7d95ad")
-const LINE := Color("#cfe0f0")
-const LINE_STRONG := Color("#a3c0da")
-const ACCENT := Color("#1877e6")
-const ACCENT_EDGE := Color("#0f5bb8")
-const ACCENT_SOFT := Color("#e4f0ff")
+const CARD_SOFT := Color("#f6f5f2")
+const CARD_SUNKEN := Color("#eeece7")
+const INK := Color("#252521")
+const INK_SOFT := Color("#56554e")
+const INK_FAINT := Color("#74726a")
+const LINE := Color("#dedcd5")
+const LINE_STRONG := Color("#c4c1b8")
+const ACCENT := Color("#b65032")
+const ACCENT_EDGE := Color("#963f28")
+const ACCENT_SOFT := Color("#f9e7df")
 const GO := Color("#2fb457")
 const GO_EDGE := Color("#1d8240")
 const WARN := Color("#f2a93b")
 const DANGER := Color("#e5484d")
-const DISABLED_FILL := Color("#e3eaf1")
-const DISABLED_EDGE := Color("#c3d0dc")
-const DISABLED_INK := Color("#93a5b6")
+const DISABLED_FILL := Color("#eae9e5")
+const DISABLED_EDGE := Color("#d7d5cf")
+const DISABLED_INK := Color("#85837c")
 const SHADOW := Color(0.07, 0.22, 0.42, 1.0)
 const ON_DARK := Color("#ffffff")
 
@@ -41,7 +35,7 @@ const SIZE_L := 24
 const SIZE_XL := 36
 
 const BUTTON_KINDS := {
-	&"primary": [GO, GO_EDGE, ON_DARK],
+	&"primary": [ACCENT, ACCENT_EDGE, ON_DARK],
 	&"accent": [ACCENT, ACCENT_EDGE, ON_DARK],
 	&"secondary": [CARD, LINE_STRONG, INK],
 	&"quiet": [CARD_SOFT, LINE, INK_SOFT],
@@ -61,9 +55,9 @@ static func box(fill: Color, edge: Color, radius := 12, border := 2) -> StyleBox
 
 
 ## 白色卡片：细边 + 向下的柔和投影，全项目统一。
-static func card(radius := 16, fill := CARD, edge := LINE, shadow := 10) -> StyleBoxFlat:
-	var style := box(fill, edge, radius, 2)
-	style.shadow_color = Color(SHADOW, 0.16)
+static func card(radius := 16, fill := CARD, edge := LINE, shadow := 4) -> StyleBoxFlat:
+	var style := box(fill, edge, mini(radius, 8), 1)
+	style.shadow_color = Color(0.16, 0.14, 0.1, 0.08)
 	style.shadow_size = shadow
 	style.shadow_offset = Vector2(0.0, 4.0)
 	return style
@@ -81,14 +75,14 @@ static func disc(fill: Color, radius := 999) -> StyleBoxFlat:
 	return style
 
 
-## 按钮盒：底边加粗成"厚度"，按下时厚度收回，文字位置不跳。
-static func button_box(fill: Color, edge: Color, pad: Vector2, depth: int, radius := 12) -> StyleBoxFlat:
-	var style := box(fill, edge, radius, 2)
-	style.border_width_bottom = maxi(2, depth)
+## 交互状态之间保持相同的内容边距。
+static func button_box(fill: Color, edge: Color, pad: Vector2, _depth: int, radius := 12) -> StyleBoxFlat:
+	var style := box(fill, edge, mini(radius, 8), 1)
+	style.border_width_bottom = 1
 	style.content_margin_left = pad.x
 	style.content_margin_right = pad.x
 	style.content_margin_top = pad.y
-	style.content_margin_bottom = pad.y + maxi(0, depth - 2)
+	style.content_margin_bottom = pad.y + 2
 	return style
 
 
@@ -107,7 +101,7 @@ static func apply_button(button: Button, kind: StringName = &"secondary", size :
 		button.add_theme_color_override(state, ink)
 	button.add_theme_color_override("font_disabled_color", DISABLED_INK)
 	button.add_theme_stylebox_override("normal", button_box(fill, edge, pad, 5, radius))
-	button.add_theme_stylebox_override("hover", button_box(fill.lightened(0.10), edge, pad, 5, radius))
+	button.add_theme_stylebox_override("hover", button_box(fill.darkened(0.05) if fill.v > 0.9 else fill.lightened(0.06), edge, pad, 5, radius))
 	var pressed := button_box(fill.darkened(0.10), edge, pad, 2, radius)
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("hover_pressed", pressed)
@@ -117,7 +111,7 @@ static func apply_button(button: Button, kind: StringName = &"secondary", size :
 	button.add_theme_stylebox_override("focus", focus)
 
 
-## 选中态按钮（toggle_mode 用）：保持"按下"的厚度，文字换强调色。
+## 选中态使用强调色。
 static func apply_toggle(button: Button, kind: StringName = &"secondary", size := SIZE_S,
 		pad := Vector2(14, 7), radius := 12) -> void:
 	apply_button(button, kind, size, pad, radius)
@@ -148,26 +142,11 @@ static func apply_row_toggle(button: Button, size := SIZE_S, pad := Vector2(14, 
 	button.add_theme_stylebox_override("hover_pressed", selected)
 
 
-## 晴空背景：竖向渐变 + 斜向光带 + 点阵 + 几团柔光。全项目共用，禁止各页自绘底色。
+## 浅色菜单画布。
 static func draw_sky(item: CanvasItem, size: Vector2) -> void:
-	item.draw_polygon(
-		PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0.0), size, Vector2(0.0, size.y)]),
-		PackedColorArray([SKY_TOP, SKY_TOP, SKY_BOTTOM, SKY_BOTTOM]))
-	for band in 5:
-		var x := 110.0 + band * 196.0
-		item.draw_colored_polygon(PackedVector2Array([
-			Vector2(x, 0.0), Vector2(x + 84.0, 0.0),
-			Vector2(x - 214.0, size.y), Vector2(x - 298.0, size.y)]), Color(1.0, 1.0, 1.0, 0.07))
-	item.draw_circle(Vector2(size.x * 0.13, size.y * 0.24), size.y * 0.075, Color(1.0, 0.92, 0.48, 0.22))
-	item.draw_circle(Vector2(size.x * 0.88, size.y * 0.19), size.y * 0.050, Color(1.0, 0.66, 0.78, 0.20))
-	item.draw_circle(Vector2(size.x * 0.92, size.y * 0.64), size.y * 0.085, Color(0.64, 0.95, 0.72, 0.20))
-	item.draw_circle(Vector2(size.x * 0.09, size.y * 0.68), size.y * 0.045, Color(0.78, 0.76, 1.0, 0.24))
-	for y in range(10, int(size.y), 18):
-		for x in range(10, int(size.x), 18):
-			item.draw_circle(Vector2(x, y), 1.0, Color(1.0, 1.0, 1.0, 0.22))
+	item.draw_rect(Rect2(Vector2.ZERO, size), SKY_TOP)
 
 
-## 像素三角箭头。direction 小于 0 指向左，大于 0 指向右。
 static func arrow_icon(direction: int, color := INK, px := 16) -> ImageTexture:
 	var key := "arrow|%d|%s|%d" % [direction, color.to_html(false), px]
 	if _cache.has(key):
@@ -205,29 +184,8 @@ static func caret_icon(color := INK_SOFT, px := 12) -> ImageTexture:
 static func pokeball_icon() -> ImageTexture:
 	if _cache.has("pokeball"):
 		return _cache["pokeball"]
-	var px := 16
-	var image := Image.create_empty(px, px, false, Image.FORMAT_RGBA8)
-	var center := Vector2(7.5, 7.5)
-	var outline := Color("#17283c")
-	for y in px:
-		for x in px:
-			var point := Vector2(x, y)
-			var distance := point.distance_to(center)
-			var color := Color(0, 0, 0, 0)
-			if distance <= 7.6:
-				if distance > 6.6:
-					color = outline
-				elif distance <= 1.6:
-					color = Color("#ffffff")
-				elif distance <= 2.7:
-					color = outline
-				elif absf(point.y - 7.5) < 1.0:
-					color = outline
-				elif point.y < 7.5:
-					color = Color("#e5392f")
-				else:
-					color = Color("#ffffff")
-			image.set_pixel(x, y, color)
+	var image := preload("res://assets/ui/showdown/navigation/pokeball.png").get_image()
+	image.resize(16, 16, Image.INTERPOLATE_NEAREST)
 	var result := ImageTexture.create_from_image(image)
 	_cache["pokeball"] = result
 	return result

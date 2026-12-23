@@ -11,6 +11,7 @@ signal encounter_zone_entered(map_id: StringName, zone_id: StringName, encounter
 signal story_triggered(map_id: StringName, trigger_id: StringName, payload: Dictionary)
 
 const MapCatalog := preload("res://scripts/maps/map_catalog.gd")
+const PlayerSaveService = preload("res://scripts/save/player_save_service.gd")
 const DataMap := preload("res://scenes/story/data_map.gd")
 const GridActor := preload("res://scenes/story/grid_actor.gd")
 const TownView := preload("res://scenes/story/sunlit_town.gd")
@@ -77,6 +78,24 @@ const DIRECTIONS := {
 }
 
 const CAMERA_ZOOM := 3.0
+const HOENN_REGION_TOWNS := [
+	{"name": "秋叶镇", "region_cell": Vector2(3, 0), "map_id": &"", "spawn_id": &""},
+	{"name": "茵郁市", "region_cell": Vector2(12, 0), "map_id": &"", "spawn_id": &""},
+	{"name": "釜炎镇", "region_cell": Vector2(5, 3), "map_id": &"", "spawn_id": &""},
+	{"name": "水静市", "region_cell": Vector2(18.5, 3), "map_id": &"", "spawn_id": &""},
+	{"name": "卡那兹市", "region_cell": Vector2(0, 5.5), "map_id": &"rustboro_city", "spawn_id": &"validation_spawn"},
+	{"name": "绿岭市", "region_cell": Vector2(24.5, 5), "map_id": &"", "spawn_id": &""},
+	{"name": "哈吉镇", "region_cell": Vector2(4, 6), "map_id": &"verdanturf_town", "spawn_id": &"validation_spawn"},
+	{"name": "紫堇市", "region_cell": Vector2(8.5, 6), "map_id": &"mauville_city", "spawn_id": &"validation_spawn"},
+	{"name": "琉璃市", "region_cell": Vector2(21, 7), "map_id": &"", "spawn_id": &""},
+	{"name": "彩幽市", "region_cell": Vector2(27, 8.5), "map_id": &"", "spawn_id": &""},
+	{"name": "橙华市", "region_cell": Vector2(1, 9), "map_id": &"petalburg_city", "spawn_id": &"from_route"},
+	{"name": "古玫镇", "region_cell": Vector2(4, 9), "map_id": &"market_town", "spawn_id": &"from_route"},
+	{"name": "暮水镇", "region_cell": Vector2(17, 10), "map_id": &"", "spawn_id": &""},
+	{"name": "凯那市", "region_cell": Vector2(8, 10.5), "map_id": &"slateport_city", "spawn_id": &"from_route_110"},
+	{"name": "未白镇", "region_cell": Vector2(4, 11), "map_id": &"starter_town", "spawn_id": &"town_arrival"},
+	{"name": "武斗镇", "region_cell": Vector2(2, 14), "map_id": &"", "spawn_id": &""},
+]
 var _views: Dictionary[StringName, DataMap] = {}
 var hero_id: StringName = &"male"
 var trainer_name := ""
@@ -96,6 +115,11 @@ var _debug_overlay: Node2D
 var _character_index: Dictionary = {}
 var _return_stack: Array[Dictionary] = []
 var _transitioning := false
+var _story_slot_id := ""
+var _story_service: RefCounted
+var _story_time_base := 0.0
+var _story_clock_ms := 0
+var _story_flags: Dictionary = {}
 var _debug_enabled := false
 var _debug_layer_index := -1
 
@@ -147,6 +171,8 @@ func _sync_town(id: StringName, _data: Dictionary) -> void:
 		new_view = _optional_visual_view(MAUVILLE_ROOMS)
 	elif id == &"route_109_seashore_house":
 		new_view = _optional_visual_view(ROUTE_109_INTERIOR)
+	elif String(id).begins_with("trainer_hill_"):
+		new_view = _optional_visual_view("res://scenes/story/trainer_hill_interior.gd")
 	elif id == &"route_111_winstrate_house":
 		new_view = _optional_visual_view(ROUTE_111_INTERIOR)
 	elif id in SLATEPORT_INTERIORS:
@@ -309,6 +335,34 @@ func _hold_view_frame(image: Image) -> void:
 func _ready() -> void:
 	map_changed.connect(_sync_town)
 	_ensure_map_backdrop()
+
+
+func configure_story(slot_id: String, save_service: RefCounted, progress: Dictionary = {}) -> void:
+	_story_slot_id = slot_id
+	_story_service = save_service
+	_story_time_base = float(progress.get("game_time", 0.0))
+	_story_clock_ms = Time.get_ticks_msec()
+	_story_flags = (progress.get("flags", {}) as Dictionary).duplicate(true) if progress.get("flags", {}) is Dictionary else {}
+	_return_stack = PlayerSaveService.decode_return_stack(progress)
+
+
+func has_story_slot() -> bool:
+	return not _story_slot_id.is_empty() and _story_service != null
+
+
+func story_slot_id() -> String:
+	return _story_slot_id
+
+
+func story_total_time() -> float:
+	return _story_time_base + float(Time.get_ticks_msec() - _story_clock_ms) / 1000.0
+
+
+func current_story_progress() -> Dictionary:
+	if player == null:
+		return {}
+	return PlayerSaveService.encode_progress(String(current_map_id), player.cell, player.facing,
+		_return_stack, story_total_time(), _story_flags)
 
 
 func configure_player(player_hero_id: StringName, player_name: String) -> void:
@@ -615,6 +669,7 @@ func _build_hud() -> void:
 	add_child(_hud_layer)
 	var hud := TownHud.new()
 	hud.entry_selected.connect(_open_menu_entry)
+	hud.destination_selected.connect(_on_region_map_destination_selected)
 	hud.set("title", String(current_map_data.get("name", current_map_id)))
 	hud.set("trainer_name", trainer_name)
 	hud.connect("home_requested", Callable(self, "_on_home_requested"))
@@ -629,8 +684,7 @@ func _open_menu_entry(index: int) -> void:
 		0:
 			_hud.show_dex()
 		1:
-			_hud.show_page(index, "%s\n当前位置  (%d, %d)\n地图尺寸  %d × %d" % [
-				_hud.title, player.cell.x, player.cell.y, current_map_data.width, current_map_data.height])
+			_hud.show_region_map(current_map_id, String(current_map_data.get("name", _hud.title)), _hoenn_region_locations())
 		2:
 			_hud.show_page(index, "背包是空的" if _items.is_empty() else "、".join(_items))
 		3:
@@ -638,17 +692,59 @@ func _open_menu_entry(index: int) -> void:
 		4:
 			var page := _hud.show_page(index, "游戏音量")
 			var slider := HSlider.new()
+			_hud.style_volume(slider)
 			slider.value = 100 * db_to_linear(AudioServer.get_bus_volume_db(0))
 			slider.value_changed.connect(func(value: float): AudioServer.set_bus_volume_db(0, linear_to_db(value / 100)))
 			_hud._place(page, slider, Rect2(18, 88, 306, 28))
 		5:
-			var page := _hud.show_page(index, "保存当前地图位置和朝向")
-			_hud._button(page, "Save", "保存位置", Rect2(18, 108, 145, 42), _save_position)
-			var restore := _hud._button(page, "Load", "读取位置", Rect2(181, 108, 145, 42), _load_position)
-			restore.disabled = not FileAccess.file_exists(CHECKPOINT)
+			var page := _hud.show_page(index, "保存当前剧情进度" if has_story_slot() else "保存当前地图位置和朝向")
+			_hud._button(page, "Save", "保存进度" if has_story_slot() else "保存位置", Rect2(18, 108, 145, 42), _save_position, &"primary")
+			var restore := _hud._button(page, "Load", "读取进度" if has_story_slot() else "读取位置", Rect2(181, 108, 145, 42), _load_position)
+			restore.disabled = false if has_story_slot() else not FileAccess.file_exists(CHECKPOINT)
+
+
+func _hoenn_region_locations() -> Array:
+	var locations: Array = []
+	for source: Dictionary in HOENN_REGION_TOWNS:
+		var destination := source.duplicate(true)
+		var map_id := StringName(destination.get("map_id", &""))
+		var spawn_cell := Vector2i(-1, -1)
+		if not String(map_id).is_empty():
+			var map_data := MapCatalog.load_map(map_id)
+			spawn_cell = _resolve_spawn_cell(map_data, StringName(destination.get("spawn_id", &"")))
+		destination["spawn_cell"] = spawn_cell
+		destination["available"] = spawn_cell.x >= 0
+		locations.append(destination)
+	return locations
+
+
+func _on_region_map_destination_selected(map_id: StringName, spawn_cell: Vector2i) -> void:
+	if _transitioning or player == null:
+		return
+	var target_data := MapCatalog.load_map(map_id)
+	if target_data.is_empty() or not is_legal_spawn(target_data, spawn_cell):
+		return
+	if _hud != null:
+		_hud.close_page(true)
+	if map_id == current_map_id:
+		return
+	var arrived: bool = await open_map_at_cell(map_id, spawn_cell)
+	if arrived:
+		Sfx.play(self, Sfx.WARP_IN, -12.0)
+
+
+func _can_save_story() -> bool:
+	if _transitioning or player == null or player.is_moving:
+		return false
+	if _dialogue_layer != null and is_instance_valid(_dialogue_layer) and _dialogue_layer.visible:
+		return false
+	return true
 
 
 func _save_position() -> void:
+	if has_story_slot():
+		_save_story_progress()
+		return
 	if current_map_data.get("debug_preview", false):
 		_hud.show_page(5, "模型预览不会覆盖故事存档。按 F3 再按 F5 可切换地图。")
 		return
@@ -662,7 +758,71 @@ func _save_position() -> void:
 	_hud.show_page(5, "位置已保存" if saved else "保存失败")
 
 
+func _save_story_progress() -> bool:
+	if not has_story_slot():
+		return false
+	if current_map_data.get("debug_preview", false):
+		_hud.show_page(5, "调试预览地图不会覆盖剧情档。")
+		return false
+	if not _can_save_story():
+		_hud.show_page(5, "对话、移动或过门中暂不可保存，请等待结束。")
+		Sfx.play(self, Sfx.FAILURE, -12.0)
+		return false
+	var result: Dictionary = _story_service.save_story_progress(_story_slot_id, current_story_progress())
+	if not bool(result.get("ok", false)):
+		Sfx.play(self, Sfx.FAILURE, -12.0)
+		_hud.show_page(5, "保存失败，请重试")
+		return false
+	_story_time_base = story_total_time()
+	_story_clock_ms = Time.get_ticks_msec()
+	Sfx.play(self, Sfx.SAVE, -10.0)
+	_hud.show_page(5, "进度已保存")
+	return true
+
+
+func _load_story_progress() -> void:
+	var loaded: Dictionary = _story_service.load_story_slot(_story_slot_id)
+	if not bool(loaded.get("ok", false)):
+		Sfx.play(self, Sfx.FAILURE, -12.0)
+		_hud.show_page(5, "无法读取剧情档  请先恢复备份")
+		return
+	var progress: Dictionary = loaded.save.progress
+	var map_id := StringName(String(progress.get("map_id", "")))
+	var cell: Vector2i = PlayerSaveService.decode_pair(progress.get("cell", []), Vector2i(-1, -1))
+	var facing: Vector2i = PlayerSaveService.decode_pair(progress.get("facing", []), Vector2i.DOWN)
+	var map_data := MapCatalog.load_map(map_id)
+	if map_data.is_empty() or not is_legal_spawn(map_data, cell):
+		_show_story_load_recovery("读取位置无效  %s。为避免覆盖历史进度，请选择回到安全出生点。" % (String(map_data.get("name", map_id)) if not map_data.is_empty() else map_id))
+		return
+	if not await open_map_at_cell(map_id, cell, facing):
+		_show_story_load_recovery("无法打开该地图。历史进度尚未覆盖，可回到安全出生点。")
+		return
+	_story_time_base = float(progress.get("game_time", 0.0))
+	_story_clock_ms = Time.get_ticks_msec()
+	_story_flags = (progress.get("flags", {}) as Dictionary).duplicate(true) if progress.get("flags", {}) is Dictionary else {}
+	_return_stack = PlayerSaveService.decode_return_stack(progress)
+	Sfx.play(self, Sfx.SUCCESS, -12.0)
+	_hud.show_page(5, "已读取剧情档")
+
+
+func _show_story_load_recovery(message: String) -> void:
+	Sfx.play(self, Sfx.FAILURE, -12.0)
+	var page := _hud.show_page(5, message)
+	_hud._button(page, "StorySafeReturn", "回到安全出生点", Rect2(18, 128, 176, 32), _return_to_safe_spawn)
+
+
+func _return_to_safe_spawn() -> void:
+	if _transitioning:
+		return
+	if await open_map(&"starter_town", &"town_arrival", Vector2i.DOWN):
+		_return_stack.clear()
+		_hud.show_page(5, "已回到安全出生点  保存后写入剧情档")
+
+
 func _load_position() -> void:
+	if has_story_slot():
+		await _load_story_progress()
+		return
 	var config := ConfigFile.new()
 	if config.load(CHECKPOINT) == OK:
 		if await open_map_at_cell(config.get_value("map", "id", &""), config.get_value("map", "cell", Vector2i(-1,-1)),
@@ -675,6 +835,38 @@ func _load_position() -> void:
 
 
 func _on_home_requested() -> void:
+	if has_story_slot():
+		if current_map_data.get("debug_preview", false):
+			home_requested.emit()
+			return
+		if not _can_save_story():
+			_hud.show_page(5, "对话、移动或过门中暂不可保存。请等待结束后再返回大厅。")
+			return
+		var result: Dictionary = _story_service.save_story_progress(_story_slot_id, current_story_progress())
+		if not bool(result.get("ok", false)):
+			Sfx.play(self, Sfx.FAILURE, -12.0)
+			var page := _hud.show_page(5, "保存失败，请重试。未保存时不会离开当前地图。")
+			_hud._button(page, "StorySaveRetryLeave", "重试并返回大厅", Rect2(18, 118, 190, 34), _retry_save_and_leave)
+			_hud._button(page, "StoryStay", "留在地图", Rect2(216, 118, 100, 34), func(): _hud.close_page(true), &"quiet")
+			return
+		_story_time_base = story_total_time()
+		_story_clock_ms = Time.get_ticks_msec()
+		Sfx.play(self, Sfx.SAVE, -10.0)
+	home_requested.emit()
+
+
+func _retry_save_and_leave() -> void:
+	if not _can_save_story():
+		_hud.show_page(5, "仍无法保存，请等待移动或对话结束后重试。")
+		return
+	var result: Dictionary = _story_service.save_story_progress(_story_slot_id, current_story_progress())
+	if not bool(result.get("ok", false)):
+		Sfx.play(self, Sfx.FAILURE, -12.0)
+		var page := _hud.show_page(5, "保存失败，请重试。未保存时不会离开当前地图。")
+		_hud._button(page, "StorySaveRetryLeave", "重试并返回大厅", Rect2(18, 118, 190, 34), _retry_save_and_leave)
+		_hud._button(page, "StoryStay", "留在地图", Rect2(216, 118, 100, 34), func(): _hud.close_page(true), &"quiet")
+		return
+	Sfx.play(self, Sfx.SAVE, -10.0)
 	home_requested.emit()
 
 

@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Run headless for the live grid and warps, or graphically for camera continuity.
 ## Optional: -- /absolute/path/to/existing/screenshot-directory
 
@@ -47,10 +48,9 @@ func _run() -> void:
 	_check(beach.warp_events.size() == 1 and beach.warp_events[0].target_map == HOUSE
 			and house.warp_events.size() == 2, "No boat transfers or other warps")
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld") as MapManager
 	await _wait(&"starter_town")
 	manager.set_physics_process(false)

@@ -2,7 +2,9 @@ config_version=5
 
 [application]
 
-config/name="丰缘对战 · 试玩版"
+config/name="丰缘对战  试玩版"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/丰缘对战 · 试玩版"
 run/main_scene="res://scenes/story/startup.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 

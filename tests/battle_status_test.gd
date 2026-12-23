@@ -134,11 +134,11 @@ func run():
 	check(not f.effects.has("恶梦"),"nightmare ends on wake")
 	var strike = {"name":"拍击","type":"normal","category":"physical","kind":"melee","power":40,"accuracy":0,"interrupt":false}
 	var before = t.hp
-	b._apply_hit({"source":f,"target":t,"move":strike},false,f.hp)
+	b._apply_hit({"source":f,"target":t,"move":strike,"critical_result":_no_crit()},false,f.hp)
 	var normal = before - t.hp
 	S.apply(b,f,"灼伤",t)
 	before = t.hp
-	b._apply_hit({"source":f,"target":t,"move":strike},false,f.hp)
+	b._apply_hit({"source":f,"target":t,"move":strike,"critical_result":_no_crit()},false,f.hp)
 	check(before - t.hp == floori(normal/2.0) and normal > 1,"burn damage")
 	S.clear(b,f,"灼伤")
 	t.ability_id = 9
@@ -167,3 +167,8 @@ func run():
 	for item in errors: push_error(item)
 	if errors.is_empty(): print("Battle status tests passed.")
 	quit(0 if errors.is_empty() else 1)
+
+
+func _no_crit() -> Dictionary:
+	return {"eligible": true, "critical": false, "crit_rank": 0, "crit_multiplier": 1.0,
+		"crit_blocked": false, "rolled": false, "roll": 0}

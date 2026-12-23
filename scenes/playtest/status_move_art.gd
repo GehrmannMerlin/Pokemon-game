@@ -143,17 +143,17 @@ static func draw_roost(c: CanvasItem, position: Vector2, age: float, completed: 
 
 
 static func draw_light_screen(c: CanvasItem, position: Vector2, direction: Vector2,
-		age: float, hit_age := -1.0, broken := false, view_scale := 0.0) -> void:
+		age: float, hit_age := -1.0, broken := false, view_scale := 0.0, lifetime := 50.0) -> void:
 	var normal := direction.normalized() if direction.length_squared() > 0.001 else Vector2.RIGHT
 	var pane := position + normal * 35.0 * _factor(view_scale) - _lift(3.0, view_scale)
 	var angle := -0.09 + normal.x * 0.20
-	if not broken and age >= 0.0 and age < 50.0:
+	if not broken and age >= 0.0 and age < lifetime:
 		var buildup := smoothstep(0.0, 0.22, age)
 		var glow := lerpf(0.93, 0.24, smoothstep(0.23, 1.05, age)) * buildup
 		var hit := 0.0
 		if hit_age >= 0.0:
 			hit = _flicker(clampf(hit_age / 0.39, 0.0, 1.0))
-		var opacity := (1.0 - smoothstep(49.60, 50.0, age)) * maxf(glow, hit * 0.97)
+		var opacity := (1.0 - smoothstep(lifetime - 0.40, lifetime, age)) * maxf(glow, hit * 0.97)
 		var x_scale := (0.24 + absf(normal.y) * 0.10) * (0.70 + 0.30 * buildup)
 		_draw(c, SCREEN, pane, Vector2(224, 336), Vector2(x_scale, 0.28 * (0.72 + 0.28 * buildup)),
 			opacity, angle, view_scale)
@@ -217,9 +217,9 @@ static func draw_aqua_screen(c: CanvasItem, view, position: Vector2, height: flo
 
 
 static func draw_light_screen_screen(c: CanvasItem, view, position: Vector2, height: float,
-		direction: Vector2, age: float, hit_age := -1.0, broken := false) -> void:
+		direction: Vector2, age: float, hit_age := -1.0, broken := false, lifetime := 50.0) -> void:
 	draw_light_screen(c, view.screen_point(position, height), _project_direction(view, position, height, direction),
-		age, hit_age, broken, view.screen_scale(position))
+		age, hit_age, broken, view.screen_scale(position), lifetime)
 
 
 static func draw_protect_screen(c: CanvasItem, view, position: Vector2, height: float,

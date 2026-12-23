@@ -11,6 +11,7 @@ const RAIN_BYPASS := ["打雷", "暴风", "枯叶风暴", "鸣雷风暴", "热�
 const SUN_REDUCED_ACCURACY := ["打雷", "暴风"]
 
 var kind := ""
+var start_frame := 0
 var expires := -1
 var next_pulse := -1
 
@@ -20,10 +21,19 @@ func active(frame: int) -> bool:
 
 
 func start(weather: String, frame: int, held_item: String = "") -> bool:
+	if not LABELS.has(weather):
+		return false
+	var duration := EXTENDED_DURATION if ROCKS[weather] == held_item else DURATION
+	return start_for(weather, frame, duration)
+
+
+## Starts weather with an explicit frame duration derived by the caller (held item rules).
+func start_for(weather: String, frame: int, duration: int) -> bool:
 	if not LABELS.has(weather) or (active(frame) and kind == weather):
 		return false
 	kind = weather
-	expires = frame + (EXTENDED_DURATION if ROCKS[kind] == held_item else DURATION)
+	start_frame = frame
+	expires = frame + maxi(1, duration)
 	next_pulse = frame + PULSE_INTERVAL if kind in ["sand", "snow"] else -1
 	return true
 

@@ -1,0 +1,127 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "0.7.0",
+  "params": {
+    "name": "attack",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": "20/1",
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": [
+      160,
+      160
+    ],
+    "sourceAnchor": [
+      80.0,
+      99.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "frame_0000.png",
+      "sha256": "09f8e11584bcbc210c8d739dbc44b746a9df5e5d46c1873bb3c272afdda8856b",
+      "bytes": 5921,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0001.png",
+      "sha256": "1fadb4845fe5446d0227432e661e556c9d5ccd15e5702a25a122b2f21b54e212",
+      "bytes": 5781,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0002.png",
+      "sha256": "c949743c808a1ef08034223ed4f00379e162d013207fcc563cfea126f8a29769",
+      "bytes": 5625,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0003.png",
+      "sha256": "3aac1ccad47ddacad20efcd2b0658b59c8d9f6f6a378260fd0cafab4b3db052b",
+      "bytes": 5502,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0004.png",
+      "sha256": "c7e5defe203116b7f2abaa60d0208aff5f71efd0632988a4afc4255cd5a685e5",
+      "bytes": 5880,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0005.png",
+      "sha256": "6b557d699c596445691ccf75a1ab3dfc31eef275923125a46fdd03cc48dc6076",
+      "bytes": 6170,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0006.png",
+      "sha256": "3a3d1e62b2a778887d476b4c305bf8c34fc763653cfe5cea5a511fb6f6b0b313",
+      "bytes": 6377,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0007.png",
+      "sha256": "6f2be288f06729bf5ada1d7ba145049e729374cd0fc9b4cf1d2bc215b700b427",
+      "bytes": 6583,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0008.png",
+      "sha256": "cc340ba1ac3d6ab0eb97cfcb73cf4b889252ff75c3ef78db52e17362fae35357",
+      "bytes": 6583,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0009.png",
+      "sha256": "ab59821c31cf814bd5f15baed7ad30341bd26b59e4442eca87456a17726b2ae0",
+      "bytes": 6471,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0010.png",
+      "sha256": "5b1e9b0b32e55c8af19c9ad9146ddee15a413584468163aaa3e12400c50ea462",
+      "bytes": 6228,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0011.png",
+      "sha256": "8ec975e98937865feac4b01d70d6503565819d9fa3071243a3a517fe2d859b50",
+      "bytes": 5945,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0012.png",
+      "sha256": "b6a54e32e04936c1869c4714f06fa53133dbf032d9984b74fe3892ee527a8188",
+      "bytes": 5929,
+      "role": "frame"
+    },
+    {
+      "path": "frame_0013.png",
+      "sha256": "09f8e11584bcbc210c8d739dbc44b746a9df5e5d46c1873bb3c272afdda8856b",
+      "bytes": 5921,
+      "role": "frame"
+    }
+  ],
+  "inputDigest": "d58f7feea1408df163ea84d76347bc282815b540420e0c13b4fb39957702caaa",
+  "libraries": {
+    "forge_core": "1.1",
+    "forge_matte": "1.1",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../../frames/5/attack"
+}

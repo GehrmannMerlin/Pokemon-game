@@ -5576,7 +5576,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_SLATEPORT",
-	"name": "凯那市 · 码头",
+	"name": "凯那市  码头",
 	"npc_events": [],
 	"resource_path": "maps/slateport_harbor.json",
 	"schema_version": 1.0,

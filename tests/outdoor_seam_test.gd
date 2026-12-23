@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Start from the real title and move through both lanes in both directions.
 ## Run with a display to also assert camera projection and live viewport identity.
 
@@ -14,10 +15,9 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var game := Startup.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	var manager := game.get_node("EmeraldWorld")
 	for i in 180:
 		if manager.current_map_id == TOWN and not manager.is_transitioning():

@@ -1,0 +1,182 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ITEM_CHECK redcard PASS registered in HeldItems catalog
+ITEM_CHECK redcard PASS a direct hit queues Red Card without consuming it immediately
+ITEM_CHECK redcard PASS Red Card is consumed and forces the attacker to a random living bench slot (slot=1 held= cd=180 logs=1)
+ITEM_CHECK redcard PASS the forced switch animation completes on the picked slot (slot=1)
+ITEM_CHECK redcard PASS fixed seed reproduces the same random bench pick (1 == 1)
+ITEM_CHECK redcard PASS no living bench member leaves Red Card unconsumed
+ITEM_CHECK redcard PASS an attacker with roots is not forced out and Red Card is kept
+ITEM_CHECK redcard PASS Suction Cups blocks the forced switch and keeps Red Card
+ITEM_CHECK redcard PASS a knocked-out Red Card holder does not force a switch or consume the item
+ITEM_CHECK redcard PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK redcard PASS same-frame repeated consumption commits once
+ITEM_CHECK redcard PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK redcard PASS rematch restores configured item and clears temporary state
+ITEM_CHECK redcard PASS Unnerve does not block a non-berry item
+ITEM_CHECK ejectbutton PASS registered in HeldItems catalog
+ITEM_CHECK ejectbutton PASS Eject Button queues on direct damage without leaving the field mid-cast
+ITEM_CHECK ejectbutton PASS the switch waits while the multi-hit cast is still resolving
+ITEM_CHECK ejectbutton PASS later segments of the same cast do not queue a second request
+ITEM_CHECK ejectbutton PASS after the cast ends Eject Button is consumed and picks the next living slot, skipping the fainted one (slot=2 cd=180)
+ITEM_CHECK ejectbutton PASS after the automatic switch, voluntary switching waits at least 180 frames (switched=43 ready=180)
+ITEM_CHECK ejectbutton PASS cyclic search wraps from the last slot back to slot 0 and skips fainted slots (slot=0)
+ITEM_CHECK ejectbutton PASS break_left prevents the Eject Button switch and keeps the item
+ITEM_CHECK ejectbutton PASS recharge_left prevents the Eject Button switch and keeps the item
+ITEM_CHECK ejectbutton PASS a knocked-out Eject Button holder does not switch or consume it
+ITEM_CHECK ejectbutton PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ejectbutton PASS same-frame repeated consumption commits once
+ITEM_CHECK ejectbutton PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ejectbutton PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ejectbutton PASS Unnerve does not block a non-berry item
+ITEM_CHECK ejectpack PASS registered in HeldItems catalog
+ITEM_CHECK ejectpack PASS a self stat drop batch queues Eject Pack exactly once (requests=1)
+ITEM_CHECK ejectpack PASS Eject Pack consumes and schedules the next living member once (slot=1 cd=180)
+ITEM_CHECK ejectpack PASS the Eject Pack switch animation completes on slot 1
+ITEM_CHECK ejectpack PASS a stat drop blocked by Clear Body leaves Eject Pack unconsumed
+ITEM_CHECK ejectpack PASS stat drops at the -6 floor do not trigger Eject Pack
+ITEM_CHECK ejectpack PASS a zeroing reset is not treated as a negative drop and keeps Eject Pack
+ITEM_CHECK ejectpack PASS entry Intimidate triggers one Eject Pack request on the holder
+ITEM_CHECK ejectpack PASS entry Intimidate produces a single switch with no chained loop (switches=1 slot=1 same=true requests=0 held=避难背包)
+ITEM_CHECK ejectpack PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ejectpack PASS same-frame repeated consumption commits once
+ITEM_CHECK ejectpack PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ejectpack PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ejectpack PASS Unnerve does not block a non-berry item
+ITEM_CHECK shedshell PASS registered in HeldItems catalog
+ITEM_CHECK shedshell PASS a bound holder cannot switch without Shed Shell
+ITEM_CHECK shedshell PASS Shed Shell allows switching out of binding while the 3-second slow stays active
+ITEM_CHECK shedshell PASS binding's 30% movement slow still applies with Shed Shell (1.991 vs 1.990)
+ITEM_CHECK shedshell PASS binding damage still ticks with Shed Shell held (hp=525)
+ITEM_CHECK shedshell PASS Shed Shell performs the voluntary switch while bound
+ITEM_CHECK shedshell PASS Shed Shell also bypasses Mean Look trapping
+ITEM_CHECK shedshell PASS Shed Shell does not bypass switch cooldown, break or recharge lock (cd=true break=true recharge=true)
+ITEM_CHECK shedshell PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK shedshell PASS switch out/in clears temporary item state and keeps held item (held=shedshell lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK shedshell PASS rematch restores configured item and clears temporary state
+ITEM_CHECK shedshell PASS Unnerve does not block a non-berry item
+ITEM_CHECK bindingband PASS registered in HeldItems catalog
+ITEM_CHECK bindingband PASS Binding Band keeps the random bind duration and 3-second slow (duration=2400/2400 slow=180)
+ITEM_CHECK bindingband PASS periodic bind damage is 600/6=100 with Binding Band versus 600/8=75 (band=500 plain=525)
+ITEM_CHECK bindingband PASS the second 10-second bind tick repeats 1/6 damage with Binding Band (hp=400)
+ITEM_CHECK bindingband PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK bindingband PASS switch out/in clears temporary item state and keeps held item (held=bindingband lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK bindingband PASS rematch restores configured item and clears temporary state
+ITEM_CHECK bindingband PASS Unnerve does not block a non-berry item
+ITEM_CHECK gripclaw PASS registered in HeldItems catalog
+GRIPCLAW_CONTRAST default duration=4200 first_switch_frame=4200 bind_end_frame=4200 total_damage=700 slow_frames=180 ticks=7 hp_after=100
+GRIPCLAW_CONTRAST contrast duration=4200 first_switch_frame=3000 bind_end_frame=4200 total_damage=700 slow_frames=180 ticks=7 hp_after=100
+GRIPCLAW_FRAME 3000 default={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": false } contrast={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": true }
+GRIPCLAW_FRAME 3001 default={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": false } contrast={ "bound": true, "dots": 5, "hp": 300, "slow": 0, "can_switch": true }
+GRIPCLAW_FRAME 4199 default={ "bound": true, "dots": 6, "hp": 200, "slow": 0, "can_switch": false } contrast={ "bound": true, "dots": 6, "hp": 200, "slow": 0, "can_switch": true }
+GRIPCLAW_FRAME 4200 default={ "bound": false, "dots": 7, "hp": 100, "slow": 0, "can_switch": true } contrast={ "bound": false, "dots": 7, "hp": 100, "slow": 0, "can_switch": true }
+ITEM_CHECK gripclaw PASS Grip Claw deals damage over 4200 frames in both modes (4200/4200)
+ITEM_CHECK gripclaw PASS default binding tick count at 3000/3001/4199/4200 is 5/5/6/7 with the seventh tick on the expiry frame
+ITEM_CHECK gripclaw PASS frame 3000: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS frame 3001: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS frame 4199: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS frame 4200: identical damage, independent switching permission
+ITEM_CHECK gripclaw PASS binding slow lasts exactly 180 frames (3 seconds) in both configurations (180/180)
+ITEM_CHECK gripclaw PASS first voluntary switch frame 4200 default / 3000 contrast with total damage 700/700
+ITEM_CHECK gripclaw PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK gripclaw PASS switch out/in clears temporary item state and keeps held item (held=gripclaw lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK gripclaw PASS rematch restores configured item and clears temporary state
+ITEM_CHECK gripclaw PASS Unnerve does not block a non-berry item
+ITEM_CHECK airballoon PASS registered in HeldItems catalog
+ITEM_CHECK airballoon PASS Air Balloon grants ground immunity without popping and makes the holder float
+ITEM_CHECK airballoon PASS direct damage pops the balloon and the next segment of the same cast can hit with Ground (first=12 second=34)
+ITEM_CHECK airballoon PASS direct damage to the substitute pops the Air Balloon
+ITEM_CHECK airballoon PASS after the balloon pops the same cast's Ground hit reaches the substitute
+ITEM_CHECK airballoon PASS weather chip damage does not pop the Air Balloon (hp=750)
+ITEM_CHECK airballoon PASS a Shift dodge neither damages the holder nor pops the Air Balloon
+ITEM_CHECK airballoon PASS after popping, groundedness follows the holder's real height
+ITEM_CHECK airballoon PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK airballoon PASS same-frame repeated consumption commits once
+ITEM_CHECK airballoon PASS switch out/in clears temporary item state and keeps consumed empty item (held= lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK airballoon PASS rematch restores configured item and clears temporary state
+ITEM_CHECK airballoon PASS Unnerve does not block a non-berry item
+ITEM_CHECK ironball PASS registered in HeldItems catalog
+ITEM_CHECK ironball PASS speed 300 -> 150 through the shared multiplier without writing a -2 stage (150, stage=0)
+ITEM_CHECK ironball PASS a can_fly species cannot stay aloft with Iron Ball but keeps a short jump (peak=37.9 grounded=true)
+ITEM_CHECK ironball PASS Shift dodge is still usable while holding Iron Ball (dodge=0)
+ITEM_CHECK ironball PASS gaining Iron Ball mid-flight uses the normal descent and prevents further sustained flight
+ITEM_CHECK ironball PASS forced grounding removes the Flying-type Ground immunity (0 -> 17)
+ITEM_CHECK ironball PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ironball PASS switch out/in clears temporary item state and keeps held item (held=ironball lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ironball PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ironball PASS Unnerve does not block a non-berry item
+ITEM_CHECK ringtarget PASS registered in HeldItems catalog
+ITEM_CHECK ringtarget PASS Ring Target removes the Ghost-type Normal immunity (0 -> 17)
+ITEM_CHECK ringtarget PASS secondary type multiplier is preserved (Psychic vs Ghost/Poison 38 == 38)
+ITEM_CHECK ringtarget PASS Levitate still blocks Ground moves even with Ring Target
+ITEM_CHECK ringtarget PASS Volt Absorb still negates the Electric hit and heals even though Ring Target removed the Ground-type immunity (hp=300)
+WARNING: 招式没有专属音效，已静默跳过：三期地面波（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:2118)
+       [4] _take_input (res://scenes/playtest/battle.gd:1883)
+       [5] advance (res://scenes/playtest/battle.gd:1315)
+       [6] _swing (res://tests/held_item_phase3_d_test.gd:156)
+       [7] test_ringtarget (res://tests/held_item_phase3_d_test.gd:913)
+       [8] run_batch (res://tests/held_item_phase3_d_test.gd:41)
+       [9] _run (res://tests/held_item_phase3_base.gd:66)
+ITEM_CHECK ringtarget PASS Ring Target does not let an area Ground move hit a jumping target, but hits when standing (air=0 ground=31)
+ITEM_CHECK ringtarget PASS a Shift dodge still evades the hit even with Ring Target
+ITEM_CHECK ringtarget PASS Substitute still takes the hit instead of the holder even when Ring Target allows the type
+ITEM_CHECK ringtarget PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK ringtarget PASS switch out/in clears temporary item state and keeps held item (held=ringtarget lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK ringtarget PASS rematch restores configured item and clears temporary state
+ITEM_CHECK ringtarget PASS Unnerve does not block a non-berry item
+ITEM_CHECK utilityumbrella PASS registered in HeldItems catalog
+ITEM_CHECK utilityumbrella PASS sun fire: only the defender's umbrella neutralizes the weather modifier while field weather stays sun (base=14 atk=14 def=9)
+ITEM_CHECK utilityumbrella PASS sun water: only the defender's umbrella neutralizes the weather modifier while field weather stays sun (base=19 atk=19 def=38)
+ITEM_CHECK utilityumbrella PASS rain fire: only the defender's umbrella neutralizes the weather modifier while field weather stays rain (base=4 atk=4 def=9)
+ITEM_CHECK utilityumbrella PASS rain water: only the defender's umbrella neutralizes the weather modifier while field weather stays rain (base=57 atk=57 def=38)
+ITEM_CHECK utilityumbrella PASS 打雷 sun holder=none roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 打雷 sun holder=source roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 打雷 sun holder=target roll=60 hit=true
+ITEM_CHECK utilityumbrella PASS 打雷 rain holder=none roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 打雷 rain holder=source roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 打雷 rain holder=target roll=80 hit=false
+ITEM_CHECK utilityumbrella PASS 暴风 sun holder=none roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 暴风 sun holder=source roll=60 hit=false
+ITEM_CHECK utilityumbrella PASS 暴风 sun holder=target roll=60 hit=true
+ITEM_CHECK utilityumbrella PASS 暴风 rain holder=none roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 暴风 rain holder=source roll=80 hit=true
+ITEM_CHECK utilityumbrella PASS 暴风 rain holder=target roll=80 hit=false
+ITEM_CHECK utilityumbrella PASS Leaf Guard in sun holder=false
+ITEM_CHECK utilityumbrella PASS sun freeze check holder=false
+ITEM_CHECK utilityumbrella PASS Leaf Guard in sun holder=true
+ITEM_CHECK utilityumbrella PASS sun freeze check holder=true
+ITEM_CHECK utilityumbrella PASS umbrella holder still charges Solar Beam in sun (charge 29 frames vs fire 11 frames)
+ITEM_CHECK utilityumbrella PASS umbrella holder's Solar Beam is not halved in rain (10 -> 21)
+ITEM_CHECK utilityumbrella PASS Dry Skin sun chip is prevented by Utility Umbrella (100 -> 0)
+ITEM_CHECK utilityumbrella PASS Rain Dish rain healing is prevented by Utility Umbrella (50 -> 0)
+ITEM_CHECK utilityumbrella PASS Dry Skin rain healing is prevented by Utility Umbrella (100 -> 0)
+ITEM_CHECK utilityumbrella PASS Hydration cures status in rain without umbrella but not for an umbrella holder
+ITEM_CHECK utilityumbrella PASS Solar Power sun attack boost is ignored for an umbrella holder (28 vs 19)
+ITEM_CHECK utilityumbrella PASS Solar Power sun HP loss is prevented by Utility Umbrella (100 -> 0)
+ITEM_CHECK utilityumbrella PASS Chlorophyll speed doubling in sun is ignored by Utility Umbrella (200 -> 100)
+ITEM_CHECK utilityumbrella PASS umbrella holder with Swift Swim stays at 100 while a non-holder on the same field still doubles to 200
+ITEM_CHECK utilityumbrella PASS Slush Rush in snow is unaffected by Utility Umbrella (200)
+ITEM_CHECK utilityumbrella PASS Sand Rush in sand is unaffected by Utility Umbrella (200)
+ITEM_CHECK utilityumbrella PASS sandstorm chip still applies to an umbrella holder (800 -> 750)
+ITEM_CHECK utilityumbrella PASS Klutz suppresses the item for every item rule read
+ITEM_CHECK utilityumbrella PASS switch out/in clears temporary item state and keeps held item (held=utilityumbrella lock='' tier=0 open=false micle=false clock=250 orb=true band=false grip=false bound=0)
+ITEM_CHECK utilityumbrella PASS rematch restores configured item and clears temporary state
+ITEM_CHECK utilityumbrella PASS Unnerve does not block a non-berry item
+
+三期批次D 实战矩阵：10/10 ID 已执行，checks=149 fails=0
+ITEM_RESULT redcard PASS checks=14 failures=0
+ITEM_RESULT ejectbutton PASS checks=15 failures=0
+ITEM_RESULT ejectpack PASS checks=14 failures=0
+ITEM_RESULT shedshell PASS checks=12 failures=0
+ITEM_RESULT bindingband PASS checks=8 failures=0
+ITEM_RESULT gripclaw PASS checks=13 failures=0
+ITEM_RESULT airballoon PASS checks=13 failures=0
+ITEM_RESULT ironball PASS checks=10 failures=0
+ITEM_RESULT ringtarget PASS checks=12 failures=0
+ITEM_RESULT utilityumbrella PASS checks=38 failures=0

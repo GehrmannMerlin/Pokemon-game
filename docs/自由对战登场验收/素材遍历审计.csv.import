@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dcnwbadekcijb"
+
+[deps]
+
+files=["res://docs/自由对战登场验收/素材遍历审计.人物抽签键.translation", "res://docs/自由对战登场验收/素材遍历审计.素材ID.translation", "res://docs/自由对战登场验收/素材遍历审计.中文名.translation", "res://docs/自由对战登场验收/素材遍历审计.版本.translation", "res://docs/自由对战登场验收/素材遍历审计.单帧边长.translation", "res://docs/自由对战登场验收/素材遍历审计.总帧数.translation", "res://docs/自由对战登场验收/素材遍历审计.不同帧数.translation", "res://docs/自由对战登场验收/素材遍历审计.实际播放起始帧.translation", "res://docs/自由对战登场验收/素材遍历审计.实际播放结束帧.translation", "res://docs/自由对战登场验收/素材遍历审计.实际播放帧数.translation", "res://docs/自由对战登场验收/素材遍历审计.动作时长秒.translation", "res://docs/自由对战登场验收/素材遍历审计.总开场秒.translation", "res://docs/自由对战登场验收/素材遍历审计.横幅帧.translation", "res://docs/自由对战登场验收/素材遍历审计.场边帧.translation", "res://docs/自由对战登场验收/素材遍历审计.定格帧.translation", "res://docs/自由对战登场验收/素材遍历审计.脚底锚点x.translation", "res://docs/自由对战登场验收/素材遍历审计.脚底锚点y.translation", "res://docs/自由对战登场验收/素材遍历审计.整套包围盒x,y,w,h.translation", "res://docs/自由对战登场验收/素材遍历审计.脚底锚点相对包围盒x,y.translation", "res://docs/自由对战登场验收/素材遍历审计.翻转.translation", "res://docs/自由对战登场验收/素材遍历审计.透明区域逐帧非空.translation", "res://docs/自由对战登场验收/素材遍历审计.运行时文件与归档SHA256一致.translation", "res://docs/自由对战登场验收/素材遍历审计.人工帧段覆盖说明.translation"]
+
+source_file="res://docs/自由对战登场验收/素材遍历审计.csv"
+dest_files=["res://docs/自由对战登场验收/素材遍历审计.人物抽签键.translation", "res://docs/自由对战登场验收/素材遍历审计.素材ID.translation", "res://docs/自由对战登场验收/素材遍历审计.中文名.translation", "res://docs/自由对战登场验收/素材遍历审计.版本.translation", "res://docs/自由对战登场验收/素材遍历审计.单帧边长.translation", "res://docs/自由对战登场验收/素材遍历审计.总帧数.translation", "res://docs/自由对战登场验收/素材遍历审计.不同帧数.translation", "res://docs/自由对战登场验收/素材遍历审计.实际播放起始帧.translation", "res://docs/自由对战登场验收/素材遍历审计.实际播放结束帧.translation", "res://docs/自由对战登场验收/素材遍历审计.实际播放帧数.translation", "res://docs/自由对战登场验收/素材遍历审计.动作时长秒.translation", "res://docs/自由对战登场验收/素材遍历审计.总开场秒.translation", "res://docs/自由对战登场验收/素材遍历审计.横幅帧.translation", "res://docs/自由对战登场验收/素材遍历审计.场边帧.translation", "res://docs/自由对战登场验收/素材遍历审计.定格帧.translation", "res://docs/自由对战登场验收/素材遍历审计.脚底锚点x.translation", "res://docs/自由对战登场验收/素材遍历审计.脚底锚点y.translation", "res://docs/自由对战登场验收/素材遍历审计.整套包围盒x,y,w,h.translation", "res://docs/自由对战登场验收/素材遍历审计.脚底锚点相对包围盒x,y.translation", "res://docs/自由对战登场验收/素材遍历审计.翻转.translation", "res://docs/自由对战登场验收/素材遍历审计.透明区域逐帧非空.translation", "res://docs/自由对战登场验收/素材遍历审计.运行时文件与归档SHA256一致.translation", "res://docs/自由对战登场验收/素材遍历审计.人工帧段覆盖说明.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

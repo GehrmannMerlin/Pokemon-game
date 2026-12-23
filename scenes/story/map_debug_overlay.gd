@@ -138,9 +138,10 @@ func _build_status_label() -> void:
 	panel.position = Vector2(268, 16)
 	panel.custom_minimum_size = Vector2(600, 66)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.12, 0.16, 0.94)
-	style.border_color = Color(0.52, 0.78, 0.88, 1.0)
-	style.set_border_width_all(2)
+	style.bg_color = Color("#232321f5")
+	style.border_color = Color("#eca184")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
 	style.content_margin_left = 10
 	style.content_margin_right = 10
 	style.content_margin_top = 6
@@ -149,7 +150,7 @@ func _build_status_label() -> void:
 	_status_layer.add_child(panel)
 	_status_label = Label.new()
 	_status_label.name = "InspectionText"
-	_status_label.add_theme_color_override("font_color", Color("eff7ff"))
+	_status_label.add_theme_color_override("font_color", Color("#f7f5ef"))
 	_status_label.add_theme_font_size_override("font_size", 13)
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(_status_label)
@@ -168,7 +169,7 @@ func _refresh_status() -> void:
 	for entry: Variant in entries:
 		if entry is Dictionary:
 			subtile_text.append("%d/P%d%s%s" % [int(entry.get("tile_id", -1)), int(entry.get("palette", 0)), "H" if bool(entry.get("flip_h", false)) else "", "V" if bool(entry.get("flip_v", false)) else ""])
-	_status_label.text = "F3 调试  ·  F4 切图层  ·  F5 快速切图  ·  当前：%s\n%s (%d,%d)  Metatile %03d  %s  碰撞 %d  高度 %d  %s:%d  子图 [%s]" % [
+	_status_label.text = "F3 调试  F4 切图层  F5 快速切图  当前：%s\n%s (%d,%d)  Metatile %03d  %s  碰撞 %d  高度 %d  %s:%d  子图 [%s]" % [
 		layer_view,
 		String(map_data.get("name", map_data.get("id", ""))), cell.x, cell.y,
 		int(info.get("metatile_id", -1)), String(info.get("behavior_name", "")), int(info.get("collision", 1)),

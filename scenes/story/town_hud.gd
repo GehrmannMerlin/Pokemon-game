@@ -2,10 +2,16 @@ extends "res://scenes/ui/arena_menu.gd"
 
 signal home_requested
 signal entry_selected(index: int)
+signal destination_selected(map_id: StringName, spawn_cell: Vector2i)
 
 const NAMES := ["图鉴", "地图", "背包", "卡片", "设置", "存档", "退出"]
 const ICONS := ["poke-radar", "town-map", "explorer-kit", "pass", "vs-recorder", "journal", "eject-button"]
-const EDGE := Color("#281f23")
+const Look := preload("res://scripts/lobby/lobby_skin.gd")
+const MENU_ART := ["navigation/rule-book", "navigation/town-map", "navigation/seal-bag",
+	"menu/pass", "navigation/machine-part", "menu/journal", "menu/eject-button"]
+var _active_style := UI.box(Color("#48332b"), Look.ORANGE_HOVER, 7, 1)
+var _idle_style := StyleBoxEmpty.new()
+var _dock_style := UI.box(Look.PANEL, Look.LINE, 12, 1)
 const ORIGIN := Vector2(448, 619)
 const PITCH := 49
 const HALF := 171.5
@@ -17,7 +23,7 @@ var _progress := 0.0
 var _projection := Control.new()
 var _entries := Control.new()
 var _motion: Tween
-var _panel_view: Panel
+var _panel_view: Control
 var _capsule := Button.new()
 
 
@@ -37,24 +43,26 @@ func _ready() -> void:
 		button.name = ICONS[i]
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-		button.add_theme_stylebox_override("hover", UI.box(Color("#ffffff55"), Color.TRANSPARENT, 5, 0))
-		button.add_theme_stylebox_override("pressed", UI.box(Color("#27775255"), Color.TRANSPARENT, 5, 0))
+		button.add_theme_stylebox_override("normal", _idle_style)
+		button.add_theme_stylebox_override("hover", UI.box(Look.ROW_HOVER, Color.TRANSPARENT, 5, 0))
+		button.add_theme_stylebox_override("pressed", UI.box(Look.ORANGE_DARK, Color.TRANSPARENT, 5, 0))
 		_place(_entries, button, Rect2(i * PITCH + 1, 0, 47, 64))
 		var icon := TextureRect.new()
-		icon.texture = load("res://assets/ui/showdown/menu/%s.png" % ICONS[i])
+		icon.texture = load("res://assets/ui/showdown/%s.png" % MENU_ART[i])
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_place(button, icon, Rect2(3, 2, 40, 40))
-		_label(button, NAMES[i], Rect2(0, 41, 47, 18), 12, EDGE, false, HORIZONTAL_ALIGNMENT_CENTER)
+		_place(button, icon, Rect2(8, 4, 32, 32))
+		_label(button, NAMES[i], Rect2(0, 41, 47, 18), 12, Look.INK, false, HORIZONTAL_ALIGNMENT_CENTER)
 		button.pressed.connect(_select.bind(i))
+	_capsule.add_theme_font_override("font", UI.PIXEL_FONT)
+	_capsule.add_theme_font_size_override("font_size", 13)
 	_capsule.text = "菜单"
 	_capsule.name = "Menu"
 	_capsule.focus_mode = Control.FOCUS_NONE
 	_capsule.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed"]:
-		var fill := Color("#10253888") if state == "normal" else Color("#102538cf")
-		_capsule.add_theme_stylebox_override(state, UI.box(fill, Color("#ffffffaa"), 11, 1))
+		var fill := Look.PANEL if state == "normal" else Look.ROW_HOVER
+		_capsule.add_theme_stylebox_override(state, UI.box(fill, Look.LINE, 11, 1))
 		_capsule.add_theme_color_override("font_" + ("" if state == "normal" else state + "_") + "color", Color.WHITE)
 	_place(canvas, _capsule, Rect2(420, 608, 56, 22))
 	_capsule.pressed.connect(_open_menu)
@@ -101,32 +109,21 @@ func _draw_projection() -> void:
 	var spread := smoothstep(0.38, 1, _progress)
 	var center := ORIGIN - Vector2(0, 64 * lift)
 	var half := HALF * spread
-	var radius := 40.0 * lift
-	if radius < 1:
+	if lift <= 0.01:
 		return
-	_projection.draw_colored_polygon(PackedVector2Array([ORIGIN + Vector2(-20, 0), center + Vector2(-half - radius, 0),
-		center + Vector2(half + radius, 0), ORIGIN + Vector2(20, 0)]), Color(0.7, 1, 0.97, 0.22 * lift))
-	_projection.draw_set_transform(center, 0, Vector2.ONE * lift)
-	half /= lift
-	var bar := Rect2(-half, -40, half * 2, 80)
-	if half > 0:
-		_projection.draw_rect(bar, EDGE)
-		_projection.draw_rect(Rect2(-half, -37, half * 2, 74), Color("#76d49a"))
-		_projection.draw_rect(Rect2(-half, -37, half * 2, 6), Color("#a0edb7"))
-		_projection.draw_rect(Rect2(-half, 32, half * 2, 5), Color("#49aa78"))
-	for side in [-1, 1]:
-		var edge := Vector2(side * half, 0)
-		var angle := PI if side < 0 else 0.0
-		for ring in [[40, EDGE], [36, Color("#ed4044") if side < 0 else Color.WHITE], [17, EDGE], [11, Color.WHITE]]:
-			var points := PackedVector2Array()
-			for step in 33:
-				points.append(edge + Vector2.from_angle(angle - PI / 2 + step * PI / 32) * float(ring[0]))
-			_projection.draw_colored_polygon(points, ring[1])
-		if half > 0:
-			_projection.draw_line(edge - Vector2(0, 38), edge + Vector2(0, 38), EDGE, 3)
-	if half == 0:
-		_projection.draw_circle(Vector2.ZERO, 11, Color.WHITE)
-	_projection.draw_set_transform(Vector2.ZERO)
+	var extent := Vector2(half + 10.0 * lift, 40.0 * lift)
+	_projection.draw_style_box(_dock_style, Rect2(center - extent, extent * 2.0))
+
+
+func style_volume(slider: HSlider) -> void:
+	for state in ["slider", "grabber_area", "grabber_area_highlight"]:
+		var color := UI.LINE if state == "slider" else UI.ACCENT
+		var track := UI.box(color, color, 3, 0)
+		track.content_margin_top = 3
+		track.content_margin_bottom = 3
+		slider.add_theme_stylebox_override(state, track)
+	for state in ["grabber", "grabber_highlight"]:
+		slider.add_theme_icon_override(state, UI.pokeball_icon())
 
 
 func _select(index: int) -> void:
@@ -155,6 +152,8 @@ func show_dex() -> void:
 ## quiet = true 时只收回面板不出声（换页、确认后开关面板已经播过音了）。
 func close_page(quiet := false) -> void:
 	if is_instance_valid(_panel_view):
+		for entry in _entries.get_children():
+			entry.add_theme_stylebox_override("normal", _idle_style)
 		if not quiet:
 			Sfx.play(self, Sfx.CANCEL, -13.0)
 		_panel_view.hide()
@@ -164,11 +163,63 @@ func close_page(quiet := false) -> void:
 
 func show_page(index: int, message: String) -> Panel:
 	close_page(true)
-	_panel_view = _panel(canvas, Rect2(276, 330, 344, 168), UI.box(Color("#fffdf3fa"), EDGE, 9, 3))
-	_label(_panel_view, NAMES[index], Rect2(18, 9, 240, 28), 20)
+	_entries.get_child(index).add_theme_stylebox_override("normal", _active_style)
+	_panel_view = _panel(canvas, Rect2(276, 330, 344, 168), UI.card(8, UI.CARD_SOFT))
+	_texture(_panel_view, load("res://assets/ui/showdown/%s.png" % MENU_ART[index]), Rect2(16, 10, 24, 24), true)
+	_label(_panel_view, NAMES[index], Rect2(48, 9, 200, 28), 18, UI.INK, true)
+	_fill(_panel_view, Rect2(18, 44, 308, 1), UI.LINE, 0)
 	_button(_panel_view, "Close", "关闭", Rect2(272, 8, 62, 30), close_page, &"quiet", 12)
-	_paragraph(_panel_view, message, Rect2(18, 47, 308, 65), 16)
-	return _panel_view
+	_paragraph(_panel_view, message, Rect2(18, 55, 308, 52), 16)
+	return _panel_view as Panel
+
+
+func show_region_map(current_map_id: StringName, current_map_name: String, destinations: Array) -> void:
+	close_page(true)
+	_panel_view = Control.new()
+	_panel_view.name = "HoennRegionMapPage"
+	_panel_view.mouse_filter = Control.MOUSE_FILTER_STOP
+	_place(canvas, _panel_view, Rect2(0, 0, 896, 640))
+	var shade := ColorRect.new()
+	shade.color = Color("#141413d9")
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	_place(_panel_view, shade, Rect2(0, 0, 896, 640))
+	var card := _panel(_panel_view, Rect2(26, 40, 844, 560), UI.card(8, UI.CARD_SOFT))
+	_texture(card, preload("res://assets/ui/showdown/navigation/town-map.png"), Rect2(20, 24, 32, 32), true)
+	_label(card, "丰缘地区地图", Rect2(60, 18, 310, 42), 24, UI.INK, true)
+	_label(card, "当前位置  " + current_map_name, Rect2(426, 23, 302, 32), 14,
+		UI.INK_SOFT, false, HORIZONTAL_ALIGNMENT_RIGHT)
+	_button(card, "CloseRegionMap", "关闭", Rect2(746, 22, 76, 34), close_page, &"quiet", 12)
+	_fill(card, Rect2(22, 76, 800, 1), UI.LINE, 0)
+	var map_panel := _panel(card, Rect2(22, 100, 542, 392), UI.box(Color("#5f9eaa"), UI.LINE, 8, 1))
+	var map_view = preload("res://scenes/story/hoenn_region_map.gd").new()
+	map_view.configure(current_map_id, destinations)
+	map_view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	map_view.destination_selected.connect(_request_destination)
+	_place(map_panel, map_view, Rect2(5, 5, 532, 382))
+	var list_panel := _panel(card, Rect2(578, 100, 244, 392), UI.sunken(8))
+	_label(list_panel, "选择城镇", Rect2(12, 8, 130, 26), 16, UI.INK, true)
+	_label(list_panel, "橙色为当前位置  灰色暂不可达", Rect2(12, 33, 220, 22), 12, UI.INK_SOFT)
+	for index in range(destinations.size()):
+		var destination: Dictionary = destinations[index]
+		var column := int(index / 8)
+		var row := index % 8
+		var map_id := StringName(destination.get("map_id", &""))
+		var spawn_cell: Vector2i = destination.get("spawn_cell", Vector2i(-1, -1))
+		var button := _button(list_panel, "HoennTown_%02d" % (index + 1), "%02d  %s" % [index + 1, destination.get("name", "")],
+			Rect2(10 + column * 115, 62 + row * 37, 110, 32), _request_destination.bind(map_id, spawn_cell),
+			&"primary" if map_id == current_map_id else &"secondary", 12)
+		button.disabled = not bool(destination.get("available", false))
+		button.tooltip_text = String(destination.get("name", "")) if not button.disabled else "此城镇地图尚未接入"
+	_label(card, "选择地图编号或城镇名称即可传送", Rect2(24, 512, 530, 28), 14, UI.INK_SOFT)
+	_label(card, "Esc  返回", Rect2(596, 512, 224, 28), 14, UI.INK_SOFT, false, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+func _request_destination(map_id: StringName, spawn_cell: Vector2i) -> void:
+	if map_id.is_empty() or spawn_cell.x < 0:
+		return
+	Sfx.play(self, Sfx.CONFIRM, -12.0)
+	close_page(true)
+	destination_selected.emit(map_id, spawn_cell)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

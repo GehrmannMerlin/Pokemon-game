@@ -1567,7 +1567,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_RUSTBORO",
-	"name": "117公路 · 宝可梦寄放屋",
+	"name": "117公路  宝可梦寄放屋",
 	"npc_events": [
 		{
 			"cell": {
@@ -1601,7 +1601,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是117公路 · 宝可梦寄放屋，慢慢探索周围吧。"
+				"这里是117公路  宝可梦寄放屋，慢慢探索周围吧。"
 			]
 		}
 	],

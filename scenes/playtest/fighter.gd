@@ -10,6 +10,8 @@ const AMBUSH_SHADER = preload("res://assets/pokemon/vfx/night-slash-shadow.gdsha
 const GoldenShurikenPose = preload("res://scenes/playtest/golden_shuriken_pose.gd")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
 const Plates = preload("res://scripts/playtest/arceus_plates.gd")
+const HeldItems = preload("res://scripts/playtest/held_items.gd")
+const Tempo = preload("res://scripts/playtest/tempo_abilities.gd")
 const SolarCharge = preload("res://scripts/playtest/solar_charge.gd")
 const ASH_ATTACK_POSES = preload("res://assets/pokemon/sprites/0658-ash-attack-poses.png")
 const ASH_CASTING_POSES = preload("res://assets/pokemon/sprites/0658-ash-casting-poses.png")
@@ -28,7 +30,7 @@ const FLIGHT_HEIGHT := 38.0
 const FLIGHT_DESCENT_FRAMES := 15
 const FLIGHT_FRAME_END_TICKS := [6, 10, 14, 17, 23, 29, 36, 42]
 const BATTLE_HP_MULTIPLIER := 3.0
-const BATTLE_ATTACK_MULTIPLIER := 1.15
+const BATTLE_ATTACK_MULTIPLIER := 2.0
 const BATTLE_DEFENSE_MULTIPLIER := 2.0
 const BATTLE_STAMINA_MULTIPLIER := 2.0
 const ATTACK_STAGE_LIMIT := 6
@@ -89,7 +91,75 @@ var stages := {"attack": 0, "defense": 0, "special_attack": 0, "special_defense"
 var hp := 0
 var max_stamina := 100.0
 var stamina := 100.0
-var speed_bias := 0.0
+# Record elapsed ticks at speed changes, keeping the unrounded fraction between
+# snapshots. Existing pause, interrupt and airborne gates still own the ticks.
+class SpeedTimer:
+	var base := 0.0
+	var total := 0
+	var snapshot := 0
+	var remaining := 1.0
+	var minimum := 0
+	var fixed_prefix := 0
+	# Optional flat wind-up modifier for Quick Claw / Custap Berry / Lagging Tail.
+	# It is fixed when the cast starts and retimed with the same caps on speed changes.
+	var windup_mode := ""
+	var windup_amount := 0.0
+	var windup_cap := 0
+
+	func start(frames: float, multiplier: float, floor_frames := 0, prefix := 0) -> int:
+		base = frames
+		minimum = floor_frames
+		fixed_prefix = prefix
+		windup_mode = ""
+		windup_amount = 0.0
+		windup_cap = 0
+		remaining = 1.0
+		total = maxi(minimum, ceili(base * multiplier - 1e-9))
+		snapshot = total + prefix
+		return snapshot
+
+	func start_timed(frames: float, multiplier: float, floor_frames: int, mode: String, amount: float, cap: int) -> int:
+		base = frames
+		minimum = floor_frames
+		fixed_prefix = 0
+		windup_mode = mode
+		windup_amount = amount
+		windup_cap = cap
+		remaining = 1.0
+		total = timed_total(multiplier)
+		snapshot = total
+		return snapshot
+
+	func timed_total(multiplier: float) -> int:
+		var original := maxf(0.0, base * multiplier)
+		var adjusted := original
+		if windup_mode == "quick_claw" or windup_mode == "custap":
+			adjusted = original - minf(original * windup_amount, float(windup_cap))
+			adjusted = maxf(adjusted, minf(original, 6.0))
+		elif windup_mode == "lagging":
+			adjusted = original + minf(original * windup_amount, float(windup_cap))
+		return maxi(minimum, ceili(adjusted - 1e-9))
+
+	func retime(left: int, multiplier: float) -> int:
+		if left <= 0 or total == 0 or left > snapshot:
+			return left
+		var elapsed := snapshot - left
+		var fixed := mini(fixed_prefix, elapsed)
+		fixed_prefix -= fixed
+		remaining -= float(elapsed - fixed) / total
+		total = timed_total(multiplier) if not windup_mode.is_empty() else maxi(minimum, ceili(base * multiplier - 1e-9))
+		snapshot = fixed_prefix + maxi(1, ceili(remaining * total - 1e-9))
+		return snapshot
+
+var windup_multiplier := 1.0
+var endlag_multiplier := 1.0
+var cooldown_multiplier := 1.0
+var break_multiplier := 1.0
+var windup_timer := SpeedTimer.new()
+var endlag_timer := SpeedTimer.new()
+var break_timer := SpeedTimer.new()
+var struggle_timer := SpeedTimer.new()
+var cooldown_timers: Array[SpeedTimer] = [SpeedTimer.new(), SpeedTimer.new(), SpeedTimer.new(), SpeedTimer.new()]
 var move_speed := 144.0
 var recovery_multiplier := 1.0
 var height := 0.0
@@ -190,10 +260,16 @@ var trace_original := -1
 var changed_type := ""
 var substitute_hp := 0
 var roost_grounded := false
+var mimic_type := ""
+var quark_stat := ""
+var booster_active := false
+var terrain_speed := 1.0
 var battle_types: Array:
 	get:
 		var types: Array = species.types
-		if changed_type != "":
+		if mimic_type != "" and ability_id == 250:
+			types = [mimic_type]
+		elif changed_type != "":
 			types = [changed_type]
 		elif ability_id == Plates.MULTITYPE and species.get("id") == Plates.ARCEUS:
 			types = [judgment_type()]
@@ -202,7 +278,37 @@ var battle_types: Array:
 		var grounded_types := types.filter(func(element: String) -> bool: return element != "flying")
 		return ["normal"] if grounded_types.is_empty() else grounded_types
 var held_item := ""
+## Per-battle item history: this presence serial changes on every entry, while
+## the latest real consumption event survives switching (Harvest) and lets
+## Pickup reject records from a previous stint. Never copied by transform/trace.
+var item_presence_serial := 0
+var last_item_consumption_event_id := 0
+var battle_nature: StringName = &"hardy"
+var item_clock := 0
+var choice_lock_slot := -1
+var choice_lock_move := ""
+var choice_lock_item := ""
+var metronome_slot := -1
+var metronome_tier := 0
+var metronome_move := ""
+var micle_ready := false
+## In-stint Focus Energy from Lansat Berry (independent of item slot/stat stages).
+var focus_energy_active := false
+var focus_energy_bonus := 0
+var balloon_popped := false
+var item_swap_request := ""
+var item_swap_source = null
+var item_swap_deferred := false
+var bind_band_active := false
+var bind_grip_active := false
+var bound_frames := 0
+var orb_first_done := false
+var metronome_cast_open := false
+var metronome_open_cast_id := 0
+var windup_item_notice := ""
+var windup_item_until := -1
 var battle_gender := ""
+var battle_level := 100
 var condition_frames := 0
 var bad_dreams_clock := 0
 var item_block_reason := ""
@@ -225,6 +331,13 @@ var unburden_active := false
 var bond_triggered := false
 var last_release_frame := -10000
 var pending_cast: Dictionary = {}
+# Tempo ability state. Slow Start counts simulation frames while the holder is
+# an active field participant; Truant's rest is an absolute simulated deadline.
+var slow_start_epoch := -1
+var slow_start_applied := false
+var slow_start_started_notice := false
+var slow_start_end_notified := false
+var truant_until := -1
 # Presentation altitude belongs to the cast. Release/cancel clears it without touching jump,
 # flight, groundedness, stamina, or the height used by hit detection.
 const BRAVE_BIRD_PEAK := 208.0
@@ -305,9 +418,7 @@ func _set_form(entry: Dictionary, stats: Array[int], loadout: Array[Dictionary])
 	]
 	moves = loadout
 	action_move_override = {}
-	speed_bias = bias(panel[5], REFERENCE_SPEED)
-	move_speed = 144.0 * (1.0 + 0.30 * speed_bias)
-	recovery_multiplier = 1.0 + 0.35 * speed_bias
+	refresh_speed()
 	max_stamina = BATTLE_STAMINA_MULTIPLIER * roundf(100.0 + 30.0 * bias(stats[0], 160)
 		+ 20.0 * bias(stats[2], 100) + 20.0 * bias(stats[4], 100))
 	var id: int = species.id
@@ -368,17 +479,27 @@ func _charging_air_cutter() -> bool:
 	return action_slot >= 0 and (move_at(action_slot).has("air_cutter_frames") or move_at(action_slot).get("volley_fx") in ["gust","air_slash"])
 
 
-func effective_attack(stat: String, ignore_stages := false) -> int:
-	var value := staged_stat(stat,ignore_stages)
+func effective_attack(stat: String, ignore_stages := false, crit := false) -> int:
+	var value := staged_stat(stat,ignore_stages,false,crit)
 	if stat == "attack":
-		if ability_id in [37,74]: return value * 2
-		if ability_id == 55: return floori(value * 1.5)
+		if ability_id in [37,74]: value = value * 2
+		elif ability_id == 55: value = floori(value * 1.5)
+		if slow_start_applied:
+			value = Tempo.half_stat(value)
 	return value
 
 
-func staged_stat(stat: String, ignore_stages := false, bypass_passive := false) -> int:
+func staged_stat(stat: String, ignore_stages := false, bypass_passive := false, crit := false) -> int:
 	var base := float(panel[STAT_PANEL_INDEX[stat]])
 	var stage: int = 0 if ignore_stages else stages[stat]
+	if crit and not ignore_stages:
+		# Critical hits ignore only the attacker's negative offensive stages and
+		# the defender's positive defensive stages; positive offense / negative
+		# defense remain. Unaware-style ignores stay ignored.
+		if stat in ["attack", "special_attack"]:
+			stage = maxi(0, stage)
+		elif stat in ["defense", "special_defense"]:
+			stage = mini(0, stage)
 	var adjusted := base * (2 + stage) / 2.0 if stage >= 0 else base * 2.0 / (2 - stage)
 	var value := maxi(1, floori(adjusted))
 	if not bypass_passive and major != "":
@@ -454,7 +575,9 @@ func spend_pp(slot: int, amount := 1) -> void:
 
 
 func judgment_type() -> String:
-	return Plates.element(held_item) if Abilities.item_effects_enabled(ability_id) else "normal"
+	if not Abilities.item_effects_enabled(ability_id):
+		return "normal"
+	return Plates.element(HeldItems.canonical_name(held_item))
 
 
 func equipped_move(slot: int) -> Dictionary:
@@ -473,6 +596,33 @@ func move_at(slot: int) -> Dictionary:
 	return equipped_move(slot) if action_move_override.is_empty() else action_move_override
 
 
+func refresh_speed() -> void:
+	var ratio := maxf(1.0, panel[5]) / REFERENCE_SPEED
+	move_speed = clampf(144.0 * pow(ratio, 0.30), 72.0, 324.0)
+	windup_multiplier = clampf(pow(ratio, -0.12), 0.70, 1.40)
+	endlag_multiplier = clampf(pow(ratio, -0.18), 0.60, 1.50)
+	cooldown_multiplier = clampf(pow(ratio, -0.15), 0.65, 1.50)
+	recovery_multiplier = clampf(pow(ratio, 0.18), 0.60, 1.60)
+	break_multiplier = clampf(pow(ratio, -0.18), 0.60, 1.60)
+	if action_slot >= 0:
+		windup_left = windup_timer.retime(windup_left, windup_multiplier)
+		for key in ["sky_windup", "brave_windup", "dragon_windup"]:
+			if pending_cast.has(key):
+				pending_cast[key] = windup_timer.total
+	recovery_left = endlag_timer.retime(recovery_left, endlag_multiplier)
+	struggle_cooldown = struggle_timer.retime(struggle_cooldown, cooldown_multiplier)
+	for slot in range(cooldowns.size()):
+		var timer := cooldown_timers[slot]
+		if cooldowns[slot] > 0 and timer.total > 0:
+			cooldowns[slot] = timer.retime(cooldowns[slot], cooldown_multiplier)
+			cooldown_totals[slot] = timer.total
+	if break_left > 0 and break_timer.total > 0:
+		break_left = break_timer.retime(break_left, break_multiplier)
+		if break_pose_start > 0:
+			break_pose_start = roundi(float(break_pose_start) * break_timer.total / break_total)
+		break_total = break_timer.total
+
+
 static func bias(value: float, reference: float) -> float:
 	return (value - reference) / (value + reference)
 
@@ -482,6 +632,10 @@ func charging_gold() -> bool:
 
 
 func grounded() -> bool:
+	if HeldItems.grounds_holder(self):
+		return true
+	if HeldItems.levitates_holder(self):
+		return false
 	return not flight_active() and is_zero_approx(height)
 
 
@@ -493,9 +647,34 @@ func height_action_active() -> bool:
 	return jump_clock >= 0 or flight_active()
 
 
+const GROUNDED_ONLY_STATUS := ["splash", "ingrain"]
+
 func can_start_move_at_height(move: Dictionary) -> bool:
-	return not height_action_active() or move.get("aerial", false) or (
-		flight_active() and move.get("flight_dash", false))
+	if not height_action_active():
+		return true
+	if move.get("aerial", false):
+		return true
+	if not flight_active():
+		return false
+	if move.get("flight_dash", false):
+		return true
+	# 可飞行形态在飞行状态中可使用不依赖地面的招式；跳跃中的非飞行形态
+	# 仍只允许 aerial，依赖地面的招式继续按原限制拦截。
+	return species.get("can_fly", false) and is_flight_compatible(move)
+
+
+func is_flight_compatible(move: Dictionary) -> bool:
+	if move.get("flight_incompatible", false) or move.get("grounded_only", false):
+		return false
+	if move.get("aerial", false) or move.get("flight_dash", false):
+		return true
+	if move.has("slam_leap") or String(move.get("kind", "")) == "ground":
+		return false
+	if String(move.get("type", "")) == "ground":
+		return false
+	if String(move.get("status_effect", "")) in GROUNDED_ONLY_STATUS:
+		return false
+	return true
 
 
 func is_flight_dashing() -> bool:
@@ -508,7 +687,7 @@ func can_start_height_action() -> bool:
 
 
 func start_height_action(frame_number: int) -> void:
-	if species.get("can_fly", false):
+	if species.get("can_fly", false) and not HeldItems.grounds_holder(self):
 		flight_state = FlightState.FLYING
 		flight_started = frame_number
 	else:
@@ -666,6 +845,8 @@ func update_dragon_rush_lift(frame_number: int, remaining: float, close_frames: 
 
 
 func update_height(frame_number: int) -> void:
+	if flight_state == FlightState.FLYING and HeldItems.grounds_holder(self):
+		begin_descent(frame_number)
 	if flight_state == FlightState.FLYING:
 		if not is_flight_dashing():
 			height = move_toward(height, FLIGHT_HEIGHT, FLIGHT_HEIGHT / FLIGHT_TAKEOFF_FRAMES)
@@ -704,7 +885,7 @@ func finish_frame(was_broken: bool, took_hit: bool, frame_number := -1, holding_
 	elif is_zero_approx(stamina):
 		# A locked dash resolves before a stamina break can stop movement.
 		if not has_locked_dash_armor():
-			break_total = ceili(1.45 * 60.0 / recovery_multiplier)
+			break_total = break_timer.start(87.0, break_multiplier)
 			break_left = break_total
 			break_pose_start = 0
 			dodge_clock = -1

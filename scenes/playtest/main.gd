@@ -8,17 +8,37 @@ const Battle = preload("res://scenes/playtest/battle.tscn")
 const Roster = preload("res://scripts/playtest/roster.gd")
 const FirstEncounter = preload("res://scripts/first_encounter.gd")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
+const TrainerCatalog = preload("res://scripts/playtest/trainer_catalog.gd")
+const EndlessTrainers = preload("res://scripts/playtest/endless_trainer_catalog.gd")
+const EndlessRules = preload("res://scripts/playtest/endless_rules.gd")
 const BATTLE_MUSIC_PATH := "res://assets/audio/battle-bgm.ogg"
 
 var current_view: Node
 var player_id := 252
 var player_ability_id := 0
 var opponent_id := 0
+## 对手训练家素材 ID；旧试玩每局由独立随机源抽取，再战避开上一人物。
+var opponent_trainer_id := ""
+var forced_opponent_trainer_id := ""
+var _last_trainer_person_key := ""
+var _trainer_rng: RandomNumberGenerator
 var allow_launcher_return := false
 var dex_only := false
 var player_team_ids: Array[int] = []
 var player_items: Dictionary = {}
 var team_abilities: Dictionary = {}
+## 正式大厅传入的只读入场快照；为空时保持原试玩/开发路径。
+var formal_snapshot: Dictionary = {}
+## 无尽挑战车轮战。设置后在 _ready 直接开始首场，不经过旧选队页。
+var endless_mode := false
+var endless_seed := -1
+var endless_streak := 0
+var endless_best := 0
+var endless_round := 0
+var endless_trainer_name := ""
+var _endless_last_trainer_person := ""
+var _endless_rng: RandomNumberGenerator
+var _endless_returning := false
 
 @onready var battle_music: AudioStreamPlayer = $BattleMusic
 
@@ -29,7 +49,57 @@ func _ready() -> void:
 		if music != null:
 			music.loop = true
 			battle_music.stream = music
+	_trainer_rng = TrainerCatalog.make_rng()
+	if endless_mode:
+		_start_endless_run()
+		return
+	if not formal_snapshot.is_empty():
+		_show_selection()
+		return
+	if _apply_command_line_overrides():
+		_show_battle()
+		return
 	_show_selection()
+
+
+## 仅用于验收/回归的命令行入口：--opponent-trainer=<素材ID> --auto-battle
+func _apply_command_line_overrides() -> bool:
+	var auto_battle := false
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--opponent-trainer="):
+			forced_opponent_trainer_id = arg.trim_prefix("--opponent-trainer=").strip_edges()
+		elif arg.begins_with("--player="):
+			player_id = int(arg.trim_prefix("--player="))
+		elif arg.begins_with("--opponent="):
+			opponent_id = int(arg.trim_prefix("--opponent="))
+		elif arg == "--auto-battle":
+			auto_battle = true
+	if not Roster.selectable(player_id): player_id = 252
+	if opponent_id != 0 and not Roster.selectable(opponent_id): opponent_id = 0
+	if auto_battle and opponent_id == 0:
+		opponent_id = 257
+	return auto_battle
+
+
+# Isolated fixtures, never persisted in team selection or story saves.
+func _unhandled_key_input(event: InputEvent) -> void:
+	if dex_only or not formal_snapshot.is_empty() or current_view.scene_file_path != Selection.resource_path: return
+	if not event.is_pressed() or event.is_echo() or event.keycode not in [KEY_F8,KEY_F9,KEY_F10]: return
+	get_viewport().set_input_as_handled()
+	_terrain_trial(event.keycode == KEY_F9,event.keycode == KEY_F10)
+
+func _terrain_trial(second: bool, legacy := false) -> void:
+	var battle := Battle.instantiate()
+	battle.terrain_trial = true
+	battle.legacy_trial = legacy
+	battle.exit_requested.connect(_show_selection)
+	battle.rematch_requested.connect(_terrain_trial.bind(second,legacy))
+	battle.launcher_requested.connect(func(): launcher_requested.emit())
+	_change_view(battle)
+	var first: Array[int] = [405,812,282,475,376,460]
+	var other: Array[int] = [252,389,448,358,478,462]
+	battle.setup_teams(other if second else first,first if second else other,Roster.DEFAULT_NATURE)
+	if battle_music.stream != null: battle_music.play()
 
 
 func _exit_tree() -> void:
@@ -42,12 +112,28 @@ func _show_selection() -> void:
 	selection.show_launcher_return = allow_launcher_return or dex_only
 	selection.dex_only = dex_only
 	selection.team_mode = allow_launcher_return and not dex_only
-	selection.set_team(player_team_ids, player_items, team_abilities)
+	if not formal_snapshot.is_empty():
+		_load_formal_team()
+		selection.formal_mode = true
+		selection.set_team(player_team_ids, {}, team_abilities)
+	else:
+		selection.set_team(player_team_ids, player_items, team_abilities)
 	selection.details_requested.connect(_show_details)
 	selection.team_confirmed.connect(_start_team_match)
 	selection.launcher_requested.connect(func(): launcher_requested.emit())
 	selection.select_fighter(player_id)
 	_change_view(selection)
+
+
+func _load_formal_team() -> void:
+	player_team_ids.clear()
+	team_abilities.clear()
+	player_items.clear()
+	for member: Dictionary in formal_snapshot.members:
+		var runtime := int(member.species_id)
+		player_team_ids.append(runtime)
+		team_abilities[runtime] = int(member.ability_id)
+	player_id = player_team_ids[0] if not player_team_ids.is_empty() else 252
 
 
 func _show_details(id: int, individual: Dictionary = {}) -> void:
@@ -64,7 +150,7 @@ func _show_details(id: int, individual: Dictionary = {}) -> void:
 		player_ability_id = slots.default
 	var ability_choices: Array[Dictionary] = []
 	var included := {}
-	for slot: String in ["default", "secondary", "hidden"]:
+	for slot: String in slots:
 		var ability_id: int = slots[slot]
 		if ability_id == 0 or included.has(ability_id):
 			continue
@@ -105,6 +191,15 @@ func ability_detail(ability: String) -> String:
 
 
 func _describe_move(move: Dictionary) -> String:
+	match move.get("name",""):
+		"青草滑梯": return "青草场地接地时获得先制，起手时间减半。"
+		"薄雾炸裂": return "引爆周围区域，使用后自己倒下。薄雾场地接地时威力提高至150。"
+		"广域战力": return "发射追踪弹。精神场地接地时威力提高至120，另享受场地加成。"
+		"冰旋": return "近身旋击命中后破坏场地，保留天气。"
+		"电气场地": return "接地者电招式增强30%，防止睡眠与瞌睡。持续50秒。"
+		"青草场地": return "接地者草招式增强30%，每10秒回复最大HP的1/16，地震等威力减半。持续50秒。"
+		"精神场地": return "接地者超能力招式增强30%，免受对手先制攻击。持续50秒。"
+		"薄雾场地": return "接地者防止新异常与混乱，受到的龙属性伤害减半。持续50秒。"
 	match move.get("legendary_fx", ""):
 		"judgment": return "属性随携带的石板改变。锁定落点后 %d 帧降下光砾，光圈内结算一次。" % move.fall_frames
 		"origin_pulse": return "向前发射扇形扩张的水之脉冲，多束重叠时也只命中一次。"
@@ -164,7 +259,91 @@ func _start_match(id: int) -> void:
 	_show_battle()
 
 
+func _start_endless_run() -> void:
+	if formal_snapshot.is_empty():
+		push_error("无尽挑战缺少正式对战快照")
+		launcher_requested.emit()
+		return
+	endless_streak = 0
+	endless_best = 0
+	endless_round = 0
+	_endless_last_trainer_person = ""
+	_endless_returning = false
+	_endless_rng = RandomNumberGenerator.new()
+	if endless_seed >= 0:
+		_endless_rng.seed = endless_seed
+	else:
+		_endless_rng.randomize()
+	_load_formal_team()
+	_begin_endless_battle()
+
+
+func _begin_endless_battle() -> void:
+	if formal_snapshot.is_empty() or player_team_ids.is_empty() or _endless_rng == null:
+		return
+	var picked_trainer := EndlessTrainers.draw(_endless_rng, _endless_last_trainer_person)
+	if picked_trainer.is_empty():
+		push_error("无尽挑战没有可用的 NPC 立绘")
+		_return_to_lobby_from_endless()
+		return
+	var opponents := EndlessRules.draw_team(_endless_rng, EndlessRules.TEAM_SIZE)
+	if opponents.size() != EndlessRules.TEAM_SIZE:
+		push_error("无尽挑战未能生成六人对手队伍")
+		_return_to_lobby_from_endless()
+		return
+	_endless_last_trainer_person = String(picked_trainer.person_key)
+	endless_round += 1
+	endless_trainer_name = String(picked_trainer.name)
+	var battle := Battle.instantiate()
+	battle.endless_mode = true
+	battle.endless_round = endless_round
+	battle.endless_streak = endless_streak
+	battle.endless_trainer_name = endless_trainer_name
+	battle.opponent_trainer_id = String(picked_trainer.id)
+	battle.opponent_trainer_profile = picked_trainer.duplicate(true)
+	battle.get_node("Arena").dusk = _endless_rng.randi_range(0, 1) == 1
+	battle.exit_requested.connect(_return_to_lobby_from_endless)
+	battle.rematch_requested.connect(_on_endless_rematch.bind(battle))
+	battle.launcher_requested.connect(_return_to_lobby_from_endless)
+	_change_view(battle)
+	var chosen_formal: Array[int] = []
+	for member: Dictionary in formal_snapshot.members:
+		chosen_formal.append(int(member.ability_id))
+	var no_enemy_abilities: Array[int] = []
+	var enemy_level := EndlessRules.average_member_level(formal_snapshot)
+	battle.setup_teams(player_team_ids, opponents, Roster.DEFAULT_NATURE, chosen_formal,
+		no_enemy_abilities, {}, {}, formal_snapshot.members, enemy_level)
+	if not battle_music.playing and battle_music.stream != null:
+		battle_music.play()
+
+
+func _on_endless_rematch(battle: Node) -> void:
+	if not is_instance_valid(battle) or not battle.endless_mode or current_view != battle:
+		return
+	if String(battle.result) == "你赢了":
+		endless_streak += 1
+		endless_best = maxi(endless_best, endless_streak)
+	else:
+		endless_best = maxi(endless_best, endless_streak)
+		endless_streak = 0
+		endless_round = 0
+	_begin_endless_battle()
+
+
+func _return_to_lobby_from_endless() -> void:
+	if _endless_returning:
+		return
+	_endless_returning = true
+	launcher_requested.emit()
+
+
 func _show_battle() -> void:
+	# 每局重新抽取敌方训练家；独立 RNG，不影响队伍、战斗或 AI 随机流。
+	if _trainer_rng == null:
+		_trainer_rng = TrainerCatalog.make_rng()
+	var picked_trainer := TrainerCatalog.draw(_trainer_rng, _last_trainer_person_key, forced_opponent_trainer_id)
+	opponent_trainer_id = String(picked_trainer.get("id", ""))
+	_last_trainer_person_key = String(picked_trainer.get("person_key", ""))
 	var opponents: Array[int] = []
 	if not player_team_ids.is_empty():
 		for species in Roster.all():
@@ -177,12 +356,20 @@ func _show_battle() -> void:
 		opponents.shuffle()
 		opponents.resize(6)
 	var battle := Battle.instantiate()
+	battle.opponent_trainer_id = opponent_trainer_id
 	battle.get_node("Arena").dusk = randi_range(0, 1) == 1
 	battle.exit_requested.connect(_show_selection)
 	battle.rematch_requested.connect(_show_battle)
 	battle.launcher_requested.connect(func(): launcher_requested.emit())
 	_change_view(battle)
-	if player_team_ids.is_empty():
+	if not formal_snapshot.is_empty():
+		var chosen_formal: Array[int] = []
+		var no_enemy_abilities: Array[int] = []
+		for member: Dictionary in formal_snapshot.members:
+			chosen_formal.append(int(member.ability_id))
+		battle.setup_teams(player_team_ids, opponents, Roster.DEFAULT_NATURE, chosen_formal,
+			no_enemy_abilities, {}, {}, formal_snapshot.members)
+	elif player_team_ids.is_empty():
 		battle.setup(player_id, opponent_id, Roster.DEFAULT_NATURE, player_ability_id)
 	else:
 		var defaults: Array[int] = []
@@ -197,9 +384,19 @@ func _show_battle() -> void:
 func _start_team_match(ids: Array[int]) -> void:
 	if ids.size() != 6:
 		return
+	if not formal_snapshot.is_empty():
+		# 旧选队页只确认已拥有阵容；入场数据仍取正式快照，不能从该页新增、换特性或装备道具。
+		var expected: Array[int] = []
+		for member: Dictionary in formal_snapshot.members:
+			expected.append(int(member.species_id))
+		if ids != expected:
+			return
+		player_id = ids[0]
+		_show_battle()
+		return
 	var unique := {}
 	for id in ids:
-		if unique.has(id) or Roster.get_species(id).is_empty():
+		if unique.has(id) or not Roster.selectable(id):
 			return
 		unique[id] = true
 	team_abilities = current_view.team_abilities.duplicate()

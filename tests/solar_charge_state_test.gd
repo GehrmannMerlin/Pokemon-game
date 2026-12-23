@@ -100,8 +100,7 @@ func _two_presses() -> bool:
 	var hp := int(b.enemy.hp)
 	var energy := f.stamina
 	var key := "battle_skill_%d" % (slot + 1)
-	var full_cd := ceili((1.0 + .075 * f.moves[slot].power) * (1.0 - .35 * Fighter.bias(
-		f.panel[5], Fighter.REFERENCE_SPEED)) / b.STEP)
+	var full_cd := ceili((1.0 + .075 * f.moves[slot].power) * clampf(pow(f.panel[5] / 100.0, -0.15), 0.65, 1.50) / b.STEP)
 	b.ai_attack_pause = 9999
 	Input.action_press(key)
 	if not Input.is_action_just_pressed(key): await process_frame
@@ -254,7 +253,7 @@ func _damage(weather: String) -> int:
 	if weather != "": b.weather.start(weather, b.frame_number)
 	b.advance(Vector2.ZERO, false, [slot])
 	if weather == "sun":
-		_check(f.windup_left == ceili(.18 * (1.0 - .25 * f.speed_bias) * 60.0), "sunny single short cast")
+		_check(f.windup_left == ceili(.18 * f.windup_multiplier * 60.0), "sunny single short cast")
 	else:
 		_windup(b, f)
 		_check(f.solar_charge.slot == slot and f.pp_spent[slot] == 0, weather + " stores first slot")

@@ -93,9 +93,9 @@ func _play(mode: String, id := 143) -> void:
 	var origin := f.position
 	var initial_target := e.position
 	var pp := int(f.pp_left[slot])
-	var recovery := ceili(float(move.recovery) * (1.0 - .35 * f.speed_bias) * 60.0)
+	var recovery := ceili(float(move.recovery) * f.endlag_multiplier * 60.0)
 	var cooldown := ceili((1.0 + .075 * float(move.power)) *
-		(1.0 - .35 * Fighter.bias(f.panel[5], Fighter.REFERENCE_SPEED)) / b.STEP)
+		clampf(pow(f.panel[5] / 100.0, -0.15), 0.65, 1.50) / b.STEP)
 	var commit := Vector2.ZERO
 	var radius := 0.0
 	var landings := 0

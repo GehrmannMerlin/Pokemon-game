@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "3.0",
+  "name": "attack",
+  "sourceSize": [
+    160,
+    160
+  ],
+  "sourceAnchor": [
+    80.0,
+    99.0
+  ],
+  "inputFrameSize": [
+    160,
+    160
+  ],
+  "sourceRect": [
+    0.0,
+    0.0,
+    160.0,
+    160.0
+  ],
+  "sourceRectFormat": "x,y,width,height",
+  "encodedSize": [
+    160,
+    160
+  ],
+  "contentSize": [
+    160,
+    160
+  ],
+  "encodedAnchor": [
+    80.0,
+    99.0
+  ],
+  "registration": {
+    "mode": "preserved",
+    "legacyMode": "preserved-source-canvas"
+  },
+  "fps": 20.0,
+  "fpsRational": "20/1",
+  "frameCount": 14,
+  "durationSeconds": 0.7,
+  "loop": false,
+  "reviewStatus": "needs-visual-review",
+  "hitEvents": [],
+  "poster": {
+    "file": "attack-poster.png",
+    "bytes": 5678,
+    "sha256": "eae6174162610e103ea799b6bbc89942cb75ea10ad9091e3f363fa21b56dfc50"
+  },
+  "fallback": {
+    "type": "png-atlas",
+    "cellSize": [
+      160,
+      160
+    ],
+    "pages": [
+      {
+        "file": "attack-atlas-00.png",
+        "bytes": 27034,
+        "sha256": "ac21c00ca2eafda7f7c5a4c16d71a59fadbde87d6171f6c49ee73fc7f5f2612d",
+        "firstFrame": 0,
+        "frameCount": 14,
+        "columns": 8
+      }
+    ]
+  },
+  "qa": {
+    "status": "needs-visual-review",
+    "method": "engine_export package: forge_matte.matte_qa key-residue gate on every packaged source frame (alpha <= 16 cleared, D18; key from flag, D17); body-bounds and premultiplied seam diagnostics; selection, registration and review bound by sha256; forge_av encoders verify packet counts and keyframes; every encoded file is decoded completely",
+    "notProven": [
+      "Visual identity, contact and gait quality: a low seam ratio or stable bounds do not prove a seamless cycle or a planted foot.",
+      "Playback of the encoded files: run engine_export.py verify to decode them and compare them with the atlas, then validate_animation.py.",
+      "Browser, Safari, WebGL or iPhone playback, decoder throughput and memory on target devices.",
+      "Key-residue thresholds were set on one clip (report v2); unusual keys or costumes need a look."
+    ],
+    "checks": [
+      {
+        "id": "opaque_key_px",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "outer_ring_spill_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "semitransparent_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "enclosed_key_pockets",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "blank_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "edge_touch_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "selection_hashes",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "registration",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "fps_cap",
+        "status": "pass",
+        "value": "20/1",
+        "threshold": "60/1"
+      },
+      {
+        "id": "review_verdict",
+        "status": "needs-visual-review",
+        "value": null,
+        "threshold": "accepted"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "frame_0000.png",
+        "sha256": "eae6174162610e103ea799b6bbc89942cb75ea10ad9091e3f363fa21b56dfc50",
+        "bytes": 5678
+      },
+      {
+        "path": "frame_0001.png",
+        "sha256": "677da118a3b214cfa837f5dfb3253494bdb2bcf630f3f23fd5d888f96f584051",
+        "bytes": 5552
+      },
+      {
+        "path": "frame_0002.png",
+        "sha256": "ee4a7a73afa56ba6657b6ed74df96b3bb87e301bb2d443b691fbd15062cfadeb",
+        "bytes": 5363
+      },
+      {
+        "path": "frame_0003.png",
+        "sha256": "761a5d178ab5311e964d698010f32738c4978f28d34bd9c20a032c0c3108a161",
+        "bytes": 5324
+      },
+      {
+        "path": "frame_0004.png",
+        "sha256": "85bfed1f80f2ddee6d49bc8ebdee8d96804501a228b884b3441cf1642c901ec7",
+        "bytes": 5647
+      },
+      {
+        "path": "frame_0005.png",
+        "sha256": "770f56c104cf46693df4a7bdb29a007b5c14b0a89db3e95f7ad323a6b206ad9a",
+        "bytes": 6003
+      },
+      {
+        "path": "frame_0006.png",
+        "sha256": "cc94448d42dd0508a4fa77ce5995b30b5d325e29abba1ce09928288ecfb5dfe5",
+        "bytes": 6165
+      },
+      {
+        "path": "frame_0007.png",
+        "sha256": "87e39c378328795612dd33870f3bf94d5625ef7a6623b0cc98faf9110a9cbf28",
+        "bytes": 6102
+      },
+      {
+        "path": "frame_0008.png",
+        "sha256": "40d63313ed47f384e473bf84299ce5180802f5e672bbe7ae5185bcc272270a22",
+        "bytes": 6116
+      },
+      {
+        "path": "frame_0009.png",
+        "sha256": "cd6ba12a4a070941c8e82f0dd3a9d1e8d7c161abf2e064fe3602d98828c5188b",
+        "bytes": 6092
+      },
+      {
+        "path": "frame_0010.png",
+        "sha256": "62c42abf481d7b5ec24cb8922561b32291cb53554981907f4901846cf3df8b31",
+        "bytes": 5997
+      },
+      {
+        "path": "frame_0011.png",
+        "sha256": "efeb8cf95d2a2d79a41264e392330d7a4225c26d08a66fc5c8f79148c543cc29",
+        "bytes": 5698
+      },
+      {
+        "path": "frame_0012.png",
+        "sha256": "0b2d869e59d80024422360209f5e03ea917c03c36ab47cd4c4393d9275869daa",
+        "bytes": 5635
+      },
+      {
+        "path": "frame_0013.png",
+        "sha256": "eae6174162610e103ea799b6bbc89942cb75ea10ad9091e3f363fa21b56dfc50",
+        "bytes": 5678
+      }
+    ],
+    "outputs": [
+      {
+        "path": "attack-poster.png",
+        "sha256": "eae6174162610e103ea799b6bbc89942cb75ea10ad9091e3f363fa21b56dfc50",
+        "bytes": 5678
+      },
+      {
+        "path": "attack-atlas-00.png",
+        "sha256": "ac21c00ca2eafda7f7c5a4c16d71a59fadbde87d6171f6c49ee73fc7f5f2612d",
+        "bytes": 27034
+      }
+    ],
+    "tool": {
+      "name": "engine_export.py",
+      "version": "0.7.0"
+    },
+    "loopRequested": false,
+    "frameCount": 14,
+    "durationSeconds": 0.7,
+    "blankFrames": [],
+    "edgeTouchFrames": [],
+    "boundsBottomSpanPx": 22,
+    "boundsCenterXSpanPx": 28.5,
+    "seamPremultipliedMAE": 0.0,
+    "adjacentMedianMAE": 0.018662,
+    "seamToMedianRatio": 0.0,
+    "adjacentMaxMAE": 0.041033,
+    "notes": [
+      "Bounds bottom is a contact-drift proxy, not a tracked foot/root.",
+      "A similar first/last frame does not prove a seamless cycle or stable identity.",
+      "Airborne poses may legitimately change bottom position; review at runtime scale."
+    ],
+    "allowKeyResidue": false,
+    "keySource": "flag"
+  },
+  "inputFrames": [
+    {
+      "file": "frame_0000.png",
+      "bytes": 5678,
+      "sha256": "eae6174162610e103ea799b6bbc89942cb75ea10ad9091e3f363fa21b56dfc50"
+    },
+    {
+      "file": "frame_0001.png",
+      "bytes": 5552,
+      "sha256": "677da118a3b214cfa837f5dfb3253494bdb2bcf630f3f23fd5d888f96f584051"
+    },
+    {
+      "file": "frame_0002.png",
+      "bytes": 5363,
+      "sha256": "ee4a7a73afa56ba6657b6ed74df96b3bb87e301bb2d443b691fbd15062cfadeb"
+    },
+    {
+      "file": "frame_0003.png",
+      "bytes": 5324,
+      "sha256": "761a5d178ab5311e964d698010f32738c4978f28d34bd9c20a032c0c3108a161"
+    },
+    {
+      "file": "frame_0004.png",
+      "bytes": 5647,
+      "sha256": "85bfed1f80f2ddee6d49bc8ebdee8d96804501a228b884b3441cf1642c901ec7"
+    },
+    {
+      "file": "frame_0005.png",
+      "bytes": 6003,
+      "sha256": "770f56c104cf46693df4a7bdb29a007b5c14b0a89db3e95f7ad323a6b206ad9a"
+    },
+    {
+      "file": "frame_0006.png",
+      "bytes": 6165,
+      "sha256": "cc94448d42dd0508a4fa77ce5995b30b5d325e29abba1ce09928288ecfb5dfe5"
+    },
+    {
+      "file": "frame_0007.png",
+      "bytes": 6102,
+      "sha256": "87e39c378328795612dd33870f3bf94d5625ef7a6623b0cc98faf9110a9cbf28"
+    },
+    {
+      "file": "frame_0008.png",
+      "bytes": 6116,
+      "sha256": "40d63313ed47f384e473bf84299ce5180802f5e672bbe7ae5185bcc272270a22"
+    },
+    {
+      "file": "frame_0009.png",
+      "bytes": 6092,
+      "sha256": "cd6ba12a4a070941c8e82f0dd3a9d1e8d7c161abf2e064fe3602d98828c5188b"
+    },
+    {
+      "file": "frame_0010.png",
+      "bytes": 5997,
+      "sha256": "62c42abf481d7b5ec24cb8922561b32291cb53554981907f4901846cf3df8b31"
+    },
+    {
+      "file": "frame_0011.png",
+      "bytes": 5698,
+      "sha256": "efeb8cf95d2a2d79a41264e392330d7a4225c26d08a66fc5c8f79148c543cc29"
+    },
+    {
+      "file": "frame_0012.png",
+      "bytes": 5635,
+      "sha256": "0b2d869e59d80024422360209f5e03ea917c03c36ab47cd4c4393d9275869daa"
+    },
+    {
+      "file": "frame_0013.png",
+      "bytes": 5678,
+      "sha256": "eae6174162610e103ea799b6bbc89942cb75ea10ad9091e3f363fa21b56dfc50"
+    }
+  ],
+  "runtimeNotes": [
+    "Game logic owns hit timings, damage and root motion.",
+    "Packed MP4 has no native alpha; reconstruct RGB and alpha before displaying.",
+    "Keep sourceSize/sourceAnchor for world geometry when selecting smaller media.",
+    "Use the PNG poster until a decoded first frame exists; preload only current scene actions.",
+    "Packed halves are padded to even sizes: crop RGB at (0, 0, width, height) and alpha (red) at (halfWidth, 0, width, height).",
+    "durationsMs is the timeline; fps/fpsRational is the constant rate of the video transports."
+  ],
+  "sourceIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "durationsMs": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "loopPolicy": "oneshot",
+  "events": [],
+  "sampling": "nearest",
+  "pixelArt": true,
+  "provenanceFile": "provenance.json",
+  "artSource": "video",
+  "placeholder": false
+}

@@ -5,6 +5,10 @@ signal rematch_requested
 signal launcher_requested
 
 const Roster = preload("res://scripts/playtest/roster.gd")
+const HeldItems = preload("res://scripts/playtest/held_items.gd")
+const HeldItemRules = preload("res://scripts/playtest/held_item_rules.gd")
+const ItemAbilityRules = preload("res://scripts/playtest/item_ability_rules.gd")
+const PokemonWeights = preload("res://scripts/playtest/pokemon_weights.gd")
 const StatusMoveArt = preload("res://scenes/playtest/status_move_art.gd")
 const BulldozeArea = preload("res://scenes/playtest/bulldoze_area.gd")
 const DischargeArt = preload("res://scenes/playtest/discharge_art.gd")
@@ -92,14 +96,17 @@ const OPEN_SOUND := Sfx.BALL_OPEN
 ## （见 `_present_hit_contact`）。三段各自负责一个时刻，互不重叠。
 const DAMAGE_LEVEL_FACTOR := floorf(2.0 * Roster.PLAYTEST_LEVEL / 5.0) + 2.0
 const TrainerEntrance = preload("res://scenes/playtest/trainer_entrance.gd")
-const TRAINER_SHEETS := [
-	preload("res://assets/trainers/sprites/protagonist-male-chibi-idle-4dir.png"),
-	preload("res://assets/trainers/sprites/protagonist-female-chibi-idle-4dir.png"),
-]
+const TrainerCatalog = preload("res://scripts/playtest/trainer_catalog.gd")
+const FieldTrainerCatalog = preload("res://scripts/playtest/battle_field_trainer_catalog.gd")
 const TRAINER_EDGES := [
 	Vector2(FLOOR.position.x - 22.0, ArenaArt.SIZE.y * 0.5),
 	Vector2(ArenaArt.SIZE.x - FLOOR.position.x + 22.0, ArenaArt.SIZE.y * 0.5),
 ]
+## 正面特写里的可见立绘高度（世界单位）。24 比场边看台第一级台阶（31）小，
+## 保持地图小人与场馆的世界比例，再靠窄视场镜头放大到正常立绘占比。
+const ENTRANCE_PORTRAIT_WORLD_HEIGHT := 24.0
+## 与原大立绘相同的 64% 画高；人物和看台一起被镜头放大，彼此比例不变。
+const ENTRANCE_PORTRAIT_SCREEN_FRACTION := 0.64
 const RANGED_KINDS := ["projectile", "homing"]
 const RANGED_CLASH_FRAMES := 150
 const CLASH_PRESSURE_FRAMES := [29, 87, 108]
@@ -205,8 +212,12 @@ const AERIAL_ACE_ICE := Color("#a4e7ff")
 const AERIAL_ACE_BLUE := Color("#57addc")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
 const Conditions = preload("res://scripts/playtest/conditional_abilities.gd")
+const CriticalHitRules = preload("res://scripts/playtest/critical_hit_rules.gd")
+const Tempo = preload("res://scripts/playtest/tempo_abilities.gd")
+const SwitchTrap = preload("res://scripts/playtest/switch_trap_rules.gd")
+const EntryScout = preload("res://scripts/playtest/entry_scout_rules.gd")
 const BattleWeather = preload("res://scenes/playtest/battle_weather.gd")
-const WeatherEffect = preload("res://scenes/playtest/battle_weather_effect.gd")
+const EnvironmentLayer = preload("res://scenes/playtest/environment_layer.gd")
 const STAGE_LABELS := {"attack": "物攻", "defense": "物防", "special_attack": "特攻",
 	"special_defense": "特防", "speed": "速度", "accuracy": "命中", "evasion": "闪避"}
 const TYPES := {
@@ -239,6 +250,11 @@ var player_party: Array[Fighter] = []
 var enemy_party: Array[Fighter] = []
 var player_party_slot := 0
 var enemy_party_slot := 0
+## 无尽挑战车轮战：由 main.gd 在每场开战前设置，只影响结算文案与 HUD 按钮。
+var endless_mode := false
+var endless_round := 0
+var endless_streak := 0
+var endless_trainer_name := ""
 const SWITCH_COOLDOWN := 180
 var switch_left := 0
 var _slow_swap_tick := false
@@ -249,8 +265,11 @@ var ice_beams: Array[IceBeamEffect] = []
 var flame_charges: Dictionary[Fighter, FlameChargeEffect] = {}
 var liquidations: Dictionary[Fighter, LiquidationEffect] = {}
 const Rules = preload("res://scripts/playtest/advanced_abilities.gd")
+const Training = preload("res://scripts/training_stats.gd")
 var _transformed: Dictionary[Fighter, Dictionary] = {}
 var _screens := [{},{}]
+## Barrier set frame totals, parallel to _screens remaining frames.
+var _screen_totals := [{},{}]
 var _four_events: Array[Dictionary] = []
 var _five_events: Array[Dictionary] = []
 var _five_trails: Dictionary = {}
@@ -279,15 +298,54 @@ var _status_screen_hit := [-1, -1]
 var _status_screen_direction := [Vector2.RIGHT, Vector2.LEFT]
 var _damp_notice := 0
 var _deferred_entries: Array[Fighter] = []
+## Entry scouting (#107/#108/#119): independent RNG, per-presence progress,
+## deferred opponent checks and the sequential HUD notice queue.
+var scout_rng := RandomNumberGenerator.new()
+var scout_events: Array[Dictionary] = []
+var scout_notices: Array[Dictionary] = []
+var _pending_scouts: Array[Dictionary] = []
+var _presence_serial: Dictionary = {}
+var _environment_entries: Dictionary = {}
+var _scout_done: Dictionary = {}
+var _scout_notice_serial := 0
 var _base_speeds: Dictionary[Fighter, int] = {}
+const Terrain = preload("res://scenes/playtest/battle_terrain.gd")
+const TerrainArt = preload("res://scenes/playtest/terrain_art.gd")
+var terrain := Terrain.new()
+var terrain_trial := false
+var legacy_trial := false
+var _exploding: Array[Fighter] = []
+var _ice_spinners: Array[Fighter] = []
 var weather := BattleWeather.new()
 var condition_rng := RandomNumberGenerator.new()
+## Independent RNG for critical-hit rolls so accuracy/secondary sequences stay intact.
+var crit_rng := RandomNumberGenerator.new()
+var _stepping_swaps := false
 var _pending_fire: Array[Fighter] = []
 var _pending_markers: Array[Dictionary] = []
+var _pending_mirror_herb: Array[Dictionary] = []
+var _mental_herb_frame_clears: Array[Fighter] = []
+var _item_swap_requests: Array[Dictionary] = []
+var grip_claw_contrast := false
 var hit_rng := RandomNumberGenerator.new()
+var _held_item_event_serial := 0
+var held_item_event_log: Array[Dictionary] = []
+## Held-item consumption/transfer/pickup lifecycle and five item abilities
+## (#053 Pickup, #060 Sticky Hold, #124 Pickpocket, #139 Harvest, #170 Magician).
+var item_ability_rules := ItemAbilityRules.new()
+## Independent RNG for Harvest probability and equal-speed boundary ordering;
+## never advances hit/condition/crit/AI sequences.
+var item_ability_rng := RandomNumberGenerator.new()
+var _item_event_window_override := -1
+var _item_casts: Dictionary = {}
 var _pending_stages: Array[Dictionary] = []
 var _pending_weather: Array[Dictionary] = []
+var environment_rng := RandomNumberGenerator.new()
 var _pending_transforms: Array[Dictionary] = []
+var _endure_guard := [-1, -1]
+var _mist_until := [0, 0]
+var _magic_coat_until := [-1, -1]
+var _hazards: Array = [{}, {}]
 var _resolving_frame := false
 var _frame_weather := ""
 var bursts: Array[Dictionary] = []
@@ -322,7 +380,8 @@ var fire_blast_effects := Node2D.new()
 var water_gun_effects := Node2D.new()
 var seed_bomb_effects := Node2D.new()
 var leaf_storm_effects := Node2D.new()
-var weather_effects := Node2D.new()
+var weather_effects := EnvironmentLayer.new()
+var field_effects := EnvironmentLayer.new()
 var blizzard_effects := Node2D.new()
 var _blizzard_weather := 0.0
 var power_whip_effects := Node2D.new()
@@ -352,15 +411,28 @@ var world_view := ArenaPerspective.new()
 var _bond_cinematic: BondCinematic
 var _bond_facing := Vector2.DOWN
 var _trainer_sprites: Array[Sprite3D] = []
+## 场边普通站立时的侧身游戏小人；登场横幅、特写和换人演出仍用原训练家立绘。
+var _field_trainers: Array[Sprite3D] = []
 var _clicked_skill_slots := 0
 var _buffered_jump := false
 var _buffered_dodge := false
 var _trainer_entrance: TrainerEntrance
 var _entrance_time := -1.0
 var _skip_entrance_requested := false
-var _entrance_cry_team := -1
 var _entrance_throw_team := -1
+var _entrance_cry_team := -1
+var _entrance_throw_done := [false, false]
+var _entrance_reveal_done := [false, false]
+var _entrance_voices: Array[AudioStreamPlayer] = []
 var _entrance_lob: AudioStreamPlayer
+var _entrance_camera_active := false
+var _entrance_field_view := false
+## 对手训练家素材 ID；由 main.gd 每局用独立随机源选定后传入。
+var opponent_trainer_id := ""
+## 无尽挑战可直接传入已解析的对手档案（既有动画素材或静态立绘）。
+var opponent_trainer_profile: Dictionary = {}
+var _player_trainer_profile: Dictionary = {}
+var _opponent_trainer_profile: Dictionary = {}
 ## 每队当前在场精灵是否已经播过失去战斗能力音效；换人上场后复位。
 var _faint_announced := [false, false]
 
@@ -395,9 +467,14 @@ func setup(player_id: int, enemy_id: int, nature: StringName = Roster.DEFAULT_NA
 
 func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 		nature: StringName = Roster.DEFAULT_NATURE, player_abilities: Array[int] = [],
-		enemy_abilities: Array[int] = [], player_items: Dictionary = {}, enemy_items: Dictionary = {}) -> void:
+		enemy_abilities: Array[int] = [], player_items: Dictionary = {}, enemy_items: Dictionary = {},
+		player_profiles: Array = [], enemy_level: int = Roster.PLAYTEST_LEVEL) -> void:
 	_combos.clear()
 	_outrage_runs.clear()
+	_endure_guard = [-1, -1]
+	_mist_until = [0, 0]
+	_magic_coat_until = [-1, -1]
+	_hazards = [{}, {}]
 	_status_aqua.clear()
 	_status_guards.clear()
 	_status_waves.clear()
@@ -416,10 +493,31 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 	_six_catches.clear()
 	_six_gunk_streams.clear()
 	_six_magma_binds.clear()
+	_item_swap_requests.clear()
+	_pending_mirror_herb.clear()
+	_mental_herb_frame_clears.clear()
+	held_item_event_log.clear()
+	_item_casts.clear()
+	_held_item_event_serial = 0
+	item_ability_rules.reset()
+	_item_event_window_override = -1
+	scout_events.clear()
+	scout_notices.clear()
+	_pending_scouts.clear()
+	_presence_serial.clear()
+	_environment_entries.clear()
+	_scout_done.clear()
+	_scout_notice_serial = 0
+	for index in range(feedback_texts.size() - 1, -1, -1):
+		if bool(feedback_texts[index].get("scout", false)):
+			feedback_texts.remove_at(index)
+	grip_claw_contrast = false
 	_status_screen_hit = [-1, -1]
+	_screens = [{}, {}]
+	_screen_totals = [{}, {}]
 	_player_nature = nature
-	player_party = _make_party(player_ids, 0, nature, player_abilities, player_items)
-	enemy_party = _make_party(enemy_ids, 1, Roster.DEFAULT_NATURE, enemy_abilities, enemy_items)
+	player_party = _make_party(player_ids, 0, nature, player_abilities, player_items, player_profiles)
+	enemy_party = _make_party(enemy_ids, 1, Roster.DEFAULT_NATURE, enemy_abilities, enemy_items, [], enemy_level)
 	player = player_party[0]
 	enemy = enemy_party[0]
 	fighters.assign([player, enemy])
@@ -427,6 +525,7 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 	for team in range(fighters.size()):
 		var fighter := fighters[team]
 		arena.screens[team].set_fighter(fighter)
+	_resolve_trainer_profiles()
 	get_viewport().size_changed.connect(_fit_arena_camera)
 	_fit_arena_camera()
 	$Interface.add_child(legend_warp)
@@ -453,7 +552,9 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 	leaf_storm_effects.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	leaf_storm_effects.draw.connect(_draw_leaf_storm_effects)
 	$Interface.add_child(leaf_storm_effects)
-	weather_effects.draw.connect(_draw_battle_weather)
+	field_effects.floor_layer = true
+	field_effects.show_behind_parent = true
+	ground_effects.add_child(field_effects)
 	$Interface.add_child(weather_effects)
 	blizzard_effects.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	blizzard_effects.draw.connect(_draw_blizzard_effects)
@@ -495,12 +596,21 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 	_trainer_entrance.world = world_view
 	_trainer_entrance.trainers.assign(TRAINER_EDGES)
 	_trainer_entrance.landings.assign(SPAWNS)
+	_trainer_entrance.configure(_player_trainer_profile, _opponent_trainer_profile)
 	$Interface.add_child(_trainer_entrance)
 	_entrance_time = 0.0
+	_entrance_field_view = false
 	_entrance_cry_team = -1
+	_entrance_throw_team = -1
+	_entrance_throw_done = [false, false]
+	_entrance_reveal_done = [false, false]
+	_entrance_voices.clear()
+	_entrance_camera_active = false
 	_update_entrance_view()
 	impact_beat.name = "ImpactBeat"
 	impact_beat.world_view = world_view
+	for side in 2:
+		_begin_field_presence(fighters[side])
 	_sync_gas(false)
 	for side in 2:
 		_on_ability_entry(fighters[side],fighters[1-side])
@@ -525,7 +635,7 @@ func _fit_arena_camera() -> void:
 	water_gun_effects.queue_redraw()
 	seed_bomb_effects.queue_redraw()
 	leaf_storm_effects.queue_redraw()
-	weather_effects.queue_redraw()
+	if weather_effects.is_inside_tree(): _sync_environment_art()
 	blizzard_effects.queue_redraw()
 	power_whip_effects.queue_redraw()
 	rock_slide_effects.queue_redraw()
@@ -562,57 +672,310 @@ func is_showing_entrance() -> bool:
 
 
 func finish_entrance() -> void:
-	if is_instance_valid(_entrance_lob):
-		_entrance_lob.stop()
-		_entrance_lob.queue_free()
+	if not is_showing_entrance(): return
+	for voice in _entrance_voices:
+		if is_instance_valid(voice):
+			voice.stop()
+			voice.queue_free()
+	_entrance_voices.clear()
+	_entrance_lob = null
+	if is_instance_valid(_entrance_cry):
+		_entrance_cry.stop()
 	_trainer_entrance.clock = -1
+	_trainer_entrance.hide()
 	_entrance_time = -1.0
+	_entrance_field_view = false
 	_skip_entrance_requested = false
 	_clicked_skill_slots = 0
+	_restore_trainer_sprites()
+	_activate_field_trainers()
 	for fighter in fighters:
 		fighter.show()
 	world_view.restore_overview()
-	_trainer_entrance.hide()
+	_entrance_camera_active = false
+	_apply_frame_effects()
+	_sync_environment_art()
 	ground_effects.queue_redraw()
 	hud.refresh()
 
 
+func _resolve_trainer_profiles() -> void:
+	_player_trainer_profile = TrainerCatalog.player()
+	if not TrainerCatalog.is_valid(_player_trainer_profile):
+		push_warning("佑树训练家素材无法加载：%s" % String(_player_trainer_profile.get("file", "")))
+	var wanted: Dictionary = opponent_trainer_profile
+	if wanted.is_empty():
+		wanted = TrainerCatalog.by_id(opponent_trainer_id)
+	if not TrainerCatalog.is_valid(wanted):
+		if not opponent_trainer_id.is_empty():
+			push_warning("对手训练家素材无法加载，改从有效池抽取：%s" % opponent_trainer_id)
+		var fallback: Dictionary = TrainerCatalog.by_id(TrainerCatalog.FALLBACK_ID)
+		if TrainerCatalog.is_valid(fallback):
+			wanted = fallback
+		else:
+			wanted = TrainerCatalog.draw(TrainerCatalog.make_rng(), "", "")
+	_opponent_trainer_profile = wanted
+	opponent_trainer_id = String(_opponent_trainer_profile.get("id", ""))
+	_entrance_throw_done = [false, false]
+	_entrance_reveal_done = [false, false]
+
+
 func _add_trainers() -> void:
-	for team in range(TRAINER_SHEETS.size()):
-		var cutout := AtlasTexture.new()
-		cutout.atlas = TRAINER_SHEETS[team]
-		var row := 3 if team == 0 else 1
-		cutout.region = Rect2(0, row * 128, 128, 83)
+	for team in range(2):
+		var profile: Dictionary = _player_trainer_profile if team == 0 else _opponent_trainer_profile
+		if not TrainerCatalog.is_valid(profile):
+			continue
 		var trainer := Sprite3D.new()
 		trainer.name = "PlayerTrainer" if team == 0 else "OpponentTrainer"
-		trainer.texture = cutout
 		trainer.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		trainer.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		trainer.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		trainer.centered = false
-		trainer.offset = Vector2(-64.0, 0.0)
-		trainer.pixel_size = 1.48
-		trainer.position = ArenaPerspective.world_point(TRAINER_EDGES[team])
 		world_view.add_child(trainer)
 		_trainer_sprites.append(trainer)
+		_apply_trainer_sprite_profile(team, trainer, profile, int(profile.get("edge_frame", 0)))
+	_add_field_trainers()
+
+
+func _add_field_trainers() -> void:
+	_field_trainers.clear()
+	for team in range(2):
+		var profile: Dictionary = _player_trainer_profile if team == 0 else _opponent_trainer_profile
+		var entry := FieldTrainerCatalog.for_profile(profile)
+		if entry.is_empty():
+			_field_trainers.append(null)
+			continue
+		var sprite := Sprite3D.new()
+		sprite.name = "PlayerFieldTrainer" if team == 0 else "OpponentFieldTrainer"
+		sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.centered = false
+		sprite.texture = entry.texture
+		var foot: Vector2 = entry.foot_anchor
+		# Sprite3D 的未居中锚点在左下：横向把脚底中点对到原点，纵向扣掉脚下留白。
+		sprite.offset = Vector2(-foot.x, foot.y - float(entry.frame_size.y))
+		sprite.pixel_size = float(entry.pixel_size)
+		# 目录侧帧默认朝左：玩家在左侧翻为朝右，对手在右侧保持朝左。
+		sprite.flip_h = team == 0
+		sprite.position = ArenaPerspective.world_point(TRAINER_EDGES[team])
+		sprite.visible = false
+		world_view.add_child(sprite)
+		_field_trainers.append(sprite)
+
+
+func _field_trainer_for(team: int) -> Sprite3D:
+	if team < 0 or team >= _field_trainers.size():
+		return null
+	var sprite := _field_trainers[team]
+	return sprite if is_instance_valid(sprite) else null
+
+
+func _suspend_field_trainer(team: int) -> void:
+	var field := _field_trainer_for(team)
+	if field != null:
+		field.hide()
+	if team < _trainer_sprites.size() and is_instance_valid(_trainer_sprites[team]):
+		_trainer_sprites[team].show()
+
+
+func _activate_field_trainer(team: int) -> void:
+	var field := _field_trainer_for(team)
+	if field == null:
+		return
+	field.show()
+	if team < _trainer_sprites.size() and is_instance_valid(_trainer_sprites[team]):
+		_trainer_sprites[team].hide()
+
+
+func _suspend_field_trainers() -> void:
+	for team in 2:
+		_suspend_field_trainer(team)
+
+
+func _activate_field_trainers() -> void:
+	for team in 2:
+		var field := _field_trainer_for(team)
+		if field != null:
+			_activate_field_trainer(team)
+		elif team < _trainer_sprites.size() and is_instance_valid(_trainer_sprites[team]):
+			_trainer_sprites[team].show()
+
+
+func _apply_trainer_sprite_profile(team: int, trainer: Sprite3D, profile: Dictionary, frame: int) -> void:
+	var anchor: Vector2 = profile.get("anchor_in_bbox", Vector2.ZERO)
+	var bbox: Rect2i = profile.get("bbox", Rect2i())
+	trainer.texture = TrainerCatalog.atlas_for_frame(profile, frame, true)
+	trainer.centered = false
+	trainer.offset = Vector2(-anchor.x, anchor.y - float(bbox.size.y))
+	trainer.pixel_size = float(profile.get("world_scale", 1.0))
+	trainer.flip_h = bool(profile.get("flip_h", false))
+	trainer.position = ArenaPerspective.world_point(TRAINER_EDGES[team])
+	trainer.rotation = Vector3.ZERO
+	trainer.visible = true
+
+
+func _set_trainer_frame(team: int, frame: int) -> void:
+	if team < 0 or team >= _trainer_sprites.size():
+		return
+	var profile: Dictionary = _player_trainer_profile if team == 0 else _opponent_trainer_profile
+	if profile.is_empty():
+		return
+	var trainer := _trainer_sprites[team]
+	var next := TrainerCatalog.atlas_for_frame(profile, frame, true)
+	var current := trainer.texture as AtlasTexture
+	if current == null or current.atlas != next.atlas or current.region != next.region:
+		trainer.texture = next
+
+
+func _restore_trainer_sprites() -> void:
+	for team in range(_trainer_sprites.size()):
+		var profile: Dictionary = _player_trainer_profile if team == 0 else _opponent_trainer_profile
+		_apply_trainer_sprite_profile(team, _trainer_sprites[team], profile, int(profile.get("edge_frame", 0)))
+
+
+func _play_entrance_sound(stream: AudioStream, volume: float) -> AudioStreamPlayer:
+	var player := _play_effect_sound(stream, volume)
+	if is_instance_valid(player):
+		_entrance_voices.append(player)
+	return player
+
+
+func _entrance_enemy_pose() -> Dictionary:
+	var profile := _opponent_trainer_profile
+	var scale := float(profile.get("world_scale", 1.0))
+	var box: Rect2i = profile.get("bbox", Rect2i())
+	var anchor: Vector2 = profile.get("anchor_in_bbox", Vector2.ZERO)
+	var full_height := float(box.size.y) * scale
+	var portrait_ratio := _entrance_portrait_ratio(profile)
+	var shown_height := full_height * portrait_ratio
+	var shown_fraction := ENTRANCE_PORTRAIT_SCREEN_FRACTION
+	return world_view.entrance_pose(1, TRAINER_EDGES[1], shown_height, 0.50, 0.5 + shown_fraction * 0.5, shown_fraction,
+		float(box.size.x) * scale * portrait_ratio, anchor.x * scale * portrait_ratio)
+
+
+func _entrance_player_pose(height_scale := 1.0) -> Dictionary:
+	var profile := _player_trainer_profile
+	var scale := float(profile.get("world_scale", 1.0))
+	var box: Rect2i = profile.get("bbox", Rect2i())
+	var anchor: Vector2 = profile.get("anchor_in_bbox", Vector2.ZERO)
+	var full_height := float(box.size.y) * scale
+	var portrait_ratio := _entrance_portrait_ratio(profile)
+	var shown_height := full_height * portrait_ratio
+	var shown_fraction := ENTRANCE_PORTRAIT_SCREEN_FRACTION * height_scale
+	return world_view.entrance_pose(0, TRAINER_EDGES[0], shown_height, 0.50, 0.5 + shown_fraction * 0.5,
+		shown_fraction, float(box.size.x) * scale * portrait_ratio,
+		anchor.x * scale * portrait_ratio)
+
+
+func _entrance_portrait_ratio(profile: Dictionary) -> float:
+	var box: Rect2i = profile.get("bbox", Rect2i())
+	var full_height := float(box.size.y) * float(profile.get("world_scale", 1.0))
+	if full_height <= 0.0:
+		return 1.0
+	return ENTRANCE_PORTRAIT_WORLD_HEIGHT / full_height
+
+
+func _entrance_portrait_pixel_size(profile: Dictionary) -> float:
+	return float(profile.get("world_scale", 1.0)) * _entrance_portrait_ratio(profile)
+
+
+func _update_entrance_camera(phase: String) -> void:
+	var duration := _trainer_entrance.action_duration
+	var bounds := TrainerEntrance.phase_bounds(duration)
+	match phase:
+		"banner_in", "banner_hold", "banner_out":
+			if _entrance_camera_active:
+				world_view.restore_overview()
+				_entrance_camera_active = false
+		"push_in":
+			var span: Array = bounds.push_in
+			var t := clampf((_entrance_time - float(span[0])) / (float(span[1]) - float(span[0])), 0.0, 1.0)
+			var eased := smoothstep(0.0, 1.0, t)
+			world_view.apply_entrance_pose(world_view.entrance_transition_pose(
+				world_view.overview_pose(), _entrance_enemy_pose(), eased), 1.0 - eased)
+			_entrance_camera_active = true
+		"action", "enemy_hold":
+			world_view.apply_entrance_pose(_entrance_enemy_pose())
+			_entrance_camera_active = true
+		"whip":
+			var span: Array = bounds.whip
+			var t := clampf((_entrance_time - float(span[0])) / (float(span[1]) - float(span[0])), 0.0, 1.0)
+			world_view.apply_entrance_pose(world_view.entrance_whip_pose(_entrance_enemy_pose(), _entrance_player_pose(), t))
+			_entrance_camera_active = true
+		"player_closeup":
+			var span: Array = bounds.player_closeup
+			var local := clampf(_entrance_time - float(span[0]), 0.0, TrainerEntrance.PLAYER_CLOSEUP)
+			var push := smoothstep(0.0, TrainerEntrance.PLAYER_PUSH, local)
+			world_view.apply_entrance_pose(_entrance_player_pose(lerpf(0.94, 1.0, push)))
+			_entrance_camera_active = true
+		"pull_back":
+			var span: Array = bounds.pull_back
+			var t := clampf((_entrance_time - float(span[0])) / (float(span[1]) - float(span[0])), 0.0, 1.0)
+			if t >= 1.0:
+				world_view.restore_overview()
+				_entrance_camera_active = false
+				_enter_entrance_field_view()
+			else:
+				var eased := smoothstep(0.0, 1.0, t)
+				world_view.apply_entrance_pose(world_view.entrance_transition_pose(
+					_entrance_player_pose(), world_view.overview_pose(), eased), eased)
+				_entrance_camera_active = true
+		_:
+			if _entrance_camera_active:
+				world_view.restore_overview()
+				_entrance_camera_active = false
+			_enter_entrance_field_view()
+
+
+func _enter_entrance_field_view() -> void:
+	_entrance_field_view = true
+	_activate_field_trainers()
+
+
+func _update_entrance_trainers(phase: String) -> void:
+	_set_trainer_frame(0, int(_player_trainer_profile.get("edge_frame", 0)))
+	var opponent_frame := int(_opponent_trainer_profile.get("edge_frame", 0))
+	match phase:
+		"banner_in", "banner_hold", "banner_out", "push_in":
+			opponent_frame = int(_opponent_trainer_profile.get("banner_frame", 0))
+		"action":
+			opponent_frame = _trainer_entrance.enemy_action_frame()
+		"enemy_hold":
+			opponent_frame = int(_opponent_trainer_profile.get("hold_frame", opponent_frame))
+	if _entrance_field_view:
+		_activate_field_trainers()
+	else:
+		for team in range(_trainer_sprites.size()):
+			var profile: Dictionary = _player_trainer_profile if team == 0 else _opponent_trainer_profile
+			_trainer_sprites[team].pixel_size = _entrance_portrait_pixel_size(profile)
+			_trainer_sprites[team].visible = true
+			_trainer_sprites[team].rotation.z = 0.0
+	_set_trainer_frame(1, opponent_frame)
 
 
 func _update_entrance_view() -> void:
 	_trainer_entrance.show_frame(_entrance_time)
+	var phase := _trainer_entrance.phase()
+	_update_entrance_camera(phase)
+	_update_entrance_trainers(phase)
+	var duration := _trainer_entrance.action_duration
 	for team in range(fighters.size()):
-		var revealed := _entrance_time >= TrainerEntrance.release_time(team)
-		var throw_time := TrainerEntrance.release_time(team) - TrainerEntrance.FLIGHT_TIME
-		if team > _entrance_throw_team and _entrance_time >= throw_time:
+		var release := TrainerEntrance.release_time(team, duration)
+		var revealed := _entrance_time >= release
+		var throw_time := release - TrainerEntrance.FLIGHT_TIME
+		if not bool(_entrance_throw_done[team]) and _entrance_time >= throw_time:
+			_entrance_throw_done[team] = true
 			_entrance_throw_team = team
-			if not revealed:
-				_entrance_lob = _play_effect_sound(LOB_SOUND, -9.0)
+			_entrance_lob = _play_entrance_sound(LOB_SOUND, -9.0)
 		var fighter := fighters[team]
 		if fighter.visible != revealed:
 			fighter.visible = revealed
 			world_view.sync_fighter(fighter)
-		if revealed and team > _entrance_cry_team:
+		if revealed and not bool(_entrance_reveal_done[team]):
+			_entrance_reveal_done[team] = true
 			_entrance_cry_team = team
-			_play_effect_sound(OPEN_SOUND, -9.0)
+			_play_entrance_sound(OPEN_SOUND, -9.0)
 			ground_effects.queue_redraw()
 			var path := "res://assets/audio/cries/%04d.mp3" % int(fighters[team].species.id)
 			if ResourceLoader.exists(path, "AudioStream"):
@@ -620,25 +983,81 @@ func _update_entrance_view() -> void:
 				_entrance_cry.play()
 
 
-func _make_fighter(id: int, team: int, nature: StringName = Roster.DEFAULT_NATURE) -> Fighter:
+func _make_fighter(id: int, team: int, nature: StringName = Roster.DEFAULT_NATURE,
+		level: int = Roster.PLAYTEST_LEVEL) -> Fighter:
 	var entry := Roster.get_species(id)
 	var fighter := Fighter.new()
 	fighter.position = SPAWNS[team]
 	fighter.facing = Vector2.RIGHT if team == 0 else Vector2.LEFT
-	fighter.configure(entry, Roster.stats(entry, Roster.PLAYTEST_LEVEL, nature), Roster.loadout(entry), TEAMS[team])
+	var resolved_level := clampi(level, 1, 100)
+	fighter.configure(entry, Roster.stats(entry, resolved_level, nature), Roster.loadout(entry), TEAMS[team])
+	fighter.battle_level = resolved_level
+	fighter.battle_nature = nature
 	add_child(fighter)
 	return fighter
 
 
-func _make_party(ids: Array[int], team: int, nature: StringName, abilities: Array[int], items: Dictionary = {}) -> Array[Fighter]:
+func _make_fighter_from_profile(profile: Dictionary, team: int, slot: int) -> Fighter:
+	var runtime := int(profile.get("species_id", 0))
+	var entry := Roster.get_species(runtime)
+	var level := clampi(int(profile.get("level", 50)), 1, 100)
+	var nature := StringName(String(profile.get("nature", "hardy")))
+	var ivs: Array = profile.get("ivs", [31, 31, 31, 31, 31, 31])
+	var evs: Array = profile.get("evs", [0, 0, 0, 0, 0, 0])
+	var stats: Array[int] = Training.calculate(entry.get("base_stats", []), level, ivs, evs, nature)
+	var loadout: Array[Dictionary] = []
+	var moves_raw: Variant = profile.get("moves", {})
+	var equipped: Array = []
+	if moves_raw is Dictionary:
+		equipped = moves_raw.get("equipped", [])
+	elif moves_raw is Array:
+		equipped = moves_raw
+	for move_id: Variant in equipped:
+		var move: Dictionary = Roster.get_move(String(move_id))
+		if not move.is_empty():
+			loadout.append(move)
+	if loadout.is_empty():
+		push_error("Formal battle profile has no equipped move: %s" % String(profile.get("uid", "")))
+	var fighter := Fighter.new()
+	fighter.position = SPAWNS[team]
+	fighter.facing = Vector2.RIGHT if team == 0 else Vector2.LEFT
+	fighter.configure(entry, stats, loadout, TEAMS[team])
+	fighter.battle_level = level
+	var chosen_ability := int(profile.get("ability_id", 0))
+	if chosen_ability > 0 and Abilities.slots_for(entry).values().has(chosen_ability):
+		fighter.ability_id = chosen_ability
+	fighter.battle_nature = nature
+	fighter.held_item = HeldItems.canonical_name(String(profile.get("held_item", "")))
+	fighter.battle_gender = String(profile.get("gender", ""))
+	add_child(fighter)
+	return fighter
+
+
+func _make_party(ids: Array[int], team: int, nature: StringName, abilities: Array[int],
+		items: Dictionary = {}, profiles: Array = [],
+		fallback_level: int = Roster.PLAYTEST_LEVEL) -> Array[Fighter]:
 	var party: Array[Fighter] = []
 	for slot in ids.size():
-		var fighter := _make_fighter(ids[slot], team, nature)
-		fighter.held_item = items.get(ids[slot], "")
+		if team == 0 and slot < profiles.size() and profiles[slot] is Dictionary:
+			var formal := _make_fighter_from_profile(profiles[slot], team, slot)
+			_update_effective_speed(formal)
+			party.append(formal)
+			formal.hide()
+			world_view.attach_fighter(formal)
+			continue
+		var fighter := _make_fighter(ids[slot], team, nature, fallback_level)
+		fighter.held_item = HeldItems.canonical_name(items.get(ids[slot], ""))
 		fighter.battle_gender = Conditions.roll_gender(fighter.species.id, condition_rng)
-		if slot < abilities.size() and abilities[slot] > 0:
+		if terrain_trial:
+			var example: Array = Terrain.LEGACY.get(ids[slot],Terrain.TRIAL[ids[slot]]) if legacy_trial and team == 0 else Terrain.TRIAL[ids[slot]]
+			fighter.ability_id = example[0]
+			for i in 4: fighter.moves[i] = Roster.get_move(example[i+1])
+			fighter.reset_pp()
+			if ids[slot] == 462: fighter.held_item = "驱劲能量"
+		elif slot < abilities.size() and abilities[slot] > 0:
 			if Abilities.slots_for(fighter.species).values().has(abilities[slot]):
 				fighter.ability_id = abilities[slot]
+		_update_effective_speed(fighter)
 		party.append(fighter)
 		fighter.hide()
 		world_view.attach_fighter(fighter)
@@ -646,9 +1065,14 @@ func _make_party(ids: Array[int], team: int, nature: StringName, abilities: Arra
 
 
 func switch_player_to_slot(slot: int) -> bool:
-	if not can_switch_party():
+	if player == null or fighters.size() < 2:
 		return false
 	if slot < 0 or slot >= player_party.size() or slot == player_party_slot or player_party[slot].hp <= 0:
+		return false
+	var reason := voluntary_switch_block_reason(0)
+	if not reason.is_empty():
+		if SwitchTrap.REASON_LABELS.has(reason):
+			_notify_switch_blocked(0, reason)
 		return false
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	_begin_swap(0, slot, direction)
@@ -658,9 +1082,87 @@ func switch_player_to_slot(slot: int) -> bool:
 
 
 func can_switch_party() -> bool:
-	return result.is_empty() and not is_showing_entrance() and not is_mega_evolving() and (
-		not player.effects.has("束缚") and not player.effects.has("黑色目光") and player.phantom_phase == &"" and not player.phantom_hidden and
-		player.hp > 0 and player.break_left == 0 and player.recharge_left == 0 and not _status_guard_locked(player) and switch_left == 0 and _trainer_entrance.swaps[0].is_empty())
+	return voluntary_switch_block_reason(0).is_empty()
+
+
+func can_voluntary_switch(side: int) -> bool:
+	return voluntary_switch_block_reason(side).is_empty()
+
+
+## Read-only full restriction query shared by player input, party HUD and
+## symmetric rules checks. Base restrictions are reported separately from
+## entry trap restrictions so only traps produce the dedicated prompt.
+func voluntary_switch_block_reason(side: int) -> String:
+	var base := switch_base_block_reason(side)
+	if not base.is_empty():
+		return base
+	return switch_trap_reason(side)
+
+
+func switch_base_block_reason(side: int) -> String:
+	if side < 0 or side > 1 or fighters.size() <= side or fighters[side] == null:
+		return "no_fighter"
+	if not result.is_empty():
+		return "finished"
+	if is_showing_entrance():
+		return "entrance"
+	if is_mega_evolving():
+		return "mega"
+	var fighter := fighters[side]
+	if fighter.phantom_phase != &"" or fighter.phantom_hidden:
+		return "phantom"
+	if fighter.hp <= 0:
+		return "fainted"
+	if fighter.break_left > 0:
+		return "broken"
+	if fighter.recharge_left > 0:
+		return "recharge"
+	if _status_guard_locked(fighter):
+		return "guard"
+	if side == 0 and switch_left > 0:
+		return "cooldown"
+	if not _trainer_entrance.swaps[side].is_empty():
+		return "swapping"
+	return ""
+
+
+## Trap state is evaluated from the current live field: a fainted, recalled or
+## gas-suppressed opponent no longer applies, and a refused request changes
+## nothing. A legal switch already in progress is never evaluated again.
+func switch_trap_reason(side: int) -> String:
+	if side < 0 or side > 1 or fighters.size() < 2:
+		return ""
+	var fighter := fighters[side]
+	var opponent := fighters[1 - side]
+	if fighter == null or opponent == null:
+		return ""
+	if not result.is_empty() or is_showing_entrance():
+		return ""
+	if fighter.hp <= 0 or _absent(side) or not _trainer_entrance.swaps[side].is_empty():
+		return ""
+	if opponent.hp > 0 and not _absent(1 - side):
+		var ability_reason := SwitchTrap.ability_trap_reason(opponent, fighter)
+		if not ability_reason.is_empty():
+			return ability_reason
+	return SwitchTrap.status_trap_reason(fighter)
+
+
+func switch_block_text(side: int) -> String:
+	return SwitchTrap.label_for_reason(switch_trap_reason(side))
+
+
+func _notify_switch_blocked(side: int, reason: String) -> void:
+	var text := SwitchTrap.label_for_reason(reason)
+	if text.is_empty() or side < 0 or side >= fighters.size():
+		return
+	var fighter := fighters[side]
+	for item: Dictionary in feedback_texts:
+		if item.get("fighter") == fighter and String(item.get("text", "")) == text \
+				and not bool(item.get("scout", false)) and int(item.get("left", 0)) > 0:
+			return
+	_show_feedback(fighter, text, Color("#ffb3b3"))
+	if hud != null:
+		hud.queue_redraw()
 
 
 func _begin_swap(team: int, slot: int, direction := Vector2.ZERO) -> void:
@@ -670,6 +1172,7 @@ func _begin_swap(team: int, slot: int, direction := Vector2.ZERO) -> void:
 	if fighter.hp > 0:
 		_play_effect_sound(RECALL_SOUND, -9.0)
 	_cancel(fighter)
+	_clear_focus_energy(fighter)
 	fighter.solar_charge.clear()
 	fighter.clear_phantom()
 	fighter.clear_sky_attack()
@@ -681,6 +1184,7 @@ func _begin_swap(team: int, slot: int, direction := Vector2.ZERO) -> void:
 		"age": -33 if fighter.hp <= 0 else 0, "slot": slot,
 		"origin": fighter.position, "lift": fighter.height + 26 * fighter.sprite_scale,
 		"landing": _clamp_position(fighter.position + direction * 125.0)}
+	_suspend_field_trainer(team)
 	_trainer_entrance.show()
 	_trainer_entrance.queue_redraw()
 
@@ -696,33 +1200,54 @@ func _absent(team: int) -> bool:
 
 # Trainer phazing is independent of the target's voluntary swap cooldown, but
 # it still needs a standing target and a living legal replacement in that party.
+func _dragon_tail_swap_plans(hits: Array) -> Array[Dictionary]:
+	var plans: Array[Dictionary] = []
+	var planned_sides: Array[bool] = [false, false]
+	for raw_hit: Variant in hits:
+		var hit: Dictionary = raw_hit
+		var target: Fighter = hit.get("target")
+		var source: Fighter = hit.get("source")
+		if target == null or source == null:
+			continue
+		var team := fighters.find(target)
+		if team < 0 or target.hp <= 0 or _absent(team) or planned_sides[team] or not _trainer_entrance.swaps[team].is_empty():
+			continue
+		if Rules.defender(source.ability_id, target.ability_id, HeldItems.ability_protected(target)) == 21 or target.effects.has("扎根"):
+			continue
+		var party := player_party if team == 0 else enemy_party
+		var candidates: Array[int] = []
+		for slot in party.size():
+			if party[slot] != target and party[slot].hp > 0:
+				candidates.append(slot)
+		if candidates.is_empty():
+			continue
+		var pick := candidates[condition_rng.randi_range(0, candidates.size() - 1)]
+		var away: Vector2 = -Vector2(hit.get("toward_impact", source.position - target.position)).normalized()
+		if away.is_zero_approx():
+			away = source.attack_direction
+		plans.append({"side": team, "pick": pick, "away": away, "target": target})
+		planned_sides[team] = true
+	return plans
+
+
+func _execute_dragon_tail_plans(plans: Array[Dictionary]) -> void:
+	for plan: Dictionary in plans:
+		var team := int(plan.side)
+		var target: Fighter = plan.get("target")
+		var away: Vector2 = plan.away
+		_begin_swap(team, int(plan.pick), away)
+		if team == 0:
+			switch_left = maxi(SWITCH_COOLDOWN, switch_left)
+		_show_feedback(target, "龙尾  被迫退场", Color("#ded9ff"))
+		_seven_lunge_event(525, &"switch", target.position, _clamp_position(target.position + away * 125.0), 28, target)
+
+
 func _dragon_tail_swap(hit: Dictionary) -> void:
-	var target: Fighter = hit.target
-	var source: Fighter = hit.source
-	var team := fighters.find(target)
-	if team < 0 or target.hp <= 0 or _absent(team) or not _trainer_entrance.swaps[team].is_empty():
-		return
-	if Rules.defender(source.ability_id, target.ability_id) == 21 or target.effects.has("扎根"):
-		return
-	var party := player_party if team == 0 else enemy_party
-	var candidates: Array[int] = []
-	for slot in party.size():
-		if party[slot] != target and party[slot].hp > 0:
-			candidates.append(slot)
-	if candidates.is_empty():
-		return
-	var pick := candidates[condition_rng.randi_range(0, candidates.size() - 1)]
-	var away: Vector2 = -Vector2(hit.get("toward_impact", source.position - target.position)).normalized()
-	if away.is_zero_approx():
-		away = source.attack_direction
-	_begin_swap(team, pick, away)
-	if team == 0:
-		switch_left = maxi(SWITCH_COOLDOWN, switch_left)
-	_show_feedback(target, "龙尾 · 被迫退场", Color("#ded9ff"))
-	_seven_lunge_event(525, &"switch", target.position, _clamp_position(target.position + away * 125.0), 28, target)
+	_execute_dragon_tail_plans(_dragon_tail_swap_plans([hit]))
 
 
 func _step_swaps() -> void:
+	_stepping_swaps = true
 	switch_left = maxi(0, switch_left - 1)
 	for team in 2:
 		var swap := _trainer_entrance.swaps[team]
@@ -754,10 +1279,13 @@ func _step_swaps() -> void:
 			_start_camera_shake(Vector2.DOWN, 4, 3.0, SHAKE_LIGHT)
 		elif age >= TrainerEntrance.READY:
 			swap.clear()
+			_activate_field_trainer(team)
 	if _trainer_entrance.visible:
 		_trainer_entrance.queue_redraw()
 		if _trainer_entrance.swaps[0].is_empty() and _trainer_entrance.swaps[1].is_empty():
 			_trainer_entrance.hide()
+	_flush_pending_scouts()
+	_stepping_swaps = false
 
 
 func _sync_swap_pose(team: int) -> void:
@@ -779,6 +1307,9 @@ func _sync_swap_pose(team: int) -> void:
 func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	var outgoing := fighters[team]
 	var incoming := player_party[slot] if team == 0 else enemy_party[slot]
+	_endure_guard[team] = -1
+	_mist_until[team] = 0
+	_magic_coat_until[team] = -1
 	_cancel(outgoing)
 	outgoing.flash_fire_active = false
 	outgoing.unburden_active = false
@@ -795,7 +1326,13 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 			if healed > 0: Status.say(self,outgoing,"通过再生力恢复了%d HP" % healed)
 	Status.withdraw(self,outgoing,fighters[1 - team])
 	outgoing.gas_suppressed = false
+	_environment_entries.erase(outgoing)
+	_forget_entry_scout(outgoing)
 	outgoing.changed_type = ""
+	outgoing.quark_stat = ""
+	outgoing.mimic_type = ""
+	outgoing.booster_active = false
+	outgoing.terrain_speed = 1.0
 	outgoing.substitute_hp = 0
 	_restore_form(outgoing)
 	if outgoing.trace_original >= 0:
@@ -804,6 +1341,11 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	outgoing.active_passive = false
 	outgoing.last_release_frame = -10000
 	outgoing.last_release_cast = {}
+	for record in _item_casts.values():
+		if record.target == outgoing:
+			_note_cast_failure(record.cast, "target_lost")
+		if record.source == outgoing:
+			record.cast["owner_withdrawn"] = true
 	outgoing.dodge_clock = -1
 	outgoing.ace_return_clock = -1
 	outgoing.hit_retreat_pending = false
@@ -812,6 +1354,25 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	outgoing.gold_release_clock = 0
 	outgoing.gold_front_pose = false
 	outgoing.moving = false
+	outgoing.choice_lock_slot = -1
+	outgoing.choice_lock_move = ""
+	outgoing.choice_lock_item = ""
+	outgoing.metronome_slot = -1
+	outgoing.metronome_tier = 0
+	outgoing.metronome_move = ""
+	outgoing.metronome_cast_open = false
+	outgoing.metronome_open_cast_id = 0
+	outgoing.micle_ready = false
+	outgoing.focus_energy_active = false
+	outgoing.focus_energy_bonus = 0
+	outgoing.item_swap_request = ""
+	outgoing.item_swap_deferred = false
+	outgoing.balloon_popped = false
+	outgoing.bind_band_active = false
+	outgoing.bind_grip_active = false
+	outgoing.bound_frames = 0
+	_clear_tempo_state(outgoing)
+	_discard_item_swap_requests_for(outgoing)
 	outgoing.hide()
 	world_view.sync_fighter(outgoing)
 	incoming.show()
@@ -820,8 +1381,13 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	incoming.height = 0.0
 	incoming.jump_clock = -1
 	incoming.flight_state = Fighter.FlightState.GROUNDED
+	incoming.item_swap_deferred = true
+	incoming.balloon_popped = false
+	incoming.item_swap_request = ""
+	_clear_tempo_state(incoming)
 	fighters[team] = incoming
 	_faint_announced[team] = false
+	_begin_field_presence(incoming)
 	if team == 0:
 		player = incoming
 		player_party_slot = slot
@@ -836,8 +1402,57 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	_sync_gas()
 	arena.screens[team].set_fighter(incoming)
 	_update_effective_speed(incoming)
+	_sync_tempo_after_ability_change(incoming, true)
 	incoming.refresh_pose(frame_number)
+	_apply_entry_hazards(team, incoming)
 	_show_feedback(incoming, "%s 上场" % incoming.species.name, Color.WHITE)
+
+
+func _heal_self_fraction(fighter: Fighter, fraction: float, label: String) -> int:
+	if fighter == null or fighter.hp <= 0 or fraction <= 0.0:
+		return 0
+	if fighter.effects.has("回复封锁"):
+		_show_feedback(fighter, "回复封锁  无法回复", Color("#c9d6e8"))
+		return 0
+	var amount := maxi(1, floori(float(fighter.panel[0]) * fraction))
+	var healed := mini(amount, fighter.panel[0] - fighter.hp)
+	if healed <= 0:
+		return 0
+	fighter.hp += healed
+	_status_event("heal_received", fighter, 32)
+	_show_damage(fighter, "+%d" % healed, Color("#a8ffd2"))
+	return healed
+
+
+func _add_hazard(side: int, hazard: String) -> void:
+	if side < 0 or side > 1 or hazard.is_empty():
+		return
+	var counts: Dictionary = _hazards[side]
+	var cap := 3 if hazard == "spikes" else (2 if hazard == "toxic_spikes" else 1)
+	counts[hazard] = mini(cap, int(counts.get(hazard, 0)) + 1)
+	_hazards[side] = counts
+
+
+func _apply_entry_hazards(team: int, incoming: Fighter) -> void:
+	if incoming == null or incoming.hp <= 0:
+		return
+	var counts: Dictionary = _hazards[team] if team >= 0 and team < _hazards.size() else {}
+	if counts.is_empty() or incoming.ability_id == 98:
+		return
+	var total_damage := 0
+	if counts.has("stealth_rock"):
+		total_damage += maxi(1, floori(float(incoming.panel[0]) / 8.0)) * int(counts.stealth_rock)
+	if counts.has("spikes"):
+		total_damage += maxi(1, floori(float(incoming.panel[0]) * 0.125 * float(int(counts.spikes))))
+	if total_damage > 0:
+		incoming.hp = maxi(1, incoming.hp - total_damage)
+		_show_damage(incoming, "-%d" % total_damage, Color("#ffd166"))
+		_show_feedback(incoming, "场地陷阱  -%d" % total_damage, Color("#d8c08a"))
+	if counts.has("toxic_spikes") and incoming.hp > 0:
+		var hazard_status := "剧毒" if int(counts.toxic_spikes) >= 2 else "中毒"
+		var other: Fighter = fighters[1 - team] if fighters.size() > 1 else null
+		if other != null and Status.apply(self, incoming, hazard_status, other):
+			_show_feedback(incoming, "毒菱", Color("#c48de0"))
 
 
 func _first_living_slot(party: Array[Fighter]) -> int:
@@ -861,7 +1476,7 @@ func _replace_knocked_out_fighters() -> void:
 
 
 func has_mega_evolution() -> bool:
-	return player != null and result.is_empty() and not _transformed.has(player) and Roster.playtest_id(player.species) == 658
+	return player != null and result.is_empty() and not _transformed.has(player) and Roster.playtest_id(player.species) == 658 and player.ability_id == 210
 
 
 ## Ranged moves that participate in the clash rules: projectiles, homing shots and Surf's wave.
@@ -922,10 +1537,12 @@ func can_start_mega_evolution() -> bool:
 
 
 func _begin_mega_evolution() -> void:
+	if not can_start_mega_evolution(): return
 	_bond_cinematic = BondCinematic.new()
 	$Interface.add_child(_bond_cinematic)
 	_bond_facing = player.facing
 	player.moving = false
+	_suspend_field_trainers()
 	hud.hide()
 	_present_bond_cinematic()
 
@@ -966,13 +1583,12 @@ func _step_mega_evolution() -> void:
 	_bond_cinematic.hide()
 	_bond_cinematic.queue_free()
 	_bond_cinematic = null
-	for trainer in _trainer_sprites:
-		trainer.show()
+	_activate_field_trainers()
 	player.hit_pose_clock = -1
 	player.hit_flash = 0
 	player.attack_flash = 0
 	player.refresh_pose(frame_number)
-	last_notice = "小智版甲贺忍蛙 · 羁绊变身"
+	last_notice = "小智版甲贺忍蛙  牵绊变身"
 	notice_left = 90
 	world_view.restore_overview()
 	_gold_camera_weight = 0.0
@@ -1010,7 +1626,7 @@ func _physics_process(delta: float) -> void:
 	if is_showing_entrance():
 		_clicked_skill_slots = 0
 		_entrance_time += delta
-		if _skip_entrance_requested or _entrance_time >= TrainerEntrance.DURATION:
+		if _skip_entrance_requested or _entrance_time >= _trainer_entrance.total_duration:
 			finish_entrance()
 		else:
 			_update_entrance_view()
@@ -1055,10 +1671,12 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		_replace_knocked_out_fighters()
 		_step_swaps()
 		_sync_gas()
-		for barriers: Dictionary in _screens:
+		for side in _screens.size():
+			var barriers: Dictionary = _screens[side]
 			for key in barriers.keys():
 				barriers[key] -= 1
-				if barriers[key] <= 0: barriers.erase(key)
+				if barriers[key] <= 0:
+					_erase_screen_record(side, key)
 	frame_number += 1
 	_status_visuals = _status_visuals.filter(func(event: Dictionary) -> bool: return frame_number < event.until)
 	for guard in _status_guards.keys():
@@ -1071,6 +1689,7 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			if not feed.is_empty(): feed.front().until = frame_number + 100
 	_age_visuals()
 	if not result.is_empty():
+		_tick_scout_notices()
 		_stone_spines.clear()
 		var positions: Array[Vector2] = [player.position, enemy.position]
 		var ignored_hits: Array[Dictionary] = []
@@ -1090,10 +1709,12 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		hud.refresh()
 		return
 
+	_tick_tempo_abilities()
 	var old_positions: Array[Vector2] = [player.position, enemy.position]
 	var old_heights: Array[float] = [player.height, enemy.height]
 	var broken: Array[bool] = [player.break_left > 0, enemy.break_left > 0]
 	var previous_weather := _active_weather()
+	terrain.step(self)
 	var ability_tick := previous_weather != "" and frame_number <= weather.expires and (
 		(weather.expires - frame_number) % BattleWeather.PULSE_INTERVAL == 0)
 	var weather_pulse := weather.step(frame_number)
@@ -1365,10 +1986,12 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 	var bird_recoil_hits: Dictionary[Fighter, Fighter] = {}
 	var seven_kisses: Dictionary[Fighter, Fighter] = {}
 	var drained_hp: Dictionary[Fighter, int] = {}
+	var drain_punch_hits := {}
 	var break_contacts: Array[Dictionary] = [{}, {}]
 	for hit in hits:
 		var target_index := fighters.find(hit.target)
 		if target_index < 0 or _absent(target_index):
+			_note_cast_failure(hit.get("cast", {}), "target_lost")
 			continue
 		var source: Fighter = hit.source
 		var source_index := fighters.find(source)
@@ -1376,13 +1999,24 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		var target_hp_before: int = hit.target.hp
 		var applied := _apply_hit(hit, broken[target_index], source_hp, dodge_protected[target_index])
 		if hit.has("stone_endpoint"):
-			_stone_edge_spike(hit.stone_endpoint, -hit.toward_impact, hit.target.hp < target_hp_before, hit.cast.get("critical", false))
+			_stone_edge_spike(hit.stone_endpoint, -hit.toward_impact, hit.target.hp < target_hp_before, hit.get("critical", false))
 		if hit.move.get("outrage_fx", false) and hit.target.hp == target_hp_before and not hit.get("protected", false):
 			_five_event("outrage", "miss", source.position, Vector2(hit.target.position), 16, null,
 				{"height":source.height,"round":hit.cast.outrage_round,"total":hit.cast.outrage_total})
 		if hit.has("gunk_shot"):
 			_six_end_gunk_stream(hit.gunk_shot, hit.target if hit.get("gunk_hp_contact", false) else null)
 		if applied:
+			var move_id := int(hit.move.get("official_move_id",0))
+			if move_id == 861:
+				_ice_spinners.append(source)
+			elif move_id in [798,727]:
+				terrain.remove(self)
+			elif hit.move.name == "超极巨旋风袭卷":
+				terrain.defog(self,hit.target)
+			elif Terrain.CREATED.has(move_id):
+				terrain.queue(source,Terrain.CREATED[move_id])
+			if hit.target.hp < target_hp_before and hit.target.ability_id == 269:
+				terrain.queue(hit.target,"grass")
 			was_hit[target_index] = true
 			if hit.get("broke_stamina", false):
 				break_contacts[target_index] = hit
@@ -1400,13 +2034,11 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 					_burst(source.position, Color.WHITE, "ram_recoil", -source.attack_direction,
 						14, hit.move.ram_fx, null, source.height + 24.0 * source.sprite_scale)
 			if hit.has("drained_hp"):
-				if hit.move.get("martial_fx") == "drain_punch" and source.hp > 0 and not source.effects.has("回复封锁") and source.hp < source.panel[0]:
-					var heal := mini(int(hit.drained_hp),source.panel[0]-source.hp)
-					_burst(hit.target.position, Martial.COLORS.drain_punch, "martial_heal", Vector2.RIGHT, 29,
-						heal, null, hit.target.height + 32.0)
-					bursts.back()["actor"] = source
-					_show_damage(source,"+%d" % heal,Color("#78ffad"),Vector2.LEFT*42,26)
 				drained_hp[source] = drained_hp.get(source, 0) + int(hit.drained_hp)
+				if hit.move.get("martial_fx") == "drain_punch":
+					var punch_hits: Array = drain_punch_hits.get(source, [])
+					punch_hits.append(hit)
+					drain_punch_hits[source] = punch_hits
 				if hit.move.get("official_move_id",0) == 577:
 					seven_kisses[source] = hit.target
 			if hit.move.has("aerial_ace_frames"):
@@ -1449,15 +2081,6 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			_burst(hit.impact_point,type_color(hit.move.type),"volley_fade",-hit.toward_impact,9,0,null,hit.impact_height)
 			if hit.move.volley_fx in Volley.VOLUMES:
 				bursts.back()["storm"] = hit.move.volley_fx
-	for fighter in drained_hp:
-		if fighter.hp > 0 and not fighter.effects.has("回复封锁"):
-			var before_heal := fighter.hp
-			fighter.hp = mini(fighter.panel[0], fighter.hp + drained_hp[fighter])
-			if seven_kisses.has(fighter) and fighter.hp > before_heal:
-				var victim: Fighter = seven_kisses[fighter]
-				_seven_event(577,&"drain",victim.position,fighter.position,43,fighter)
-				_seven_event(577,&"heal",fighter.position,victim.position,40,fighter,{"amount":fighter.hp-before_heal})
-				_show_feedback(fighter,"吸取之吻 +%d" % (fighter.hp-before_heal),Color("#ffb5d6"))
 	for event in indirect_hits:
 		var loss := mini(event.source.hp,event.amount)
 		if loss > 0:
@@ -1483,12 +2106,40 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 				damage_numbers.back()["smash_victim"] = smash.damage_number
 			else:
 				_show_damage(fighter, "反伤 %d" % recoil, Color("#ff9673"), -fighter.attack_direction * 64.0, 48.0)
+	for hit in hits:
+		if hit.get("item_damage_confirmed", false):
+			_apply_life_orb_cost(hit.source, hit.target, hit, hit.move)
+	for hit in hits:
+		if hit.has("item_body_loss"):
+			_apply_enigma_berry(hit.target, hit.source, hit.move, hit, hit.item_super_effective)
+			_apply_shell_bell(hit.source, hit.target, hit, hit.move, hit.item_body_loss)
+	for fighter in drained_hp:
+		if fighter.hp > 0 and not fighter.effects.has("回复封锁"):
+			var before_heal := fighter.hp
+			var total_heal := mini(fighter.panel[0] - fighter.hp, drained_hp[fighter])
+			fighter.hp += total_heal
+			var punch_remaining := total_heal
+			for punch_hit: Dictionary in drain_punch_hits.get(fighter, []):
+				var punch_heal := mini(punch_remaining, int(punch_hit.get("drained_hp", 0)))
+				if punch_heal <= 0:
+					continue
+				_burst(punch_hit.target.position, Martial.COLORS.drain_punch, "martial_heal", Vector2.RIGHT, 29,
+					punch_heal, null, punch_hit.target.height + 32.0)
+				bursts.back()["actor"] = fighter
+				_show_damage(fighter,"+%d" % punch_heal,Color("#78ffad"),Vector2.LEFT*42,26)
+				punch_remaining -= punch_heal
+			if seven_kisses.has(fighter) and fighter.hp > before_heal:
+				var victim: Fighter = seven_kisses[fighter]
+				_seven_event(577,&"drain",victim.position,fighter.position,43,fighter)
+				_seven_event(577,&"heal",fighter.position,victim.position,40,fighter,{"amount":fighter.hp-before_heal})
+				_show_feedback(fighter,"吸取之吻 +%d" % (fighter.hp-before_heal),Color("#ffb5d6"))
 	if ability_tick:
 		_weather_abilities(previous_weather)
 	if ability_tick and previous_weather == "sun":
 		for team in fighters.size():
 			var solar := fighters[team]
-			if solar.ability_id == 94 and solar.hp > 0 and not _absent(team):
+			if solar.ability_id == 94 and solar.hp > 0 and not _absent(team) \
+					and not HeldItems.blocks_utility_weather(solar, "sun"):
 				var cost := mini(solar.hp, maxi(1, floori(solar.panel[0] / 8.0)))
 				solar.hp -= cost
 				_show_damage(solar, "太阳之力 %d" % cost, Color("#ffae69"))
@@ -1500,6 +2151,9 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		var source: Fighter = hit.source
 		if fighters.has(source) and source.hp > 0 and source.stamina > 0.0 and source.break_left == 0:
 			_begin_ace_return(source, float(hit.move.return_distance))
+	for user in _exploding:
+		user.hp = 0
+	_exploding.clear()
 	var holding_clash := not ranged_clashes.is_empty()
 	if holding_clash:
 		var toward_enemy := player.position.direction_to(enemy.position)
@@ -1532,6 +2186,7 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 				_faint_announced[index] = true
 				_play_effect_sound(Sfx.FAINT, -7.0)
 			_cancel(fighter)
+			_clear_focus_energy(fighter)
 		elif not broken[index] and fighter.break_left > 0:
 			_cancel(fighter)
 	_resolving_frame = false
@@ -1539,15 +2194,36 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 	_apply_frame_effects()
 	var player_defeated := player.hp <= 0 and _first_living_slot(player_party) < 0
 	var enemy_defeated := enemy.hp <= 0 and _first_living_slot(enemy_party) < 0
-	if not player_defeated and not enemy_defeated:
-		for hit in dragon_tail_hits:
-			_dragon_tail_swap(hit)
+	var battle_finished := player_defeated or enemy_defeated
+	var dragon_plans: Array[Dictionary] = []
+	var item_swap_plans: Array[Dictionary] = []
+	var forced_sides: Array[bool] = [false, false]
+	if not battle_finished:
+		dragon_plans = _dragon_tail_swap_plans(dragon_tail_hits)
+		for plan: Dictionary in dragon_plans:
+			forced_sides[int(plan.side)] = true
+		# Decide and consume Red Card / Eject items before resolving theft, but
+		# execute every forced leave only after Magician/Pickpocket resolved.
+		item_swap_plans = _plan_item_swaps(forced_sides)
+		for plan: Dictionary in item_swap_plans:
+			forced_sides[int(plan.side)] = true
+	for spinner in _ice_spinners:
+		var forced := false
+		for plan in item_swap_plans:
+			if plan.get("red_card",false) and fighters[plan.side] == spinner: forced = true
+		if spinner.hp > 0 and not forced: terrain.remove(self)
+	_ice_spinners.clear()
+	_resolve_item_ability_theft(forced_sides, battle_finished)
+	if not battle_finished:
+		_execute_dragon_tail_plans(dragon_plans)
+		_execute_item_swap_plans(item_swap_plans)
 	if player_defeated or enemy_defeated:
 		for team in 2:
 			_trainer_entrance.swaps[team].clear()
 			_trainer_sprites[team].rotation.z = 0
 			fighters[team].show()
 		_trainer_entrance.hide()
+		_activate_field_trainers()
 		for fighter in fighters:
 			fighter.dodge_clock = -1
 			fighter.solar_charge.clear()
@@ -1563,6 +2239,8 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		else:
 			result = "对手获胜" if player_defeated else "你赢了"
 		weather.clear()
+		terrain.clear()
+		ground_effects.queue_redraw()
 		weather_effects.queue_redraw()
 		for ice in ice_beams:
 			ice.stop(frame_number)
@@ -1589,6 +2267,10 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			return (effect.segments > 1 or effect.has("flame_origin") or effect.has("hydro_origin")
 				or effect.has("pulse_stop_distance") or effect.has("psyshock_until")))
 
+	_finish_item_casts()
+	if not battle_finished:
+		_run_item_round_boundary()
+	_tick_scout_notices()
 	_sync_view()
 	hud.refresh()
 
@@ -1633,7 +2315,7 @@ func _take_input(fighter: Fighter, target: Fighter, direction: Vector2, jump: bo
 		fighter.start_height_action(frame_number)
 		return
 	for slot: int in slots:
-		if fighter.needs_struggle() and slot >= 0 and slot < 4:
+		if _needs_struggle_for(fighter) and slot >= 0 and slot < 4:
 			slot = 0
 		if slot < 0 or slot >= fighter.moves.size():
 			continue
@@ -1648,7 +2330,7 @@ func _take_input(fighter: Fighter, target: Fighter, direction: Vector2, jump: bo
 
 
 func _input_move(fighter: Fighter, slot: int) -> Dictionary:
-	return Roster.get_move("struggle") if fighter.needs_struggle() else fighter.equipped_move(slot)
+	return Roster.get_move("struggle") if _needs_struggle_for(fighter) else fighter.equipped_move(slot)
 
 
 func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: int) -> bool:
@@ -1663,10 +2345,13 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	if emerging and (target != fighter.phantom_target or target.hp <= 0
 			or not _trainer_entrance.swaps[fighters.find(target)].is_empty() or _absent(fighters.find(target))):
 		fighter.clear_phantom()
+		fighter.endlag_timer.total = 0
 		fighter.recovery_left = 12
-		_show_feedback(fighter, "潜灵奇袭 · 目标已离场", Color("#d7a3ff"))
+		_show_feedback(fighter, "潜灵奇袭  目标已离场", Color("#d7a3ff"))
 		_lunge_event(566, &"whiff", fighter.position, target.position, 14, fighter)
 		return true
+	if not emerging and not sky_stored and not fighter.solar_charge.active() and Tempo.truant_blocks(fighter, frame_number):
+		return false
 	if fighter.recharge_left > 0 or not fighter.solar_charge.allows(slot):
 		return false
 	var move := _input_move(fighter, slot)
@@ -1681,6 +2366,12 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	if struggle and fighter.struggle_cooldown > 0:
 		return false
 	if not struggle and (not fighter.has_pp(slot) or fighter.cooldowns[slot] > 0):
+		return false
+	if struggle and not _needs_struggle_for(fighter):
+		return false
+	if not struggle and _assault_vest_active(fighter) and String(move.get("category", "")) == "status":
+		return false
+	if not struggle and _choice_lock_active(fighter) and String(move.get("name", "")) != String(fighter.choice_lock_move):
 		return false
 	# Stored sunlight already paid the normal stamina cost during gathering.
 	var stored := fighter.solar_charge.active() or emerging or sky_stored
@@ -1707,10 +2398,12 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 
 	if _damp_blocks(fighter,target,move):
 		if fighter == player and frame_number >= _damp_notice:
-			_show_feedback(fighter,"湿气 · 无法使用",Color("#a4deff"))
+			_show_feedback(fighter,"湿气  无法使用",Color("#a4deff"))
 			_damp_notice = frame_number + 60
 		return false
-	if move.name == "睡觉" and fighter.ability_id == 102 and _active_weather() == "sun": return false
+	if move.name == "铁滚轮" and terrain.kind == "": return false
+	if move.name == "睡觉" and terrain.prevents(fighter,"睡眠"): return false
+	if move.name == "睡觉" and fighter.ability_id == 102 and _holder_weather(fighter) == "sun": return false
 	if Status.fail_cast(self,fighter,move):
 		return false
 	fighter.action_slot = slot
@@ -1724,30 +2417,61 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 		ai_attack_pause = randi_range(AI_MIN_ATTACK_PAUSE, AI_MAX_ATTACK_PAUSE)
 		ai_orbit_side = -ai_orbit_side
 		ai_move_until = -1
-	var cooldown_power := float(move.get("cooldown_power", _move_power(fighter, target, move, fighter.hp)))
-	var effective_speed_bias := Fighter.bias(fighter.panel[5], Fighter.REFERENCE_SPEED)
+	var preview := terrain.adapt(fighter,target,move)
+	var cooldown_power := float(move.get("cooldown_power", _move_power(fighter, target, preview, fighter.hp)))
+	fighter.refresh_speed()
 	var cooldown_multiplier := float(move.get("cooldown_multiplier", 1.0))
 	fighter.action_cooldown_seconds = (
-		(1.0 + 0.075 * cooldown_power) * (1.0 - 0.35 * effective_speed_bias) * cooldown_multiplier
+		(1.0 + 0.075 * cooldown_power) * cooldown_multiplier
 	)
 	if not stored:
 		fighter.spend(float(move.stamina))
+	# 一次起手分配一个编号，消耗、连击、在途弹及取消共用。
+	_held_item_event_serial += 1
+	fighter.pending_cast = {"held_item_cast_id":_held_item_event_serial,
+		"held_item_cast_owner":fighter, "held_item_cast_slot":slot}
+	_item_casts[_held_item_event_serial] = {"cast":fighter.pending_cast, "source":fighter,
+		"target":target, "move":move, "item":HeldItems.normalize_id(fighter.held_item)}
 	# Freeze this press's purpose. Weather changing during windup cannot fire a stored
 	# shot without a deliberate second input or turn a paid release back into a charge.
-	var gathering := fighter.solar_charge.needs_charge(move, _active_weather())
+	var holder_weather := _holder_weather(fighter)
+	var gathering := fighter.solar_charge.needs_charge(move, holder_weather)
+	var power_herb_skipped := false
+	if gathering and holder_weather != "sun" and HeldItems.effect(fighter) == "power_herb":
+		if not _consume_held_item(fighter, "power_herb").is_empty():
+			gathering = false
+			power_herb_skipped = true
+			_show_feedback(fighter, "强力香草  跳过储能", Color("#bfe9ff"))
+			_log_held_item(fighter, fighter, fighter, move, fighter.pending_cast, "power_herb_skip",
+				{"triggered_item_id": "power_herb", "holder_item_id": "powerherb", "committed": true})
 	var windup := float(move.charge_windup if gathering else move.windup)
-	if move.name in ["日光束", "日光刃"] and _active_weather() == "sun":
+	var priority_value := int(move.get("priority", 0))
+	if status_style == "protect":
+		priority_value = 0
+	if priority_value > 0:
+		windup = maxf(0.02, windup * maxf(0.35, 1.0 - 0.18 * float(priority_value)))
+	elif priority_value < 0:
+		windup += 0.05 * float(-priority_value)
+	if move.name == "青草滑梯" and terrain.priority(fighter,move) > 0:
+		windup *= 0.5
+	if move.name in ["日光束", "日光刃"] and holder_weather == "sun":
 		windup = minf(windup, 0.18)
-	fighter.windup_left = ceili(windup * (1.0 - 0.25 * fighter.speed_bias) * 60.0)
-	# 通过起手检查后利用前摇播放，释放时将同一标识交给弹体和命中事件。
-	fighter.pending_cast = {}
+	var minimum := 0
+	if move.get("six_lunge") == "brave_bird" or (sky and sky_stored):
+		minimum = 24
+	elif move.get("seven_lunge") == "focus_punch":
+		minimum = 36
+	fighter.windup_left = _begin_windup_timing(fighter, windup, minimum, move, status_style, sky, stored)
+	if power_herb_skipped:
+		fighter.pending_cast["power_herb_skipped"] = true
 	if move.get("six_lunge") == "brave_bird":
-		fighter.windup_left = maxi(24, fighter.windup_left)
 		fighter.pending_cast["brave_windup"] = fighter.windup_left
 	if status_style == "protect":
+		fighter.windup_timer.total = 0
 		fighter.windup_left = STATUS_GUARD_WINDUP
 	elif status_style == "roost":
 		fighter.pending_cast["roost"] = true
+		fighter.windup_timer.total = 0
 		fighter.windup_left = STATUS_ROOST_FRAMES
 		if fighter.flight_state == Fighter.FlightState.FLYING:
 			fighter.begin_descent(frame_number)
@@ -1757,7 +2481,7 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 		fighter.pending_cast["seven_target_id"] = target.get_instance_id()
 	if move.has("legendary_fx"):
 		fighter.pending_cast["legend_target_id"] = target.get_instance_id()
-	if move.get("five_style") == "solar_beam":
+	if move.get("official_move_id") in [76, 669]:
 		fighter.pending_cast["solar_phase"] = "charge" if gathering else "fire"
 	# Rush voices start with the first dash frame, not during target acquisition.
 	if move.get("stone_edge_fx", false):
@@ -1779,16 +2503,27 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	elif sky:
 		if sky_stored:
 			fighter.clear_sky_attack()
-			fighter.windup_left = maxi(24,fighter.windup_left)
 			fighter.pending_cast.merge({"sky_phase":&"dive","sky_windup":fighter.windup_left,"rush_target":target})
+		elif HeldItems.effect(fighter) == "power_herb":
+			var sky_herb := _consume_held_item(fighter, "power_herb")
+			if not sky_herb.is_empty():
+				fighter.pending_cast.merge({"sky_phase":&"dive","sky_windup":fighter.windup_left,"rush_target":target})
+				_show_feedback(fighter, "强力香草  跳过蓄力", Color("#bfe9ff"))
+				_log_held_item(fighter, fighter, fighter, move, fighter.pending_cast, "power_herb_skip",
+					{"triggered_item_id": "power_herb", "holder_item_id": "powerherb", "committed": true})
+			else:
+				fighter.windup_timer.total = 0
+				fighter.windup_left = Fighter.SKY_CHARGE_FRAMES
+				fighter.pending_cast["sky_phase"] = &"charge"
+				_sky_event(&"charge",fighter,target.position,fighter.windup_left,{"windup":fighter.windup_left})
 		else:
+			fighter.windup_timer.total = 0
 			fighter.windup_left = Fighter.SKY_CHARGE_FRAMES
 			fighter.pending_cast["sky_phase"] = &"charge"
 			_sky_event(&"charge",fighter,target.position,fighter.windup_left,{"windup":fighter.windup_left})
 	elif move.has("seven_lunge"):
 		fighter.pending_cast["rush_target"] = target
 		if move.seven_lunge == "focus_punch":
-			fighter.windup_left = maxi(36, fighter.windup_left)
 			fighter.pending_cast["seven_focus"] = true
 			_seven_lunge_event(264, &"charge", fighter.position, target.position, fighter.windup_left, fighter,
 				{"windup":fighter.windup_left})
@@ -1801,11 +2536,25 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 				fighter.phantom_hidden = false
 				fighter.phantom_slot = -1
 				fighter.phantom_target = null
+				fighter.windup_timer.total = 0
 				fighter.windup_left = Fighter.PHANTOM_EXIT
 				fighter.position = _phantom_exit_point(fighter, target)
 				_lunge_event(566, &"exit", fighter.position, target.position, Fighter.PHANTOM_EXIT + 8, fighter)
+			elif HeldItems.effect(fighter) == "power_herb":
+				var phantom_herb := _consume_held_item(fighter, "power_herb")
+				if not phantom_herb.is_empty():
+					fighter.phantom_phase = &""
+					_show_feedback(fighter, "强力香草  直接攻击", Color("#d7a3ff"))
+					_log_held_item(fighter, fighter, fighter, move, fighter.pending_cast, "power_herb_skip",
+						{"triggered_item_id": "power_herb", "holder_item_id": "powerherb", "committed": true})
+				else:
+					fighter.phantom_phase = &"enter"
+					fighter.windup_timer.total = 0
+					fighter.windup_left = Fighter.PHANTOM_ENTER
+					_lunge_event(566, &"enter", fighter.position, target.position, Fighter.PHANTOM_ENTER + 6, fighter)
 			else:
 				fighter.phantom_phase = &"enter"
+				fighter.windup_timer.total = 0
 				fighter.windup_left = Fighter.PHANTOM_ENTER
 				_lunge_event(566, &"enter", fighter.position, target.position, Fighter.PHANTOM_ENTER + 6, fighter)
 	elif move.has("directional_rush_fx"):
@@ -1817,6 +2566,7 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 		slam.merge({"origin":fighter.position, "target":target, "elapsed":0, "center":target.position,
 			"radius":0.0, "committed":false})
 		fighter.pending_cast["slam"] = slam
+		fighter.windup_timer.total = 0
 		fighter.windup_left = slam.landing
 		fighter.hit_pose_clock = -1
 		if not fighter.position.is_equal_approx(target.position):
@@ -1869,6 +2619,7 @@ func _step_body_slam(fighter: Fighter, foe: int, aim: Vector2) -> bool:
 	if frame_number > fighter.action_started:
 		slam.elapsed += 1
 	var t := int(slam.elapsed)
+	fighter.windup_timer.total = 0
 	fighter.windup_left = slam.landing - t
 	if not slam.committed:
 		if fighters[foe] != slam.target or fighters[foe].hp <= 0 or not _trainer_entrance.swaps[foe].is_empty():
@@ -2046,12 +2797,13 @@ func _move_locked_dash(fighter: Fighter, target_position: Vector2, move: Diction
 		var wait := maxi(1, Fighter.SKY_READY_FRAMES - (frame_number - fighter.action_started))
 		fighter.sky_slot = slot
 		fighter.sky_announced = false
+		fighter.cooldown_timers[slot].total = 0
 		fighter.cooldowns[slot] = wait
 		fighter.cooldown_totals[slot] = wait
 		fighter.action_slot = -1
 		fighter.lock_dash_pose = Fighter.LockDashPose.NONE
 		fighter.pending_cast = {}
-		_show_feedback(fighter, "神鸟猛击 · 蓄力中", Color("#ffe7a8"))
+		_show_feedback(fighter, "神鸟猛击  蓄力中", Color("#ffe7a8"))
 		return false
 	if fighter.phantom_phase == &"enter":
 		# The first press stores movement but never emits a strike.
@@ -2319,13 +3071,17 @@ func _step_outrage_runs(paused: bool) -> void:
 			continue
 		source.action_slot = run.slot
 		source.action_started = frame_number
+		source.windup_timer.total = 0
 		source.windup_left = 7
 		source.dash_left = 0.0
 		source.lock_dash_pose = Fighter.LockDashPose.WINDUP
 		source.lock_dash_style = "outrage"
 		source.lock_dash_strike_frame = -1
 		source.facing = source.position.direction_to(target.position)
-		source.pending_cast = {"rush_target":target,"outrage_round":run.next_round,"outrage_total":run.total}
+		source.pending_cast = run.cast
+		source.pending_cast["outrage_round"] = run.next_round
+		source.pending_cast.erase("rush_launch_frame")
+		source.pending_cast.erase("accuracy_passed")
 		_five_event("outrage", "cast", source.position, target.position, source.windup_left, source,
 			{"round":run.next_round,"total":run.total})
 
@@ -2347,7 +3103,7 @@ func _continue_outrage(source: Fighter, target: Fighter, cast: Dictionary, forwa
 	var alternate := _clamp_position(source.position - forward * 62.0 - flank * 110.0)
 	if source.position.distance_squared_to(flank_point) < 66.0 ** 2:
 		flank_point = alternate
-	_outrage_runs[source] = {"target":target,"slot":source.action_slot,"next_round":round_number+1,
+	_outrage_runs[source] = {"cast":cast,"target":target,"slot":source.action_slot,"next_round":round_number+1,
 		"total":total,"wait":27,"peel_point":flank_point}
 
 
@@ -2412,20 +3168,21 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			or not fighter.has_pp(fighter.action_slot)):
 		_cancel(fighter)
 		return
-	if move.has("five_style"):
+	if move.has("five_style") or move.get("official_move_id") == 669:
 		if target.hp <= 0 or _absent(fighters.find(target)) or not fighter.has_pp(fighter.action_slot):
 			_cancel(fighter)
 			return
 		if fighter.pending_cast.get("solar_phase") == "charge":
 			# Not an attack yet: no PP, projectile, on-attack ability, or last-release event.
 			fighter.solar_charge.store(fighter.action_slot)
+			fighter.pending_cast["item_result"] = "stored"
 			_move_audio.contact(fighter.pending_cast)
 			fighter.pending_cast = {}
 			_start_cooldown(fighter)
 			fighter.action_slot = -1
 			_show_feedback(fighter, "聚能完成", Color("#ffec8d"))
 			return
-		if move.five_style == "water_spout":
+		if move.get("five_style") == "water_spout":
 			# The emitted copy alone owns this power. Clash, damage and art must all read
 			# the same snapshot even if the user takes damage or heals during flight.
 			move = move.duplicate()
@@ -2442,6 +3199,8 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			# Reuse the exact Flamethrower atlas/path renderer, not its hitbox or move stats.
 			move["flame_frames"] = Roster.get_move("flamethrower").flame_frames
 			move.power = clampi(floori(float(move.power)*fighter.hp/fighter.panel[0]),1,int(move.power))
+	var selected_move := move
+	move = terrain.adapt(fighter,target,move)
 	move = Rules.converted(fighter.ability_id,move)
 	if fighter.ability_id in [168,236] and fighter.changed_type == "" and not move.get("struggle",false):
 		fighter.changed_type = move.type
@@ -2451,20 +3210,59 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 	fighter.last_move = move.name
 	var cast := fighter.pending_cast
 	fighter.pending_cast = {}
-	var prior := target.last_release_frame
-	if prior == frame_number:
-		# 同帧双方出手，撤销先处理一方在本帧暂记的后手奖励。
-		target.last_release_cast.erase("analytic")
-	elif fighter.ability_id == 148 and prior > fighter.last_release_frame and frame_number - prior <= Conditions.ANALYTIC_WINDOW:
-		cast["analytic"] = true
-	fighter.last_release_cast = cast
-	fighter.last_release_frame = frame_number
+	if int(cast.get("held_item_cast_id", 0)) <= 0:
+		_held_item_event_serial += 1
+		cast["held_item_cast_id"] = _held_item_event_serial
+	cast["held_item_cast_owner"] = fighter
+	cast["held_item_cast_slot"] = fighter.action_slot
+	if cast.get("solar_phase") == "fire":
+		fighter.solar_charge.clear()
 	var outrage_followup: bool = int(cast.get("outrage_round", 0)) > 1
+	if not outrage_followup:
+		var record: Dictionary = _item_casts.get(cast.held_item_cast_id, {})
+		record["move"] = move
+		cast["release_effect"] = HeldItems.effect(fighter)
+		cast["release_power"] = HeldItems.power_factor(fighter, move)
+		cast["release_expert_belt"] = HeldItems.damage_factor(fighter, 2.0)
+		cast["release_accuracy"] = HeldItems.accuracy_factor(fighter)
+		cast["release_attack"] = _offensive_item_factor(fighter, "attack" if move.category == "physical" else "special_attack")
+		_metronome_begin(fighter, move, fighter.action_slot, cast)
+		var prior := target.last_release_frame
+		if prior == frame_number:
+			# 同帧双方出手，撤销先处理一方在本帧暂记的后手奖励。
+			target.last_release_cast.erase("analytic")
+		elif fighter.ability_id == 148 and prior > fighter.last_release_frame and frame_number - prior <= Conditions.ANALYTIC_WINDOW:
+			cast["analytic"] = true
+		# Zoom Lens locks its bonus at this release. Later releases by the target
+		# (including while a projectile is still in flight) cannot change it.
+		if HeldItems.effect(fighter) == "zoom_lens":
+			cast["zoom_lens_checked"] = true
+			var zoom_gap := frame_number - prior
+			var zoom_window := int(HeldItems.params(fighter).get("window", 120))
+			if prior >= 0 and zoom_gap >= 1 and zoom_gap <= zoom_window:
+				cast["zoom_lens_bonus"] = true
+		fighter.last_release_cast = cast
+		fighter.last_release_frame = frame_number
 	if not move.get("struggle", false) and not outrage_followup:
 		fighter.spend_pp(fighter.action_slot, Abilities.pp_cost(target.ability_id, _targets_foe(move)))
+		_try_leppa_berry(fighter, fighter.action_slot, move, cast)
+	if not move.get("struggle", false):
+		_set_choice_lock(fighter, fighter.action_slot, selected_move)
+	_note_truant_release(fighter, cast, outrage_followup)
+	if HeldItems.effect(fighter) == "loaded_dice" and fighter.ability_id != 92:
+		var dice_weights: Dictionary = move.get("hit_weights", {})
+		var secondary: Dictionary = move.get("official_secondary", {})
+		if (dice_weights.has(2) and dice_weights.has(3) and dice_weights.has(4) and dice_weights.has(5)) or (
+				move.kind == "melee" and secondary.get("min_hits") == 2 and secondary.get("max_hits") == 5):
+			cast["loaded_dice_count"] = hit_rng.randi_range(4, 5)
+			_log_held_item(fighter, fighter, target, move, cast, "loaded_dice_roll",
+				{"triggered_item_id": "loadeddice", "holder_item_id": "loadeddice", "count": int(cast["loaded_dice_count"]), "committed": true})
 	var direction := fighter.facing
 	var color := type_color(move.type)
-	match "stone_edge" if move.get("stone_edge_fx", false) else move.kind:
+	if move.name == "薄雾炸裂":
+		_exploding.append(fighter)
+	var failed_roller: bool = move.name == "铁滚轮" and terrain.kind == ""
+	match "failed" if failed_roller else ("stone_edge" if move.get("stone_edge_fx", false) else move.kind):
 		"stone_edge":
 			direction = cast.stone_aim
 			_launch_stone_spines(fighter, move, cast)
@@ -2488,7 +3286,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			if hits_target:
 				var strikes := int(move.get("contact_hits", 1))
 				if move.get("official_secondary",{}).get("max_hits",0) == 5:
-					strikes = 5 if fighter.ability_id == 92 else _projectile_count({"hit_weights":{2:35,3:35,4:15,5:15}})
+					strikes = 5 if fighter.ability_id == 92 else _projectile_count({"hit_weights":{2:35,3:35,4:15,5:15}}, fighter.ability_id, cast)
 				if strikes > 1:
 					var interval := 10 if move.get("martial_fx") == "double_kick" else 6
 					_combos[fighter] = {"target":target, "move":move, "cast":cast, "power":fighter.action_power_multiplier,
@@ -2601,7 +3399,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				direction = fighter.position.direction_to(target.position)
 				fighter.facing = direction
 				var speed := float(move.get("speed", 370.0))
-				var shots := _projectile_count(move,fighter.ability_id)
+				var shots := _projectile_count(move,fighter.ability_id, cast)
 				var interval := int(move.get("shot_interval", 0))
 				for shot in range(shots):
 					var effect := {"source": fighter, "target": target, "move": move,
@@ -2630,8 +3428,6 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				if move.has("legendary_fx"):
 					_move_audio.release_legendary(self, move, cast)
 				if move.has("five_style"):
-					if move.five_style == "solar_beam":
-						fighter.solar_charge.clear()
 					_move_audio.release_five(self, move, cast, float(cast.get("spout_ratio", 1.0)))
 				# Start at emission. Hits, misses and clash resolution cannot reset or skip it.
 				if move.has("recharge_frames"):
@@ -2681,7 +3477,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			var boundary := ground_reach
 			if not slam.is_empty() or move.get("discharge_fx", false):
 				boundary += 0.0001
-			if not move.has("wave_speed") and (target.grounded() or move.get("discharge_fx", false)) and (
+			if not move.has("wave_speed") and (target.grounded() or move.get("discharge_fx", false) or move.name == "薄雾炸裂") and (
 					covers_court or center.distance_to(target.position) <= boundary):
 				hits.append({"source": fighter, "target": target, "move": move})
 				if not slam.is_empty():
@@ -2699,17 +3495,30 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 	fighter.attack_flash = 9
 	if not outrage_followup:
 		_start_cooldown(fighter)
-	fighter.recovery_left = ceili(float(move.recovery) * (1.0 - 0.35 * fighter.speed_bias) * 60.0)
+	var combo_frames := 0
 	if _combos.has(fighter):
 		var seq: Dictionary = _combos[fighter]
-		fighter.recovery_left += int(seq.count - 1) * int(seq.interval)
+		combo_frames = int(seq.count - 1) * int(seq.interval)
+	fighter.recovery_left = fighter.endlag_timer.start(float(move.recovery) * 60.0, fighter.endlag_multiplier, 0, combo_frames)
 	fighter.dash_left = 0.0
 	fighter.lock_dash_strike_frame = -1
 	fighter.action_slot = -1
 	if move.kind == "status":
 		_release_status(fighter, target, move, hits)
+		if hits.size() == hits_before:
+			cast["item_result"] = "status_release"
+			_metronome_credit(fighter, cast)
 	if move.get("counts_for_gold", false):
 		_maybe_unlock_golden_shuriken(fighter)
+
+
+func _note_truant_release(fighter: Fighter, cast: Dictionary, followup: bool) -> void:
+	if followup or bool(cast.get("truant_registered", false)):
+		return
+	if fighter.ability_id == Tempo.TRUANT_ABILITY and fighter.hp > 0:
+		cast["truant_registered"] = true
+		fighter.truant_until = frame_number + Tempo.TRUANT_FRAMES
+		_show_feedback(fighter, "懒惰  休息", Color("#ffd38a"))
 
 
 func _targets_foe(move: Dictionary) -> bool:
@@ -2717,17 +3526,51 @@ func _targets_foe(move: Dictionary) -> bool:
 		move.get("status_effect", "") == "transform")
 
 
+## Sets one Barrier and records both remaining and total frames (Light Clay extends the total).
+## Returns the recorded total; callers keep the existing repeat/overwrite behaviour.
+func _set_screen(fighter: Fighter, wall: String) -> int:
+	var side := fighters.find(fighter)
+	var frames := HeldItems.screen_frames(fighter)
+	_screens[side][wall] = frames
+	_screen_totals[side][wall] = frames
+	return frames
+
+
+func _clear_screen(side: int, wall: String) -> bool:
+	if not _screens[side].has(wall):
+		return false
+	_screens[side].erase(wall)
+	_screen_totals[side].erase(wall)
+	return true
+
+
+func _erase_screen_record(side: int, wall: String) -> void:
+	_screens[side].erase(wall)
+	_screen_totals[side].erase(wall)
+
+
 func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: Array[Dictionary]) -> void:
+	if move.name == "保护色":
+		fighter.changed_type = terrain.kind if terrain.kind != "" else "normal"
+		arena.screens[fighters.find(fighter)].set_fighter(fighter)
+		return
+	if move.has("terrain"):
+		terrain.queue(fighter,move.terrain)
+		return
+	if move.name == "睡觉" and terrain.prevents(fighter,"睡眠"): return
 	var status_style: String = move.get("status_vfx", "")
 	if not status_style.is_empty() and status_style != "roost":
 		MoveSfx.play(self, move)
+	var generic_heal_fraction := float(move.get("heal_fraction", 0.0))
+	if generic_heal_fraction > 0.0 and status_style.is_empty():
+		_heal_self_fraction(fighter, generic_heal_fraction, move.name)
 	match status_style:
 		"heal_pulse":
 			var side := fighters.find(fighter)
 			var origin := fighter.position
 			var radius := BulldozeArea.quarter_radius(origin)
 			_status_waves.append({"origin":origin, "radius":radius, "side":side,
-				"caster":fighter, "frame":frame_number + STATUS_WAVE_FRAMES})
+				"caster":fighter, "cast":fighter.last_release_cast, "frame":frame_number + STATUS_WAVE_FRAMES})
 			_status_event("heal_wave", fighter, 45, Vector2.RIGHT, radius)
 			return
 		"aqua_ring":
@@ -2744,25 +3587,28 @@ func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: 
 			_status_guards[fighter] = {"start":frame_number, "until":frame_number + STATUS_GUARD_FRAMES,
 				"locked_until":frame_number + STATUS_GUARD_FRAMES + STATUS_GUARD_RECOVERY, "hit":-1, "direction":fighter.facing}
 			var slot := fighter.released_slot
+			fighter.cooldown_timers[slot].total = 0
 			fighter.cooldowns[slot] = STATUS_GUARD_COOLDOWN
 			fighter.cooldown_totals[slot] = STATUS_GUARD_COOLDOWN
+			fighter.endlag_timer.total = 0
 			fighter.recovery_left = STATUS_GUARD_FRAMES + STATUS_GUARD_RECOVERY
 			return
 		"light_screen":
+			var frames := _set_screen(fighter, "光墙")
 			var side := fighters.find(fighter)
-			_screens[side]["光墙"] = STATUS_SCREEN_FRAMES
 			_status_screen_hit[side] = -1
 			_status_screen_direction[side] = fighter.position.direction_to(target.position)
-			_show_feedback(fighter, "光墙 · 50 秒", Color("#edceff"))
+			_show_feedback(fighter, "光墙  %d 秒" % roundi(frames / 60.0), Color("#edceff"))
 			return
 	var self_stages: Dictionary = move.get("self_stages", {})
 	if move.get("status_effect", "") == "harden" and self_stages.is_empty():
 		self_stages = {"defense": 1}
 	if not self_stages.is_empty():
-		_pending_stages.append({"fighter": fighter, "changes": self_stages})
+		_pending_stages.append({"fighter": fighter, "changes": self_stages,
+			"source":fighter,"cause":"move_self"})
 		_burst(fighter.position, Color("#c7ddfa"), "ring", Vector2.RIGHT, 22, 40.0)
 	if move.name in ["反射壁","光墙","极光幕"]:
-		_screens[fighters.find(fighter)][move.name] = 3000
+		_set_screen(fighter, move.name)
 	elif move.name == "替身":
 		var cost := maxi(1,floori(fighter.panel[0]/4.0))
 		if fighter.hp > cost and fighter.substitute_hp == 0:
@@ -2774,14 +3620,14 @@ func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: 
 		Status.apply(self,fighter,"睡眠",fighter,240)
 	elif move.name == "灭亡之歌":
 		for member in fighters:
-			if Rules.defender(fighter.ability_id,member.ability_id) != 43:
+			if Rules.defender(fighter.ability_id,member.ability_id, HeldItems.ability_protected(member)) != 43:
 				Status.apply(self,member,"灭亡之歌",fighter)
 	elif move.name == "封印":
 		Status.apply(self,target,"封印",fighter)
 	elif move.name == "诅咒" and "ghost" in fighter.battle_types:
 		if Status.apply(self,target,"诅咒",fighter): fighter.hp = maxi(0,fighter.hp - maxi(1,floori(fighter.panel[0]/2.0)))
 	elif (move.has("target_stages") or move.name in Status.BY_NAME or move.has("ailment")) and target.hp > 0:
-		hits.append({"source": fighter, "target": target, "move": move})
+		hits.append({"source": fighter, "target": target, "move": move, "cast": fighter.last_release_cast})
 	if move.has("weather"):
 		_queue_weather(fighter, move.weather)
 	match move.get("status_effect", ""):
@@ -2790,14 +3636,213 @@ func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: 
 		"transform":
 			if target.hp > 0 and not _transformed.has(target):
 				_pending_transforms.append({"fighter": fighter, "target": target})
+		"screen":
+			var screen_name := String(move.get("screen", "光墙"))
+			var screen_frames := _set_screen(fighter, screen_name)
+			var screen_side := fighters.find(fighter)
+			if screen_side >= 0 and screen_name == "光墙":
+				_status_screen_hit[screen_side] = -1
+				_status_screen_direction[screen_side] = fighter.position.direction_to(target.position)
+			_show_feedback(fighter, "%s  %d 秒" % [screen_name, roundi(screen_frames / 60.0)], Color("#edceff"))
+		"endure":
+			var endure_side := fighters.find(fighter)
+			if endure_side >= 0:
+				_endure_guard[endure_side] = frame_number + 60
+			_show_feedback(fighter, "挺住  撑住攻击", Color("#ffe69a"))
+		"focus_energy":
+			fighter.focus_energy_active = true
+			fighter.focus_energy_bonus = 2
+			_show_feedback(fighter, "聚气  要害等级提高", Color("#ffd166"))
+		"force_out":
+			for stat_key in target.stages:
+				target.stages[stat_key] = 0
+			_update_effective_speed(target)
+			_show_feedback(target, "能力变化被清除", Color("#c7ddfa"))
+		"haze":
+			for member in fighters:
+				if member == null:
+					continue
+				for stat_key in member.stages:
+					member.stages[stat_key] = 0
+				_update_effective_speed(member)
+			_show_feedback(fighter, "黑雾  能力变化归零", Color("#c7ddfa"))
+		"mist":
+			var mist_side := fighters.find(fighter)
+			if mist_side >= 0:
+				_mist_until[mist_side] = frame_number + 300
+			_show_feedback(fighter, "白雾  防止能力下降", Color("#cfefff"))
+		"random_stage":
+			var stage_keys := ["attack", "defense", "special_attack", "special_defense", "speed", "accuracy", "evasion"]
+			var picked_stat := String(stage_keys[condition_rng.randi_range(0, stage_keys.size() - 1)])
+			var amount := int(move.get("stage_amount", 1))
+			_pending_stages.append({"fighter": fighter, "changes": {picked_stat: amount},
+				"source": fighter, "cause": "move_self"})
+			_burst(fighter.position, Color("#c7ddfa"), "ring", Vector2.RIGHT, 22, 40.0)
+		"lock_on":
+			_pending_stages.append({"fighter": fighter, "changes": {"accuracy": 1},
+				"source": fighter, "cause": "move_self"})
+			_show_feedback(fighter, "锁定目标", Color("#ffd166"))
+		"mimic":
+			var copied: Dictionary = {}
+			for candidate in target.moves:
+				if String(candidate.get("name", "")) == target.last_move:
+					copied = candidate
+					break
+			if copied.is_empty() and not target.moves.is_empty():
+				copied = target.moves[0]
+			var copy_slot := fighter.released_slot if fighter.released_slot >= 0 else 0
+			if not copied.is_empty() and copy_slot < fighter.moves.size():
+				var copied_move: Dictionary = copied.duplicate()
+				fighter.moves[copy_slot] = copied_move
+				var point_max := int(copied_move.get("pp", 5))
+				if copy_slot < fighter.pp_max.size():
+					fighter.pp_max[copy_slot] = point_max
+					fighter.pp_left[copy_slot] = point_max
+					fighter.pp_spent[copy_slot] = 0
+				_show_feedback(fighter, "模仿  " + String(copied_move.get("name", "")), Color("#f3ceff"))
+		"heal_bell":
+			if not fighter.major.is_empty():
+				Status.clear(self, fighter, fighter.major, false)
+			for volatile_key in ["混乱", "着迷"]:
+				if fighter.effects.has(volatile_key):
+					Status.clear(self, fighter, volatile_key, false)
+			_show_feedback(fighter, "异常状态已恢复", Color("#a8ffd2"))
+		"pain_split":
+			if target.hp > 0 and fighter.hp > 0:
+				var average_hp := floori((float(fighter.hp) + float(target.hp)) * 0.5)
+				var before_self := fighter.hp
+				var before_target := target.hp
+				fighter.hp = clampi(average_hp, 1, fighter.panel[0])
+				target.hp = clampi(average_hp, 1, target.panel[0])
+				var delta_self := fighter.hp - before_self
+				var delta_target := target.hp - before_target
+				_show_damage(fighter, ("+%d" % delta_self) if delta_self >= 0 else str(delta_self), Color("#a8ffd2"))
+				_show_damage(target, ("+%d" % delta_target) if delta_target >= 0 else str(delta_target), Color("#ffd166"))
+				_show_feedback(fighter, "分担痛楚", Color("#f3ceff"))
+		"psych_up":
+			fighter.stages = target.stages.duplicate()
+			_update_effective_speed(fighter)
+			_show_feedback(fighter, "复制了目标的能力变化", Color("#ffd166"))
+		"trick":
+			var mine := fighter.held_item
+			fighter.held_item = target.held_item
+			target.held_item = mine
+			_show_feedback(fighter, "交换了携带物", Color("#ffe2ac"))
+		"role_play":
+			fighter.ability_id = target.native_ability
+			_sync_gas(false)
+			_show_feedback(fighter, "复制特性  " + Abilities.label_for(fighter.ability_id), Color("#cfefff"))
+		"skill_swap":
+			var own_ability := fighter.native_ability
+			fighter.ability_id = target.native_ability
+			target.ability_id = own_ability
+			_sync_gas(false)
+			_show_feedback(fighter, "交换了特性", Color("#cfefff"))
+		"magic_coat":
+			var coat_side := fighters.find(fighter)
+			if coat_side >= 0:
+				_magic_coat_until[coat_side] = frame_number + 180
+			_show_feedback(fighter, "魔法反射", Color("#d9c6ff"))
+		"recycle":
+			var restored := false
+			if fighter.held_item.is_empty():
+				var record: Dictionary = item_ability_rules.event_for(fighter)
+				if not record.is_empty() and String(record.get("kind", "")) == ItemAbilityRules.KIND_CONSUME \
+						and not bool(record.get("claimed", false)) and not bool(record.get("recycled", false)):
+					var restored_id := String(record.get("item_id", ""))
+					if not restored_id.is_empty() and HeldItems.is_consumable(restored_id):
+						record["recycled"] = true
+						_give_held_item(fighter, restored_id)
+						_show_feedback(fighter, "回收利用  " + HeldItems.canonical_name(restored_id), Color("#ffe2ac"))
+						restored = true
+			if not restored:
+				_show_feedback(fighter, "没有可回收的道具", Color("#ffe2ac"))
+		"gravity":
+			_pending_stages.append({"fighter": fighter, "changes": {"accuracy": 1},
+				"source": fighter, "cause": "move_self"})
+			_show_feedback(fighter, "重力场", Color("#d9c6ff"))
+		"psycho_shift":
+			if not fighter.major.is_empty() and target.hp > 0 and target.major.is_empty():
+				var shifted_status := fighter.major
+				Status.clear(self, fighter, shifted_status, false)
+				if not Status.apply(self, target, shifted_status, fighter):
+					Status.apply(self, fighter, shifted_status, fighter)
+				else:
+					_show_feedback(fighter, "转移了异常状态", Color("#cfefff"))
+			else:
+				_show_feedback(fighter, "无法转移异常状态", Color("#ffe2ac"))
+		"power_swap":
+			for stat_key in ["attack", "special_attack"]:
+				var temp_stat: int = int(target.stages.get(stat_key, 0))
+				target.stages[stat_key] = int(fighter.stages.get(stat_key, 0))
+				fighter.stages[stat_key] = temp_stat
+			_update_effective_speed(fighter)
+			_update_effective_speed(target)
+			_show_feedback(fighter, "交换了攻击与特攻能力变化", Color("#ffd166"))
+		"guard_swap":
+			for stat_key in ["defense", "special_defense"]:
+				var temp_stat: int = int(target.stages.get(stat_key, 0))
+				target.stages[stat_key] = int(fighter.stages.get(stat_key, 0))
+				fighter.stages[stat_key] = temp_stat
+			_update_effective_speed(fighter)
+			_update_effective_speed(target)
+			_show_feedback(fighter, "交换了防御与特防能力变化", Color("#ffd166"))
+		"heart_swap":
+			var own_stages: Dictionary = fighter.stages.duplicate()
+			fighter.stages = target.stages.duplicate()
+			target.stages = own_stages
+			_update_effective_speed(fighter)
+			_update_effective_speed(target)
+			_show_feedback(fighter, "交换了全部能力变化", Color("#ffd166"))
+		"power_split":
+			for stat_key in ["attack", "special_attack"]:
+				var shared_power := floori((float(fighter.stages.get(stat_key, 0)) + float(target.stages.get(stat_key, 0))) * 0.5)
+				fighter.stages[stat_key] = shared_power
+				target.stages[stat_key] = shared_power
+			_update_effective_speed(fighter)
+			_show_feedback(fighter, "平分攻击能力变化", Color("#ffd166"))
+		"guard_split":
+			for stat_key in ["defense", "special_defense"]:
+				var shared_guard := floori((float(fighter.stages.get(stat_key, 0)) + float(target.stages.get(stat_key, 0))) * 0.5)
+				fighter.stages[stat_key] = shared_guard
+				target.stages[stat_key] = shared_guard
+			_update_effective_speed(fighter)
+			_show_feedback(fighter, "平分防御能力变化", Color("#ffd166"))
+		"soak":
+			if target.hp > 0:
+				target.changed_type = "water"
+				arena.screens[fighters.find(target)].set_fighter(target)
+				_show_feedback(target, "变成了水属性", Color("#8fd3ff"))
+		"reflect_type":
+			if target.hp > 0 and not target.battle_types.is_empty():
+				fighter.changed_type = String(target.battle_types[0])
+				arena.screens[fighters.find(fighter)].set_fighter(fighter)
+				_show_feedback(fighter, "属性变为  " + String(Roster.TYPE_NAMES.get(fighter.changed_type, fighter.changed_type)), Color("#cfefff"))
+		"conversion":
+			if not fighter.moves.is_empty():
+				fighter.changed_type = String(fighter.moves[0].get("type", "normal"))
+				arena.screens[fighters.find(fighter)].set_fighter(fighter)
+				_show_feedback(fighter, "属性变为  " + String(Roster.TYPE_NAMES.get(fighter.changed_type, fighter.changed_type)), Color("#cfefff"))
+		"sleep_talk":
+			if fighter.major == "睡眠":
+				_heal_self_fraction(fighter, 0.25, move.name)
+				_show_feedback(fighter, "梦话", Color("#cfefff"))
+			else:
+				_show_feedback(fighter, "没有睡着", Color("#ffe2ac"))
+		"hazard":
+			var hazard_kind := String(move.get("hazard", "spikes"))
+			var target_side := 1 - fighters.find(fighter)
+			_add_hazard(target_side, hazard_kind)
+			_show_feedback(fighter, "场地陷阱已布置", Color("#d8c08a"))
 
 
 func _start_roost_rest(fighter: Fighter) -> void:
 	fighter.roost_grounded = true
+	fighter.windup_timer.total = 0
 	fighter.windup_left = STATUS_ROOST_FRAMES
 	MoveSfx.play(self, fighter.move_at(fighter.action_slot))
 	_status_event("roost_landing", fighter, 46)
-	_show_feedback(fighter, "羽栖 · 休息", Color("#ffe2ac"))
+	_show_feedback(fighter, "羽栖  休息", Color("#ffe2ac"))
 
 
 func _status_event(key: String, actor: Fighter, life: int, direction := Vector2.RIGHT, radius := 0.0) -> void:
@@ -2812,7 +3857,10 @@ func _status_guard_locked(fighter: Fighter) -> bool:
 func _support_heal(fighter: Fighter, divisor: int, move_name: String, art: String) -> void:
 	if fighter.hp <= 0 or fighter.effects.has("回复封锁"):
 		return
-	var amount := mini(fighter.panel[0] - fighter.hp, maxi(1, floori(float(fighter.panel[0]) / divisor)))
+	var requested := maxi(1, floori(float(fighter.panel[0]) / divisor))
+	if move_name == "水流环":
+		requested = _drain_heal_amount(fighter, requested)
+	var amount := mini(fighter.panel[0] - fighter.hp, requested)
 	if amount <= 0:
 		return
 	fighter.hp += amount
@@ -2869,11 +3917,16 @@ func _copy_form(fighter: Fighter, target: Fighter) -> void:
 	_transformed[fighter] = {"species":fighter.species,"moves":fighter.moves,"panel":fighter.panel.duplicate(),
 		"speed":_base_speeds.get(fighter,fighter.panel[5]),"ability":fighter.native_ability,
 		"pp":fighter.pp_left.duplicate(),"max":fighter.pp_max.duplicate(),"spent":fighter.pp_spent.duplicate(),
-		"stamina":fighter.max_stamina,"cooldowns":fighter.cooldowns.duplicate(),"totals":fighter.cooldown_totals.duplicate()}
+		"stamina":fighter.max_stamina,"cooldowns":fighter.cooldowns.duplicate(),"totals":fighter.cooldown_totals.duplicate(),
+		"timers":fighter.cooldown_timers.duplicate()}
+	for slot in range(fighter.cooldown_timers.size()):
+		fighter.cooldown_timers[slot] = Fighter.SpeedTimer.new()
 	var max_hp := fighter.panel[0]
 	var current_hp := fighter.hp
 	var current_stamina := fighter.stamina
+	_clear_choice_lock(fighter)
 	fighter.change_form(target.species, Roster.stats(target.species), target.moves.duplicate())
+	# 变身是特性护具例外；之后护具保护复制到的特性。
 	fighter.ability_id = target.native_ability
 	fighter.changed_type = target.changed_type
 	fighter.flash_fire_active = false
@@ -2892,12 +3945,16 @@ func _copy_form(fighter: Fighter, target: Fighter) -> void:
 	_base_speeds[fighter] = _base_speeds.get(target, target.panel[5])
 	_update_effective_speed(fighter)
 	_sync_gas(false)
+	_sync_tempo_after_ability_change(fighter, _stepping_swaps or frame_number <= 0)
 	var active_side := fighters.find(fighter)
 	if active_side >= 0:
 		arena.screens[active_side].set_fighter(fighter)
 	fighter.refresh_pose(frame_number)
 	_burst(fighter.position, Color("#f3ceff"), "ring", Vector2.RIGHT, 24, 60.0)
 	_show_feedback(fighter, "变身为 " + str(target.species.name), Color("#f3ceff"))
+	if active_side >= 0:
+		_register_entry_scout(fighter, fighters[1 - active_side])
+		_flush_pending_scouts()
 
 
 func _update_effective_speed(fighter: Fighter) -> void:
@@ -2905,16 +3962,96 @@ func _update_effective_speed(fighter: Fighter) -> void:
 	if not _base_speeds.has(fighter):
 		_base_speeds[fighter] = fighter.panel[5]
 	var speed := _stat_at_stage(_base_speeds[fighter], stage)
-	fighter.panel[5] = Abilities.modify_speed(fighter.ability_id, speed, _active_weather())
+	fighter.panel[5] = Abilities.modify_speed(fighter.ability_id, speed, _holder_weather(fighter))
 	if fighter.ability_id == 95 and fighter.major != "":
 		fighter.panel[5] = floori(speed * 1.5)
 	elif fighter.ability_id == 84 and fighter.unburden_active:
 		fighter.panel[5] = speed * 2
+	if fighter.slow_start_applied:
+		fighter.panel[5] = Tempo.half_stat(fighter.panel[5])
 	if fighter.major == "麻痹" and fighter.ability_id != 95:
 		fighter.panel[5] = maxi(1,floori(fighter.panel[5] * 0.5))
-	fighter.speed_bias = Fighter.bias(fighter.panel[5], Fighter.REFERENCE_SPEED)
-	fighter.move_speed = 144.0 * (1.0 + 0.30 * fighter.speed_bias)
-	fighter.recovery_multiplier = 1.0 + 0.35 * fighter.speed_bias
+	var item_speed := HeldItems.speed_multiplier(fighter) * fighter.terrain_speed
+	if not is_equal_approx(item_speed, 1.0):
+		fighter.panel[5] = maxi(1, floori(float(fighter.panel[5]) * item_speed))
+	fighter.refresh_speed()
+
+
+func _clear_tempo_state(fighter: Fighter) -> void:
+	fighter.truant_until = -1
+	_clear_slow_start(fighter)
+
+
+func _begin_slow_start(fighter: Fighter, start_frame: int) -> void:
+	fighter.slow_start_epoch = start_frame
+	fighter.slow_start_applied = false
+	fighter.slow_start_started_notice = false
+	fighter.slow_start_end_notified = false
+
+
+func _clear_slow_start(fighter: Fighter) -> void:
+	var was_applied := fighter.slow_start_applied
+	fighter.slow_start_epoch = -1
+	fighter.slow_start_applied = false
+	fighter.slow_start_started_notice = false
+	fighter.slow_start_end_notified = false
+	if was_applied:
+		_update_effective_speed(fighter)
+
+
+func _sync_slow_start(fighter: Fighter, announce := true) -> void:
+	if fighter.hp <= 0 or fighter.native_ability != Tempo.SLOW_START_ABILITY:
+		_clear_slow_start(fighter)
+		return
+	var epoch := int(fighter.slow_start_epoch)
+	if epoch < 0:
+		return
+	var until := epoch + Tempo.SLOW_START_FRAMES
+	var should_apply: bool = frame_number < until and fighter.ability_id == Tempo.SLOW_START_ABILITY
+	if should_apply != fighter.slow_start_applied:
+		fighter.slow_start_applied = should_apply
+		_update_effective_speed(fighter)
+	if not announce:
+		return
+	if should_apply and not fighter.slow_start_started_notice:
+		fighter.slow_start_started_notice = true
+		_show_feedback(fighter, "慢启动  物攻与速度减半", Color("#ffe091"))
+	if frame_number == until and not fighter.slow_start_end_notified:
+		fighter.slow_start_end_notified = true
+		if fighter.ability_id == Tempo.SLOW_START_ABILITY and fighter.slow_start_started_notice:
+			_show_feedback(fighter, "慢启动  效果结束", Color("#bfe9ff"))
+
+
+func _sync_tempo_after_ability_change(fighter: Fighter, defer_start := false) -> void:
+	if fighter.native_ability != Tempo.TRUANT_ABILITY:
+		fighter.truant_until = -1
+	if fighter.native_ability != Tempo.SLOW_START_ABILITY:
+		_clear_slow_start(fighter)
+		return
+	var side := fighters.find(fighter)
+	if fighter.slow_start_epoch < 0 and not defer_start and frame_number > 0 \
+			and side >= 0 and not _absent(side):
+		_begin_slow_start(fighter, frame_number)
+	if fighter.slow_start_epoch >= 0:
+		_sync_slow_start(fighter, true)
+
+
+func _tick_tempo_abilities() -> void:
+	for side in fighters.size():
+		var fighter := fighters[side]
+		if fighter.hp <= 0:
+			_clear_tempo_state(fighter)
+			continue
+		if fighter.native_ability != Tempo.TRUANT_ABILITY:
+			fighter.truant_until = -1
+		if fighter.native_ability != Tempo.SLOW_START_ABILITY:
+			_clear_slow_start(fighter)
+			continue
+		if fighter.slow_start_epoch < 0:
+			if _absent(side):
+				continue
+			_begin_slow_start(fighter, frame_number)
+		_sync_slow_start(fighter, true)
 
 
 static func _stat_at_stage(base: int, stage: int) -> int:
@@ -2922,7 +4059,72 @@ static func _stat_at_stage(base: int, stage: int) -> int:
 		else float(base) * 2.0 / (2.0 - stage)))
 
 
+func _resolve_hit_attack(attack_holder: Fighter, attack_stat: String, move: Dictionary, source: Fighter,
+		target: Fighter, defense_id: int, physical: bool, source_hp: int, crit: bool) -> float:
+	var attack := float(attack_holder.effective_attack(attack_stat, defense_id == 109, crit))
+	if not physical and ((source.ability_id == 94 and _holder_weather(source) == "sun") or (
+			source.ability_id in [57,58] and _has_plus_partner(source))):
+		attack = floorf(attack * 1.5)
+	attack = Abilities.modify_attack(attack_holder.ability_id, move.type, attack,
+		attack_holder.hp if attack_holder == target else source_hp,
+		attack_holder.panel[0] if attack_holder == target else source.panel[0])
+	var halved: bool = not move.get("struggle", false) and (
+		(move.type == "fire" and defense_id in [47,85]) or
+		(move.type == "ice" and defense_id == 47))
+	if halved:
+		attack = maxf(1.0, floorf(attack * 0.5))
+	return attack * terrain.stat_factor(attack_holder,attack_stat,attack_holder.ability_id)
+
+
+func _resolve_hit_defense(target: Fighter, defense_stat: String, source: Fighter, defense_id: int,
+		reads_physical_defense: bool, crit: bool) -> float:
+	var defense := float(target.staged_stat(defense_stat, source.ability_id == 109,
+		defense_id != target.ability_id, crit))
+	if not _active_weather().is_empty():
+		defense *= weather.defense_multiplier(target.battle_types, reads_physical_defense)
+	return defense * terrain.stat_factor(target,defense_stat,defense_id)
+
+
 static func _move_power(source: Fighter, target: Fighter, move: Dictionary, source_hp: int) -> float:
+	if int(move.get("official_move_id", 0)) == 484 or move.get("weight_ratio_power", false):
+		var user_weight := PokemonWeights.effective_weight_units(source)
+		var target_weight := PokemonWeights.effective_weight_units(target)
+		return _weight_ratio_slam_power(user_weight, target_weight)
+	if move.get("low_kick_power", false):
+		var units := PokemonWeights.effective_weight_units(target)
+		if units <= 100:
+			return 20.0
+		if units <= 250:
+			return 40.0
+		if units <= 500:
+			return 60.0
+		if units <= 1000:
+			return 80.0
+		if units <= 2000:
+			return 100.0
+		return 120.0
+	if move.get("gyro_ball_power", false):
+		var ratio := float(target.panel[5]) / maxf(1.0, float(source.panel[5]))
+		return clampf(floorf(25.0 * ratio) + 1.0, 1.0, 150.0)
+	if move.get("electro_ball_power", false):
+		var user_speed := maxf(1.0, float(source.panel[5]))
+		var target_speed := maxf(1.0, float(target.panel[5]))
+		if user_speed >= target_speed * 4.0:
+			return 150.0
+		if user_speed >= target_speed * 3.0:
+			return 120.0
+		if user_speed >= target_speed * 2.0:
+			return 80.0
+		if user_speed > target_speed:
+			return 60.0
+		return 40.0
+	if move.get("stored_power", false):
+		var boost := 0
+		for stat_key: String in ["attack", "defense", "special_attack", "special_defense", "speed", "accuracy", "evasion"]:
+			boost += maxi(0, int(source.stages.get(stat_key, 0)))
+		return minf(860.0, 20.0 + 20.0 * float(boost))
+	if move.get("crush_grip_power", false):
+		return maxf(1.0, floorf(120.0 * float(target.hp) / maxf(1.0, float(target.panel[0]))))
 	if move.get("flail_power", false):
 		var step := floori(48.0 * source_hp / source.panel[0])
 		for band: Vector2i in [Vector2i(2, 200), Vector2i(5, 150), Vector2i(10, 100),
@@ -2936,6 +4138,1348 @@ static func _move_power(source: Fighter, target: Fighter, move: Dictionary, sour
 	return base
 
 
+static func _weight_ratio_slam_power(user_weight_units: int, target_weight_units: int) -> float:
+	if user_weight_units <= 0 or target_weight_units <= 0:
+		return 0.0
+	if user_weight_units >= target_weight_units * 5:
+		return 120.0
+	if user_weight_units >= target_weight_units * 4:
+		return 100.0
+	if user_weight_units >= target_weight_units * 3:
+		return 80.0
+	if user_weight_units >= target_weight_units * 2:
+		return 60.0
+	return 40.0
+
+
+func _ensure_held_item_hit_ids(hit: Dictionary) -> void:
+	var cast: Dictionary = hit.get("cast", {})
+	if int(cast.get("held_item_cast_id", 0)) <= 0:
+		_held_item_event_serial += 1
+		cast["held_item_cast_id"] = _held_item_event_serial
+		hit["cast"] = cast
+	_held_item_event_serial += 1
+	hit["held_item_hit_id"] = _held_item_event_serial
+	cast["latest_hit_id"] = _held_item_event_serial
+
+
+func _held_item_event(holder: Fighter, source: Fighter, target: Fighter, hit: Dictionary,
+		move: Dictionary, effectiveness: float, substitute_hit: bool, hp_before: int,
+		hp_loss: int, cause: String, direct := true, is_real_hit := true) -> Dictionary:
+	var cast: Dictionary = hit.get("cast", {})
+	var holder_side := _party_side_of(holder)
+	var opposing_fighter: Fighter = fighters[1 - holder_side] if holder_side >= 0 and fighters.size() > 1 else null
+	return {
+		"holder": holder, "source": source, "target": target,
+		"frame_number": frame_number,
+		"holder_side": holder_side, "holder_party_slot": _party_slot_of(holder),
+		"source_side": _party_side_of(source),
+		"source_party_slot": _party_slot_of(source),
+		"target_side": _party_side_of(target),
+		"target_party_slot": _party_slot_of(target),
+		"opponent_ability_id": opposing_fighter.ability_id if opposing_fighter != null else -1,
+		"opponent_hp": opposing_fighter.hp if opposing_fighter != null else 0,
+		"opponent_active": opposing_fighter != null and opposing_fighter.hp > 0 and not _absent(1 - holder_side),
+		"cast_id": int(cast.get("held_item_cast_id", cast.get("cast_id", 0))),
+		"hit_id": int(hit.get("held_item_hit_id", hit.get("hit_id", 0))),
+		"move": move, "move_id": int(move.get("official_move_id", 0)),
+		"move_name": String(move.get("name", "")),
+		"type": String(move.get("type", "")), "category": String(move.get("category", "")),
+		"move_type": String(move.get("type", "")), "move_category": String(move.get("category", "")),
+		"effectiveness": effectiveness,
+		"substitute_hit": substitute_hit,
+		"damage_destination": "substitute" if substitute_hit else ("body" if hp_loss > 0 and is_real_hit else "none"),
+		"hp_before": hp_before,
+		"hp_loss": hp_loss, "hp_after": maxi(0, hp_before - hp_loss),
+		"cause": cause, "direct": direct, "is_real_hit": is_real_hit,
+		"committed": false,
+		"triggered_item_id": "",
+		"holder_item_id": HeldItems.normalize_id(holder.held_item) if holder != null else "",
+		"holder_effective_item_id": HeldItems.effective_id(holder) if holder != null else "",
+		"source_item_id": HeldItems.normalize_id(source.held_item) if source != null else "",
+		"source_effective_item_id": HeldItems.effective_id(source) if source != null else "",
+	}
+
+
+func _record_held_item_event(event: Dictionary) -> void:
+	var holder: Fighter = event.get("holder")
+	var source: Fighter = event.get("source")
+	var target: Fighter = event.get("target")
+	var holder_item := String(event.get("holder_item_id",
+		HeldItems.normalize_id(holder.held_item) if holder != null else ""))
+	var source_item := String(event.get("source_item_id",
+		HeldItems.normalize_id(source.held_item) if source != null else ""))
+	if holder_item.is_empty() and source_item.is_empty() and String(event.get("triggered_item_id", "")).is_empty():
+		return
+	var copy := event.duplicate()
+	if not copy.has("frame_number"):
+		copy["frame_number"] = frame_number
+	copy["committed"] = true
+	if not copy.has("holder_side"):
+		copy["holder_side"] = _party_side_of(holder)
+	if not copy.has("source_side"):
+		copy["source_side"] = _party_side_of(source)
+	if not copy.has("target_side"):
+		copy["target_side"] = _party_side_of(target)
+	if not copy.has("holder_party_slot"):
+		copy["holder_party_slot"] = _party_slot_of(holder)
+	if not copy.has("source_party_slot"):
+		copy["source_party_slot"] = _party_slot_of(source)
+	if not copy.has("target_party_slot"):
+		copy["target_party_slot"] = _party_slot_of(target)
+	if not copy.has("triggered_item_id"):
+		copy["triggered_item_id"] = String(copy.get("effect", ""))
+	held_item_event_log.append(copy)
+	if held_item_event_log.size() > 512:
+		held_item_event_log.pop_front()
+
+
+func _log_held_item(holder: Fighter, source: Fighter, target: Fighter, move: Dictionary,
+		cast: Dictionary, cause: String, extra: Dictionary = {}) -> Dictionary:
+	var event := _held_item_event(holder, source, target, {"cast": cast, "hit_id":cast.get("latest_hit_id", 0)}, move, 1.0,
+		false, holder.hp if holder != null else 0, 0, cause, false, false)
+	event.merge(extra, true)
+	if holder != null and not extra.has("holder_item_id"):
+		event["holder_item_id"] = HeldItems.normalize_id(holder.held_item)
+		event["holder_effective_item_id"] = HeldItems.effective_id(holder)
+	if source != null:
+		event["source_item_id"] = HeldItems.normalize_id(source.held_item)
+		event["source_effective_item_id"] = HeldItems.effective_id(source)
+	if event.get("holder_item_id", "") == "" and event.get("source_item_id", "") == "":
+		var item_id := String(extra.get("triggered_item_id", ""))
+		if item_id.is_empty():
+			item_id = String(extra.get("item_id", ""))
+		event["triggered_item_id"] = item_id
+		if item_id.is_empty():
+			return event
+	_record_held_item_event(event)
+	return event
+
+
+func _party_for_side(side: int) -> Array[Fighter]:
+	return player_party if side == 0 else enemy_party
+
+
+func _party_side_of(fighter: Fighter) -> int:
+	if fighter == null:
+		return -1
+	if player_party.has(fighter):
+		return 0
+	if enemy_party.has(fighter):
+		return 1
+	return fighters.find(fighter)
+
+
+func _party_slot_of(fighter: Fighter) -> int:
+	if fighter == null:
+		return -1
+	var side := fighters.find(fighter)
+	if side == 0:
+		return player_party_slot
+	if side == 1:
+		return enemy_party_slot
+	var pslot := player_party.find(fighter)
+	if pslot >= 0:
+		return pslot
+	return enemy_party.find(fighter)
+
+
+func _holder_weather(fighter: Fighter) -> String:
+	var current := _active_weather()
+	if current in ["sun", "rain"] and HeldItems.blocks_utility_weather(fighter, current):
+		return ""
+	return current
+
+
+func _clear_choice_lock(fighter: Fighter) -> void:
+	fighter.choice_lock_slot = -1
+	fighter.choice_lock_move = ""
+	fighter.choice_lock_item = ""
+
+
+func _choice_lock_active(fighter: Fighter) -> bool:
+	if fighter == null or String(fighter.choice_lock_move).is_empty():
+		return false
+	var raw := HeldItems.normalize_id(fighter.held_item)
+	if raw.is_empty() or raw != String(fighter.choice_lock_item):
+		_clear_choice_lock(fighter)
+		return false
+	if HeldItems.effective_id(fighter).is_empty():
+		return false
+	var still_known := false
+	for slot in range(fighter.moves.size()):
+		if String(fighter.moves[slot].get("name", "")) == String(fighter.choice_lock_move):
+			still_known = true
+			break
+	if not still_known:
+		_clear_choice_lock(fighter)
+		return false
+	return true
+
+
+func _assault_vest_active(fighter: Fighter) -> bool:
+	return fighter != null and HeldItems.effect(fighter) == "assault_vest"
+
+
+func _slot_item_usable(fighter: Fighter, slot: int) -> bool:
+	if slot < 0 or slot >= fighter.moves.size() or not fighter.has_pp(slot):
+		return false
+	var move := fighter.equipped_move(slot)
+	if _assault_vest_active(fighter) and String(move.get("category", "")) == "status":
+		return false
+	if _choice_lock_active(fighter) and String(move.get("name", "")) != String(fighter.choice_lock_move):
+		return false
+	return true
+
+
+func _has_legal_item_move(fighter: Fighter) -> bool:
+	for slot in range(fighter.moves.size()):
+		if _slot_item_usable(fighter, slot) and Status.blocked(fighter, fighter.equipped_move(slot)) == "":
+			return true
+	return false
+
+
+func _needs_struggle_for(fighter: Fighter) -> bool:
+	if fighter.needs_struggle():
+		return true
+	if not (_assault_vest_active(fighter) or _choice_lock_active(fighter)):
+		return false
+	if _has_legal_item_move(fighter):
+		return false
+	# Only an item restriction may open the Struggle fallback. If no move is
+	# usable even without the item (all PP gone under other rules), stay blocked.
+	for slot in range(fighter.moves.size()):
+		if fighter.has_pp(slot) and Status.blocked(fighter, fighter.equipped_move(slot)) == "":
+			return true
+	return false
+
+
+func _set_choice_lock(fighter: Fighter, slot: int, move: Dictionary) -> void:
+	if move.get("struggle", false):
+		return
+	if bool(HeldItems.params(fighter).get("locks_move", false)) and not HeldItems.effective_id(fighter).is_empty():
+		fighter.choice_lock_slot = slot
+		fighter.choice_lock_move = String(move.get("name", ""))
+		fighter.choice_lock_item = HeldItems.normalize_id(fighter.held_item)
+
+
+func _refresh_item_holder(fighter: Fighter) -> void:
+	if fighter == null:
+		return
+	var side := fighters.find(fighter)
+	if side >= 0 and side < arena.screens.size():
+		arena.screens[side].set_fighter(fighter)
+	if hud != null:
+		hud.queue_redraw()
+
+
+func _clear_item_runtime_state(fighter: Fighter, old_item_id := "") -> void:
+	if fighter == null:
+		return
+	var id := HeldItems.normalize_id(old_item_id)
+	if id.is_empty():
+		id = HeldItems.normalize_id(fighter.held_item)
+	var effect := String(HeldItems.entry(id).get("effect", ""))
+	if effect in ["choice_band", "choice_scarf", "choice_specs"]:
+		_clear_choice_lock(fighter)
+	if effect == "metronome_item":
+		fighter.metronome_slot = -1
+		fighter.metronome_tier = 0
+		fighter.metronome_move = ""
+		fighter.metronome_cast_open = false
+		fighter.metronome_open_cast_id = 0
+	fighter.item_clock = 0
+	fighter.orb_first_done = false
+	fighter.item_block_reason = ""
+	fighter.balloon_popped = false
+
+
+func _give_held_item(fighter: Fighter, id_or_name: Variant, _context: Dictionary = {}) -> void:
+	if fighter == null:
+		return
+	var canonical := HeldItems.canonical_name(id_or_name)
+	fighter.held_item = canonical
+	fighter.balloon_popped = false
+	fighter.item_clock = 0
+	fighter.orb_first_done = false
+	fighter.item_block_reason = ""
+	_clear_choice_lock(fighter)
+	fighter.metronome_slot = -1
+	fighter.metronome_tier = 0
+	fighter.metronome_move = ""
+	fighter.metronome_cast_open = false
+	fighter.metronome_open_cast_id = 0
+	if HeldItems.grounds_holder(fighter) and fighter.flight_active():
+		fighter.begin_descent(frame_number)
+	if fighter.ability_id == 84 and fighter.unburden_active:
+		fighter.unburden_active = false
+		_update_effective_speed(fighter)
+		_announce_passive(fighter)
+	else:
+		_update_effective_speed(fighter)
+	_refresh_item_holder(fighter)
+
+
+func _offensive_item_factor(attack_holder: Fighter, attack_stat: String) -> float:
+	var factor := _held_stat_multiplier(attack_holder, attack_stat)
+	var attack_item := HeldItems.entry(HeldItems.effective_id(attack_holder))
+	if String(attack_item.get("effect", "")) == "species_restricted_stats":
+		var attack_eligibility: Dictionary = HeldItemRules.species_eligible(attack_holder, attack_item)
+		var attack_params: Dictionary = attack_item.get("params", {})
+		if attack_eligibility.get("eligible", false) and (
+				attack_stat in attack_params.get("stats", ["attack", "special_attack"])):
+			factor *= float(attack_params.get("multiplier", 1.0))
+	return factor
+
+
+func _held_stat_multiplier(fighter: Fighter, stat: String) -> float:
+	if fighter == null:
+		return 1.0
+	var info := HeldItems.effective_info(fighter)
+	var effect := String(info.get("effect", ""))
+	if effect not in ["choice_band", "choice_specs", "assault_vest"]:
+		return 1.0
+	var p: Dictionary = info.get("params", {})
+	if String(p.get("stat", "")) == stat:
+		return float(p.get("multiplier", 1.0))
+	return 1.0
+
+
+func _begin_windup_timing(fighter: Fighter, windup: float, minimum: int, move: Dictionary,
+		status_style: String, sky: bool, stored: bool) -> int:
+	var frames := windup * 60.0
+	var eligible: bool = windup > 0.0 and status_style.is_empty() and not sky and not stored \
+		and not bool(move.get("locked_dash", false)) and not move.has("slam_leap") and not move.has("seven_lunge")
+	var item_effect := HeldItems.effect(fighter)
+	if eligible and item_effect == "quick_claw":
+		var params := HeldItems.params(fighter)
+		var chance := float(params.get("chance", 0.2))
+		if hit_rng.randf() < chance:
+			var amount := float(params.get("reduction", 0.35))
+			var cap := int(params.get("max_frames", 12))
+			fighter.windup_item_notice = "先制之爪"
+			fighter.windup_item_until = frame_number + 48
+			_show_feedback(fighter, "先制之爪  先手", Color("#ffe07a"))
+			_log_held_item(fighter, fighter, fighter, move, fighter.pending_cast, "quick_claw_trigger",
+				{"triggered_item_id": "quick_claw", "holder_item_id": "quickclaw", "committed": true})
+			return fighter.windup_timer.start_timed(frames, fighter.windup_multiplier, minimum, "quick_claw", amount, cap)
+		return fighter.windup_timer.start(frames, fighter.windup_multiplier, minimum)
+	if eligible and item_effect == "lagging_tail":
+		var params := HeldItems.params(fighter)
+		return fighter.windup_timer.start_timed(frames, fighter.windup_multiplier, minimum, "lagging",
+			float(params.get("increase", 0.25)), int(params.get("max_frames", 12)))
+	if eligible and item_effect == "custap_berry":
+		var params := HeldItems.params(fighter)
+		var threshold := float(params.get("threshold", 0.25))
+		if fighter.ability_id == 82:
+			threshold = float(params.get("gluttony_threshold", 0.5))
+		if float(fighter.hp) / float(fighter.panel[0]) <= threshold + 0.00001:
+			var amount := float(params.get("reduction", 0.5))
+			var cap := int(params.get("max_frames", 18))
+			var original := frames * fighter.windup_multiplier
+			var adjusted := maxf(original - minf(original * amount, float(cap)), minf(original, 6.0))
+			if maxi(minimum, ceili(adjusted - 1e-9)) < maxi(minimum, ceili(original - 1e-9)):
+				var consumed := _consume_held_item(fighter, "custap_berry")
+				if not consumed.is_empty():
+					fighter.windup_item_notice = "释陀果"
+					fighter.windup_item_until = frame_number + 48
+					_show_feedback(fighter, "释陀果  先手", Color("#ffd0e0"))
+					_log_held_item(fighter, fighter, fighter, move, fighter.pending_cast, "custap_berry_trigger",
+						{"triggered_item_id": "custap_berry", "holder_item_id": "custapberry", "committed": true})
+					return fighter.windup_timer.start_timed(frames, fighter.windup_multiplier, minimum, "custap", amount, cap)
+	return fighter.windup_timer.start(frames, fighter.windup_multiplier, minimum)
+
+
+func _try_leppa_berry(fighter: Fighter, used_slot: int, move: Dictionary, cast: Dictionary) -> void:
+	if fighter == null or HeldItems.effect(fighter) != "leppa_berry":
+		return
+	var target_slot := -1
+	if used_slot >= 0 and used_slot < fighter.pp_left.size() and int(fighter.pp_left[used_slot]) <= 0:
+		target_slot = used_slot
+	else:
+		for slot in range(fighter.pp_left.size()):
+			if int(fighter.pp_left[slot]) <= 0:
+				target_slot = slot
+				break
+	if target_slot < 0 or target_slot >= fighter.pp_max.size():
+		return
+	var before := int(fighter.pp_left[target_slot])
+	var restore := mini(10, int(fighter.pp_max[target_slot]) - before)
+	if restore <= 0:
+		return
+	var consumed := _consume_held_item(fighter, "leppa_berry")
+	if consumed.is_empty():
+		return
+	fighter.pp_left[target_slot] = before + restore
+	_show_feedback(fighter, "苹野果  PP +%d" % restore, Color("#ffe4a6"))
+	_log_held_item(fighter, fighter, fighter, move, cast, "leppa_berry_restore",
+		{"triggered_item_id": "leppa_berry", "holder_item_id": "leppaberry", "slot": target_slot,
+		"pp_before": before, "pp_after": int(fighter.pp_left[target_slot]), "committed": true})
+
+
+func _maybe_pop_air_balloon(target: Fighter, source: Fighter, move: Dictionary, hit: Dictionary) -> void:
+	if target == null or HeldItems.normalize_id(target.held_item) != "airballoon":
+		return
+	var consumed := _consume_held_item(target, "air_balloon",
+		{"lifecycle_kind": ItemAbilityRules.KIND_BREAK, "cause": "air_balloon_break"})
+	if consumed.is_empty():
+		return
+	target.balloon_popped = true
+	_show_feedback(target, "气球破裂", Color("#d9ecff"))
+	_log_held_item(target, source, target, move, hit.get("cast", {}), "air_balloon_break",
+		{"triggered_item_id": "air_balloon", "holder_item_id": "airballoon",
+		"hp_before": target.hp, "hp_after": target.hp, "committed": true})
+
+
+func _apply_life_orb_cost(source: Fighter, target: Fighter, hit: Dictionary, move: Dictionary) -> void:
+	if source == null or source.hp <= 0 or hit.get("cast", {}).get("release_effect", HeldItems.effect(source)) != "life_orb":
+		return
+	var cast: Dictionary = hit.get("cast", {})
+	if bool(cast.get("life_orb_paid", false)):
+		return
+	cast["life_orb_paid"] = true
+	var amount := maxi(1, floori(float(source.panel[0]) / 10.0))
+	_damage_held_item(source, amount, move, cast, "life_orb_recoil", "lifeorb")
+
+
+func _apply_shell_bell(source: Fighter, target: Fighter, hit: Dictionary, move: Dictionary, hp_lost: int) -> void:
+	if hp_lost <= 0 or source == null or hit.get("cast", {}).get("release_effect", HeldItems.effect(source)) != "shell_bell":
+		return
+	var cast: Dictionary = hit.get("cast", {})
+	var total := int(cast.get("shellbell_damage", 0)) + hp_lost
+	cast["shellbell_damage"] = total
+	var entitlement := maxi(1, floori(float(total) / 8.0))
+	var paid := int(cast.get("shellbell_paid", 0))
+	if entitlement <= paid:
+		return
+	var diff := entitlement - paid
+	cast["shellbell_paid"] = entitlement
+	if source.hp <= 0 or source.effects.has("回复封锁"):
+		_log_held_item(source, source, target, move, cast, "shell_bell_blocked",
+			{"triggered_item_id": "shell_bell", "holder_item_id": "shellbell", "heal": 0,
+			"entitlement": entitlement, "paid": paid})
+		return
+	_heal_held_item(source, diff, move, cast, "shell_bell_heal", "shellbell")
+
+
+func _apply_enigma_berry(target: Fighter, source: Fighter, move: Dictionary, hit: Dictionary, super_effective: bool) -> void:
+	if not super_effective or target == null or target.hp <= 0 or String(move.get("category", "")) == "status":
+		return
+	if HeldItems.effect(target) != "enigma_berry" or not _held_item_block_reason(target).is_empty():
+		return
+	var cast: Dictionary = hit.get("cast", {})
+	if target.effects.has("回复封锁"):
+		_log_held_item(target, source, target, move, cast, "enigma_berry_blocked",
+			{"triggered_item_id": "enigma_berry", "holder_item_id": "enigmaberry",
+			"blocked_reason": "回复封锁", "committed": true})
+		return
+	var consumed := _consume_held_item(target, "enigma_berry")
+	if consumed.is_empty():
+		return
+	var amount := maxi(1, floori(float(target.panel[0]) * 0.25))
+	_heal_held_item(target, amount, move, cast, "enigma_berry_heal", "enigmaberry")
+
+
+func _apply_retaliate_berries(target: Fighter, source: Fighter, move: Dictionary, hit: Dictionary) -> void:
+	if target == null or source == null:
+		return
+	var info := HeldItems.effective_info(target)
+	if String(info.get("effect", "")) != "retaliate_berry":
+		return
+	var params: Dictionary = info.get("params", {})
+	if String(params.get("category", "")) != String(move.get("category", "")):
+		return
+	if not _held_item_block_reason(target).is_empty():
+		return
+	var item_id := String(info.get("id", ""))
+	var consumed := _consume_held_item(target, "retaliate_berry")
+	if consumed.is_empty():
+		return
+	var amount := maxi(1, floori(float(source.panel[0]) * float(params.get("fraction", 0.125))))
+	var cast: Dictionary = hit.get("cast", {})
+	var cause := "jaboca_berry_recoil" if item_id == "jabocaberry" else "rowap_berry_recoil"
+	_show_feedback(target, String(consumed.get("name", "反击果")) + "  反击", Color("#ffd0d0"))
+	_log_held_item(target, source, target, move, cast, cause + "_trigger",
+		{"triggered_item_id": item_id, "holder_item_id": item_id, "recoil_target": source, "committed": true})
+	_damage_held_item(source, amount, move, cast, cause, item_id)
+
+
+func _transfer_held_item(from: Fighter, to: Fighter, context: Dictionary = {}) -> Dictionary:
+	var result := {"ok": false, "reason": "", "item_id": "", "event_id": 0}
+	if from == null or to == null or not is_instance_valid(from) or not is_instance_valid(to):
+		result.reason = "invalid_holder"
+		return result
+	if from == to:
+		result.reason = "same_holder"
+		return result
+	var item_id := HeldItems.normalize_id(from.held_item)
+	result.item_id = item_id
+	if item_id.is_empty():
+		result.reason = "no_item"
+		return result
+	var block := ItemAbilityRules.transfer_block_reason(from, to, item_id, context)
+	if not block.is_empty():
+		result.reason = block
+		return result
+	var move: Dictionary = context.get("move", {})
+	var cast: Dictionary = context.get("cast", {})
+	var cause := String(context.get("cause", "item_transfer"))
+	var kind := String(context.get("kind", ItemAbilityRules.KIND_TRANSFER))
+	# Commit both holder changes before refreshing panels or notifying, so a
+	# mid-transfer empty slot can never trigger recursive gift checks.
+	from.held_item = ""
+	_clear_item_runtime_state(from, item_id)
+	if from.ability_id == 84 and not from.unburden_active:
+		from.unburden_active = true
+		_update_effective_speed(from)
+		_announce_passive(from)
+	else:
+		_update_effective_speed(from)
+	_refresh_item_holder(from)
+	_give_held_item(to, item_id, context)
+	_refresh_item_holder(to)
+	var window := _current_item_window()
+	var ability_id := int(context.get("ability_id", 0))
+	var lifecycle := item_ability_rules.record_transfer(kind, from, to, item_id, frame_number, window,
+		cause, ability_id, {"cast_id": int(cast.get("held_item_cast_id", cast.get("cast_id", 0))),
+		"move_name": String(move.get("name", ""))})
+	result.ok = true
+	result.reason = ""
+	result.event_id = int(lifecycle.get("event_id", 0))
+	_log_held_item(to, from, from, move, cast, cause, {
+		"triggered_item_id": item_id, "item_id": item_id, "holder_item_id": item_id,
+		"from": from, "to": to, "previous_holder": from, "new_holder": to,
+		"before_from_item_id": item_id, "before_to_item_id": "",
+		"after_from_item_id": "", "after_to_item_id": item_id,
+		"item_event_id": int(lifecycle.get("event_id", 0)), "window": window,
+		"ability_id": ability_id, "ability_name": Abilities.label_for(ability_id),
+		"result": "success", "reason": cause, "committed": true,
+	})
+	return result
+
+
+func _transfer_sticky_barb(old_holder: Fighter, new_holder: Fighter, move: Dictionary, cast: Dictionary) -> void:
+	var transferred := _transfer_held_item(old_holder, new_holder, {
+		"kind": ItemAbilityRules.KIND_TRANSFER, "cause": "sticky_barb_transfer",
+		"bypass_sticky_hold": true, "move": move, "cast": cast,
+	})
+	if bool(transferred.get("ok", false)):
+		_show_feedback(new_holder, "附着针  转移", Color("#f2c7ff"))
+
+
+func _metronome_begin(fighter: Fighter, move: Dictionary, slot: int, cast: Dictionary) -> void:
+	if fighter == null or not HeldItems.has_effect(fighter, "metronome_item"):
+		return
+	var same := String(fighter.metronome_move) == String(move.get("name", "")) and fighter.metronome_slot == slot
+	var tier := 0
+	if same and not fighter.metronome_cast_open:
+		tier = clampi(fighter.metronome_tier, 0, 5)
+	var tiers: Array = HeldItems.params(fighter).get("tiers", [1.0, 1.2, 1.4, 1.6, 1.8, 2.0])
+	cast["metronome_tier"] = tier
+	cast["metronome_multiplier"] = float(tiers[clampi(tier, 0, tiers.size() - 1)]) if not tiers.is_empty() else 1.0
+	cast["metronome_slot"] = slot
+	cast["metronome_move"] = String(move.get("name", ""))
+	cast["metronome_credited"] = false
+	cast["metronome_owner"] = fighter
+	var open_id := int(cast.get("held_item_cast_id", 0))
+	if open_id <= 0:
+		_held_item_event_serial += 1
+		open_id = _held_item_event_serial
+		cast["held_item_cast_id"] = open_id
+	cast["metronome_cast_id"] = open_id
+	fighter.metronome_slot = slot
+	fighter.metronome_move = String(move.get("name", ""))
+	fighter.metronome_tier = tier
+	fighter.metronome_cast_open = true
+	fighter.metronome_open_cast_id = open_id
+
+
+func _metronome_cast_failed(fighter: Fighter, cast: Dictionary) -> void:
+	if fighter == null or not HeldItems.has_effect(fighter, "metronome_item"):
+		return
+	if not fighter.metronome_cast_open or int(cast.get("metronome_cast_id", 0)) != int(fighter.metronome_open_cast_id):
+		return
+	if bool(cast.get("metronome_credited", false)):
+		return
+	# The whole cast missed / produced no effect: break the chain immediately.
+	fighter.metronome_cast_open = false
+	fighter.metronome_tier = 0
+
+
+func _metronome_credit(fighter: Fighter, cast: Dictionary) -> void:
+	if fighter == null or cast.is_empty():
+		return
+	if not HeldItems.has_effect(fighter, "metronome_item"):
+		return
+	if bool(cast.get("metronome_credited", false)):
+		return
+	if not is_same(cast.get("metronome_owner"), fighter):
+		return
+	if not fighter.metronome_cast_open or int(cast.get("metronome_cast_id", 0)) != int(fighter.metronome_open_cast_id):
+		return
+	cast["metronome_credited"] = true
+	fighter.metronome_tier = mini(5, int(cast.get("metronome_tier", 0)) + 1)
+	fighter.metronome_cast_open = false
+
+
+func _metronome_multiplier(fighter: Fighter, cast: Dictionary) -> float:
+	if cast.is_empty() or not cast.has("metronome_tier"):
+		return 1.0
+	if cast.has("metronome_multiplier"):
+		return float(cast.get("metronome_multiplier", 1.0))
+	if fighter == null or not HeldItems.has_effect(fighter, "metronome_item"):
+		return 1.0
+	var tiers: Array = HeldItems.params(fighter).get("tiers", [1.0, 1.2, 1.4, 1.6, 1.8, 2.0])
+	if tiers.is_empty():
+		return 1.0
+	return float(tiers[clampi(int(cast.get("metronome_tier", 0)), 0, tiers.size() - 1)])
+
+# 在所有碰撞与帧末效果提交后收尾，无命中也能清掉节拍器的连续成功记录。
+func _finish_item_casts() -> void:
+	for id in _item_casts.keys():
+		var record: Dictionary = _item_casts[id]
+		var cast: Dictionary = record.cast
+		var source: Fighter = record.source
+		var target: Fighter = record.target
+		if target.hp <= 0 or _absent(fighters.find(target)):
+			_note_cast_failure(cast, "target_lost")
+		if result.is_empty() and (is_same(source.pending_cast, cast) or _cast_still_resolving(cast)):
+			continue
+		_item_casts.erase(id)
+		_metronome_cast_failed(source, cast)
+		var event := _held_item_event(source, source, record.target, {"cast":cast}, record.move,
+			1.0, false, source.hp, 0, "cast_end", false, false)
+		event["holder_item_id"] = record.item
+		var reasons: Array = cast.get("item_failure_reasons", [])
+		var fallback := "cancelled" if not cast.has("release_effect") else "no_effect"
+		event["result"] = cast.get("item_result", reasons[0] if not reasons.is_empty() else fallback)
+		event["failure_reasons"] = reasons.duplicate()
+		_record_held_item_event(event)
+
+
+# 同招各段可有不同失败原因。成功结果优先，失败列表只记录首次出现的顺序。
+func _note_cast_failure(cast: Dictionary, reason: String) -> void:
+	if not cast.has("held_item_cast_id") or cast.has("item_result"):
+		return
+	var reasons: Array = cast.get_or_add("item_failure_reasons", [])
+	if reason not in reasons:
+		reasons.append(reason)
+
+
+func _cast_still_resolving(cast: Dictionary) -> bool:
+	if cast.is_empty():
+		return false
+	for run in _outrage_runs.values():
+		if is_same(run.get("cast"), cast):
+			return true
+	for source in _combos.keys():
+		if is_same(_combos[source].get("cast"), cast):
+			return true
+	for shot in projectiles:
+		if is_same(shot.get("cast"), cast):
+			return true
+	for wave in surf_waves:
+		if is_same(wave.cast, cast):
+			return true
+	for clash in ranged_clashes:
+		if is_same(clash.first.get("cast"), cast) or is_same(clash.second.get("cast"), cast):
+			return true
+	for wave in _status_waves:
+		if is_same(wave.get("cast"), cast):
+			return true
+	for spine in _stone_spines:
+		if is_same(spine.get("cast"), cast):
+			return true
+	var cid := int(cast.get("held_item_cast_id", 0))
+	if cid > 0:
+		for marker in _pending_markers:
+			if int(marker.get("cast_id", -1)) == cid:
+				return true
+	return false
+
+
+func _discard_item_swap_requests_for(fighter: Fighter) -> void:
+	if fighter == null:
+		return
+	for index in range(_item_swap_requests.size() - 1, -1, -1):
+		var req: Dictionary = _item_swap_requests[index]
+		if req.get("holder") == fighter or req.get("source") == fighter:
+			_item_swap_requests.remove_at(index)
+	fighter.item_swap_request = ""
+
+
+func _queue_item_swap(kind: String, holder: Fighter, source: Fighter, cast: Dictionary,
+		move: Dictionary = {}) -> void:
+	if holder == null or holder.hp <= 0:
+		return
+	for req in _item_swap_requests:
+		if String(req.get("kind", "")) == kind and req.get("holder") == holder:
+			if kind == "eject_pack" or is_same(req.get("cast"), cast):
+				return
+	_item_swap_requests.append({"kind": kind, "holder": holder, "source": source,
+		"cast": cast, "move": move, "frame": frame_number})
+	holder.item_swap_request = kind
+
+
+func _pending_item_swap_for(side: int) -> bool:
+	for req in _item_swap_requests:
+		var holder: Fighter = req.get("holder")
+		if holder == null:
+			continue
+		var forced := holder
+		if String(req.get("kind", "")) == "red_card":
+			forced = req.get("source")
+		if forced != null and fighters.find(forced) == side:
+			return true
+	return false
+
+
+func _next_living_slot_cyclic(party: Array[Fighter], current_slot: int) -> int:
+	if party.is_empty():
+		return -1
+	for step in range(1, party.size()):
+		var slot := (current_slot + step) % party.size()
+		if slot != current_slot and party[slot].hp > 0:
+			return slot
+	return -1
+
+
+func _item_forced_switch_allowed(fighter: Fighter, swap_blocked := false) -> bool:
+	if fighter == null or fighter.hp <= 0:
+		return false
+	if fighter.break_left > 0 or fighter.recharge_left > 0:
+		return false
+	if fighter.phantom_hidden or fighter.phantom_phase != &"" or fighter.pending_cast.get("sky_phase", &"") == &"charge":
+		return false
+	var side := fighters.find(fighter)
+	if side < 0 or fighters[side] != fighter or _absent(side) or swap_blocked or not _trainer_entrance.swaps[side].is_empty():
+		return false
+	if is_showing_entrance():
+		return false
+	if fighter.effects.has("黑色目光") and HeldItems.effect(fighter) != "shed_shell":
+		return false
+	return true
+
+
+func _resolve_item_swaps() -> void:
+	var plans := _plan_item_swaps()
+	_execute_item_swap_plans(plans)
+
+
+func _execute_item_swap_plans(plans: Array[Dictionary]) -> void:
+	for plan: Dictionary in plans:
+		_begin_swap(int(plan.side), int(plan.pick), plan.away)
+
+
+## Decides and consumes Red Card / Eject Button / Eject Pack and returns the
+## forced-switch plans. Execution is separate so theft resolves after these
+## items are consumed and before any forced leave actually begins.
+func _plan_item_swaps(forced_sides: Array[bool] = [false, false]) -> Array[Dictionary]:
+	# Clearing the entry deferral happens only after the swap animation ends.
+	for side in 2:
+		var f := fighters[side]
+		if f.item_swap_deferred and _trainer_entrance.swaps[side].is_empty():
+			f.item_swap_deferred = false
+	if _item_swap_requests.is_empty():
+		return []
+	var requests := _item_swap_requests.duplicate()
+	_item_swap_requests.clear()
+	for side in 2:
+		for member in _party_for_side(side):
+			member.item_swap_request = ""
+	var side_used: Array[bool] = [false, false]
+	var swaps: Array[Dictionary] = []
+	for kind in ["red_card", "eject_button", "eject_pack"]:
+		for req in requests:
+			if String(req.get("kind", "")) != kind:
+				continue
+			var holder: Fighter = req.get("holder")
+			var source: Fighter = req.get("source")
+			var cast: Dictionary = req.get("cast", {})
+			if holder == null or not is_instance_valid(holder):
+				continue
+			if kind in ["red_card", "eject_button"] and not cast.is_empty() and _cast_still_resolving(cast):
+				_item_swap_requests.append(req)
+				continue
+			if kind == "red_card":
+				var holder_side := fighters.find(holder)
+				var holder_blocked: bool = holder_side >= 0 and holder_side < forced_sides.size() and bool(forced_sides[holder_side])
+				if holder_side < 0 or holder.hp <= 0 or _absent(holder_side) or holder_blocked or not _trainer_entrance.swaps[holder_side].is_empty():
+					continue
+				if HeldItems.effect(holder) != "red_card" or holder.held_item.is_empty():
+					continue
+				if source == null or not is_instance_valid(source):
+					continue
+				var atk_side := fighters.find(source)
+				if atk_side < 0 or atk_side == holder_side or side_used[atk_side]:
+					continue
+				var atk_blocked: bool = atk_side < forced_sides.size() and bool(forced_sides[atk_side])
+				if source.hp <= 0 or _absent(atk_side) or atk_blocked or not _trainer_entrance.swaps[atk_side].is_empty():
+					continue
+				if source.effects.has("扎根") or source.ability_id == 21:
+					continue
+				var party := _party_for_side(atk_side)
+				var current_slot := party.find(source)
+				var candidates: Array[int] = []
+				for slot in range(party.size()):
+					if party[slot] != source and party[slot].hp > 0:
+						candidates.append(slot)
+				if candidates.is_empty() or current_slot < 0:
+					continue
+				var pick: int = candidates[condition_rng.randi_range(0, candidates.size() - 1)]
+				var consumed := _consume_held_item(holder, "red_card")
+				if consumed.is_empty():
+					continue
+				var away := Vector2.ZERO
+				if source.attack_direction.length_squared() > 0.001:
+					away = source.attack_direction
+				elif not holder.position.is_equal_approx(source.position):
+					away = source.position.direction_to(holder.position)
+				swaps.append({"side":atk_side, "pick":pick, "away":away,"red_card":true})
+				if atk_side == 0:
+					switch_left = maxi(SWITCH_COOLDOWN, switch_left)
+				side_used[atk_side] = true
+				_show_feedback(holder, "红牌  强制退场", Color("#ffb3b3"))
+				_discard_item_swap_requests_for(source)
+				_log_held_item(holder, source, source, req.get("move", {}), cast,
+					"red_card_forced_switch", {"triggered_item_id": "red_card", "item_id": "redcard",
+					"holder_item_id": "redcard", "hp_loss": 0, "committed": true})
+			elif kind in ["eject_button", "eject_pack"]:
+				var side := fighters.find(holder)
+				if side < 0 or side_used[side] or fighters[side] != holder:
+					continue
+				if holder.item_swap_deferred and kind == "eject_pack":
+					_item_swap_requests.append(req)
+					continue
+				var side_blocked: bool = side < forced_sides.size() and bool(forced_sides[side])
+				if not _item_forced_switch_allowed(holder, side_blocked):
+					continue
+				var wanted := "eject_button" if kind == "eject_button" else "eject_pack"
+				if HeldItems.effect(holder) != wanted:
+					continue
+				var party := _party_for_side(side)
+				var current_slot := party.find(holder)
+				if current_slot < 0:
+					continue
+				var pick := _next_living_slot_cyclic(party, current_slot)
+				if pick < 0:
+					continue
+				var consumed := _consume_held_item(holder, wanted)
+				if consumed.is_empty():
+					continue
+				var away := Vector2.ZERO
+				if holder.facing.length_squared() > 0.001:
+					away = -holder.facing
+				swaps.append({"side":side, "pick":pick, "away":away})
+				if side == 0:
+					switch_left = maxi(SWITCH_COOLDOWN, switch_left)
+				side_used[side] = true
+				var label := "逃脱按键  自动换人" if kind == "eject_button" else "避难背包  自动换人"
+				_show_feedback(holder, label, Color("#bfe9ff"))
+				_discard_item_swap_requests_for(holder)
+				_log_held_item(holder, source, holder, req.get("move", {}), cast,
+					"eject_button_switch" if kind == "eject_button" else "eject_pack_switch",
+					{"triggered_item_id": "ejectbutton" if kind == "eject_button" else "ejectpack",
+					"item_id": "ejectbutton" if kind == "eject_button" else "ejectpack",
+					"holder_item_id": "ejectbutton" if kind == "eject_button" else "ejectpack",
+					"committed": true, "next_slot": pick})
+	# 同帧两张红牌可以各自成立，两侧都选好后再改变在场状态。
+	for req in _item_swap_requests:
+		var h: Fighter = req.get("holder")
+		if h != null and is_instance_valid(h):
+			h.item_swap_request = String(req.get("kind", ""))
+	# Clear deferred flags for entrants whose swap animation has finished.
+	for side in 2:
+		var f := fighters[side]
+		if f.item_swap_deferred and _trainer_entrance.swaps[side].is_empty():
+			f.item_swap_deferred = false
+	return swaps
+
+
+func _held_item_block_reason(fighter: Fighter) -> String:
+	if not Abilities.item_effects_enabled(fighter.ability_id):
+		return "笨拙"
+	var side := fighters.find(fighter)
+	if side >= 0:
+		var opponent: Fighter = fighters[1 - side]
+		if opponent.hp > 0 and not _absent(1 - side) and opponent.ability_id == 127:
+			var held_info := HeldItems.entry(HeldItems.normalize_id(fighter.held_item))
+			if String(held_info.get("category", "")) == "berry":
+				return "紧张感"
+	return ""
+
+
+func _drain_heal_amount(fighter: Fighter, amount: int) -> int:
+	if amount <= 0 or fighter.effects.has("回复封锁"):
+		return amount
+	var info := HeldItems.entry(HeldItems.effective_id(fighter))
+	if String(info.get("effect", "")) != "drain_heal":
+		return amount
+	return maxi(1, floori(float(amount) * float(info.get("params", {}).get("multiplier", 1.3))))
+
+
+func _item_consumption_context_supported() -> bool:
+	return true
+
+
+func _after_held_item_consumed(fighter: Fighter, item: Dictionary, context: Dictionary = {}) -> void:
+	if item.is_empty():
+		return
+	fighter.item_block_reason = ""
+	_show_feedback(fighter, "消耗了%s" % String(item.get("name", "携带道具")), Color("#ffe4a6"))
+	_register_item_consumption(fighter, item, context)
+	if fighter.ability_id == 84 and not fighter.unburden_active:
+		fighter.unburden_active = true
+		_update_effective_speed(fighter)
+		_announce_passive(fighter)
+
+
+func _current_item_window() -> int:
+	if _item_event_window_override > 0:
+		return _item_event_window_override
+	return floori(float(maxi(frame_number, 1) - 1) / float(ItemAbilityRules.ROUND_FRAMES)) + 1
+
+
+func _current_item_event_frame() -> int:
+	return frame_number + 1 if _item_event_window_override > 0 else frame_number
+
+
+func _register_item_consumption(fighter: Fighter, item: Dictionary, context: Dictionary = {}) -> void:
+	var item_id := HeldItems.normalize_id(item.get("id", item.get("name", "")))
+	if item_id.is_empty() or fighter == null:
+		return
+	var kind := String(context.get("lifecycle_kind", ItemAbilityRules.KIND_CONSUME))
+	var cause := String(context.get("cause", item.get("effect", "consumed")))
+	item_ability_rules.register_consumption(fighter, _party_side_of(fighter), _party_slot_of(fighter),
+		item_id, _current_item_event_frame(), _current_item_window(), cause, kind)
+
+
+func _consume_held_item(fighter: Fighter, effect: String, context: Dictionary = {}) -> Dictionary:
+	# Unnerve only blocks berries; Klutz is enforced by HeldItems.effective_id.
+	if fighter != null and not _held_item_block_reason(fighter).is_empty():
+		return {}
+	var consumed := HeldItems.consume(fighter, effect)
+	if not consumed.is_empty():
+		_after_held_item_consumed(fighter, consumed, context)
+	return consumed
+
+
+func _record_item_theft_fact(hit: Dictionary, source: Fighter, target: Fighter,
+		move: Dictionary, hp_lost: int, actual_contact: bool) -> void:
+	if source == null or target == null or source == target or hp_lost <= 0:
+		return
+	if String(move.get("category", "")) == "status":
+		return
+	var cast: Dictionary = hit.get("cast", {})
+	var cast_id := int(cast.get("held_item_cast_id", 0))
+	if cast_id <= 0:
+		return
+	var relevant := int(source.ability_id) in [ItemAbilityRules.MAGICIAN] \
+		or int(target.ability_id) in [ItemAbilityRules.PICKPOCKET] \
+		or int(source.native_ability) == ItemAbilityRules.MAGICIAN \
+		or int(target.native_ability) == ItemAbilityRules.PICKPOCKET
+	if not relevant:
+		return
+	item_ability_rules.record_cast_fact(cast_id, cast, source, target, move,
+		_party_side_of(source), _party_side_of(target), hp_lost, actual_contact,
+		HeldItems.normalize_id(source.held_item), HeldItems.normalize_id(target.held_item))
+
+
+func _log_item_ability_blocked(owner: Fighter, stealer: Fighter, ability_id: int,
+		move: Dictionary, cast: Dictionary, reason: String, item_id: String) -> void:
+	var label := "magician_blocked" if ability_id == ItemAbilityRules.MAGICIAN else "pickpocket_blocked"
+	var event := _held_item_event(owner, stealer, stealer, {"cast": cast}, move, 1.0,
+		false, owner.hp if owner != null else 0, 0, label, true, false)
+	event.merge({
+		"triggered_item_id": item_id, "item_id": item_id, "holder_item_id": item_id,
+		"ability_id": ability_id, "ability_name": Abilities.label_for(ability_id),
+		"blocked_reason": reason, "result": "blocked", "window": _current_item_window(),
+	}, true)
+	_record_held_item_event(event)
+
+
+func _attempt_item_theft(stealer: Fighter, owner: Fighter, ability_id: int,
+		fact: Dictionary, move: Dictionary, cast: Dictionary) -> Dictionary:
+	var outcome := {"ok": false, "reason": "", "item_id": ""}
+	if stealer == null or owner == null or stealer == owner:
+		outcome.reason = "invalid_holder"
+		return outcome
+	var item_id := HeldItems.normalize_id(owner.held_item)
+	outcome.item_id = item_id
+	if item_id.is_empty():
+		outcome.reason = "no_item"
+		return outcome
+	if not ItemAbilityRules.is_empty_handed(stealer):
+		outcome.reason = "occupied"
+		return outcome
+	var source: Fighter = fact.get("source") if ability_id == ItemAbilityRules.PICKPOCKET else stealer
+	var context := {
+		"kind": ItemAbilityRules.KIND_THEFT,
+		"cause": "magician_steal" if ability_id == ItemAbilityRules.MAGICIAN else "pickpocket_steal",
+		"ability_id": ability_id, "move": move, "cast": cast,
+		"move_source": source,
+		"move_source_ability": int(source.ability_id) if source != null else 0,
+		"allow_mold_breaker": ability_id == ItemAbilityRules.MAGICIAN,
+		"bypass_sticky_hold": false,
+	}
+	var reason := ItemAbilityRules.transfer_block_reason(owner, stealer, item_id, context)
+	if not reason.is_empty():
+		if reason == "sticky_hold":
+			_show_feedback(owner, "黏着  道具未被夺走", Color("#d9c2ff"))
+		_log_item_ability_blocked(owner, stealer, ability_id, move, cast, reason, item_id)
+		outcome.reason = reason
+		return outcome
+	var transferred := _transfer_held_item(owner, stealer, context)
+	if not bool(transferred.get("ok", false)):
+		var failed_reason := String(transferred.get("reason", "transfer_failed"))
+		_log_item_ability_blocked(owner, stealer, ability_id, move, cast, failed_reason, item_id)
+		outcome.reason = failed_reason
+		return outcome
+	var label := "魔术师" if ability_id == ItemAbilityRules.MAGICIAN else "顺手牵羊"
+	_show_feedback(stealer, "%s  夺得%s" % [label, HeldItems.canonical_name(item_id)], Color("#ffe4a6"))
+	outcome.ok = true
+	outcome.reason = ""
+	return outcome
+
+
+func _try_item_magician(fact: Dictionary, source: Fighter, target: Fighter,
+		move: Dictionary, cast: Dictionary) -> bool:
+	if not ItemAbilityRules.has_ability(source, ItemAbilityRules.MAGICIAN):
+		return false
+	if int(source.hp) <= 0 or not ItemAbilityRules.is_empty_handed(source):
+		return false
+	if ItemAbilityRules.magician_move_blocked(move, cast):
+		return false
+	var item_id := HeldItems.normalize_id(target.held_item)
+	if item_id.is_empty():
+		return false
+	# The target's item must still be the item it held after this cast's hit.
+	# An item consumed by the attack (or replaced by an unrelated new item)
+	# cannot be taken retroactively.
+	if String(fact.get("target_item_after", "")) != item_id:
+		return false
+	var outcome := _attempt_item_theft(source, target, ItemAbilityRules.MAGICIAN, fact, move, cast)
+	if bool(outcome.get("ok", false)):
+		fact["magician_stolen_item_id"] = item_id
+		return true
+	return false
+
+
+func _try_item_pickpocket(fact: Dictionary, source: Fighter, target: Fighter,
+		move: Dictionary, cast: Dictionary) -> bool:
+	if not bool(fact.get("contact", false)) or int(fact.get("body_damage", 0)) <= 0:
+		return false
+	if int(target.hp) <= 0:
+		return false
+	if not ItemAbilityRules.has_ability(target, ItemAbilityRules.PICKPOCKET):
+		return false
+	if not ItemAbilityRules.is_empty_handed(target):
+		return false
+	var attacker_item := HeldItems.normalize_id(source.held_item)
+	if attacker_item.is_empty():
+		return false
+	var snapshot := String(fact.get("source_item_after", ""))
+	var magician_item := String(fact.get("magician_stolen_item_id", ""))
+	if snapshot.is_empty():
+		# The attacker was empty after the hit; only the item Magician just
+		# took from this target in the same cast may be taken back.
+		if magician_item.is_empty() or attacker_item != magician_item:
+			return false
+	elif attacker_item != snapshot:
+		return false
+	var outcome := _attempt_item_theft(target, source, ItemAbilityRules.PICKPOCKET, fact, move, cast)
+	return bool(outcome.get("ok", false))
+
+
+func _item_fighter_present(fighter: Fighter, side: int, presence: int) -> bool:
+	if fighter == null or not is_instance_valid(fighter):
+		return false
+	if side < 0 or side >= fighters.size() or fighters[side] != fighter:
+		return false
+	if _absent(side):
+		return false
+	return int(fighter.item_presence_serial) == presence
+
+
+func _item_cast_is_open(cast_id: int) -> bool:
+	if not result.is_empty() or not _item_casts.has(cast_id):
+		return false
+	var record: Dictionary = _item_casts[cast_id]
+	var source: Fighter = record.get("source")
+	var cast: Dictionary = record.get("cast", {})
+	if source == null or not is_instance_valid(source):
+		return false
+	return is_same(source.pending_cast, cast) or _cast_still_resolving(cast)
+
+
+func _resolve_item_ability_fact(fact: Dictionary) -> Array[Fighter]:
+	var recipients: Array[Fighter] = []
+	if bool(fact.get("resolved", false)):
+		return recipients
+	var source: Fighter = fact.get("source")
+	var target: Fighter = fact.get("target")
+	var move: Dictionary = fact.get("move", {})
+	var cast: Dictionary = fact.get("cast", {})
+	if source == null or target == null or not is_instance_valid(source) or not is_instance_valid(target):
+		fact["resolved"] = true
+		fact["resolved_frame"] = frame_number
+		return recipients
+	var source_side := int(fact.get("source_side", -1))
+	var target_side := int(fact.get("target_side", -1))
+	var source_present := _item_fighter_present(source, source_side, int(fact.get("source_presence", 0)))
+	var target_present := _item_fighter_present(target, target_side, int(fact.get("target_presence", 0)))
+	# Magician resolves first, then Pickpocket reads the updated ownership.
+	if not bool(fact.get("magician_done", false)):
+		fact["magician_done"] = true
+		if source_present and target_present and _try_item_magician(fact, source, target, move, cast):
+			recipients.append(source)
+	if not bool(fact.get("pickpocket_done", false)):
+		fact["pickpocket_done"] = true
+		if source_present and target_present and _try_item_pickpocket(fact, source, target, move, cast):
+			recipients.append(target)
+	fact["resolved"] = true
+	fact["resolved_frame"] = frame_number
+	return recipients
+
+
+## Resolves pending theft facts for casts that finished this frame, or for any
+## target/attacker already leaving/downed/forced out so replacements are never
+## delayed and requests never migrate to a substitute. Returns recipients that
+## need the immediate new-item check (done internally after all transfers).
+func _resolve_item_ability_theft(forced_sides: Array[bool] = [false, false], force_all := false) -> void:
+	var recipients: Array[Fighter] = []
+	for fact: Dictionary in item_ability_rules.unresolved_facts():
+		var cast_id := int(fact.get("cast_id", 0))
+		var cast_open := false if force_all else _item_cast_is_open(cast_id)
+		var source: Fighter = fact.get("source")
+		var target: Fighter = fact.get("target")
+		var source_side := int(fact.get("source_side", -1))
+		var target_side := int(fact.get("target_side", -1))
+		var source_present := _item_fighter_present(source, source_side, int(fact.get("source_presence", 0)))
+		var target_present := _item_fighter_present(target, target_side, int(fact.get("target_presence", 0)))
+		var forced := force_all or not source_present or not target_present
+		if target != null and int(target.hp) <= 0:
+			forced = true
+		if source_side >= 0 and source_side < forced_sides.size() and bool(forced_sides[source_side]):
+			forced = true
+		if target_side >= 0 and target_side < forced_sides.size() and bool(forced_sides[target_side]):
+			forced = true
+		if cast_open and not forced:
+			continue
+		recipients.append_array(_resolve_item_ability_fact(fact))
+	if not recipients.is_empty():
+		_check_immediate_new_items(recipients)
+
+
+## Gives newly obtained berries one normal condition check without advancing
+## their 10s item clocks. Used after a cast's transfers and after boundary claims.
+func _check_immediate_new_items(recipients: Array) -> void:
+	var seen := {}
+	for raw: Variant in recipients:
+		var fighter = raw
+		if fighter == null or not is_instance_valid(fighter) or seen.has(fighter):
+			continue
+		seen[fighter] = true
+		if int(fighter.hp) <= 0:
+			continue
+		var item_id := HeldItems.normalize_id(fighter.held_item)
+		if item_id.is_empty():
+			continue
+		if String(HeldItems.entry(item_id).get("category", "")) != "berry":
+			continue
+		_tick_held_item(fighter, false)
+
+
+func _log_item_obtain(original_holder: Fighter, claimer: Fighter, item_id: String,
+		ability_id: int, consumption_event_id: int, cause: String, window: int) -> void:
+	var event := _held_item_event(claimer, original_holder, claimer, {"cast": {}}, {}, 1.0,
+		false, claimer.hp, 0, cause, false, false)
+	event.merge({
+		"triggered_item_id": item_id, "item_id": item_id, "holder_item_id": item_id,
+		"ability_id": ability_id, "ability_name": Abilities.label_for(ability_id),
+		"consumption_event_id": consumption_event_id, "window": window,
+		"from": original_holder, "to": claimer, "previous_holder": original_holder,
+		"new_holder": claimer, "before_from_item_id": item_id, "before_to_item_id": "",
+		"after_from_item_id": "", "after_to_item_id": item_id,
+		"result": "success", "committed": true,
+	}, true)
+	_record_held_item_event(event)
+
+
+func _run_item_round_boundary() -> void:
+	if not result.is_empty() or frame_number <= 0:
+		return
+	if frame_number % ItemAbilityRules.ROUND_FRAMES != 0:
+		return
+	var window := frame_number / ItemAbilityRules.ROUND_FRAMES
+	var entries: Array[Dictionary] = []
+	for side in 2:
+		var fighter := fighters[side]
+		if fighter == null or fighter.hp <= 0 or _absent(side):
+			continue
+		var ability := int(fighter.ability_id)
+		if ability != ItemAbilityRules.PICKUP and ability != ItemAbilityRules.HARVEST:
+			continue
+		if not ItemAbilityRules.is_empty_handed(fighter):
+			continue
+		var record := {}
+		if ability == ItemAbilityRules.HARVEST:
+			record = item_ability_rules.harvest_candidate(fighter)
+		else:
+			var other := fighters[1 - side]
+			var other_active := other != null and other.hp > 0 and not _absent(1 - side)
+			record = item_ability_rules.pickup_candidate(fighter, other, window, other_active)
+		if record.is_empty():
+			continue
+		entries.append({"fighter": fighter, "side": side, "ability": ability,
+			"event_id": int(record.get("event_id", 0)), "speed": int(fighter.panel[5])})
+	if entries.is_empty():
+		return
+	# Snapshot complete: order by current effective speed; equal speeds use the
+	# dedicated item RNG so hit/crit/condition/AI sequences stay untouched.
+	if entries.size() == 2:
+		if entries[0].speed < entries[1].speed:
+			entries.reverse()
+		elif entries[0].speed == entries[1].speed and item_ability_rng.randi_range(0, 1) == 1:
+			entries.reverse()
+	elif entries.size() > 2:
+		entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return int(a.speed) > int(b.speed))
+	var recipients: Array[Fighter] = []
+	for entry: Dictionary in entries:
+		var fighter: Fighter = entry.fighter
+		var side := int(entry.side)
+		var ability := int(entry.ability)
+		var event_id := int(entry.event_id)
+		if fighter == null or not is_instance_valid(fighter) or fighter.hp <= 0 or _absent(side):
+			continue
+		if int(fighter.ability_id) != ability or not ItemAbilityRules.is_empty_handed(fighter):
+			continue
+		var record := item_ability_rules.event_by_id(event_id)
+		if record.is_empty() or bool(record.get("claimed", false)):
+			continue
+		var original_holder: Fighter = record.get("holder")
+		if ability == ItemAbilityRules.HARVEST:
+			if int(fighter.get("last_item_consumption_event_id")) != event_id:
+				continue
+			if not bool(record.get("is_berry", false)) or not bool(record.get("harvest_eligible", false)):
+				continue
+			if String(record.get("kind", "")) != ItemAbilityRules.KIND_CONSUME:
+				continue
+			var sunny := _holder_weather(fighter) == "sun"
+			var chance := ItemAbilityRules.harvest_chance_percent("sun" if sunny else "")
+			var success := chance >= 100
+			if not success:
+				success = item_ability_rng.randi_range(1, 100) <= chance
+			if not success:
+				var fail_event := _held_item_event(fighter, original_holder, fighter, {"cast": {}}, {},
+					1.0, false, fighter.hp, 0, "harvest_failed", false, false)
+				fail_event.merge({"triggered_item_id": String(record.get("item_id", "")),
+					"item_id": String(record.get("item_id", "")),
+					"holder_item_id": String(record.get("item_id", "")),
+					"ability_id": ability, "ability_name": Abilities.label_for(ability),
+					"consumption_event_id": event_id, "window": window,
+					"result": "failed", "reason": "probability"}, true)
+				_record_held_item_event(fail_event)
+				continue
+		else:
+			var other := fighters[1 - side]
+			var other_active := other != null and other.hp > 0 and not _absent(1 - side)
+			if record.get("holder") != other:
+				continue
+			var recheck := item_ability_rules.pickup_candidate(fighter, other, window, other_active)
+			if recheck.is_empty() or int(recheck.get("event_id", 0)) != event_id:
+				continue
+		if bool(record.get("claimed", false)):
+			continue
+		if not ItemAbilityRules.is_empty_handed(fighter):
+			continue
+		var claimed := item_ability_rules.claim_consumption(event_id, fighter, side, ability,
+			frame_number, window)
+		if claimed.is_empty():
+			continue
+		var item_id := String(claimed.get("item_id", ""))
+		_give_held_item(fighter, item_id)
+		var cause := "harvest_restore" if ability == ItemAbilityRules.HARVEST else "pickup_obtain"
+		var item_name := HeldItems.canonical_name(item_id)
+		_show_feedback(fighter, ("收获  恢复" if ability == ItemAbilityRules.HARVEST else "捡拾  获得") + item_name,
+			Color("#c5f9d3") if ability == ItemAbilityRules.HARVEST else Color("#ffe4a6"))
+		_log_item_obtain(original_holder, fighter, item_id, ability, event_id, cause, window)
+		recipients.append(fighter)
+	if recipients.is_empty():
+		return
+	# Any immediate consumption caused by this claim belongs to the next window.
+	_item_event_window_override = window + 1
+	_check_immediate_new_items(recipients)
+	_item_event_window_override = -1
+
+
+func _stage_change_available(fighter: Fighter, changes: Dictionary) -> bool:
+	for stat: String in changes:
+		if not fighter.stages.has(stat):
+			continue
+		var current := int(fighter.stages[stat])
+		var delta := int(changes[stat])
+		if (delta > 0 and current < Fighter.ATTACK_STAGE_LIMIT) or (
+				delta < 0 and current > -Fighter.ATTACK_STAGE_LIMIT):
+			return true
+	return false
+
+
+func _queue_consumed_item_stages(fighter: Fighter, item: Dictionary,
+		changes: Dictionary, cause: String, context: Dictionary = {}) -> bool:
+	if changes.is_empty() or not _stage_change_available(fighter, changes):
+		return false
+	var effect := String(item.get("effect", ""))
+	var consumed := _consume_held_item(fighter, effect)
+	if consumed.is_empty():
+		return false
+	_pending_stages.append({"fighter": fighter, "changes": changes.duplicate(true),
+		"source": fighter, "cause": cause, "held_item": String(consumed.get("id", ""))})
+	var audit := {
+		"holder": fighter, "source": context.get("source", fighter), "target": context.get("target"),
+		"cast_id": int(context.get("cast_id", 0)), "hit_id": int(context.get("hit_id", 0)),
+		"type": String(context.get("type", "")), "category": String(context.get("category", "")),
+		"effectiveness": float(context.get("effectiveness", 1.0)),
+		"substitute_hit": bool(context.get("substitute_hit", false)),
+		"hp_before": int(context.get("hp_before", fighter.hp)),
+		"hp_loss": int(context.get("hp_loss", 0)), "hp_after": int(context.get("hp_after", fighter.hp)),
+		"cause": cause, "direct": bool(context.get("direct", false)),
+		"is_real_hit": bool(context.get("is_real_hit", false)),
+		"holder_item_id": String(consumed.get("id", "")),
+		"holder_effective_item_id": String(consumed.get("id", "")),
+		"triggered_item_id": String(consumed.get("id", "")),
+	}
+	_record_held_item_event(audit)
+	return true
+
+
+func _item_result_changes(result: Dictionary) -> Dictionary:
+	var raw: Variant = result.get("changes", {})
+	if raw is Dictionary:
+		return raw.duplicate(true)
+	var changes := {}
+	if raw is Array:
+		for change: Variant in raw:
+			if change is Dictionary and change.has("stat") and change.has("amount"):
+				changes[String(change.stat)] = int(change.amount)
+	return changes
+
+
+func _trigger_throat_spray(fighter: Fighter, move: Dictionary, successful := true,
+		context: Dictionary = {}) -> void:
+	if not successful or not Rules.sound(move):
+		return
+	var event := context.duplicate(true)
+	event.merge({"holder": fighter, "move": move, "success": true,
+		"blocked": false, "immune": false, "stages": fighter.stages.duplicate(true)}, true)
+	var result: Dictionary = HeldItemRules.sound_move_result(event)
+	if not result.get("eligible", false) or not result.get("consume", false):
+		return
+	_queue_consumed_item_stages(fighter, result.get("item", {}), _item_result_changes(result),
+		"successful_sound_move", event)
+
+
 func _maybe_unlock_golden_shuriken(fighter: Fighter) -> void:
 	if fighter.shuriken_uses < GOLD_UNLOCK_USES:
 		return
@@ -2944,13 +5488,15 @@ func _maybe_unlock_golden_shuriken(fighter: Fighter) -> void:
 		if not upgrade.is_empty():
 			fighter.moves[slot] = Roster.get_move(upgrade)
 			if fighter == player:
-				last_notice = "飞水手里剑升级 · 黄金水手里剑"
+				last_notice = "飞水手里剑升级  黄金水手里剑"
 				notice_left = 96
 				_show_feedback(player, "黄金水手里剑", Color("#ffe07a"))
 			return
 
 
-static func _projectile_count(move: Dictionary, id := 0) -> int:
+static func _projectile_count(move: Dictionary, id := 0, cast: Dictionary = {}) -> int:
+	if cast.has("loaded_dice_count"):
+		return int(cast.get("loaded_dice_count", 1))
 	var weights: Dictionary = move.get("hit_weights", {})
 	if weights.is_empty():
 		return 1
@@ -2969,6 +5515,7 @@ func _cancel(fighter: Fighter) -> void:
 	if fighter.pending_cast.has("roost"):
 		fighter.roost_grounded = false
 	if fighter.hp <= 0:
+		_clear_tempo_state(fighter)
 		_status_aqua.erase(fighter)
 		_status_guards.erase(fighter)
 		fighter.clear_sky_attack()
@@ -2998,11 +5545,12 @@ func _cancel(fighter: Fighter) -> void:
 
 
 func _start_cooldown(fighter: Fighter, fraction := 1.0) -> void:
-	var frames := ceili(fighter.action_cooldown_seconds * fraction / STEP)
+	var base := fighter.action_cooldown_seconds * fraction / STEP
 	if not fighter.action_move_override.is_empty():
-		fighter.struggle_cooldown = frames
+		fighter.struggle_cooldown = fighter.struggle_timer.start(base, fighter.cooldown_multiplier)
 		return
 	var slot := fighter.action_slot
+	var frames := fighter.cooldown_timers[slot].start(base, fighter.cooldown_multiplier)
 	fighter.cooldowns[slot] = frames
 	fighter.cooldown_totals[slot] = frames
 
@@ -3055,7 +5603,7 @@ func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
 		else:
 			effect["path"] = ProjectilePath.new(source.position, direction, source.height)
 			effect["five_scale"] = source.sprite_scale
-			effect["five_reduced"] = move.five_style == "solar_beam" and _active_weather() in ["rain", "sand", "snow"]
+			effect["five_reduced"] = move.five_style == "solar_beam" and _holder_weather(source) in ["rain", "sand", "snow"]
 	if move.has("lens_beam_fx"):
 		LensBeam.prepare(effect, resumed)
 	if not resumed and move.get("volley_fx") == "psybeam":
@@ -3412,7 +5960,7 @@ func _end_psybeam_stream(effect: Dictionary) -> void:
 	bursts.back().merge({"style": "psybeam", "psybeam_origin": effect.psybeam_origin, "psybeam_lift": effect.psybeam_lift})
 
 
-func _finish_legendary(shot: Dictionary, confirmed := false) -> void:
+func _finish_legendary(shot: Dictionary, confirmed := false, critical := false) -> void:
 	if not shot.move.has("legendary_fx"):
 		return
 	if not confirmed:
@@ -3422,7 +5970,7 @@ func _finish_legendary(shot: Dictionary, confirmed := false) -> void:
 	_burst(point, shot.color, "legendary_hit" if confirmed else "legendary_miss",
 		shot.direction, 32 if confirmed else 14, 0.0, null, height)
 	bursts.back().merge({"style":shot.move.legendary_fx, "shot":shot,
-		"critical":confirmed and shot.cast.get("critical", false)})
+		"critical":confirmed and critical})
 
 
 func _finish_five_stream(shot: Dictionary, hit := false, guarded := false) -> void:
@@ -3756,6 +6304,8 @@ func _resolve_ranged_clashes() -> void:
 		var sides: Array = [clash.first, clash.second]
 		for side in range(sides.size()):
 			var shot: Dictionary = sides[side]
+			if side != int(clash.winner):
+				_note_cast_failure(shot.get("cast", {}), "clash_dissipated")
 			if shot.move.get("volley_fx") in Volley.SHOWCASE_KEYS:
 				if side != int(clash.winner) or shot.target.hp <= 0:
 					_showcase_fade(shot.move.volley_fx, shot.position, float(shot.height) + 34.0, shot.direction)
@@ -3803,7 +6353,7 @@ func _resolve_ranged_clashes() -> void:
 				_prepare_ranged_visuals(projectile, true)
 				projectiles.append(projectile)
 			_burst(clash.position, projectile.color, "ranged_clash_break", clash.axis, 24, clash.height)
-			last_notice = "%s · 对波胜出" % projectile.move.name
+			last_notice = "%s  对波胜出" % projectile.move.name
 			_show_feedback_at(clash.position, float(clash.height) + 58.0, "对波胜出", Color("#ffe07a"))
 		notice_left = 65
 
@@ -3813,7 +6363,9 @@ func _passes_accuracy(hit: Dictionary) -> bool:
 	if move.get("always_hits", false):
 		return true
 	var base_accuracy := float(move.get("accuracy", 0))
-	var current_weather := _active_weather()
+	var source: Fighter = hit.source
+	var target: Fighter = hit.target
+	var current_weather := _holder_weather(target)
 	if not current_weather.is_empty():
 		base_accuracy = weather.accuracy(base_accuracy, move.name)
 	if base_accuracy <= 0.0:
@@ -3821,10 +6373,10 @@ func _passes_accuracy(hit: Dictionary) -> bool:
 	var cast: Dictionary = hit.get("cast", {})
 	var shared: bool = not move.get("multi_accuracy", false)
 	if shared and cast.has("accuracy_passed"):
+		hit["accuracy_cache_read"] = true
+		hit["accuracy_roll_failed"] = false
 		return cast.accuracy_passed
-	var source: Fighter = hit.source
-	var target: Fighter = hit.target
-	var defense := Rules.defender(source.ability_id,target.ability_id)
+	var defense := Rules.defender(source.ability_id,target.ability_id, HeldItems.ability_protected(target))
 	if source.ability_id == 99 or defense == 99: return true
 	if defense == 147 and move.get("category") == "status": base_accuracy = minf(50.0,base_accuracy)
 	var stage := Rules.inaccurate_stage(source,target,defense)
@@ -3832,15 +6384,54 @@ func _passes_accuracy(hit: Dictionary) -> bool:
 	if source.ability_id == 55 and move.get("category") == "physical": factor *= 0.8
 	if defense == 77 and target.effects.has("混乱"):
 		factor *= 0.5
-	var threshold := floori(clampf(base_accuracy * factor *
-		Abilities.accuracy_multiplier(source.ability_id, defense, current_weather), 0.0, 100.0) + 0.00001)
-	var passed := threshold == 100 or hit_rng.randi_range(1, 100) <= threshold
+	var defender_item := HeldItems.effective_info(target)
+	if String(defender_item.get("effect", "")) == "accuracy_evasion":
+		factor *= float(defender_item.get("params", {}).get("multiplier", 1.0))
+	if cast.get("release_effect", HeldItems.effect(source)) == "zoom_lens":
+		var zoom_bonus := false
+		var zoom_gap := 0
+		if bool(cast.get("zoom_lens_checked", false)):
+			zoom_bonus = bool(cast.get("zoom_lens_bonus", false))
+		else:
+			var prior_release := int(target.last_release_frame)
+			var window := int(HeldItems.params(source).get("window", 120))
+			zoom_gap = frame_number - prior_release
+			zoom_bonus = prior_release >= 0 and zoom_gap >= 1 and zoom_gap <= window
+		if zoom_bonus:
+			factor *= float(HeldItems.params(source).get("multiplier", 1.2))
+			hit["zoom_lens_bonus"] = true
+			_log_held_item(source, source, target, move, cast, "zoom_lens_bonus",
+				{"triggered_item_id": "zoom_lens", "holder_item_id": "zoomlens",
+				"frames_since_release": zoom_gap, "committed": true})
+	var base_threshold := base_accuracy * factor * \
+		Abilities.accuracy_multiplier(source.ability_id, defense, _holder_weather(target)) * \
+		float(cast.get("release_accuracy", HeldItems.accuracy_factor(source)))
+	var threshold := floori(clampf(base_threshold, 0.0, 100.0) + 0.00001)
+	if bool(cast.get("micle_used", false)):
+		threshold = floori(clampf(base_threshold * float(cast["micle_multiplier"]), 0.0, 100.0) + 0.00001)
+		hit["micle_berry_bonus"] = true
+	elif source.micle_ready and threshold < 100:
+		var micle_params: Dictionary = HeldItems.entry("micleberry").get("params", {})
+		threshold = floori(clampf(base_threshold * float(micle_params.get("multiplier", 1.2)), 0.0, 100.0) + 0.00001)
+		cast["micle_used"] = true
+		cast["micle_multiplier"] = float(micle_params.get("multiplier", 1.2))
+		source.micle_ready = false
+		hit["micle_berry_bonus"] = true
+		_log_held_item(source, source, target, move, cast, "micle_berry_accuracy",
+			{"triggered_item_id": "micle_berry", "committed": true})
+	var passed := true
+	if threshold < 100:
+		passed = hit_rng.randi_range(1, 100) <= threshold
+		if not passed:
+			hit["accuracy_roll_failed"] = true
 	if shared:
 		cast["accuracy_passed"] = passed
 	return passed
 
-
 func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target_dodge_protected := false) -> bool:
+	if terrain.blocks(hit.source,hit.target,hit.move):
+		_note_cast_failure(hit.get("cast", {}), "terrain")
+		return false
 	_move_audio.contact(hit.get("cast"))
 	var source: Fighter = hit.source
 	var target: Fighter = hit.target
@@ -3848,18 +6439,20 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var locked_dash: bool = move.get("locked_dash", false)
 	if target_dodge_protected and (locked_dash or move.has("slam_leap") or move.get("stone_edge_fx", false) or move.get("discharge_fx", false)
 			or hit.get("followup",false) or move.kind in RANGED_KINDS or move.get("five_style") == "muddy_water"):
+		_note_cast_failure(hit.get("cast", {}), "dodged")
 		if hit.get("intermediate",false) and locked_dash: _combos.erase(source)
 		if locked_dash:
 			if source == enemy:
 				ai_attack_pause = randi_range(AI_MIN_DODGED_CHARGE_PAUSE, AI_MAX_DODGED_CHARGE_PAUSE)
 			elif source.position.distance_squared_to(target.position) <= AI_CLOSE_ENGAGEMENT_DISTANCE ** 2:
 				ai_player_whiff_frame = frame_number
-		last_notice = "%s · 闪避成功" % target.species.name
+		last_notice = "%s  闪避成功" % target.species.name
 		notice_left = 66
 		_show_feedback(target, "闪避成功", Color("#e9eef8"))
 		return false
 	if target.hp <= 0: return false
-	var defense_id := Rules.defender(source.ability_id,target.ability_id)
+	_ensure_held_item_hit_ids(hit)
+	var defense_id := Rules.defender(source.ability_id,target.ability_id, HeldItems.ability_protected(target))
 	var type_multiplier := 1.0
 	var struggle: bool = move.get("struggle", false)
 	if move.category != "status" and not struggle:
@@ -3867,16 +6460,43 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		var affects_grounded_flying: bool = move.get("affects_grounded_flying", false) and target.grounded()
 		for element: String in target.battle_types:
 			if element == "ghost" and move.type in ["normal","fighting"] and source.ability_id == 113: continue
+			if element == "flying" and move.type == "ground" and HeldItems.grounds_holder(target):
+				continue
 			if element != "flying" or not affects_grounded_flying:
-				type_multiplier *= float(chart.get(element, 1.0))
+				var element_factor := float(chart.get(element, 1.0))
+				if is_zero_approx(element_factor) and HeldItems.effect(target) == "ring_target":
+					element_factor = 1.0
+				type_multiplier *= element_factor
 	var absorbed := not struggle and Abilities.immune_to(defense_id,move)
+	if not struggle and not absorbed and move.category != "status" and move.type == "ground" and HeldItems.levitates_holder(target) and not move.get("bypasses_levitate", false):
+		_note_cast_failure(hit.get("cast", {}), "immune")
+		_show_feedback(target, "气球  悬浮免疫", Color("#dcefff"))
+		_log_held_item(target, source, target, move, hit.get("cast", {}), "air_balloon_immune",
+			{"triggered_item_id": "air_balloon", "holder_item_id": "airballoon", "committed": true})
+		return false
 	if not absorbed and is_zero_approx(type_multiplier):
+		_note_cast_failure(hit.get("cast", {}), "immune")
 		_show_damage(target, "无效", Color("#e5eadf"))
 		return false
 	if defense_id == 25 and move.category != "status" and not struggle and type_multiplier <= 1.0:
-		_show_feedback(target, "神奇守护 · 无效", Color("#c9d6e8"))
+		_note_cast_failure(hit.get("cast", {}), "immune")
+		_show_feedback(target, "神奇守护  无效", Color("#c9d6e8"))
 		return false
 	if not _passes_accuracy(hit):
+		_note_cast_failure(hit.cast, "accuracy_miss")
+		var miss_event := _held_item_event(source, source, target, hit, move, type_multiplier,
+			false, target.hp, 0, "accuracy_roll_failed", true, false)
+		miss_event["accuracy_roll_failed"] = bool(hit.get("accuracy_roll_failed", false))
+		miss_event["accuracy_cache_read"] = bool(hit.get("accuracy_cache_read", false))
+		_record_held_item_event(miss_event)
+		if not bool(move.get("multi_accuracy", false)):
+			_metronome_cast_failed(source, hit.get("cast", {}))
+		if bool(hit.get("accuracy_roll_failed", false)):
+			var blunder: Dictionary = HeldItemRules.blunder_result({"holder": source,
+				"cause": "accuracy_roll_failed", "accuracy_roll_failed": true})
+			if blunder.get("eligible", false) and blunder.get("consume", false):
+				_queue_consumed_item_stages(source, blunder.get("item", {}),
+					_item_result_changes(blunder), "accuracy_roll_failed", miss_event)
 		if move.get("onslaught_ranged", "") == "zap_cannon" and hit.has("onslaught_shot"):
 			hit["zap_accuracy_miss"] = true
 		_show_feedback(target, "未命中", Color("#e9eef8"))
@@ -3886,9 +6506,10 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		if move.get("official_move_id", 0) in GUARD_PIERCING_IDS or move.get("breaks_protect", false):
 			guard.until = frame_number
 		elif not move.get("bypass_protect", false):
+			_note_cast_failure(hit.cast, "protected")
 			hit["protected"] = true
 			if not guard.has("sounded") or frame_number - int(guard.hit) >= 8:
-				_show_feedback(target, "守住 · 格挡", Color("#aeeeff"))
+				_show_feedback(target, "守住  格挡", Color("#aeeeff"))
 				_status_audio("守住", "block")
 			guard.sounded = true
 			guard.hit = frame_number
@@ -3897,58 +6518,122 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 				_combos.erase(source)
 			return false
 	if absorbed:
+		_note_cast_failure(hit.get("cast", {}), "immune")
 		if defense_id==43 and move.get("hyper_voice_fx",false):
 			_four_event(304,&"immune",target.position,source.position,19,target)
 		_absorb_hit(target,hit.get("cast",{}))
 		return false
 	var bypass: bool = source.ability_id == 151 or Rules.sound(move) or move.get("bypass_substitute",false)
 	if move.category == "status":
-		if defense_id == 156 and not hit.get("reflected",false) and move.get("reflectable",move.name in Rules.REFLECT):
-			_announce_passive(target)
+		var status_defend_side := fighters.find(target)
+		var magic_coat_active: bool = status_defend_side >= 0 and _magic_coat_until[status_defend_side] >= frame_number
+		if (defense_id == 156 or magic_coat_active) and not hit.get("reflected",false) and move.get("reflectable",move.name in Rules.REFLECT):
+			if defense_id == 156:
+				_announce_passive(target)
+			else:
+				_show_feedback(target, "魔法反射", Color("#d9c6ff"))
+				_magic_coat_until[status_defend_side] = -1
 			var reflected := {"source":target,"target":source,"move":move,"reflected":true,"cast":{"accuracy_passed":true}}
 			return _apply_hit(reflected,false,target.hp)
 		if target.substitute_hp > 0 and not bypass: return false
-		Status.queue_hit(self,source,target,move,hit.get("cast",{}))
+		if move.name == "清除浓雾":
+			terrain.defog(self,target)
+		elif move.name == "花疗":
+			terrain.heal_target(self,target)
+		hit.cast["item_result"] = "status_hit"
+		_metronome_credit(source, hit.cast)
+		Status.queue_hit(self,source,target,move,hit.get("cast",{}),hit)
 		_queue_hit_stages(hit)
+		_trigger_throat_spray(source, move, true, _held_item_event(source, source, target,
+			hit, move, type_multiplier, false, target.hp, 0, "successful_sound_move", false, true))
 		return false
 
 	var physical: bool = move.category == "physical"
-	var attack := float(source.effective_attack("attack" if physical else "special_attack",defense_id == 109))
-	if not physical and ((source.ability_id == 94 and _active_weather() == "sun") or (
-			source.ability_id in [57,58] and _has_plus_partner(source))):
-		attack = floorf(attack * 1.5)
+	var hit_cast: Dictionary = hit.get("cast", {})
+	var attack_holder := target if int(move.get("official_move_id", 0)) == 492 or move.get("uses_target_attack", false) else source
+	var attack_stat := "attack" if physical else "special_attack"
+	if move.get("uses_defense_for_attack", false):
+		attack_stat = "defense"
+	if not struggle and move.category != "status" and move.type == "normal" and HeldItems.effect(source) == "normal_gem" \
+			and not HeldItems.is_fixed_damage(move) \
+			and not bool(hit_cast.get("normal_gem", false)) and not bool(hit_cast.get("normal_gem_checked", false)):
+		hit_cast["normal_gem_checked"] = true
+		var gem_item := _consume_held_item(source, "normal_gem")
+		if not gem_item.is_empty():
+			hit_cast["normal_gem"] = true
+			_show_feedback(source, "一般宝石  威力提升", Color("#f4f4e8"))
+			_log_held_item(source, source, target, move, hit_cast, "normal_gem_boost",
+				{"triggered_item_id": "normal_gem", "holder_item_id": "normalgem", "committed": true})
 	var reads_physical_defense: bool = physical or move.get("uses_physical_defense", false)
-	var defense := float(target.staged_stat("defense" if reads_physical_defense else "special_defense",source.ability_id == 109,defense_id != target.ability_id))
-	if not _active_weather().is_empty():
-		defense *= weather.defense_multiplier(target.battle_types, reads_physical_defense)
-	attack = Abilities.modify_attack(source.ability_id, move.type, attack, source_hp, source.panel[0])
+	var hit_defense_stat := "defense" if reads_physical_defense else "special_defense"
+	var segments := float(hit.get("segments", 1))
+	var power := _move_power(source, target, move, source_hp) * segments
+	if (int(move.get("official_move_id", 0)) == 484 or move.get("weight_ratio_power", false)) and power <= 0.0:
+		_show_feedback(source, "体重资料待核", Color("#f0d19b"))
+		return false
+	var crit_result := CriticalHitRules.hit_result(hit, move, source.ability_id, defense_id, crit_rng,
+		_critical_extra_rank(source))
+	var critical: bool = bool(crit_result.get("critical", false))
+	var crit_multiplier: float = float(crit_result.get("crit_multiplier", 1.0))
+	var attack := _resolve_hit_attack(attack_holder, attack_stat, move, source, target, defense_id,
+		physical, source_hp, false)
+	var defense := _resolve_hit_defense(target, hit_defense_stat, source, defense_id,
+		reads_physical_defense, false)
+	var hit_attack := attack
+	var hit_defense := defense
+	if critical:
+		hit_attack = _resolve_hit_attack(attack_holder, attack_stat, move, source, target, defense_id,
+			physical, source_hp, true)
+		hit_defense = _resolve_hit_defense(target, hit_defense_stat, source, defense_id,
+			reads_physical_defense, true)
 	var halved_by_ability: bool = not struggle and (
 		(move.type == "fire" and defense_id in [47,85]) or
 		(move.type == "ice" and defense_id == 47))
-	if halved_by_ability:
-		attack = maxf(1.0,floorf(attack * 0.5))
 	var stab := (2.0 if source.ability_id == 91 else 1.5) if not struggle and move.type in source.battle_types else 1.0
-	var segments := float(hit.get("segments", 1))
-	var power := _move_power(source, target, move, source_hp) * segments
 	var weight := 1.0 / segments
 	var power_multiplier := float(hit.get("power_multiplier", 1.0))
-	var current_weather := _active_weather()
+	var current_weather := _holder_weather(source)
 	if not struggle:
 		var cast: Dictionary = hit.get("cast", {})
 		var passive_power := Conditions.power(source.ability_id, move.type, current_weather,
 				source.battle_gender, target.battle_gender, cast.get("analytic", false))
 		if source.ability_id == 18 and source.flash_fire_active and move.type == "fire":
 			passive_power *= 1.5
-		passive_power *= Rules.power(source.ability_id,move,power / segments)
+		if source.ability_id != 181 or HeldItems.attack_is_contact(source, move):
+			passive_power *= Rules.power(source.ability_id,move,power / segments)
 		power_multiplier *= passive_power
+		if not HeldItems.is_fixed_damage(move):
+			power_multiplier *= _metronome_multiplier(source, cast)
+		if bool(cast.get("normal_gem", false)):
+			power_multiplier *= 1.3
 		if passive_power != 1.0 and not cast.get("power_announced", false):
 			cast["power_announced"] = true
 			_show_feedback(source, Abilities.label_for(source.ability_id) + " ×" + str(passive_power), Color("#ffe091"))
 	if current_weather in ["rain", "sand", "snow"] and move.name in ["日光束", "日光刃"]:
 		power_multiplier *= 0.5
-	var base_damage := floorf(floorf(DAMAGE_LEVEL_FACTOR * power * power_multiplier * attack / defense) / 50.0) + 2.0
+	var item_power_factor := float(hit_cast.get("release_power", HeldItems.power_factor(source, move)))
+	var item_attack := hit_attack
+	if not struggle and not HeldItems.is_fixed_damage(move):
+		if attack_holder == source and hit_cast.has("release_attack"):
+			item_attack *= float(hit_cast.release_attack)
+		else:
+			item_attack *= _offensive_item_factor(attack_holder, attack_stat)
+	var item_defense := hit_defense * _held_stat_multiplier(target, "defense" if reads_physical_defense else "special_defense")
+	var defense_item := HeldItems.entry(HeldItems.effective_id(target))
+	if String(defense_item.get("effect", "")) in ["species_restricted_defense", "species_restricted_stats"]:
+		var defense_eligibility: Dictionary = HeldItemRules.species_eligible(target, defense_item)
+		var defense_params: Dictionary = defense_item.get("params", {})
+		var defense_stat := "defense" if reads_physical_defense else "special_defense"
+		if defense_eligibility.get("eligible", false) and (
+				defense_stat in defense_params.get("stats", ["defense", "special_defense"])):
+			item_defense *= float(defense_params.get("multiplier", 1.0))
+	var base_damage := floorf(floorf(DAMAGE_LEVEL_FACTOR * power * power_multiplier * item_power_factor * item_attack / item_defense) / 50.0) + 2.0
 	var protection := 1.0 if target_was_broken else 0.60
-	var weather_damage := weather.damage_multiplier(move.type) if not current_weather.is_empty() and not struggle else 1.0
+	var active_weather_now := _active_weather()
+	var weather_damage := 1.0
+	if not active_weather_now.is_empty() and not struggle \
+			and not HeldItems.blocks_utility_weather(target, active_weather_now):
+		weather_damage = weather.damage_multiplier(move.type)
 	var full_hp := target.hp == target.panel[0]
 	var mitigation := Abilities.damage_factor(defense_id,full_hp,type_multiplier)
 	var defensive_trigger: bool = mitigation < 1.0 or halved_by_ability
@@ -3956,52 +6641,175 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	if source.ability_id == 110 and type_multiplier < 1.0: mitigation *= 2.0
 	var defending_side := fighters.find(target)
 	var barriers: Dictionary = _screens[defending_side]
-	if move.get("martial_fx") == "brick_break" and not barriers.is_empty():
+	if (move.get("martial_fx") == "brick_break" or move.get("breaks_screens", false)) and not barriers.is_empty():
 		if barriers.has("光墙"):
 			_status_event("screen_break", target, 36, target.position.direction_to(source.position))
 			_status_audio("光墙", "break")
 		for wall in ["反射壁", "光墙", "极光幕"]:
-			if barriers.erase(wall): hit["shattered"] = true
+			if _clear_screen(defending_side, wall): hit["shattered"] = true
 	var raw_damage := base_damage * stab * type_multiplier * 0.65 * protection * weight * weather_damage * mitigation
+	if terrain.kind != "" and not struggle and not HeldItems.is_fixed_damage(move):
+		raw_damage *= terrain.damage(source,target,move)
 	if source.ability_id != 151 and (barriers.has("极光幕") or barriers.has("反射壁" if physical else "光墙")):
-		raw_damage *= 0.5
-		if not physical and barriers.has("光墙") and floori(raw_damage * 2.0) > maxi(1, floori(raw_damage)):
-			hit["light_screen_mitigated"] = true
-			_status_screen_direction[defending_side] = hit.get("toward_impact", target.position.direction_to(source.position))
-			if _status_screen_hit[defending_side] < 0 or frame_number - int(_status_screen_hit[defending_side]) >= 8:
-				_status_audio("光墙", "mitigate")
-			_status_screen_hit[defending_side] = frame_number
-	var damage := maxi(1, floori(raw_damage))
+		if not critical:
+			raw_damage *= 0.5
+			if not physical and barriers.has("光墙") and floori(raw_damage * 2.0) > maxi(1, floori(raw_damage)):
+				hit["light_screen_mitigated"] = true
+				_status_screen_direction[defending_side] = hit.get("toward_impact", target.position.direction_to(source.position))
+				if _status_screen_hit[defending_side] < 0 or frame_number - int(_status_screen_hit[defending_side]) >= 8:
+					_status_audio("光墙", "mitigate")
+				_status_screen_hit[defending_side] = frame_number
+	if critical:
+		raw_damage *= crit_multiplier
+	var item_damage_factor := float(hit_cast.get("release_expert_belt", HeldItems.damage_factor(source, type_multiplier))) if (type_multiplier > 1.0 and
+			not struggle and not HeldItems.is_fixed_damage(move)) else 1.0
+	raw_damage *= item_damage_factor
 	if defensive_trigger:
 		_announce_passive(target)
-	if physical and source.major == "灼伤" and source.ability_id != 62 and move.name != "硬撑":
+	var substitute_hit := target.substitute_hp > 0 and not bypass
+	var hp_before := target.hp
+	var predicted_damage := maxi(1, floori(raw_damage))
+	var item_event := _held_item_event(target, source, target, hit, move, type_multiplier,
+		substitute_hit, hp_before, mini(hp_before, predicted_damage), "direct_damage", true, not substitute_hit)
+	var held_entry := HeldItems.entry(HeldItems.effective_id(target))
+	if not substitute_hit and not HeldItems.is_fixed_damage(move) and String(held_entry.get("category", "")) == "berry":
+		var berry_block := _held_item_block_reason(target)
+		if berry_block.is_empty():
+			var resistance: Dictionary = HeldItemRules.resistance_result(item_event)
+			if resistance.get("eligible", false):
+				var consumed := _consume_held_item(target, String(resistance.get("effect", "resist_berry")))
+				if not consumed.is_empty():
+					raw_damage *= float(resistance.get("multiplier", 1.0))
+					item_event["resist_berry"] = String(consumed.get("id", ""))
+		else:
+			if target.item_block_reason != berry_block:
+				target.item_block_reason = berry_block
+				_show_feedback(target, berry_block + "  无法食用树果", Color("#e8d28f"))
+	var damage := maxi(1, floori(raw_damage))
+	if physical and attack_holder.major == "灼伤" and attack_holder.ability_id != 62 and move.name != "硬撑":
 		damage = maxi(1,floori(damage * 0.5))
-	if target.substitute_hp > 0 and not bypass:
+	if move.get("ohko", false):
+		damage = target.hp
+	elif move.get("fixed_level_damage", false):
+		damage = maxi(1, int(source.battle_level))
+	elif int(move.get("fixed_power", 0)) > 0:
+		damage = maxi(1, int(move.fixed_power))
+	elif int(move.get("fixed_damage", 0)) > 0:
+		damage = maxi(1, int(move.fixed_damage))
+	elif move.get("half_current_hp", false):
+		damage = maxi(1, floori(float(target.hp) * 0.5))
+	var endure_side := fighters.find(target)
+	if damage >= target.hp and target.hp > 1 and endure_side >= 0 and _endure_guard[endure_side] >= frame_number:
+		damage = target.hp - 1
+		_show_feedback(target, "挺住", Color("#ffe69a"))
+	if substitute_hit:
+		hit_cast["item_result"] = "substitute_hit"
 		target.substitute_hp = maxi(0,target.substitute_hp-damage)
+		if critical:
+			_show_feedback(target, "击中要害", Color("#ffd166"))
 		_show_feedback(target,"替身消失" if target.substitute_hp == 0 else "替身抵挡",Color.WHITE)
+		item_event["cause"] = "substitute_hit"
+		item_event["hp_loss"] = 0
+		item_event["hp_after"] = hp_before
+		_record_held_item_event(item_event)
+		_maybe_pop_air_balloon(target, source, move, hit)
+		if _resolving_frame:
+			hit["item_damage_confirmed"] = true
+		else:
+			_apply_life_orb_cost(source, target, hit, move)
+		_metronome_credit(source, hit_cast)
 		return false
 	if defense_id == 5 and full_hp and damage >= target.hp:
 		damage = target.hp - 1
 		_announce_passive(target)
+	else:
+		var survival_info := HeldItems.entry(HeldItems.effective_id(target))
+		if String(survival_info.get("effect", "")) == "lethal_survival" and damage >= target.hp:
+			var survival_params: Dictionary = survival_info.get("params", {})
+			var should_survive := false
+			if survival_params.get("require_full_hp", false):
+				if full_hp:
+					var consumed := _consume_held_item(target, "lethal_survival")
+					should_survive = not consumed.is_empty()
+			else:
+				var chance := float(survival_params.get("chance", 0.0))
+				should_survive = chance > 0.0 and hit_rng.randf() < chance
+				item_event["focus_band_roll"] = true
+				item_event["focus_band_saved"] = should_survive
+			if should_survive:
+				damage = maxi(0, target.hp - int(survival_params.get("survive_hp", 1)))
+				if not survival_params.get("require_full_hp", false):
+					_show_feedback(target, String(survival_info.get("name", "气势头带")), Color("#ffe49c"))
 	var strong_brine: bool = move.get("brine_power", false) and power > float(move.power)
 	var hp_lost := mini(target.hp, damage)
 	target.hp -= hp_lost
+	_maybe_pop_air_balloon(target, source, move, hit)
+	var actual_contact_now: bool = HeldItems.attack_is_contact(source, move) and not HeldItems.contact_effects_blocked(source)
+	item_event["hp_loss"] = hp_lost
+	item_event["hp_after"] = target.hp
+	if target.hp <= 0:
+		item_event["cause"] = "direct_fainting_hit"
+	_record_held_item_event(item_event)
 	if move.get("four_ground_lunge", false) and move.official_move_id == 534:
 		hit["razor_shell_stage_eligible"] = hp_lost > 0 and target.hp > 0
 	if hp_lost > 0:
-		_queue_condition_hit(source, target, move, hit.get("cast",{}))
+		hit_cast["item_result"] = "body_hit"
+		_metronome_credit(source, hit_cast)
+		var stage_event := item_event.duplicate()
+		stage_event["hp_after"] = target.hp
+		stage_event["stages"] = target.stages.duplicate(true)
+		stage_event["max_hp"] = target.panel[0]
+		var held_stage_result: Dictionary = HeldItemRules.hit_stage_result(stage_event)
+		if held_stage_result.get("eligible", false) and held_stage_result.get("consume", false):
+			_queue_consumed_item_stages(target, held_stage_result.get("item", {}),
+				_item_result_changes(held_stage_result), String(held_stage_result.get("cause", "damage_taken")), stage_event)
+		_trigger_throat_spray(source, move, true, stage_event)
+		hit["hp_lost"] = hp_lost
+		_queue_condition_hit(source, target, move, hit.get("cast",{}), hit)
 		if target.hp > 0 and not hit.get("intermediate", false):
 			_try_color_change(source, target, move)
-		if target.ability_id == 24 and Rules.contact(source.ability_id, move) and source.ability_id != 98:
+		if target.ability_id == 24 and actual_contact_now and source.ability_id != 98:
 			hit["indirect"] = maxi(1, floori(source.panel[0] / 8.0))
 			_announce_passive(target)
+		if actual_contact_now:
+			if HeldItems.effect(target) == "rocky_helmet":
+				_damage_held_item(source, maxi(1, floori(float(source.panel[0]) / 6.0)), move, hit_cast,
+					"rocky_helmet_recoil", "rockyhelmet")
+			if HeldItems.effect(target) == "sticky_barb" and not bool(hit_cast.get("sticky_barb_transfer_done", false)):
+				if String(source.held_item).is_empty() and source.hp > 0 and target.hp > 0:
+					hit_cast["sticky_barb_transfer_done"] = true
+					_transfer_sticky_barb(target, source, move, hit_cast)
+		_apply_retaliate_berries(target, source, move, hit)
+		if _resolving_frame:
+			hit["item_damage_confirmed"] = true
+		else:
+			_apply_life_orb_cost(source, target, hit, move)
+		if target.hp > 0 and source != target and fighters.has(source) and not bool(hit_cast.get("owner_withdrawn", false)):
+			if HeldItems.effect(target) == "red_card":
+				_queue_item_swap("red_card", target, source, hit_cast, move)
+		if target.hp > 0 and source != target:
+			if HeldItems.effect(target) == "eject_button":
+				_queue_item_swap("eject_button", target, target, hit_cast, move)
+	if hp_lost > 0:
+		if _resolving_frame:
+			hit["item_body_loss"] = hp_lost
+			hit["item_super_effective"] = type_multiplier > 1.0
+		else:
+			_apply_enigma_berry(target, source, move, hit, type_multiplier > 1.0)
+			_apply_shell_bell(source, target, hit, move, hp_lost)
 	if hp_lost > 0 and is_same(hit.get("cast"), source.ranged_pose_cast):
 		source.ranged_pose_cast = {}
+	if hp_lost > 0 and move.has("sets_hazard"):
+		var hazard_side := 1 - fighters.find(source)
+		_add_hazard(hazard_side, String(move.sets_hazard))
+		_show_feedback(source, "场地陷阱已布置", Color("#d8c08a"))
 	var recoil_fraction := float(move.get("recoil_fraction", 0.0))
 	if struggle and hp_lost > 0:
 		hit["recoil_hp"] = maxi(1, roundi(float(source.panel[0]) / 4.0))
 	elif recoil_fraction > 0.0 and hp_lost > 0 and source.ability_id not in [69,98]:
 		hit["recoil_hp"] = maxi(1, roundi(float(hp_lost) * recoil_fraction))
+	elif float(move.get("self_hp_cost_fraction", 0.0)) > 0.0 and hp_lost > 0 and source.ability_id not in [69,98]:
+		hit["recoil_hp"] = maxi(1, floori(float(source.panel[0]) * float(move.get("self_hp_cost_fraction", 0.0))))
 	var drain_fraction := float(move.get("drain_fraction", 0.0))
 	if drain_fraction > 0.0 and hp_lost > 0:
 		var drain := maxi(1,roundi(float(hp_lost)*drain_fraction))
@@ -4009,8 +6817,8 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 			if source.ability_id != 98: hit["indirect"] = drain
 			_announce_passive(target)
 		else:
-			hit["drained_hp"] = drain
-	if hp_lost > 0 and target.hp == 0 and defense_id == 106 and Rules.contact(source.ability_id,move) and source.ability_id not in [6,98]:
+			hit["drained_hp"] = _drain_heal_amount(source, drain)
+	if hp_lost > 0 and target.hp == 0 and defense_id == 106 and actual_contact_now and source.ability_id not in [6,98]:
 		hit["indirect"] = maxi(1,floori(source.panel[0]/4.0))
 		_announce_passive(target)
 	var toward_impact: Vector2 = hit.get("toward_impact", source.position - target.position)
@@ -4028,11 +6836,11 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var sky_gather: bool = target.pending_cast.get("sky_phase") == &"charge"
 	if sky_gather and source != target and hp_lost > 0:
 		_sky_event(&"interrupt", target, source.position, 22)
-		_show_feedback(target, "神鸟猛击 · 蓄力被打断", Color("#ffd7a3"))
+		_show_feedback(target, "神鸟猛击  蓄力被打断", Color("#ffd7a3"))
 		_cancel(target)
 	elif focus_pending and source != target and hp_lost > 0:
 		_seven_lunge_event(264, &"interrupt", target.position, source.position, 24, target)
-		_show_feedback(target, "真气拳 · 蓄劲被打断", Color("#ffd2a6"))
+		_show_feedback(target, "真气拳  蓄劲被打断", Color("#ffd2a6"))
 		_cancel(target)
 		target.dodge_clock = -1
 		target.ace_return_clock = -1
@@ -4057,7 +6865,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 			bursts.append(_discharge_event("hit", source, float(move.reach), target))
 	elif move.get("sky_attack", false):
 		if hp_lost > 0:
-			_sky_event(&"hit", target, source.position, 37, {"critical":hit.get("cast", {}).get("critical", false)})
+			_sky_event(&"hit", target, source.position, 37, {"critical":hit.get("critical", false)})
 	elif move.get("four_ground_lunge", false):
 		if hp_lost > 0:
 			_four_event(int(move.official_move_id), &"hit", target.position, source.position, 30, target,
@@ -4073,21 +6881,21 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	elif move.has("close_vfx"):
 		if hp_lost > 0:
 			var contact := CloseTechnique.event(move.close_vfx, "hit", target, -toward_impact)
-			contact["critical"] = hit.get("cast", {}).get("critical", false)
+			contact["critical"] = hit.get("critical", false)
 			contact["power"] = power
 			bursts.append(contact)
 	elif move.has("directional_rush_fx"):
 		var style: String = move.directional_rush_fx
 		_burst(target.position, Rush.TINT[style], "directional_rush_hit", -toward_impact.normalized(),
 			Rush.CONTACT_LIFE, 0.0, null, target.height + 25.0 * target.sprite_scale)
-		bursts.back().merge({"style": style, "critical": hit.get("cast", {}).get("critical", false)})
+		bursts.back().merge({"style": style, "critical": hit.get("critical", false)})
 	elif move.has("martial_fx"):
 		var style: String = move.martial_fx
 		var lift := 9.0 if style == "low_sweep" else 30.0
 		_burst(target.position, Martial.COLORS[style], "martial_hit", -toward_impact.normalized(),
 			9 if hit.get("intermediate",false) else 19, 0.0, null, target.height + lift*target.sprite_scale)
 		bursts.back().merge({"style":style,"second":hit.get("followup",false),
-			"wall":hit.get("shattered",false),"critical":hit.get("cast",{}).get("critical",false)})
+			"wall":hit.get("shattered",false),"critical":hit.get("critical",false)})
 	elif move.has("ram_fx"):
 		_burst(target.position, Color.WHITE, "ram_hit", -toward_impact.normalized(),
 			Ram.LIFE[move.ram_fx], move.ram_fx, null, target.height + 28.0 * target.sprite_scale)
@@ -4102,7 +6910,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 					{"source":source, "offset":contact - target.position,
 					 "lift_offset":float(onslaught_shot.height) + 30.0 - target.height})
 	elif hit.has("legendary_shot"):
-		_finish_legendary(hit.legendary_shot, hp_lost > 0)
+		_finish_legendary(hit.legendary_shot, hp_lost > 0, critical)
 	elif hit.has("five_shot"):
 		_finish_five_stream(hit.five_shot, hp_lost > 0)
 		if hp_lost > 0:
@@ -4140,7 +6948,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		_burst(target.position, Color.WHITE, "volley_hit", -toward_impact.normalized(),
 			Volley.LIFE[move.volley_fx], 0.0, null, target.height+32.0*target.sprite_scale)
 		bursts.back().merge({"style":move.volley_fx,"victim":target,"strong":strong_brine,"weather":_active_weather(),
-			"critical":hit.get("cast", {}).get("critical", false)})
+			"critical":hit.get("critical", false)})
 	elif move.has("blade_fx"):
 		for swing in bursts:
 			if swing.kind == "blade_swing" and is_same(swing.swing_cast, hit.get("cast")):
@@ -4287,7 +7095,11 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var number_offset := Vector2.ZERO
 	if hit.get("intermediate",false) or hit.get("followup",false):
 		number_offset.x = -54.0 if hit.get("intermediate",false) else 54.0
-	_show_damage(target, str(damage), Color("#ffe49c") if type_multiplier > 1.0 else Color.WHITE, number_offset)
+	_show_damage(target, str(damage),
+		Color("#ffd166") if critical else (Color("#ffe49c") if type_multiplier > 1.0 else Color.WHITE), number_offset)
+	if critical:
+		damage_numbers.back()["critical"] = true
+		_show_feedback(target, "击中要害", Color("#ffd166"))
 	if move.get("close_vfx") == "head_smash" and hit.has("recoil_hp"):
 		hit["damage_number"] = damage_numbers.back()
 	var aerial_bonus := float(hit.get("power_multiplier", 1.0))
@@ -4312,7 +7124,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 			_play_effect_sound(Sfx.HIT_WEAK, -15.0)
 		else:
 			_play_effect_sound(Sfx.HIT_NORMAL, -13.0)
-	last_notice = "%s · %s" % [source.species.name, move.name]
+	last_notice = "%s  %s" % [source.species.name, move.name]
 	if power_multiplier > 1.0:
 		last_notice += "  空中强化 +%d%%" % roundi((power_multiplier - 1.0) * 100.0)
 	if type_multiplier > 1.0:
@@ -4320,6 +7132,8 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	elif type_multiplier < 1.0:
 		last_notice += "  效果一般"
 	notice_left = 93
+	if hp_lost > 0:
+		_record_item_theft_fact(hit, source, target, move, hp_lost, actual_contact_now)
 	return true
 
 
@@ -4372,7 +7186,7 @@ func _computer_input() -> Dictionary:
 	var ranged_ready := false
 	var discharge_ready := false
 	for slot in range(enemy.moves.size()):
-		if not enemy.has_pp(slot) or not enemy.solar_charge.allows(slot):
+		if not _slot_item_usable(enemy, slot) or not enemy.solar_charge.allows(slot):
 			continue
 		var move := enemy.equipped_move(slot)
 		if move.kind in RANGED_KINDS:
@@ -4446,7 +7260,9 @@ func _computer_input() -> Dictionary:
 
 
 func _computer_attack_slot(distance: float, offset: Vector2) -> int:
-	if enemy.needs_struggle():
+	if Tempo.truant_blocks(enemy, frame_number):
+		return -1
+	if _needs_struggle_for(enemy):
 		var struggle := Roster.get_move("struggle")
 		return 0 if enemy.struggle_cooldown == 0 and _computer_contact_in_range(struggle, distance, offset) else -1
 	var best_slot := -1
@@ -4455,10 +7271,11 @@ func _computer_attack_slot(distance: float, offset: Vector2) -> int:
 	var whiff_age := frame_number - ai_player_whiff_frame
 	var can_punish := whiff_age >= AI_REACTION_FRAMES and whiff_age <= AI_WHIFF_WINDOW
 	for slot in range(enemy.moves.size()):
-		if not enemy.has_pp(slot) or not enemy.solar_charge.allows(slot):
+		if not _slot_item_usable(enemy, slot) or not enemy.solar_charge.allows(slot):
 			continue
 		var move := enemy.equipped_move(slot)
 		if Status.blocked(enemy,move) != "" or _damp_blocks(enemy,player,move): continue
+		if move.name == "铁滚轮" and terrain.kind == "": continue
 		if (not enemy.solar_charge.active() and enemy.stamina <= float(move.stamina) + 4.0) or not enemy.can_start_move_at_height(move):
 			continue
 		var cooldown := enemy.cooldowns[slot]
@@ -4478,6 +7295,10 @@ func _computer_attack_slot(distance: float, offset: Vector2) -> int:
 				score = 50.0
 			elif effect == "harden" and int(enemy.stages.defense) < 2:
 				score = 17.0
+			elif move.name == "清除浓雾" and terrain.kind != "":
+				score = 24.0
+			elif move.has("terrain") and move.terrain != terrain.kind:
+				score = 24.0
 			elif move.has("weather") and move.weather != weather.kind:
 				score = 24.0
 			elif _useful_stages(enemy, move.get("self_stages", {})) or _useful_stages(player, move.get("target_stages", {})):
@@ -4610,8 +7431,10 @@ func _queue_hit_stages(hit: Dictionary) -> void:
 	var target_changes: Dictionary = move.get("target_stages", move.get("target_attack_stages_on_hit", {}))
 	if move.get("status_effect", "") == "string_shot" and target_changes.is_empty():
 		target_changes = {"speed": -2}
-	var defense_id := Rules.defender(hit.source.ability_id,hit.target.ability_id)
+	var defense_id := Rules.defender(hit.source.ability_id,hit.target.ability_id, HeldItems.ability_protected(hit.target))
 	if defense_id == 19 and move.category != "status": target_changes = {}
+	if move.category != "status" and hit.source != hit.target and HeldItems.effect(hit.target) == "covert_cloak":
+		target_changes = {}
 	if self_changes.is_empty() and target_changes.is_empty():
 		return
 	var cast: Dictionary = hit.get("cast", {})
@@ -4625,9 +7448,11 @@ func _queue_hit_stages(hit: Dictionary) -> void:
 		return
 	if not self_changes.is_empty():
 		_pending_stages.append({"fighter": hit.source, "changes": self_changes, "beam":move.get("charged_fx") == "charge_beam",
-			"seven_meteor_boost":move.get("seven_lunge") == "meteor_mash", "impact":hit.target.position})
-	if not target_changes.is_empty():
+			"seven_meteor_boost":move.get("seven_lunge") == "meteor_mash", "impact":hit.target.position,
+			"source":hit.source,"cause":"move_self"})
+	if not target_changes.is_empty() and not HeldItemRules.powder_blocked(hit.target, move):
 		_pending_stages.append({"fighter": hit.target, "changes": target_changes, "opponent": hit.source != hit.target,"defense_id":defense_id,
+			"source":hit.source,"cause":"move_target",
 			"icy_wind":move.get("volley_fx")=="icy_wind" or move.get("martial_fx")=="low_sweep","arcane":move.get("volley_fx",""),
 			"bubble":move.get("volley_fx")=="bubble_beam","crunch":move.get("charged_fx") == "crunch",
 			"five_hit":hit.get("five_hit"), "muddy":move.get("five_style") == "muddy_water",
@@ -4636,19 +7461,58 @@ func _queue_hit_stages(hit: Dictionary) -> void:
 			"close_vfx":move.get("close_vfx","")})
 
 
-func _apply_attack_stage_changes(fighter: Fighter, changes: Dictionary, opponent := false, defense_id := -1) -> void:
+func _apply_attack_stage_changes(fighter: Fighter, changes: Dictionary, opponent := false, defense_id := -1,
+		source: Fighter = null, cause := "") -> void:
 	if defense_id < 0: defense_id = fighter.ability_id
+	if source == null:
+		var fighter_side := fighters.find(fighter)
+		source = fighters[1 - fighter_side] if opponent and fighter_side >= 0 else fighter
+	var stages_before: Dictionary = fighter.stages.duplicate(true)
+	var requested_changes: Array[Dictionary] = []
+	for requested_stat: String in changes:
+		requested_changes.append({"stat": requested_stat, "amount": int(changes[requested_stat])})
+	var batch := HeldItemRules.stage_batch_result({"holder": fighter, "source": source,
+		"cause": cause, "changes": requested_changes, "stages_before": stages_before})
+	var filtered_changes := {}
+	for change: Dictionary in batch.get("changes", []):
+		filtered_changes[String(change.get("stat", ""))] = int(change.get("amount", 0))
+	if not batch.get("blocked_changes", []).is_empty():
+		_announce_passive(fighter)
+	if filtered_changes.is_empty():
+		return
+	var mist_target_side := fighters.find(fighter)
+	if mist_target_side >= 0 and _mist_until[mist_target_side] >= frame_number and source != fighter:
+		var allowed_changes := {}
+		var blocked_by_mist := false
+		for stat_key: String in filtered_changes:
+			if int(filtered_changes[stat_key]) < 0:
+				blocked_by_mist = true
+				continue
+			allowed_changes[stat_key] = filtered_changes[stat_key]
+		if blocked_by_mist:
+			_show_feedback(fighter, "白雾  防止能力下降", Color("#cfefff"))
+		filtered_changes = allowed_changes
+		if filtered_changes.is_empty():
+			return
 	var lowered := false
-	for stat: String in changes:
-		var requested: int = changes[stat]
+	var batch_had_negative := false
+	var gains_positive := {}
+	for stat: String in filtered_changes:
+		var requested: int = filtered_changes[stat]
 		if requested == 0 or not STAGE_LABELS.has(stat):
 			continue
-		requested = Rules.stage_delta(defense_id,stat,requested,opponent)
+		# White Herb is a direct reset to neutral. Contrary and other stage
+		# modifiers do not turn its restoration into another stat drop.
+		if cause != "white_herb":
+			requested = Rules.stage_delta(defense_id,stat,requested,opponent)
 		if requested == 0:
 			_announce_passive(fighter)
 			continue
 		var actual := fighter.change_attack_stage(stat, requested)
 		lowered = lowered or actual < 0
+		batch_had_negative = batch_had_negative or actual < 0
+		if actual > 0:
+			gains_positive[stat] = int(gains_positive.get(stat, 0)) + actual
 		if stat == "speed" and actual != 0:
 			_update_effective_speed(fighter)
 		var label: String = STAGE_LABELS[stat]
@@ -4661,10 +7525,81 @@ func _apply_attack_stage_changes(fighter: Fighter, changes: Dictionary, opponent
 			message = label + emphasis + ("上升" if actual > 0 else "下降")
 		_show_feedback(fighter, message, Color("#ffba90") if requested > 0 else Color("#a5d8ff"))
 
+	if batch_had_negative:
+		var restore_result := HeldItemRules.stage_batch_result({"holder": fighter,
+			"source": source, "cause": cause, "changes": requested_changes,
+			"stages_before": stages_before, "stages_after": fighter.stages.duplicate(true)})
+		if restore_result.get("consume", false):
+			var consumed := _consume_held_item(fighter, String(restore_result.get("effect", "clear_negative_stages")))
+			if not consumed.is_empty():
+				_apply_attack_stage_changes(fighter, restore_result.get("restore", {}), false,
+					fighter.ability_id, fighter, "white_herb")
 
+	if not gains_positive.is_empty() and cause != "mirror_herb" and cause != "white_herb" and fighter.hp > 0:
+		var staged_side := fighters.find(fighter)
+		if staged_side >= 0 and not _absent(staged_side):
+			var mirror_holder: Fighter = fighters[1 - staged_side]
+			if mirror_holder != null and mirror_holder.hp > 0 and not _absent(1 - staged_side) \
+					and HeldItems.effect(mirror_holder) == "mirror_herb":
+				_pending_mirror_herb.append({"holder": mirror_holder, "source": fighter,
+					"gains": gains_positive.duplicate()})
+	if batch_had_negative and cause not in ["white_herb", "reset", "stat_reset", "clear_stages"] \
+			and HeldItems.effect(fighter) == "eject_pack":
+		_queue_item_swap("eject_pack", fighter, source, {}, {})
 	if opponent and lowered and fighter.hp > 0 and fighter.ability_id in [128, 172]:
 		_announce_passive(fighter)
-		_apply_attack_stage_changes(fighter, {"attack": 2} if fighter.ability_id == 128 else {"special_attack": 2})
+		_apply_attack_stage_changes(fighter, {"attack": 2} if fighter.ability_id == 128 else {"special_attack": 2},
+			false, fighter.ability_id, fighter, "reactive_ability")
+
+
+func _note_mental_herb_cure(fighter: Fighter) -> void:
+	if fighter != null and not _mental_herb_frame_clears.has(fighter):
+		_mental_herb_frame_clears.append(fighter)
+
+
+func _flush_mental_herb_frame_clears() -> void:
+	if _mental_herb_frame_clears.is_empty():
+		return
+	for holder in _mental_herb_frame_clears.duplicate():
+		if holder == null or not is_instance_valid(holder) or holder.hp <= 0:
+			continue
+		for mental_key in ["着迷", "挑衅", "再来一次", "无理取闹", "定身法", "回复封锁"]:
+			if holder.effects.has(mental_key):
+				Status.clear(self, holder, mental_key, false)
+	_mental_herb_frame_clears.clear()
+
+
+func _process_pending_mirror_herb() -> void:
+	if _pending_mirror_herb.is_empty():
+		return
+	var pending := _pending_mirror_herb.duplicate(true)
+	_pending_mirror_herb.clear()
+	for req: Dictionary in pending:
+		var holder: Fighter = req.get("holder")
+		if holder == null or not is_instance_valid(holder) or holder.hp <= 0:
+			continue
+		if HeldItems.effect(holder) != "mirror_herb":
+			continue
+		var copy := {}
+		var gains: Dictionary = req.get("gains", {})
+		for stat: String in gains:
+			var delta := int(gains[stat])
+			if delta <= 0:
+				continue
+			var room := Fighter.ATTACK_STAGE_LIMIT - int(holder.stages.get(stat, 0))
+			if room > 0:
+				copy[stat] = mini(delta, room)
+		if copy.is_empty():
+			continue
+		var consumed := _consume_held_item(holder, "mirror_herb")
+		if consumed.is_empty():
+			continue
+		var mirror_source: Fighter = req.get("source")
+		_show_feedback(holder, "模仿香草  复制能力提升", Color("#c9f7ff"))
+		_log_held_item(holder, mirror_source, holder, {}, {}, "mirror_herb_copy",
+			{"triggered_item_id": "mirror_herb", "holder_item_id": "mirrorherb",
+			"copied": copy.duplicate(), "committed": true})
+		_apply_attack_stage_changes(holder, copy, false, holder.ability_id, holder, "mirror_herb")
 
 
 func _active_weather() -> String:
@@ -4674,6 +7609,15 @@ func _active_weather() -> String:
 		if fighter.hp > 0 and Abilities.suppresses_weather(fighter.ability_id):
 			return ""
 	return weather.kind
+
+
+# Use the speed captured before either side changes the environment.
+func _order_environment_events(events: Array[Dictionary]) -> void:
+	if events.size() < 2: return
+	for event in events:
+		event["tie"] = environment_rng.randi()
+	events.sort_custom(func(a,c):
+		return a.speed > c.speed if a.speed != c.speed else a.tie > c.tie)
 
 
 func _queue_weather(fighter: Fighter, kind: String) -> void:
@@ -4694,6 +7638,8 @@ func _apply_weather_pulse(kind: String) -> void:
 		if fighter.hp <= 0 or _absent(team):
 			continue
 		var amount := BattleWeather.pulse_damage(kind, fighter.battle_types, fighter.ability_id, fighter.panel[0])
+		if kind == "sand" and HeldItemRules.powder_protected(fighter):
+			amount = 0
 		var damage := mini(fighter.hp, amount)
 		if damage > 0:
 			fighter.hp -= damage
@@ -4705,8 +7651,42 @@ func _charged_feedback(fighter: Fighter, kind: String, frames: int) -> void:
 	bursts.back()["owner_fighter"] = fighter
 
 
+# OPEN installs the replacement, SOLID makes it present. The lead pair becomes
+# present together after the send-out (including a skipped introduction).
+func _resolve_environment_entries() -> void:
+	if _environment_entries.is_empty(): return
+	for side in fighters.size():
+		var f := fighters[side]
+		if not _environment_entries.has(f) or _absent(side) or f.gas_suppressed:
+			continue
+		var serial: int = _environment_entries[f]
+		_environment_entries.erase(f)
+		if f.hp <= 0 or serial != _presence_serial.get(f): continue
+		if f.ability_id == 306 and (terrain_trial or (f.species.get("id") == 1024 and int(f.species.get("form",0)) == 2)):
+			terrain.stellar_form_entered(self,f)
+		terrain.queue(f,Terrain.ENTRY.get(f.ability_id,""))
+		_queue_weather(f,Abilities.ENTRY_WEATHER.get(f.ability_id,""))
+
+
 func _apply_frame_effects() -> void:
-	for event in _pending_stages:
+	if not is_showing_entrance():
+		_resolve_environment_entries()
+		terrain.resolve(self)
+	# Apply ordinary stage changes first; Anger Point's frame-end result is a
+	# single deduplicated set-to-+6 after those changes.
+	var ordered_stages: Array[Dictionary] = []
+	var anger_stages: Array[Dictionary] = []
+	for queued: Dictionary in _pending_stages:
+		if String(queued.get("cause", "")) == "anger_point":
+			anger_stages.append(queued)
+		else:
+			ordered_stages.append(queued)
+	ordered_stages.append_array(anger_stages)
+	for event: Dictionary in ordered_stages:
+		if String(event.get("cause", "")) == "anger_point":
+			if event.fighter.hp <= 0:
+				continue
+			event["changes"] = {"attack": 6 - int(event.fighter.stages.attack)}
 		if event.get("passive", false):
 			if event.fighter.hp <= 0:
 				continue
@@ -4724,7 +7704,8 @@ func _apply_frame_effects() -> void:
 		if razor_stage and (event.fighter.hp <= 0 or (
 				previous_def <= -Fighter.ATTACK_STAGE_LIMIT and int(event.get("defense_id",-1)) != 126)):
 			continue # Already capped or fainted: no lower-stage feedback or overlay.
-		_apply_attack_stage_changes(event.fighter, event.changes, event.get("opponent", false),event.get("defense_id",-1))
+		_apply_attack_stage_changes(event.fighter, event.changes, event.get("opponent", false),
+			event.get("defense_id",-1), event.get("source"), String(event.get("cause", "")))
 		if razor_stage and int(event.fighter.stages.defense) < previous_def:
 			_four_event(534, &"defense_down", event.fighter.position, event.razor_impact, 28, event.fighter,
 				{"delta":int(event.fighter.stages.defense)-previous_def})
@@ -4757,6 +7738,7 @@ func _apply_frame_effects() -> void:
 		if event.get("beam", false) and int(event.fighter.stages.get("special_attack", 0)) > previous_spa:
 			_charged_feedback(event.fighter, "charge_boost", 26)
 	_pending_stages.clear()
+	_process_pending_mirror_herb()
 	for holder in _pending_fire:
 		if holder.hp > 0 and holder.ability_id == 18: holder.flash_fire_active = true
 	_pending_fire.clear()
@@ -4765,7 +7747,10 @@ func _apply_frame_effects() -> void:
 		if event.marker == "解冻":
 			Status.clear(self,holder,"冰冻")
 		else:
-			if Status.apply(self,holder,event.marker,event.source,0,false,event.get("disable_name","")):
+			if Status.apply(self,holder,event.marker,event.source,0,false,event.get("disable_name",""),event):
+				var marker_move: Dictionary = event.get("move", {})
+				if not marker_move.is_empty():
+					_trigger_throat_spray(event.source, marker_move, true, event)
 				if event.has("outrage_total") and event.marker == "混乱":
 					_five_event("outrage", "status", holder.position, holder.position + holder.facing * 100.0, 35, holder,
 						{"status":"混乱","total":event.outrage_total,"round":event.outrage_total})
@@ -4813,18 +7798,16 @@ func _apply_frame_effects() -> void:
 					elif event.marker == "畏缩":
 						_charged_feedback(holder, "fang_flinch", 16)
 	_pending_markers.clear()
+	_flush_mental_herb_frame_clears()
 	var previous_weather := _active_weather()
 	for event in _pending_transforms:
 		if event.target.hp > 0 and not _transformed.has(event.target):
 			_copy_form(event.fighter, event.target)
 	_pending_transforms.clear()
-	if _pending_weather.size() == 2:
-		if _pending_weather[0].speed < _pending_weather[1].speed or (
-				_pending_weather[0].speed == _pending_weather[1].speed and hit_rng.randi_range(0, 1) == 1):
-			_pending_weather.reverse()
+	_order_environment_events(_pending_weather)
 	for event in _pending_weather:
-		var weather_item: String = event.fighter.held_item if Abilities.item_effects_enabled(event.fighter.ability_id) else ""
-		if weather.start(event.kind, frame_number, weather_item):
+		if weather.start_for(event.kind, frame_number, HeldItems.weather_frames(event.fighter, event.kind)):
+			weather_effects.record_start(weather)
 			_show_feedback(event.fighter, BattleWeather.LABELS[event.kind], Color("#d0eeff"))
 		else:
 			_show_feedback(event.fighter, "天气已生效", Color("#d0eeff"))
@@ -4833,21 +7816,26 @@ func _apply_frame_effects() -> void:
 		_refresh_weather_speeds()
 
 
-func _draw_battle_weather() -> void:
-	if not weather.kind.is_empty():
-		WeatherEffect.draw(weather_effects, get_viewport_rect().size, weather.kind, frame_number)
+func _sync_environment_art() -> void:
+	weather_effects.sync(weather,frame_number)
+	field_effects.sync(terrain,frame_number)
 
 
 ## Battle feedback floats beside its fighter instead of sitting in a fixed header.
 func _show_feedback(fighter: Fighter, text: String, color: Color,
-		offset := Vector2.ZERO, extra_lift := 0.0) -> void:
+		offset := Vector2.ZERO, extra_lift := 0.0, duration := FEEDBACK_FRAMES,
+		scout := false, scout_id := -1) -> void:
 	var stack := 0
 	for item: Dictionary in feedback_texts:
-		if item.fighter == fighter:
+		if item.fighter == fighter and not bool(item.get("scout", false)):
 			stack += 1
-	feedback_texts.append({"fighter": fighter, "position": fighter.position + offset,
+	var entry := {"fighter": fighter, "position": fighter.position + offset,
 		"lift": 64.0 * fighter.sprite_scale + fighter.height + extra_lift,
-		"text": text, "color": color, "left": FEEDBACK_FRAMES, "max": FEEDBACK_FRAMES, "stack": stack})
+		"text": text, "color": color, "left": duration, "max": duration, "stack": stack}
+	if scout:
+		entry["scout"] = true
+		entry["scout_id"] = scout_id
+	feedback_texts.append(entry)
 
 
 func _show_feedback_at(point: Vector2, lift: float, text: String, color: Color) -> void:
@@ -4956,8 +7944,7 @@ func _sync_view() -> void:
 	var snowing := result.is_empty() and _blizzard_in_progress()
 	_blizzard_weather = move_toward(_blizzard_weather, 1.0 if snowing else 0.0, 0.48 if snowing else 0.046)
 	blizzard_effects.queue_redraw()
-	if not weather.kind.is_empty():
-		weather_effects.queue_redraw()
+	_sync_environment_art()
 	power_whip_effects.queue_redraw()
 	rock_slide_effects.queue_redraw()
 	fire_blast_effects.queue_redraw()
@@ -5925,6 +8912,12 @@ func support_badges(fighter: Fighter) -> Dictionary:
 		badges["水流环"] = maxi(0, int(_status_aqua[fighter].end) - frame_number)
 	if fighter.roost_grounded:
 		badges["羽栖"] = 0
+	var slow_left := Tempo.slow_start_remaining(fighter, frame_number)
+	if slow_left > 0:
+		badges["慢启动"] = slow_left
+	var truant_left := Tempo.truant_remaining(fighter, frame_number)
+	if truant_left > 0:
+		badges["懒惰"] = truant_left
 	return badges
 
 
@@ -5946,10 +8939,11 @@ func _draw_status_overlay() -> void:
 			StatusMoveArt.draw_aqua(_status_overlay, point, f.sprite_scale,
 				(frame_number - int(_status_aqua[f].start)) * STEP, true, scale_at)
 		if _screens[side].has("光墙"):
-			var age := (STATUS_SCREEN_FRAMES - int(_screens[side]["光墙"])) * STEP
+			var total := int(_screen_totals[side].get("光墙", STATUS_SCREEN_FRAMES))
+			var age := (total - int(_screens[side]["光墙"])) * STEP
 			var hit_age := (frame_number - int(_status_screen_hit[side])) * STEP if _status_screen_hit[side] >= 0 else -1.0
 			StatusMoveArt.draw_light_screen_screen(_status_overlay, world_view, f.position, f.height,
-				_status_screen_direction[side], age, hit_age)
+				_status_screen_direction[side], age, hit_age, false, float(total) * STEP)
 		if _status_guards.has(f):
 			var state: Dictionary = _status_guards[f]
 			var left := int(state.until) - frame_number
@@ -6686,7 +9680,8 @@ func _announce_passive(fighter: Fighter) -> void:
 
 func _queue_passive(fighter: Fighter, changes: Dictionary) -> void:
 	if not changes.is_empty():
-		_pending_stages.append({"fighter": fighter, "changes": changes, "passive": true})
+		_pending_stages.append({"fighter": fighter, "changes": changes, "passive": true,
+			"source":fighter,"cause":"ability"})
 
 
 func _has_plus_partner(fighter: Fighter) -> bool:
@@ -6697,41 +9692,290 @@ func _has_plus_partner(fighter: Fighter) -> bool:
 	return false
 
 
+func _begin_field_presence(fighter: Fighter) -> void:
+	if fighter == null:
+		return
+	_presence_serial[fighter] = int(_presence_serial.get(fighter, 0)) + 1
+	fighter.item_presence_serial = int(_presence_serial[fighter])
+	_environment_entries[fighter] = fighter.item_presence_serial
+	_scout_done.erase(fighter)
+	for index in range(_pending_scouts.size() - 1, -1, -1):
+		if _pending_scouts[index].get("fighter") == fighter:
+			_pending_scouts.remove_at(index)
+
+
+func _forget_entry_scout(fighter: Fighter) -> void:
+	if fighter == null:
+		return
+	_scout_done.erase(fighter)
+	for index in range(_pending_scouts.size() - 1, -1, -1):
+		if _pending_scouts[index].get("fighter") == fighter:
+			_pending_scouts.remove_at(index)
+	var removed_front := false
+	for index in range(scout_notices.size() - 1, -1, -1):
+		var notice: Dictionary = scout_notices[index]
+		if notice.get("fighter") != fighter:
+			continue
+		if index == 0:
+			_remove_scout_feedback(notice)
+			removed_front = true
+		scout_notices.remove_at(index)
+	if removed_front and not scout_notices.is_empty():
+		if _scout_notice_valid(scout_notices[0]):
+			_start_scout_notice(scout_notices[0])
+
+
+func _register_entry_scout(fighter: Fighter, opponent: Fighter) -> void:
+	if fighter == null:
+		return
+	var ability := int(fighter.ability_id)
+	if not EntryScout.is_scout_ability(ability):
+		_scout_done.erase(fighter)
+		for index in range(_pending_scouts.size() - 1, -1, -1):
+			if _pending_scouts[index].get("fighter") == fighter:
+				_pending_scouts.remove_at(index)
+		return
+	var side := fighters.find(fighter)
+	if side < 0 or fighter.hp <= 0 or _absent(side) or not result.is_empty():
+		return
+	var serial := int(_presence_serial.get(fighter, 0))
+	var done: Dictionary = _scout_done.get(fighter, {})
+	if int(done.get("serial", -1)) == serial and int(done.get("ability", -1)) == ability:
+		return
+	var other_side := 1 - side
+	if opponent == null or opponent != fighters[other_side] or opponent.hp <= 0 or _absent(other_side):
+		_set_pending_scout(fighter, serial, ability)
+		return
+	_resolve_scout_for(fighter, opponent, serial, ability)
+
+
+func _set_pending_scout(fighter: Fighter, serial: int, ability: int) -> void:
+	for entry: Dictionary in _pending_scouts:
+		if entry.get("fighter") == fighter:
+			entry["serial"] = serial
+			entry["ability"] = ability
+			return
+	_pending_scouts.append({"fighter": fighter, "serial": serial, "ability": ability})
+
+
+func _flush_pending_scouts() -> void:
+	if _pending_scouts.is_empty():
+		return
+	if not result.is_empty():
+		_pending_scouts.clear()
+		return
+	for entry in _pending_scouts.duplicate():
+		var fighter: Fighter = entry.get("fighter")
+		var side := fighters.find(fighter)
+		if side < 0 or not is_instance_valid(fighter) or fighter.hp <= 0 or _absent(side) \
+				or fighter.gas_suppressed or int(fighter.ability_id) != int(entry.get("ability", 0)) \
+				or int(_presence_serial.get(fighter, 0)) != int(entry.get("serial", 0)):
+			_pending_scouts.erase(entry)
+			continue
+		var other_side := 1 - side
+		var opponent := fighters[other_side]
+		if opponent.hp <= 0 or _absent(other_side):
+			continue
+		_pending_scouts.erase(entry)
+		_resolve_scout_for(fighter, opponent, int(entry.get("serial", 0)), int(entry.get("ability", 0)))
+
+
+func _resolve_scout_for(fighter: Fighter, opponent: Fighter, serial: int, ability: int) -> void:
+	var side := fighters.find(fighter)
+	var other_side := fighters.find(opponent)
+	if side < 0 or other_side < 0 or side == other_side or fighter.hp <= 0 or opponent.hp <= 0 \
+			or _absent(side) or _absent(other_side) or not result.is_empty() \
+			or int(fighter.ability_id) != ability:
+		return
+	var done: Dictionary = _scout_done.get(fighter, {})
+	if int(done.get("serial", -1)) == serial and int(done.get("ability", -1)) == ability:
+		return
+	# Mark the entry as handled even when nothing can be revealed.
+	_scout_done[fighter] = {"serial": serial, "ability": ability}
+	var info := EntryScout.resolve(ability, fighter.battle_types, opponent.moves,
+		opponent.held_item, TYPES, scout_rng)
+	if not bool(info.get("revealed", false)):
+		return
+	var full_text := EntryScout.reveal_text(info)
+	var public_text := EntryScout.public_text(ability)
+	var notice_text := full_text if side == 0 else public_text
+	var event := {
+		"ability_id": ability,
+		"kind": String(info.get("kind", "")),
+		"side": side,
+		"actor": fighter,
+		"fighter": fighter,
+		"opponent": opponent,
+		"revealed": true,
+		"text": full_text,
+		"notice_text": notice_text,
+		"public_text": public_text,
+	}
+	for key: String in ["move", "move_name", "score", "item_name", "item_id", "danger"]:
+		if info.has(key):
+			event[key] = info[key]
+	scout_events.append(event)
+	_enqueue_scout_notice(fighter, side, ability, notice_text)
+
+
+func _enqueue_scout_notice(fighter: Fighter, side: int, ability: int, text: String) -> void:
+	if text.is_empty():
+		return
+	var notice := {"id": _scout_notice_serial, "text": text, "side": side, "ability_id": ability,
+		"fighter": fighter, "remaining": EntryScout.NOTICE_FRAMES, "total": EntryScout.NOTICE_FRAMES,
+		"created_frame": frame_number, "started": false}
+	_scout_notice_serial += 1
+	scout_notices.append(notice)
+	if scout_notices.size() == 1:
+		_start_scout_notice(notice)
+
+
+func _start_scout_notice(notice: Dictionary) -> void:
+	if notice.is_empty() or bool(notice.get("started", false)):
+		return
+	notice["started"] = true
+	var fighter: Fighter = notice.get("fighter")
+	if fighter == null or not is_instance_valid(fighter):
+		return
+	var color := Color("#ffe7a8") if int(notice.get("side", 0)) == 0 else Color("#ffb8a8")
+	_show_feedback(fighter, String(notice.get("text", "")), color, Vector2.ZERO, 0.0,
+		int(notice.get("total", EntryScout.NOTICE_FRAMES)), true, int(notice.get("id", -1)))
+
+
+func _scout_notice_valid(notice: Dictionary) -> bool:
+	if notice.is_empty() or not result.is_empty():
+		return false
+	var fighter: Fighter = notice.get("fighter")
+	if fighter == null or not is_instance_valid(fighter):
+		return false
+	var side := int(notice.get("side", -1))
+	if side < 0 or side > 1 or fighters.size() <= side or fighters[side] != fighter:
+		return false
+	if fighter.hp <= 0 or _absent(side):
+		return false
+	var ability := int(notice.get("ability_id", 0))
+	if not fighter.gas_suppressed and int(fighter.ability_id) != ability:
+		return false
+	return true
+
+
+func _remove_scout_feedback(notice: Dictionary) -> void:
+	var id := int(notice.get("id", -1))
+	for index in range(feedback_texts.size() - 1, -1, -1):
+		var item: Dictionary = feedback_texts[index]
+		if bool(item.get("scout", false)) and int(item.get("scout_id", -1)) == id:
+			feedback_texts.remove_at(index)
+
+
+func _clear_scout_notice_state() -> void:
+	for index in range(feedback_texts.size() - 1, -1, -1):
+		if bool(feedback_texts[index].get("scout", false)):
+			feedback_texts.remove_at(index)
+	scout_notices.clear()
+
+
+func _tick_scout_notices() -> void:
+	if not result.is_empty():
+		_clear_scout_notice_state()
+		_pending_scouts.clear()
+		return
+	while not scout_notices.is_empty():
+		var notice: Dictionary = scout_notices[0]
+		if not _scout_notice_valid(notice):
+			_remove_scout_feedback(notice)
+			scout_notices.pop_front()
+			continue
+		break
+	if scout_notices.is_empty():
+		return
+	var front: Dictionary = scout_notices[0]
+	if not bool(front.get("started", false)):
+		_start_scout_notice(front)
+	if frame_number <= int(front.get("created_frame", -1)):
+		return
+	front["remaining"] = int(front.get("remaining", 0)) - 1
+	if int(front.get("remaining", 0)) > 0:
+		return
+	_remove_scout_feedback(front)
+	scout_notices.pop_front()
+	while not scout_notices.is_empty() and not _scout_notice_valid(scout_notices[0]):
+		scout_notices.pop_front()
+	if not scout_notices.is_empty():
+		_start_scout_notice(scout_notices[0])
+
+
+func current_scout_notice() -> Dictionary:
+	if scout_notices.is_empty() or not result.is_empty():
+		return {}
+	var notice: Dictionary = scout_notices[0]
+	return notice if _scout_notice_valid(notice) else {}
+
+
+func current_scout_notice_text() -> String:
+	return String(current_scout_notice().get("text", ""))
+
+
 func _on_ability_entry(fighter: Fighter, opponent: Fighter) -> void:
 	if fighter.hp <= 0 or fighter.gas_suppressed: return
-	if fighter.ability_id == 36 and opponent.ability_id not in Rules.NO_TRACE:
+	if fighter.ability_id == 36 and not HeldItems.ability_protected(fighter) and opponent.ability_id not in Rules.NO_TRACE:
 		fighter.trace_original = 36
 		fighter.ability_id = opponent.ability_id
 		arena.screens[fighters.find(fighter)].set_fighter(fighter)
-		_show_feedback(fighter,"复制 · "+Abilities.label_for(fighter.ability_id),Color("#ffe091"))
+		_show_feedback(fighter,"复制  "+Abilities.label_for(fighter.ability_id),Color("#ffe091"))
 	elif fighter.ability_id == 150 and opponent.ability_id != 150 and opponent.hp > 0 and not _transformed.has(fighter):
 		_copy_form(fighter,opponent)
+		_sync_tempo_after_ability_change(fighter, true)
+	# Opponent-side waiting scouts resolve after this side's final copy/transform
+	# state is stable, before this side's own scouting event is logged.
+	_flush_pending_scouts()
 	_update_effective_speed(fighter)
-	_queue_weather(fighter, Abilities.ENTRY_WEATHER.get(fighter.ability_id, ""))
 	fighter.condition_frames = 0
 	fighter.bad_dreams_clock = 0
 	fighter.item_block_reason = ""
 	if fighter.ability_id == 88:
 		var defense := float(opponent.staged_stat("defense"))
 		var special := float(opponent.staged_stat("special_defense"))
-		if not _active_weather().is_empty():
+		if not _holder_weather(fighter).is_empty():
 			defense *= weather.defense_multiplier(opponent.battle_types, true)
 			special *= weather.defense_multiplier(opponent.battle_types, false)
 		_queue_passive(fighter, {"attack": 1} if defense < special else {"special_attack": 1})
 	if fighter.ability_id == 22 and opponent.hp > 0:
 		_announce_passive(fighter)
-		if opponent.ability_id in [12,20,39,113]:
+		var intimidate_blocked := opponent.ability_id in [12,20,39,113]
+		var attack_stage_change := 0
+		var blocked_by_ability := intimidate_blocked
+		if intimidate_blocked:
 			_announce_passive(opponent)
 		else:
-			_pending_stages.append({"fighter":opponent,"changes":{"attack":-1},"opponent":true})
-			if opponent.ability_id == 155: _queue_passive(opponent,{"speed":1})
+			var current_attack := int(opponent.stages.attack)
+			var adjusted_attack_delta := Rules.stage_delta(opponent.ability_id, "attack", -1, true)
+			var after_attack := clampi(current_attack + adjusted_attack_delta,
+				-Fighter.ATTACK_STAGE_LIMIT, Fighter.ATTACK_STAGE_LIMIT)
+			attack_stage_change = after_attack - current_attack
+			blocked_by_ability = adjusted_attack_delta == 0
+			_pending_stages.append({"fighter":opponent,"changes":{"attack":-1},"opponent":true,
+				"source":fighter,"cause":"intimidate"})
+			if opponent.ability_id == 155 and attack_stage_change != 0:
+				_queue_passive(opponent,{"speed":1})
+		var anticipated_speed := int(opponent.stages.speed) + (1 if opponent.ability_id == 155 and attack_stage_change != 0 else 0)
+		var orb := HeldItemRules.intimidate_result(opponent, {"intimidate_triggered": true,
+			"intimidate_blocked": blocked_by_ability,
+			"intimidate_blocked_by_ability": blocked_by_ability,
+			"attack_stage_change": attack_stage_change,
+			"speed_stage": mini(Fighter.ATTACK_STAGE_LIMIT, anticipated_speed)})
+		if orb.get("eligible", false) and orb.get("consume", false):
+			_queue_consumed_item_stages(opponent, orb.get("item", {}),
+				_item_result_changes(orb), "intimidate", {"source": fighter, "target": opponent,
+				"direct": false, "is_real_hit": false})
+	_register_entry_scout(fighter, opponent)
+	_flush_pending_scouts()
 
 
-func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, cast := {}) -> void:
+func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, cast := {}, hit_context: Dictionary = {}) -> void:
 	if source == target:
 		return
 	var before := _pending_markers.size()
-	Status.queue_hit(self,source,target,move,cast)
+	Status.queue_hit(self,source,target,move,cast,hit_context)
 	if move.get("sky_attack", false):
 		for index in range(before,_pending_markers.size()):
 			if _pending_markers[index].marker == "畏缩":
@@ -6750,13 +9994,20 @@ func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, ca
 			_queue_passive(source, {"attack": 1, "special_attack": 1, "speed": 1})
 		return
 	var changes := Conditions.reactive_stages(target.ability_id, move, condition_rng)
-	if target.ability_id == 83 and not changes.is_empty():
-		if move.get("martial_fx") == "cross_chop" or move.get("close_vfx") == "cross_poison" or (
-				move.get("volley_fx") == "psycho_cut" or move.get("legendary_fx") == "spacial_rend" or move.get("sky_attack", false)
-				or move.get("stone_edge_fx", false)):
-			cast["critical"] = true
-		changes.attack = 6 - int(target.stages.attack)
+	if target.ability_id == 83 and bool(hit_context.get("critical", false)) \
+			and int(hit_context.get("hp_lost", 0)) > 0 and not bool(hit_context.get("substitute_hit", false)):
+		_queue_anger_point(target)
 	_queue_passive(target, changes)
+
+
+func _queue_anger_point(fighter: Fighter) -> void:
+	if fighter.hp <= 0:
+		return
+	for queued: Dictionary in _pending_stages:
+		if queued.get("fighter") == fighter and String(queued.get("cause", "")) == "anger_point":
+			return
+	_pending_stages.append({"fighter": fighter, "changes": {"attack": 6 - int(fighter.stages.attack)},
+		"passive": true, "source": fighter, "cause": "anger_point"})
 
 
 func _try_color_change(source: Fighter, target: Fighter, move: Dictionary) -> void:
@@ -6772,7 +10023,7 @@ func _try_color_change(source: Fighter, target: Fighter, move: Dictionary) -> vo
 	var side := fighters.find(target)
 	if side >= 0:
 		arena.screens[side].set_fighter(target)
-	_show_feedback(target, "变色 · " + str(Roster.TYPE_NAMES.get(move.type, move.type)), type_color(move.type))
+	_show_feedback(target, "变色  " + str(Roster.TYPE_NAMES.get(move.type, move.type)), type_color(move.type))
 
 
 func _tick_bad_dreams(fighter: Fighter, other: Fighter, team: int) -> void:
@@ -6791,39 +10042,319 @@ func _tick_bad_dreams(fighter: Fighter, other: Fighter, team: int) -> void:
 	_show_damage(other, "%s −%d" % [Abilities.label_for(123), loss], Color("#c7a4ff"))
 
 
+func _nature_lowered_stat(fighter: Fighter) -> String:
+	if fighter == null:
+		return ""
+	var nature: Array = Training.NATURES.get(fighter.battle_nature, Training.NATURES[Training.DEFAULT_NATURE])
+	if int(nature[1]) == int(nature[2]):
+		return ""
+	return ["hp", "attack", "defense", "special_attack", "special_defense", "speed"][clampi(int(nature[2]), 0, 5)]
+
+
+func _critical_extra_rank(source: Fighter) -> int:
+	if source == null:
+		return 0
+	var rank := HeldItems.critical_rank_bonus(source)
+	if source.focus_energy_active:
+		rank += source.focus_energy_bonus
+	return rank
+
+
+func _clear_focus_energy(fighter: Fighter) -> void:
+	if fighter == null:
+		return
+	fighter.focus_energy_active = false
+	fighter.focus_energy_bonus = 0
+
+
+func _tick_phase3_low_hp_ready(fighter: Fighter, params: Dictionary) -> bool:
+	if fighter.hp <= 0:
+		return false
+	var threshold := float(params.get("threshold", 0.25))
+	if fighter.ability_id == 82:
+		threshold = float(params.get("gluttony_threshold", 0.5))
+	return float(fighter.hp) / float(fighter.panel[0]) <= threshold
+
+
+func _heal_held_item(fighter: Fighter, requested: int, move: Dictionary, cast: Dictionary,
+		cause: String, item_id: String) -> int:
+	if fighter == null or fighter.hp <= 0 or requested <= 0 or fighter.effects.has("回复封锁"):
+		return 0
+	var before := fighter.hp
+	var actual := mini(requested, fighter.panel[0] - fighter.hp)
+	if actual <= 0:
+		return 0
+	fighter.hp += actual
+	_show_feedback(fighter, "%s +%d" % [HeldItems.canonical_name(item_id), actual], Color("#c5f9d3"))
+	_show_damage(fighter, "+%d" % actual, Color("#a8ffd2"))
+	_log_held_item(fighter, fighter, fighter, move, cast, cause,
+		{"triggered_item_id": item_id, "holder_item_id": item_id, "heal": actual,
+		"hp_before": before, "hp_after": fighter.hp})
+	return actual
+
+
+func _damage_held_item(fighter: Fighter, requested: int, move: Dictionary, cast: Dictionary,
+		cause: String, item_id: String) -> int:
+	if fighter == null or fighter.hp <= 0 or requested <= 0:
+		return 0
+	if fighter.ability_id == 98:
+		_log_held_item(fighter, fighter, fighter, move, cast, cause + "_immune",
+			{"triggered_item_id": item_id, "holder_item_id": item_id, "hp_loss": 0, "hp_after": fighter.hp})
+		return 0
+	var before := fighter.hp
+	var loss := mini(fighter.hp, requested)
+	fighter.hp -= loss
+	_show_damage(fighter, "%s −%d" % [HeldItems.canonical_name(item_id), loss], Color("#ffae9e"))
+	_log_held_item(fighter, fighter, fighter, move, cast, cause,
+		{"triggered_item_id": item_id, "holder_item_id": item_id, "hp_loss": loss,
+		"hp_before": before, "hp_after": fighter.hp})
+	return loss
+
+
+func _tick_phase3_item(fighter: Fighter, info: Dictionary, advance_clock := true) -> void:
+	var effect := String(info.get("effect", ""))
+	var params: Dictionary = info.get("params", {})
+	var item_id := String(info.get("id", ""))
+	var is_berry := String(info.get("category", "")) == "berry"
+	var block_reason := _held_item_block_reason(fighter)
+	if not block_reason.is_empty():
+		if is_berry:
+			if fighter.item_block_reason != block_reason:
+				fighter.item_block_reason = block_reason
+				_show_feedback(fighter, block_reason + "  无法食用树果", Color("#e8d28f"))
+				_log_held_item(fighter, fighter, fighter, {}, {}, "berry_blocked",
+					{"blocked_reason": block_reason, "item_id": item_id, "holder_item_id": item_id,
+					"triggered_item_id": item_id})
+		else:
+			fighter.item_block_reason = ""
+		return
+	var had_reason := fighter.item_block_reason
+	fighter.item_block_reason = ""
+	if not had_reason.is_empty():
+		pass
+	if advance_clock:
+		fighter.item_clock += 1
+	match effect:
+		"leftovers":
+			var interval := int(params.get("interval", 600))
+			if fighter.item_clock < interval:
+				return
+			fighter.item_clock = 0
+			if fighter.hp < fighter.panel[0]:
+				_heal_held_item(fighter, maxi(1, floori(float(fighter.panel[0]) * float(params.get("fraction", 0.0625)))),
+					{}, {}, "leftovers_tick", item_id)
+		"blacksludge":
+			var interval := int(params.get("interval", 600))
+			if fighter.item_clock < interval:
+				return
+			fighter.item_clock = 0
+			if fighter.battle_types.has("poison"):
+				if fighter.hp < fighter.panel[0]:
+					_heal_held_item(fighter, maxi(1, floori(float(fighter.panel[0]) * float(params.get("heal_fraction", 0.0625)))),
+						{}, {}, "blacksludge_heal", item_id)
+			else:
+				_damage_held_item(fighter, maxi(1, floori(float(fighter.panel[0]) * float(params.get("damage_fraction", 0.125)))),
+					{}, {}, "blacksludge_damage", item_id)
+		"flame_orb", "toxic_orb":
+			var threshold := int(params.get("interval", 600))
+			if not fighter.orb_first_done:
+				threshold = int(params.get("first", 180))
+			if fighter.item_clock < threshold:
+				return
+			fighter.item_clock = 0
+			fighter.orb_first_done = true
+			var status_key := String(params.get("status", "灼伤" if effect == "flame_orb" else "剧毒"))
+			if Status.apply(self, fighter, status_key, fighter, 0, true):
+				_log_held_item(fighter, fighter, fighter, {}, {}, "orb_status",
+					{"triggered_item_id": item_id, "holder_item_id": item_id, "status": status_key})
+		"sticky_barb":
+			var interval := int(params.get("interval", 600))
+			if fighter.item_clock < interval:
+				return
+			fighter.item_clock = 0
+			_damage_held_item(fighter, maxi(1, floori(float(fighter.panel[0]) * float(params.get("fraction", 0.125)))),
+				{}, {}, "sticky_barb_tick", item_id)
+		"micle_berry":
+			if not fighter.micle_ready and _tick_phase3_low_hp_ready(fighter, params):
+				var consumed := _consume_held_item(fighter, "micle_berry")
+				if not consumed.is_empty():
+					fighter.micle_ready = true
+					_show_feedback(fighter, "奇秘果  命中待用", Color("#ffe7a8"))
+					_log_held_item(fighter, fighter, fighter, {}, {}, "micle_berry_ready",
+						{"triggered_item_id": item_id, "holder_item_id": item_id})
+		"flavor_berry":
+			if not _tick_phase3_low_hp_ready(fighter, params):
+				return
+			if fighter.effects.has("回复封锁"):
+				if fighter.item_block_reason != "回复封锁":
+					fighter.item_block_reason = "回复封锁"
+					_show_feedback(fighter, "回复封锁  无法触发回复树果", Color("#e8d28f"))
+				return
+			var consumed := _consume_held_item(fighter, "flavor_berry")
+			if consumed.is_empty():
+				return
+			var heal := maxi(1, floori(float(fighter.panel[0]) * float(params.get("heal_fraction", 1.0 / 3.0))))
+			var actual := mini(heal, fighter.panel[0] - fighter.hp)
+			var before := fighter.hp
+			if actual > 0:
+				fighter.hp += actual
+				_show_feedback(fighter, "%s +%d" % [String(consumed.get("name", "树果")), actual], Color("#c5f9d3"))
+				_show_damage(fighter, "+%d" % actual, Color("#a8ffd2"))
+			_log_held_item(fighter, fighter, fighter, {}, {}, "flavor_berry_recovery",
+				{"triggered_item_id": item_id, "holder_item_id": item_id, "heal": actual,
+				"hp_before": before, "hp_after": fighter.hp})
+			var lowered := String(params.get("lowered_stat", ""))
+			if not lowered.is_empty() and _nature_lowered_stat(fighter) == lowered:
+				if Status.apply(self, fighter, "混乱", fighter, 0, true):
+					_log_held_item(fighter, fighter, fighter, {}, {}, "flavor_berry_confusion",
+						{"triggered_item_id": item_id, "triggered_by": "flavor_dislike", "status": "混乱"})
+		"starf_berry":
+			if not _tick_phase3_low_hp_ready(fighter, params):
+				return
+			var candidates: Array[String] = []
+			for stat: String in ["attack", "defense", "special_attack", "special_defense", "speed"]:
+				if int(fighter.stages.get(stat, 0)) < Fighter.ATTACK_STAGE_LIMIT:
+					candidates.append(stat)
+			if candidates.is_empty():
+				return
+			var consumed := _consume_held_item(fighter, "starf_berry")
+			if consumed.is_empty():
+				return
+			var picked: String = candidates[condition_rng.randi_range(0, candidates.size() - 1)]
+			var amount := int(params.get("amount", 2))
+			_pending_stages.append({"fighter": fighter, "changes": {picked: amount},
+				"source": fighter, "cause": "starf_berry"})
+			_log_held_item(fighter, fighter, fighter, {}, {}, "starf_berry_boost",
+				{"triggered_item_id": item_id, "holder_item_id": item_id, "stat": picked, "amount": amount})
+		"focus_energy_berry":
+			if not _tick_phase3_low_hp_ready(fighter, params):
+				return
+			var consumed := _consume_held_item(fighter, "focus_energy_berry")
+			if consumed.is_empty():
+				return
+			var activated := not fighter.focus_energy_active
+			if activated:
+				fighter.focus_energy_active = true
+				fighter.focus_energy_bonus = int(params.get("amount", 2))
+				_show_feedback(fighter, "兰萨果  要害等级提高", Color("#ffe7a8"))
+			_log_held_item(fighter, fighter, fighter, {}, {}, "focus_energy_berry",
+				{"triggered_item_id": item_id, "holder_item_id": item_id, "activated": activated,
+				"amount": fighter.focus_energy_bonus})
+
+
+func _tick_held_item(fighter: Fighter, advance_clock := true) -> void:
+	terrain.trigger_seed(self,fighter)
+	var info := HeldItems.entry(fighter.held_item)
+	var effect := String(info.get("effect", ""))
+	if info.is_empty():
+		fighter.item_block_reason = ""
+		return
+	if effect in ["leftovers", "blacksludge", "flame_orb", "toxic_orb", "sticky_barb",
+			"flavor_berry", "starf_berry", "micle_berry", "focus_energy_berry"]:
+		_tick_phase3_item(fighter, info, advance_clock)
+		return
+	if String(info.get("category", "")) != "berry":
+		fighter.item_block_reason = ""
+		return
+	var params: Dictionary = info.get("params", {})
+	if effect == "status_cure":
+		if fighter.major.is_empty() and not fighter.effects.has("混乱"):
+			fighter.item_block_reason = ""
+			return
+		var status_block := _held_item_block_reason(fighter)
+		if not status_block.is_empty():
+			if fighter.item_block_reason != status_block:
+				fighter.item_block_reason = status_block
+				_show_feedback(fighter, status_block + "  无法食用树果", Color("#e8d28f"))
+			return
+		var active_status := fighter.major if not fighter.major.is_empty() else "混乱"
+		if HeldItemRules.status_cures(fighter, active_status, fighter.effects.has("混乱")).is_empty():
+			fighter.item_block_reason = ""
+			return
+		Status._try_status_berry(self, fighter, active_status, fighter, {"cause": "status_recheck"})
+		fighter.item_block_reason = ""
+		return
+	var trigger_ready := false
+	var heal_blocked := false
+	if effect in ["berry_heal", "fixed_heal"]:
+		var threshold := float(params.get("threshold_fraction", params.get("threshold", 0.5)))
+		if params.has("threshold_numerator") and params.has("threshold_denominator"):
+			trigger_ready = fighter.hp > 0 and fighter.hp * int(params.threshold_denominator) <= fighter.panel[0] * int(params.threshold_numerator)
+		else:
+			trigger_ready = fighter.hp > 0 and float(fighter.hp) / float(fighter.panel[0]) <= threshold
+		heal_blocked = trigger_ready and fighter.effects.has("回复封锁")
+	elif effect == "low_hp_stage":
+		var threshold := float(params.get("threshold_fraction", params.get("threshold", 0.25)))
+		if fighter.ability_id == 82:
+			threshold = float(params.get("gluttony_threshold_fraction", 0.5))
+		trigger_ready = fighter.hp > 0 and float(fighter.hp) / float(fighter.panel[0]) <= threshold
+	if not trigger_ready:
+		fighter.item_block_reason = ""
+		return
+	if heal_blocked:
+		if fighter.item_block_reason != "回复封锁":
+			fighter.item_block_reason = "回复封锁"
+			_show_feedback(fighter, "回复封锁  无法触发回复树果", Color("#e8d28f"))
+			var blocked_heal_event := _held_item_event(fighter, fighter, fighter, {}, {}, 1.0,
+				false, fighter.hp, 0, "berry_healing_blocked", false, false)
+			blocked_heal_event["blocked_reason"] = "回复封锁"
+			_record_held_item_event(blocked_heal_event)
+		return
+	var block_reason := _held_item_block_reason(fighter)
+	if not block_reason.is_empty():
+		if fighter.item_block_reason != block_reason:
+			fighter.item_block_reason = block_reason
+			_show_feedback(fighter, block_reason + "  无法食用树果", Color("#e8d28f"))
+			var blocked_berry_event := _held_item_event(fighter, fighter, fighter, {}, {}, 1.0,
+				false, fighter.hp, 0, "berry_blocked", false, false)
+			blocked_berry_event["blocked_reason"] = block_reason
+			_record_held_item_event(blocked_berry_event)
+		return
+	if effect == "low_hp_stage":
+		var result: Dictionary = HeldItemRules.low_hp_stage_result(
+			fighter, fighter.hp, fighter.panel[0], fighter.stages)
+		if result.get("eligible", false) and result.get("consume", false):
+			_queue_consumed_item_stages(fighter, result.get("item", info),
+				_item_result_changes(result), "low_hp_threshold", {"holder":fighter,
+				"source":fighter,"hp_before":fighter.hp,"hp_after":fighter.hp,
+				"direct":false,"is_real_hit":false})
+			fighter.item_block_reason = ""
+		return
+	var consumed := _consume_held_item(fighter, effect)
+	if consumed.is_empty():
+		fighter.item_block_reason = ""
+		return
+	var heal_amount := maxi(1, floori(fighter.panel[0] * float(params.get("heal_fraction", 0.25))))
+	if effect == "fixed_heal":
+		heal_amount = maxi(0, int(params.get("heal_hp", params.get("amount", 10))))
+	var actual_heal := mini(heal_amount, fighter.panel[0] - fighter.hp)
+	fighter.hp += actual_heal
+	_show_feedback(fighter, "%s +%d" % [String(consumed.get("name", "树果")), actual_heal], Color("#c5f9d3"))
+	fighter.item_block_reason = ""
+	var event := _held_item_event(fighter, fighter, fighter, {}, {}, 1.0,
+		false, fighter.hp - actual_heal, 0, "low_hp_recovery", false, false)
+	event["heal"] = actual_heal
+	event["holder_item_id"] = String(consumed.get("id", ""))
+	event["holder_effective_item_id"] = String(consumed.get("id", ""))
+	event["triggered_item_id"] = String(consumed.get("id", ""))
+	_record_held_item_event(event)
+
+
 func _tick_conditions() -> void:
 	for team in fighters.size():
 		var fighter := fighters[team]
 		if fighter.hp <= 0 or (_absent(team) and not fighter.phantom_hidden):
+			if fighter.hp <= 0:
+				_clear_focus_energy(fighter)
 			continue
 		var opponent := fighters[1 - team]
 		var id := fighter.ability_id
 		_tick_bad_dreams(fighter, opponent, team)
 		Status.tick(self,fighter,opponent)
-		if fighter.hp <= 0: continue
-		var opponent_active: bool = opponent.hp > 0 and not _absent(1 - team)
-		var item_block := ""
-		if not Abilities.item_effects_enabled(id):
-			item_block = "笨拙"
-		elif opponent_active and opponent.ability_id == 127:
-			item_block = "紧张感"
-		var berry_ready: bool = not fighter.effects.has("回复封锁") and fighter.held_item == Conditions.BERRY and fighter.hp * 2 <= fighter.panel[0]
-		if berry_ready and item_block == "":
-			fighter.held_item = ""
-			var heal := maxi(1, floori(fighter.panel[0] / 4.0))
-			fighter.hp = mini(fighter.panel[0], fighter.hp + heal)
-			_show_feedback(fighter, "文柚果 +%d" % heal, Color("#c5f9d3"))
-			if id == 84:
-				fighter.unburden_active = true
-				_update_effective_speed(fighter)
-				_announce_passive(fighter)
-			fighter.item_block_reason = ""
-		elif berry_ready:
-			if fighter.item_block_reason != item_block:
-				fighter.item_block_reason = item_block
-				_show_feedback(fighter, item_block + " · 无法食用树果", Color("#e8d28f"))
-		else:
-			fighter.item_block_reason = ""
+		if fighter.hp <= 0:
+			_clear_focus_energy(fighter)
+			continue
+		_tick_held_item(fighter)
 		if id in [3, 61, 141]:
 			fighter.condition_frames += 1
 			if fighter.condition_frames >= Conditions.PERIOD:
@@ -6835,8 +10366,8 @@ func _tick_conditions() -> void:
 				else:
 					_queue_passive(fighter, {"speed": 1} if id == 3 else Conditions.moody(fighter.stages, condition_rng))
 		var boosted: bool = (Abilities.LOW_HP_BOOSTS.has(id) and fighter.hp * 3 <= fighter.panel[0]) or (
-				id in [57,58] and _has_plus_partner(fighter)) or (id == 94 and _active_weather() == "sun") or (
-				Abilities.WEATHER_SPEED.has(id) and Abilities.WEATHER_SPEED[id] == _active_weather())
+				id in [57,58] and _has_plus_partner(fighter)) or (id == 94 and _holder_weather(fighter) == "sun") or (
+				Abilities.WEATHER_SPEED.has(id) and Abilities.WEATHER_SPEED[id] == _holder_weather(fighter))
 		if boosted and not fighter.active_passive:
 			_announce_passive(fighter)
 		fighter.active_passive = boosted
@@ -6855,6 +10386,7 @@ func _weather_abilities(kind: String) -> void:
 	for team in fighters.size():
 		var f := fighters[team]
 		if f.hp <= 0 or _absent(team): continue
+		if HeldItems.blocks_utility_weather(f, kind): continue
 		if f.ability_id == 87:
 			if kind == "rain": _ability_heal(f,8)
 			elif kind == "sun":
@@ -6892,7 +10424,7 @@ func _absorb_hit(f: Fighter, cast: Dictionary) -> void:
  
 func _damp_blocks(source: Fighter,target: Fighter,move: Dictionary) -> bool:
 	if not Rules.explosive(move): return false
-	return source.ability_id == 6 or Rules.defender(source.ability_id,target.ability_id) == 6
+	return source.ability_id == 6 or Rules.defender(source.ability_id,target.ability_id, HeldItems.ability_protected(target)) == 6
 
 
 func _sync_gas(resume := true) -> void:
@@ -6903,12 +10435,13 @@ func _sync_gas(resume := true) -> void:
 	var changed := false
 	for side in 2:
 		var f := fighters[side]
-		var suppress := gas and f.native_ability not in Rules.UNSUPPRESSIBLE
+		var suppress := gas and f.native_ability not in Rules.UNSUPPRESSIBLE and not HeldItems.ability_protected(f)
 		if f.gas_suppressed == suppress: continue
 		f.gas_suppressed = suppress
 		arena.screens[side].set_fighter(f)
 		changed = true
 		if suppress:
+			_environment_entries[f] = _presence_serial.get(f,0)
 			f.active_passive = false
 			f.condition_frames = 0
 			f.bad_dreams_clock = 0
@@ -6916,7 +10449,9 @@ func _sync_gas(resume := true) -> void:
 		elif resume and f.hp > 0 and not _absent(side):
 			if not _deferred_entries.has(f): _deferred_entries.append(f)
 	if changed:
-		for f in fighters: _update_effective_speed(f)
+		for f in fighters:
+			_sync_slow_start(f, true)
+			_update_effective_speed(f)
 	if not resume: return
 	for member in _deferred_entries.duplicate():
 		var side := fighters.find(member)
@@ -6933,6 +10468,7 @@ func _restore_form(f: Fighter) -> void:
 	var saved: Dictionary = _transformed[f]
 	_transformed.erase(f)
 	var health := f.hp
+	_clear_choice_lock(f)
 	f.change_form(saved.species,Roster.stats(saved.species),saved.moves)
 	f.panel.assign(saved.panel)
 	f.hp = health
@@ -6942,6 +10478,7 @@ func _restore_form(f: Fighter) -> void:
 	f.pp_left.assign(saved.pp)
 	f.pp_max.assign(saved.max)
 	f.pp_spent.assign(saved.spent)
+	f.cooldown_timers.assign(saved.timers)
 	f.cooldowns.assign(saved.cooldowns)
 	f.cooldown_totals.assign(saved.totals)
 	_base_speeds[f] = saved.speed

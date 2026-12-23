@@ -66,19 +66,42 @@ func _test_battle() -> bool:
 	click.position = button.get_global_transform_with_canvas() * (button.size / 2.0)
 	root.push_input(click, true)
 	await process_frame
-	_check(selection._rock_menu.item_count >= 8 and selection._rock_menu.get_item_id(3) == 3, "rock menu")
+	_check(selection._rock_menu.item_count >= 2 and selection._rock_menu.get_item_id(0) == 0
+		and selection._rock_menu.get_item_text(0).contains("携带道具"), "single held item context entry")
 	selection._rock_menu.hide()
 	click.pressed = false
 	root.push_input(click, true)
-	selection._rock_menu.id_pressed.emit(3)
+	await process_frame
+	# 从右键菜单进入携带物面板选择沙沙岩石
+	selection._rock_menu.id_pressed.emit(0)
+	await process_frame
+	var picker = selection._held_picker
+	_check(picker != null and picker.is_active() and picker.holder_id == 248, "held item picker opens from context menu")
+	if picker != null:
+		picker._grid_buttons["smoothrock"].pressed.emit()
+		await process_frame
+		picker._confirm()
+		await process_frame
+	_check(selection.weather_items.get(248) == "沙沙岩石", "picker writes sand rock for lead member")
+	# 第二只：保留隐藏特性选择，并从面板选择文柚果
 	click.pressed = true
 	selection._open_rock_menu(click, 1)
+	click.pressed = false
+	selection._rock_menu.id_pressed.emit(selection.ABILITY_OFFSET + 84)
 	selection._rock_menu.hide()
-	selection._rock_menu.id_pressed.emit(1084)
-	selection._rock_menu.id_pressed.emit(5)
+	selection._open_held_picker(1)
+	await process_frame
+	_check(picker.is_active() and picker.holder_id == 252, "picker opens for second member")
+	picker._grid_buttons["sitrusberry"].pressed.emit()
+	await process_frame
+	picker._confirm()
+	await process_frame
+	_check(selection.weather_items.get(252) == "文柚果", "picker writes berry for second member")
 	selection._confirm_team()
 	var battle = main.current_view
 	battle.set_physics_process(false)
+	_check(battle.weather.kind.is_empty(), "entry sand waits until send-out")
+	battle.finish_entrance()
 	_check(battle.player.held_item == "沙沙岩石" and battle.weather.expires == 4800, "entry sand extended")
 	_check(battle.player_party[1].ability_id == 84 and battle.player_party[1].held_item == "文柚果", "hidden ability and berry")
 	battle.enemy.ability_id = 0

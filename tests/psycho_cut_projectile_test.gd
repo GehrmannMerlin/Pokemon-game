@@ -74,7 +74,7 @@ func _case(mode: String) -> void:
 			if rng.randi_range(1, 100) > 55:
 				b.hit_rng.seed = i
 				break
-	b.condition_rng.seed = _crit_seed(mode == "critical")
+	b.crit_rng.seed = _crit_seed(mode == "critical")
 	f.position = b.FLOOR.position if mode == "far" else Vector2(260, 390)
 	e.position = b.FLOOR.end if mode == "far" else Vector2(1490, 390)
 	var origin := f.position

@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Real map events: three outdoor maps share a camera, four doors round-trip,
 ## and the Pokémon Center's stair event works both ways.
 const MapManager := preload("res://scripts/maps/map_manager.gd")
@@ -21,10 +22,9 @@ func _run() -> void:
 	if not OS.get_cmdline_user_args().is_empty():
 		capture = OS.get_cmdline_user_args()[0]
 	game = Startup.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld")
 	await _wait_map(TOWN)
 	if manager.current_map_id != TOWN:

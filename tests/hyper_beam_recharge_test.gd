@@ -95,9 +95,9 @@ func _play(scenario: String) -> void:
 				released = tick
 				f_x = f.position.y
 				check(recharge == FRAMES, "%s releases into full lock, before impact" % scenario)
-				check(f.recovery_left == ceili(float(m.recovery) * (1.0 - .35 * f.speed_bias) * 60.0),
+				check(f.recovery_left == ceili(float(m.recovery) * f.endlag_multiplier * 60.0),
 					"short animation recovery unchanged")
-				var cd := ceili((1.0 + .075 * m.power) * (1.0 - .35 * Fighter.bias(f.panel[5], Fighter.REFERENCE_SPEED)) / b.STEP)
+				var cd := ceili((1.0 + .075 * m.power) * clampf(pow(f.panel[5] / 100.0, -0.15), 0.65, 1.50) / b.STEP)
 				check(f.cooldowns[slot] == cd, "shared power/Speed-based cooldown unchanged")
 				if scenario == "hit":
 					check(recharge > 0 and b.hud.skill_buttons[0].disabled and b.hud._badge_text(f, "回气") == "回气 10秒",

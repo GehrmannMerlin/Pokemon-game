@@ -1807,7 +1807,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_RUSTBORO",
-	"name": "卡那兹市 · 公寓 B 3F",
+	"name": "卡那兹市  公寓 B 3F",
 	"npc_events": [
 		{
 			"cell": {
@@ -1840,7 +1840,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是卡那兹市 · 公寓 B 3F，慢慢探索周围吧。"
+				"这里是卡那兹市  公寓 B 3F，慢慢探索周围吧。"
 			]
 		},
 		{

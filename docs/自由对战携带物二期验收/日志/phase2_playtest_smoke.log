@@ -1,0 +1,784 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: Every selectable form uses its level 100 raw stats with 31 IV and zero EVs.
+WARNING: 招式没有专属音效，已静默跳过：刺耳声（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_move_resolution (res://tests/playtest_smoke.gd:505)
+       [7] _run (res://tests/playtest_smoke.gd:229)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: Windup counts its full frame duration after the initiating frame.
+FAIL: A timely jump avoids a full-court Earthquake, which plays its impact even on a miss without the area ring.
+FAIL: Earthquake damages a grounded target at the opposite corner of the arena.
+WARNING: 招式没有专属音效，已静默跳过：终极吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_move_resolution (res://tests/playtest_smoke.gd:538)
+       [7] _run (res://tests/playtest_smoke.gd:229)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: The homing action retains a target through its sidestep.
+FAIL: A dash connects at the crossed point even when the target moves on.
+FAIL: Earthquake hits Charizard standing or touching down, and misses flight and descent.
+FAIL: Earthquake's full-court impact plays regardless of the target's height.
+FAIL: Earthquake still uses Charizard's Fire weakness on the ground.
+FAIL: Earthquake's full-court impact plays regardless of the target's height.
+FAIL: Earthquake's full-court impact plays regardless of the target's height.
+FAIL: Earthquake hits Charizard standing or touching down, and misses flight and descent.
+FAIL: Earthquake's full-court impact plays regardless of the target's height.
+FAIL: Earthquake still uses Charizard's Fire weakness on the ground.
+FAIL: Surf hits once when the front reaches a grounded target and misses jumps or targets outside its lane.
+FAIL: Surf hits once when the front reaches a grounded target and misses jumps or targets outside its lane.
+FAIL: Surf hits once when the front reaches a grounded target and misses jumps or targets outside its lane.
+FAIL: Surf hits once when the front reaches a grounded target and misses jumps or targets outside its lane.
+FAIL: Swift releases one homing star.
+FAIL: Aura Sphere is consumed by an active Shift window and hits during Shift startup.
+FAIL: Aura Sphere is consumed by an active Shift window and hits during Shift startup.
+FAIL: Aura Sphere only shows its shock ring on a successful hit.
+WARNING: 招式没有专属音效，已静默跳过：弹跳（flying）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1127)
+       [6] _check_hydro_pump (res://tests/playtest_smoke.gd:951)
+       [7] _run (res://tests/playtest_smoke.gd:238)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: Hydro Pump uses shared contact, Shift and clash rules and plays one impact on a valid hit.
+FAIL: Energy Ball hits across the diagonal or after sidestepping and bursts once.
+FAIL: Energy Ball hits across the diagonal or after sidestepping and bursts once.
+FAIL: A layered pulse uses one projectile for all its rings.
+FAIL: A layered pulse uses one projectile for all its rings.
+WARNING: 招式没有专属音效，已静默跳过：蛮干（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_layered_pulses (res://tests/playtest_smoke.gd:1064)
+       [7] _run (res://tests/playtest_smoke.gd:240)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: A layered pulse uses one projectile for all its rings.
+FAIL: A layered pulse uses one projectile for all its rings.
+FAIL: Flamethrower spawns a fresh spark burst on the damage frame.
+FAIL: Flamethrower spawns a fresh spark burst on the damage frame.
+FAIL: The flame front turns toward a moving target.
+FAIL: Both Water Gun users see the charge on their normal move key.
+FAIL: Water Gun records its actual curved projectile path for the droplet trail.
+FAIL: Water Gun produces one complete splash from a single projectile hit.
+FAIL: Winning Water Gun starts its new droplet trail from the clash, not the caster's mouth.
+WARNING: 招式没有专属音效，已静默跳过：食梦（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_psyshock_effect (res://tests/playtest_smoke.gd:1895)
+       [7] _run (res://tests/playtest_smoke.gd:250)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: Psyshock follows its path across the diagonals and creates one dedicated impact.
+FAIL: Psyshock leaves the continuous beam visible briefly after contact.
+SCRIPT ERROR: Invalid access to property or key 'path' on a base object of type 'Dictionary'.
+   at: _check_psyshock_effect (res://tests/playtest_smoke.gd:1930)
+   GDScript backtrace (most recent call first):
+       [0] _check_psyshock_effect (res://tests/playtest_smoke.gd:1930)
+       [1] _run (res://tests/playtest_smoke.gd:250)
+       [2] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: One tracked Rock Slide projectile carries the boulder cluster.
+FAIL: Rock Slide resolves the ground scenario with one effect and the correct damage count.
+FAIL: One tracked Rock Slide projectile carries the boulder cluster.
+FAIL: Rock Slide resolves the air scenario with one effect and the correct damage count.
+FAIL: One tracked Rock Slide projectile carries the boulder cluster.
+FAIL: Rock Slide resolves the dodge scenario with one effect and the correct damage count.
+FAIL: Winning Air Cutter leaves the clash as a single wind blade with a fresh wake.
+FAIL: Ice Beam release creates a visual trail for the live projectile.
+WARNING: 招式没有专属音效，已静默跳过：超级吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：大声咆哮（dark）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：毒液冲击（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：预知未来（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：吵闹（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：掷泥（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：回声（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：爆音波（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：虫之抵抗（bug）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：花瓣舞（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：打嗝（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：酸液炸弹（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：大地之力（ground）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：喷烟（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：烧净（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：烈火深渊（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：吸取（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：轮唱（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: 日光束 can hit across the entire arena.
+WARNING: 招式没有专属音效，已静默跳过：祸不单行（ghost）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：黑夜魔影（ghost）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：冰息（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：冷冻干燥（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：细雪（ice）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：打鼾（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：潮旋（water）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：薄雾球（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：洁净光芒（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：破灭之愿（steel）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：精神突进（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：火焰旋涡（fire）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：搏命（fighting）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：伏特替换（electric）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：气象球（normal）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：喋喋不休（flying）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：青草搅拌器（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：清除之烟（poison）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：神秘之力（psychic）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+WARNING: 招式没有专属音效，已静默跳过：种子闪光（grass）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_full_court_targeting (res://tests/playtest_smoke.gd:1984)
+       [7] _run (res://tests/playtest_smoke.gd:255)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: The AI can choose a soft-lock move from the opposite corner.
+FAIL: Ready ranged fire takes priority over a ready full-court charge.
+FAIL: The AI's Earthquake hits the stationary opposite-corner target.
+FAIL: The opponent can read and jump over Earthquake from across the arena during its attack pause.
+FAIL: The opponent normally pressures with a ranged move.
+FAIL: A whiff does not trigger a frame-perfect counter.
+FAIL: A distant whiff does not trigger a punish if the player only approaches afterward.
+FAIL: Leaf Blade strikes inside 68 px and closes the gap before striking from 69 px.
+FAIL: Leaf Blade strikes inside 68 px and closes the gap before striking from 69 px.
+FAIL: Leaf Blade accepts a lock from the opposite corner even with backward movement input.
+FAIL: Grovyle and Sceptile land Leaf Blade from opposite corners.
+FAIL: One crossed-blade animation and one impact accompany the single hit.
+FAIL: Leaf Blade corrects its initial approach to strike the same sidestepping target.
+FAIL: Ordinary sidestepping still produces a strike and a single impact.
+WARNING: 招式没有专属音效，已静默跳过：恶意追击（dark）
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn_missing (res://scripts/audio/move_sfx.gd:337)
+       [1] play (res://scripts/audio/move_sfx.gd:306)
+       [2] begin_cast (res://scripts/audio/move_sfx.gd:131)
+       [3] _start_move (res://scenes/playtest/battle.gd:1855)
+       [4] _take_input (res://scenes/playtest/battle.gd:1667)
+       [5] advance (res://scenes/playtest/battle.gd:1126)
+       [6] _check_x_scissor_dash (res://tests/playtest_smoke.gd:2309)
+       [7] _run (res://tests/playtest_smoke.gd:262)
+       [8] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: X-Scissor travels at Leaf Blade's speed and leaves a wake along its actual path.
+FAIL: X-Scissor hits across the arena and spawns one crossed-crescent impact.
+FAIL: X-Scissor travels at Leaf Blade's speed and leaves a wake along its actual path.
+FAIL: A timed dodge avoids X-Scissor's damage and on-hit crescents.
+FAIL: Liquidation tracks a moving target at Leaf Blade's dash speed.
+FAIL: Liquidation lands its physical hit or is avoided by a timed Shift.
+SCRIPT ERROR: Invalid access to property or key '@Node2D@65585:<Node2D#21460912539853>' on a base object of type 'Dictionary[fighter.gd, liquidation_effect.gd]'.
+   at: _check_liquidation_dash (res://tests/playtest_smoke.gd:2458)
+   GDScript backtrace (most recent call first):
+       [0] _check_liquidation_dash (res://tests/playtest_smoke.gd:2458)
+       [1] _run (res://tests/playtest_smoke.gd:263)
+       [2] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: High Horsepower winds up toward the locked target from the opposite corner.
+FAIL: High Horsepower visibly accelerates before reaching its full dash speed.
+FAIL: High Horsepower shows the appropriate impact or skid on the strike frame.
+FAIL: High Horsepower winds up toward the locked target from the opposite corner.
+FAIL: High Horsepower visibly accelerates before reaching its full dash speed.
+FAIL: High Horsepower shows the appropriate impact or skid on the strike frame.
+FAIL: Blaze Kick has a short trail and a twelve-frame close-range cue.
+FAIL: The kick sweeps through on the strike frame even if the target evades.
+FAIL: Blaze Kick's impact and damage occur together and are skipped on Shift.
+FAIL: Blaze Kick has a short trail and a twelve-frame close-range cue.
+FAIL: The kick sweeps through on the strike frame even if the target evades.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: A strike started at the apex keeps its bonus through a later landing.
+FAIL: The jump bonus affects HP damage while preserving stamina damage and cooldown.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: Shift can evade a boosted strike at its normal strike frame.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: A boosted strike deals substantially more damage during a break.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: A strike started at the apex keeps its bonus through a later landing.
+FAIL: The jump bonus affects HP damage while preserving stamina damage and cooldown.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: Shift can evade a boosted strike at its normal strike frame.
+FAIL: A supported tracking strike can start on the ground or near the jump apex.
+FAIL: A boosted strike deals substantially more damage during a break.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: The contact cue schedules one strike exactly twelve frames later.
+FAIL: 叶刃 takes Pound damage during windup and keeps preparing the strike.
+FAIL: 叶刃 keeps its original strike frame after a close hit depletes stamina.
+FAIL: 叶刃 strikes before entering its full break recovery.
+FAIL: 叶刃 takes an in-flight Water Gun hit and keeps dashing.
+FAIL: 暗袭要害 takes Pound damage during windup and keeps preparing the strike.
+FAIL: 暗袭要害 keeps its original strike frame after a close hit depletes stamina.
+FAIL: 暗袭要害 strikes before entering its full break recovery.
+FAIL: 暗袭要害 takes an in-flight Water Gun hit and keeps dashing.
+FAIL: 电光一闪 takes Pound damage during windup and keeps preparing the strike.
+FAIL: 电光一闪 reaches its close-in phase after the hit.
+FAIL: 电光一闪 takes an in-flight Water Gun hit and keeps dashing.
+FAIL: 电光一闪 reaches its target and strikes after the projectile hit.
+FAIL: 燕返 takes Pound damage during windup and keeps preparing the strike.
+FAIL: 燕返 keeps its original strike frame after a close hit depletes stamina.
+FAIL: 燕返 takes an in-flight Water Gun hit and keeps dashing.
+FAIL: A lethal hit still ends the battle during a locked dash.
+FAIL: Close Combat locks across the full diagonal and pays its cost once.
+FAIL: Close Combat schedules a single heavy punch after the shared close cue.
+FAIL: Close Combat increases speed over six dash frames, then reaches 1750 px/s.
+FAIL: Close Combat locks across the full diagonal and pays its cost once.
+FAIL: Close Combat schedules a single heavy punch after the shared close cue.
+FAIL: Close Combat increases speed over six dash frames, then reaches 1750 px/s.
+FAIL: Each fire starter's Flame Charge tracks and hits once across the arena while ignoring steering.
+FAIL: Each fire starter's Flame Charge tracks and hits once across the arena while ignoring steering.
+FAIL: Flame Charge uses the shared dodge window and starts cooldown at contact.
+FAIL: Flame Charge uses the shared dodge window and starts cooldown at contact.
+FAIL: Blaziken's I slot uses its Scarlet/Violet Lv.56 move.
+FAIL: Flare Blitz selects a distant target and pays its 24 stamina once.
+FAIL: The white-hot close cue precedes all damage and recoil by eight frames.
+SCRIPT ERROR: Invalid access to property or key '@Node2D@69001:<Node2D#21753289097168>' on a base object of type 'Dictionary[fighter.gd, flame_charge_effect.gd]'.
+   at: _check_flare_blitz (res://tests/playtest_smoke.gd:2907)
+   GDScript backtrace (most recent call first):
+       [0] _check_flare_blitz (res://tests/playtest_smoke.gd:2907)
+       [1] _run (res://tests/playtest_smoke.gd:272)
+       [2] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: Quick Attack keeps its original facing through contrary input.
+FAIL: Quick Attack reaches the opposite boundary in at most 0.30 seconds.
+FAIL: Quick Attack keeps its original facing through contrary input.
+FAIL: Quick Attack reaches the opposite boundary in at most 0.30 seconds.
+FAIL: Quick Attack keeps its original facing through contrary input.
+FAIL: Quick Attack reaches the opposite boundary in at most 0.30 seconds.
+FAIL: Quick Attack hits once and stops at the first valid point of a swept collision.
+FAIL: Quick Attack hits once and stops at the first valid point of a swept collision.
+FAIL: The enemy moves away from impact and shows the first hit pose on contact.
+FAIL: The flinch progresses through the existing hit reaction frames.
+FAIL: The enemy moves away from impact and shows the first hit pose on contact.
+FAIL: The flinch progresses through the existing hit reaction frames.
+FAIL: The enemy moves away from impact and shows the first hit pose on contact.
+FAIL: The flinch progresses through the existing hit reaction frames.
+FAIL: Retreat covers one-third of the arena floor length and stops at the boundary.
+FAIL: The target returns to idle after the retreat.
+FAIL: The enemy moves away from impact and shows the first hit pose on contact.
+FAIL: The flinch progresses through the existing hit reaction frames.
+FAIL: A stamina-breaking hit starts the directional fall and retreat together.
+FAIL: Unova and Kalos navigation follows dex and form order for 462.
+FAIL: Unova and Kalos navigation follows dex and form order for 463.
+FAIL: Unova and Kalos navigation follows dex and form order for 464.
+FAIL: Unova and Kalos navigation follows dex and form order for 465.
+FAIL: Unova and Kalos navigation follows dex and form order for 466.
+FAIL: Unova and Kalos navigation follows dex and form order for 467.
+FAIL: Unova and Kalos navigation follows dex and form order for 470.
+FAIL: Unova and Kalos navigation follows dex and form order for 471.
+FAIL: Unova and Kalos navigation follows dex and form order for 474.
+FAIL: Unova and Kalos navigation follows dex and form order for 495.
+FAIL: Unova and Kalos navigation follows dex and form order for 496.
+FAIL: Unova and Kalos navigation follows dex and form order for 497.
+FAIL: Unova and Kalos navigation follows dex and form order for 49701.
+FAIL: Unova and Kalos navigation follows dex and form order for 498.
+FAIL: Unova and Kalos navigation follows dex and form order for 499.
+FAIL: Unova and Kalos navigation follows dex and form order for 500.
+FAIL: Unova and Kalos navigation follows dex and form order for 501.
+FAIL: Unova and Kalos navigation follows dex and form order for 502.
+FAIL: Unova and Kalos navigation follows dex and form order for 503.
+FAIL: Unova and Kalos navigation follows dex and form order for 650.
+FAIL: Unova and Kalos navigation follows dex and form order for 651.
+FAIL: Unova and Kalos navigation follows dex and form order for 652.
+FAIL: Unova and Kalos navigation follows dex and form order for 653.
+FAIL: Unova and Kalos navigation follows dex and form order for 654.
+FAIL: Unova and Kalos navigation follows dex and form order for 655.
+FAIL: Unova and Kalos navigation follows dex and form order for 656.
+SCRIPT ERROR: Invalid access to property or key 'secondary_ability' on a base object of type 'Dictionary'.
+   at: _check_riolu (res://tests/playtest_smoke.gd:3565)
+   GDScript backtrace (most recent call first):
+       [0] _check_riolu (res://tests/playtest_smoke.gd:3565)
+       [1] _run (res://tests/playtest_smoke.gd:286)
+       [2] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+SCRIPT ERROR: Invalid access to property or key 'secondary_ability' on a base object of type 'Dictionary'.
+   at: _check_lucario (res://tests/playtest_smoke.gd:3639)
+   GDScript backtrace (most recent call first):
+       [0] _check_lucario (res://tests/playtest_smoke.gd:3639)
+       [1] _run (res://tests/playtest_smoke.gd:287)
+       [2] _check_detail_navigation (res://tests/playtest_smoke.gd:428)
+FAIL: Metal Claw builds speed over its first five dash frames.
+FAIL: Metal Claw replaces the body during the dash and restores it for the claw cue.
+FAIL: Metal Claw completes the swing on the scheduled frame.
+FAIL: Metal Claw's three rifts share one hit and do not appear on a successful Shift dodge.
+FAIL: Metal Claw builds speed over its first five dash frames.
+FAIL: Metal Claw corrects toward the moved target and gives the twelve-frame claw cue.
+FAIL: Metal Claw builds speed over its first five dash frames.
+FAIL: Metal Claw corrects toward the moved target and gives the twelve-frame claw cue.
+FAIL: A species without an idle atlas keeps its existing standing pose.
+ERROR: Parameter "mem" is null.
+   at: alloc_static (core/os/memory.cpp:104)
+ERROR: Parameter "mem_new" is null.
+   at: _alloc_exact (./core/templates/cowdata.h:476)
+ERROR: FATAL: Condition "_copy_on_write()" is true.
+   at: ptrw (./core/templates/cowdata.h:166)
+
+================================================================
+CrashHandlerException: Program crashed with signal 4
+Engine version: Godot Engine v4.7.2.stable.official (ed1daf0bf001b61586d9930840f2f1394092c079)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+Load address: 7ff63b5c0000
+
+[1] 7ff77f694d03 (main+40d4d03) - no debug info in PE/COFF executable
+[2] 7ff8c89f7732 (ntdll.dll+127732) - no debug info in PE/COFF executable
+[3] 7ff8c8a3ab4e (ntdll.dll+16ab4e) - no debug info in PE/COFF executable
+[4] 7ff8c8996994 (ntdll.dll+c6994) - no debug info in PE/COFF executable
+[5] 7ff8c8a3a48d (ntdll.dll+16a48d) - no debug info in PE/COFF executable
+[6] 7ff77efd9984 (main+3a19984) - no debug info in PE/COFF executable
+[7] 7ff77b682882 (main+c2882) - no debug info in PE/COFF executable
+[8] 7ff77b6894e0 (main+c94e0) - no debug info in PE/COFF executable
+[9] 7ff77df1076c (main+295076c) - no debug info in PE/COFF executable
+[10] 7ff77df1659d (main+295659d) - no debug info in PE/COFF executable
+[11] 7ff77df16e0c (main+2956e0c) - no debug info in PE/COFF executable
+[12] 7ff77f3ce831 (main+3e0e831) - no debug info in PE/COFF executable
+[13] 7ff77f3cea38 (main+3e0ea38) - no debug info in PE/COFF executable
+[14] 7ff77da52762 (main+2492762) - no debug info in PE/COFF executable
+[15] 7ff77b61da9c (main+5da9c) - no debug info in PE/COFF executable
+[16] 7ff77b5c2ef0 (main+2ef0) - no debug info in PE/COFF executable
+[17] 7ff77b612b41 (main+52b41) - no debug info in PE/COFF executable
+[18] 7ff77b612b7d (main+52b7d) - no debug info in PE/COFF executable
+[19] 7ff77b5c10c8 (main+10c8) - no debug info in PE/COFF executable
+[20] 7ff77b5c13f5 (main+13f5) - no debug info in PE/COFF executable
+[21] 7ff8c750dda6 (kernel32.dll+2dda6) - no debug info in PE/COFF executable
+[22] 7ff8c8999c6b (ntdll.dll+c9c6b) - no debug info in PE/COFF executable
+[23] -1 (main+-7ff77b5c0001) - no debug info in PE/COFF executable
+-- END OF C++ BACKTRACE --
+================================================================

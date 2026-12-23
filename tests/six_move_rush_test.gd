@@ -44,6 +44,18 @@ func _run() -> void:
 	quit(int(failures > 0))
 
 
+func _crit_seed(rank: int, proc: bool) -> int:
+	if rank >= 3:
+		return 0
+	var sides: int = [24, 8, 2][clampi(rank, 0, 2)]
+	for trial in 500:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = trial
+		if (rng.randi_range(1, sides) == 1) == proc:
+			return trial
+	return 0
+
+
 func _case(id: String, mode: String, health := 1.0, expected_power := 20) -> void:
 	OS.delay_msec(maxi(MoveSfx.RETRIGGER_MS, Sfx.BATTLE_RETRIGGER_MS) + 10)
 	var b := Battle.instantiate()
@@ -64,9 +76,11 @@ func _case(id: String, mode: String, health := 1.0, expected_power := 20) -> voi
 	if mode == "immune": e.ability_id = 17 if id == "cross_poison" else 39
 	if mode in ["crit", "no_crit"]: e.ability_id = 83
 	b.hit_rng.seed = 0
-	b.condition_rng.seed = 6 if mode in ["status", "immune"] else (1 if mode == "crit" else 0)
+	b.condition_rng.seed = 6 if mode in ["status", "immune"] else 0
 	var slot: int = f.species.moves.find(id)
 	var move := f.move_at(slot)
+	var crit_rank := int(move.get("official_secondary", {}).get("crit_rate", 0))
+	b.crit_rng.seed = _crit_seed(crit_rank, mode == "crit")
 	var sound := MoveSfx.stream_for(move)
 	var ok := sound != null and sound.resource_path.ends_with("/move_gen7/" + id + ".wav")
 	f.position = Vector2(225, 370)

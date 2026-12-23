@@ -259,10 +259,33 @@ func _fade_after(delay: float, duration: float) -> void:
 
 
 ## 取某个招式对应的音效；没有映射时返回 null。
+const FIELD_AUDIO := {
+	"青草滑梯": preload("res://assets/audio/sfx/terrain_links/grassy_glide.wav"),
+	"精神剑": preload("res://assets/audio/sfx/terrain_links/psyblade.wav"),
+	"冰旋": preload("res://assets/audio/sfx/terrain_links/ice_spinner.wav"),
+	"铁滚轮": preload("res://assets/audio/sfx/terrain_links/steel_roller.wav"),
+	"广域战力": preload("res://assets/audio/sfx/terrain_links/expanding_force.wav"),
+	"大地波动": preload("res://assets/audio/sfx/terrain_links/terrain_pulse.wav"),
+	"电力上升": preload("res://assets/audio/sfx/terrain_links/rising_voltage.wav"),
+	"薄雾炸裂": preload("res://assets/audio/sfx/terrain_links/misty_explosion.wav"),
+	"花疗": preload("res://assets/audio/sfx/terrain_links/floral_healing.wav"),
+	"清除浓雾": preload("res://assets/audio/sfx/terrain_links/defog.wav"),
+	"保护色": preload("res://assets/audio/sfx/terrain_links/camouflage.wav"),
+	"自然之力": preload("res://assets/audio/sfx/terrain_links/nature_power.wav"),
+	"秘密之力": preload("res://assets/audio/sfx/terrain_links/secret_power.wav"),
+	"狼啸石牙飓风暴": preload("res://assets/audio/sfx/terrain_links/splintered_stormshards.wav"),
+	"起源超新星大爆炸": preload("res://assets/audio/sfx/terrain_links/genesis_supernova.wav"),
+	"超极巨旋风袭卷": preload("res://assets/audio/sfx/terrain_links/wind_rage.wav"),
+}
+
 static func stream_for(move: Dictionary) -> AudioStream:
 	if move.is_empty():
 		return null
 	var move_id := int(move.get("official_move_id", -1))
+	if FIELD_AUDIO.has(move.get("name","")):
+		return FIELD_AUDIO[move.name]
+	if move_id in [759,767,769,773]:
+		return Gen7.BY_ID[{759:604,767:581,769:678,773:580}[move_id]]
 	if SixMove.BY_ID.has(move_id):
 		return SixMove.stream_for(move_id, &"enter" if move_id == 566 else &"release")
 	if SevenMove.BY_ID.has(move_id):

@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Normal title, real walking edges, six porch exits, Center stairs and
 ## interior Gym warps. Run with a display for camera/frame identity.
 const Game := preload("res://scenes/story/startup.tscn")
@@ -19,10 +20,9 @@ func _run() -> void:
 	if not OS.get_cmdline_user_args().is_empty():
 		capture = OS.get_cmdline_user_args()[0]
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton", true, false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld")
 	await _wait(&"starter_town")
 	manager.set_physics_process(false)

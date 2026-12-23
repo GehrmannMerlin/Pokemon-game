@@ -338,8 +338,8 @@ const SPECIES: Array[Dictionary] = [
 		"id": 812, "name": "轰擂金刚猩", "form": 0, "types": ["grass"], "stage": 3,
 		"base_stats": [100, 125, 90, 60, 70, 85], "base_exp": 265, "growth_group": "medium_slow",
 		"ability": "茂盛", "hidden_ability": "青草制造者", "can_fly": false,
-		"moves": ["high_horsepower", "low_sweep", "seed_bomb", "energy_ball"],
-		"learn": ["TM186", "TM039", "TM071", "TM119"],
+		"moves": ["high_horsepower", "low_sweep", "grassy_glide", "energy_ball"],
+		"learn": ["TM186", "TM039", "TM194", "TM119"],
 	},
 	{
 		"id": 813, "name": "炎兔儿", "form": 0, "types": ["fire"], "stage": 1,

@@ -26,82 +26,89 @@ const OUTDOORS := {
 	"Route117": ["route_117", "117公路"],
 	"MauvilleCity": ["mauville_city", "紫堇市"],
 	"Route118": ["route_118", "118公路"],
-	"Route109": ["route_109_beach", "109号水路 · 海滩"],
+	"Route109": ["route_109_beach", "109号水路  海滩"],
 	"Route110": ["route_110", "110公路"],
-	"Route111": ["route_111_south", "111公路 · 南段"],
+	"Route111": ["route_111_south", "111公路  南段"],
 	"SlateportCity": ["slateport_city", "凯那市"],
 }
 
 const INTERIORS := {
-	"LittlerootTown_BrendansHouse_1F": ["player_home", "未白镇 · 玩家住宅", "home"],
-	"LittlerootTown_BrendansHouse_2F": ["player_home_2f", "未白镇 · 玩家住宅 2F", "home_floor"],
-	"LittlerootTown_MaysHouse_1F": ["may_house", "未白镇 · 小遥的家", "home"],
-	"LittlerootTown_MaysHouse_2F": ["may_house_2f", "未白镇 · 小遥的家 2F", "home_floor"],
-	"LittlerootTown_ProfessorBirchsLab": ["lab", "未白镇 · 小田卷博士研究所", "lab"],
-	"OldaleTown_PokemonCenter_1F": ["center", "古玫镇 · 宝可梦中心", "center"],
-	"OldaleTown_PokemonCenter_2F": ["oldale_center_2f", "古玫镇 · 宝可梦中心 2F", "center_floor"],
-	"OldaleTown_Mart": ["mart", "古玫镇 · 友好商店", "mart"],
-	"OldaleTown_House1": ["oldale_house_1", "古玫镇 · 民宅", "home"],
-	"OldaleTown_House2": ["oldale_house_2", "古玫镇 · 民宅", "home"],
-	"PetalburgCity_Gym": ["petalburg_gym", "橙华市 · 道馆", "facility"],
-	"PetalburgCity_House1": ["petalburg_house_1", "橙华市 · 民宅", "home"],
-	"PetalburgCity_House2": ["petalburg_house_2", "橙华市 · 民宅", "home"],
-	"PetalburgCity_WallysHouse": ["petalburg_wally_house", "橙华市 · 小胜的家", "home"],
-	"PetalburgCity_PokemonCenter_1F": ["petalburg_center", "橙华市 · 宝可梦中心", "center"],
-	"PetalburgCity_PokemonCenter_2F": ["petalburg_center_2f", "橙华市 · 宝可梦中心 2F", "center_floor"],
-	"PetalburgCity_Mart": ["petalburg_mart", "橙华市 · 友好商店", "mart"],
-	"Route104_MrBrineysHouse": ["route_104_briney_house", "104公路 · 哈奇老人的家", "home"],
-	"Route104_PrettyPetalFlowerShop": ["route_104_flower_shop", "104公路 · 花店", "shop"],
-	"RustboroCity_CuttersHouse": ["rustboro_cutters_house", "卡那兹市 · 砍树叔叔的家", "home"],
-	"RustboroCity_DevonCorp_1F": ["rustboro_devon_1f", "卡那兹市 · 得文制造股份有限公司 1F", "facility"],
-	"RustboroCity_DevonCorp_2F": ["rustboro_devon_2f", "卡那兹市 · 得文制造股份有限公司 2F", "facility"],
-	"RustboroCity_DevonCorp_3F": ["rustboro_devon_3f", "卡那兹市 · 得文制造股份有限公司 3F", "facility"],
-	"RustboroCity_Flat1_1F": ["rustboro_flat_1_1f", "卡那兹市 · 公寓 A 1F", "home"],
-	"RustboroCity_Flat1_2F": ["rustboro_flat_1_2f", "卡那兹市 · 公寓 A 2F", "home"],
-	"RustboroCity_Flat2_1F": ["rustboro_flat_2_1f", "卡那兹市 · 公寓 B 1F", "home"],
-	"RustboroCity_Flat2_2F": ["rustboro_flat_2_2f", "卡那兹市 · 公寓 B 2F", "home"],
-	"RustboroCity_Flat2_3F": ["rustboro_flat_2_3f", "卡那兹市 · 公寓 B 3F", "home"],
-	"RustboroCity_Gym": ["rustboro_gym", "卡那兹市 · 道馆", "facility"],
-	"RustboroCity_House1": ["rustboro_house_1", "卡那兹市 · 民宅", "home"],
-	"RustboroCity_House2": ["rustboro_house_2", "卡那兹市 · 民宅", "home"],
-	"RustboroCity_House3": ["rustboro_house_3", "卡那兹市 · 民宅", "home"],
-	"RustboroCity_Mart": ["rustboro_mart", "卡那兹市 · 友好商店", "mart"],
-	"RustboroCity_PokemonCenter_1F": ["rustboro_center", "卡那兹市 · 宝可梦中心", "center"],
-	"RustboroCity_PokemonCenter_2F": ["rustboro_center_2f", "卡那兹市 · 宝可梦中心 2F", "center_floor"],
-	"RustboroCity_PokemonSchool": ["rustboro_school", "卡那兹市 · 宝可梦训练家学校", "facility"],
-	"Route116_TunnelersRestHouse": ["route_116_rest_house", "116公路 · 隧道工人休息处", "home"],
-	"VerdanturfTown_BattleTentLobby": ["verdanturf_battle_tent_lobby", "哈吉镇 · 对战帐篷", "facility"],
-	"VerdanturfTown_FriendshipRatersHouse": ["verdanturf_friendship_house", "哈吉镇 · 亲密度评价师之家", "home"],
-	"VerdanturfTown_House": ["verdanturf_house", "哈吉镇 · 民宅", "home"],
-	"VerdanturfTown_Mart": ["verdanturf_mart", "哈吉镇 · 友好商店", "mart"],
-	"VerdanturfTown_PokemonCenter_1F": ["verdanturf_center", "哈吉镇 · 宝可梦中心", "center"],
-	"VerdanturfTown_PokemonCenter_2F": ["verdanturf_center_2f", "哈吉镇 · 宝可梦中心 2F", "center_floor"],
-	"VerdanturfTown_WandasHouse": ["verdanturf_wanda_house", "哈吉镇 · 小田家", "home"],
-	"Route117_PokemonDayCare": ["route_117_daycare", "117公路 · 宝可梦寄放屋", "facility"],
-	"MauvilleCity_BikeShop": ["mauville_bike_shop", "紫堇市 · 自行车店", "shop"],
-	"MauvilleCity_GameCorner": ["mauville_game_corner", "紫堇市 · 游戏厅", "facility"],
-	"MauvilleCity_Gym": ["mauville_gym", "紫堇市 · 道馆", "facility"],
-	"MauvilleCity_House1": ["mauville_house_1", "紫堇市 · 民宅", "home"],
-	"MauvilleCity_House2": ["mauville_house_2", "紫堇市 · 民宅", "home"],
-	"MauvilleCity_Mart": ["mauville_mart", "紫堇市 · 友好商店", "mart"],
-	"MauvilleCity_PokemonCenter_1F": ["mauville_center", "紫堇市 · 宝可梦中心", "center"],
-	"MauvilleCity_PokemonCenter_2F": ["mauville_center_2f", "紫堇市 · 宝可梦中心 2F", "center_floor"],
-	"SlateportCity_PokemonCenter_1F": ["slateport_center", "凯那市 · 宝可梦中心", "center"],
-	"SlateportCity_PokemonCenter_2F": ["slateport_center_2f", "凯那市 · 宝可梦中心 2F", "center_floor"],
-	"SlateportCity_Mart": ["slateport_mart", "凯那市 · 友好商店", "mart"],
-	"SlateportCity_NameRatersHouse": ["slateport_name_rater", "凯那市 · 姓名鉴定师之家", "home"],
-	"SlateportCity_House": ["slateport_house", "凯那市 · 民宅", "home"],
-	"SlateportCity_PokemonFanClub": ["slateport_fan_club", "凯那市 · 宝可梦发烧友俱乐部", "facility"],
-	"SlateportCity_BattleTentLobby": ["slateport_battle_tent_lobby", "凯那市 · 对战帐篷大厅", "facility"],
-	"SlateportCity_Harbor": ["slateport_harbor", "凯那市 · 码头", "facility"],
-	"SlateportCity_OceanicMuseum_1F": ["slateport_museum_1f", "凯那市 · 海洋科学博物馆 1F", "facility"],
-	"SlateportCity_OceanicMuseum_2F": ["slateport_museum_2f", "凯那市 · 海洋科学博物馆 2F", "facility"],
-	"SlateportCity_SternsShipyard_1F": ["slateport_shipyard_1f", "凯那市 · 造船厂 1F", "facility"],
-	"SlateportCity_SternsShipyard_2F": ["slateport_shipyard_2f", "凯那市 · 造船厂 2F", "facility"],
-	"Route110_SeasideCyclingRoadNorthEntrance": ["route_110_cycling_north", "110公路 · 海滨自行车道北站", "facility"],
-	"Route110_SeasideCyclingRoadSouthEntrance": ["route_110_cycling_south", "110公路 · 海滨自行车道南站", "facility"],
-	"Route109_SeashoreHouse": ["route_109_seashore_house", "109号水路 · 海滨小屋", "facility"],
-	"Route111_WinstrateFamilysHouse": ["route_111_winstrate_house", "111公路 · 连胜之家", "home"],
+	"LittlerootTown_BrendansHouse_1F": ["player_home", "未白镇  玩家住宅", "home"],
+	"LittlerootTown_BrendansHouse_2F": ["player_home_2f", "未白镇  玩家住宅 2F", "home_floor"],
+	"LittlerootTown_MaysHouse_1F": ["may_house", "未白镇  小遥的家", "home"],
+	"LittlerootTown_MaysHouse_2F": ["may_house_2f", "未白镇  小遥的家 2F", "home_floor"],
+	"LittlerootTown_ProfessorBirchsLab": ["lab", "未白镇  小田卷博士研究所", "lab"],
+	"OldaleTown_PokemonCenter_1F": ["center", "古玫镇  宝可梦中心", "center"],
+	"OldaleTown_PokemonCenter_2F": ["oldale_center_2f", "古玫镇  宝可梦中心 2F", "center_floor"],
+	"OldaleTown_Mart": ["mart", "古玫镇  友好商店", "mart"],
+	"OldaleTown_House1": ["oldale_house_1", "古玫镇  民宅", "home"],
+	"OldaleTown_House2": ["oldale_house_2", "古玫镇  民宅", "home"],
+	"PetalburgCity_Gym": ["petalburg_gym", "橙华市  道馆", "facility"],
+	"PetalburgCity_House1": ["petalburg_house_1", "橙华市  民宅", "home"],
+	"PetalburgCity_House2": ["petalburg_house_2", "橙华市  民宅", "home"],
+	"PetalburgCity_WallysHouse": ["petalburg_wally_house", "橙华市  小胜的家", "home"],
+	"PetalburgCity_PokemonCenter_1F": ["petalburg_center", "橙华市  宝可梦中心", "center"],
+	"PetalburgCity_PokemonCenter_2F": ["petalburg_center_2f", "橙华市  宝可梦中心 2F", "center_floor"],
+	"PetalburgCity_Mart": ["petalburg_mart", "橙华市  友好商店", "mart"],
+	"Route104_MrBrineysHouse": ["route_104_briney_house", "104公路  哈奇老人的家", "home"],
+	"Route104_PrettyPetalFlowerShop": ["route_104_flower_shop", "104公路  花店", "shop"],
+	"RustboroCity_CuttersHouse": ["rustboro_cutters_house", "卡那兹市  砍树叔叔的家", "home"],
+	"RustboroCity_DevonCorp_1F": ["rustboro_devon_1f", "卡那兹市  得文制造股份有限公司 1F", "facility"],
+	"RustboroCity_DevonCorp_2F": ["rustboro_devon_2f", "卡那兹市  得文制造股份有限公司 2F", "facility"],
+	"RustboroCity_DevonCorp_3F": ["rustboro_devon_3f", "卡那兹市  得文制造股份有限公司 3F", "facility"],
+	"RustboroCity_Flat1_1F": ["rustboro_flat_1_1f", "卡那兹市  公寓 A 1F", "home"],
+	"RustboroCity_Flat1_2F": ["rustboro_flat_1_2f", "卡那兹市  公寓 A 2F", "home"],
+	"RustboroCity_Flat2_1F": ["rustboro_flat_2_1f", "卡那兹市  公寓 B 1F", "home"],
+	"RustboroCity_Flat2_2F": ["rustboro_flat_2_2f", "卡那兹市  公寓 B 2F", "home"],
+	"RustboroCity_Flat2_3F": ["rustboro_flat_2_3f", "卡那兹市  公寓 B 3F", "home"],
+	"RustboroCity_Gym": ["rustboro_gym", "卡那兹市  道馆", "facility"],
+	"RustboroCity_House1": ["rustboro_house_1", "卡那兹市  民宅", "home"],
+	"RustboroCity_House2": ["rustboro_house_2", "卡那兹市  民宅", "home"],
+	"RustboroCity_House3": ["rustboro_house_3", "卡那兹市  民宅", "home"],
+	"RustboroCity_Mart": ["rustboro_mart", "卡那兹市  友好商店", "mart"],
+	"RustboroCity_PokemonCenter_1F": ["rustboro_center", "卡那兹市  宝可梦中心", "center"],
+	"RustboroCity_PokemonCenter_2F": ["rustboro_center_2f", "卡那兹市  宝可梦中心 2F", "center_floor"],
+	"RustboroCity_PokemonSchool": ["rustboro_school", "卡那兹市  宝可梦训练家学校", "facility"],
+	"Route116_TunnelersRestHouse": ["route_116_rest_house", "116公路  隧道工人休息处", "home"],
+	"VerdanturfTown_BattleTentLobby": ["verdanturf_battle_tent_lobby", "哈吉镇  对战帐篷", "facility"],
+	"VerdanturfTown_FriendshipRatersHouse": ["verdanturf_friendship_house", "哈吉镇  亲密度评价师之家", "home"],
+	"VerdanturfTown_House": ["verdanturf_house", "哈吉镇  民宅", "home"],
+	"VerdanturfTown_Mart": ["verdanturf_mart", "哈吉镇  友好商店", "mart"],
+	"VerdanturfTown_PokemonCenter_1F": ["verdanturf_center", "哈吉镇  宝可梦中心", "center"],
+	"VerdanturfTown_PokemonCenter_2F": ["verdanturf_center_2f", "哈吉镇  宝可梦中心 2F", "center_floor"],
+	"VerdanturfTown_WandasHouse": ["verdanturf_wanda_house", "哈吉镇  小田家", "home"],
+	"Route117_PokemonDayCare": ["route_117_daycare", "117公路  宝可梦寄放屋", "facility"],
+	"MauvilleCity_BikeShop": ["mauville_bike_shop", "紫堇市  自行车店", "shop"],
+	"MauvilleCity_GameCorner": ["mauville_game_corner", "紫堇市  游戏厅", "facility"],
+	"MauvilleCity_Gym": ["mauville_gym", "紫堇市  道馆", "facility"],
+	"MauvilleCity_House1": ["mauville_house_1", "紫堇市  民宅", "home"],
+	"MauvilleCity_House2": ["mauville_house_2", "紫堇市  民宅", "home"],
+	"MauvilleCity_Mart": ["mauville_mart", "紫堇市  友好商店", "mart"],
+	"MauvilleCity_PokemonCenter_1F": ["mauville_center", "紫堇市  宝可梦中心", "center"],
+	"MauvilleCity_PokemonCenter_2F": ["mauville_center_2f", "紫堇市  宝可梦中心 2F", "center_floor"],
+	"SlateportCity_PokemonCenter_1F": ["slateport_center", "凯那市  宝可梦中心", "center"],
+	"SlateportCity_PokemonCenter_2F": ["slateport_center_2f", "凯那市  宝可梦中心 2F", "center_floor"],
+	"SlateportCity_Mart": ["slateport_mart", "凯那市  友好商店", "mart"],
+	"SlateportCity_NameRatersHouse": ["slateport_name_rater", "凯那市  姓名鉴定师之家", "home"],
+	"SlateportCity_House": ["slateport_house", "凯那市  民宅", "home"],
+	"SlateportCity_PokemonFanClub": ["slateport_fan_club", "凯那市  宝可梦发烧友俱乐部", "facility"],
+	"SlateportCity_BattleTentLobby": ["slateport_battle_tent_lobby", "凯那市  对战帐篷大厅", "facility"],
+	"SlateportCity_Harbor": ["slateport_harbor", "凯那市  码头", "facility"],
+	"SlateportCity_OceanicMuseum_1F": ["slateport_museum_1f", "凯那市  海洋科学博物馆 1F", "facility"],
+	"SlateportCity_OceanicMuseum_2F": ["slateport_museum_2f", "凯那市  海洋科学博物馆 2F", "facility"],
+	"SlateportCity_SternsShipyard_1F": ["slateport_shipyard_1f", "凯那市  造船厂 1F", "facility"],
+	"SlateportCity_SternsShipyard_2F": ["slateport_shipyard_2f", "凯那市  造船厂 2F", "facility"],
+	"Route110_SeasideCyclingRoadNorthEntrance": ["route_110_cycling_north", "110公路  海滨自行车道北站", "facility"],
+	"Route110_SeasideCyclingRoadSouthEntrance": ["route_110_cycling_south", "110公路  海滨自行车道南站", "facility"],
+	"Route109_SeashoreHouse": ["route_109_seashore_house", "109号水路  海滨小屋", "facility"],
+	"TrainerHill_Entrance": ["trainer_hill_entrance", "训练家之丘  大厅", "hill"],
+	"TrainerHill_1F": ["trainer_hill_1f", "训练家之丘  1F", "hill"],
+	"TrainerHill_2F": ["trainer_hill_2f", "训练家之丘  2F", "hill"],
+	"TrainerHill_3F": ["trainer_hill_3f", "训练家之丘  3F", "hill"],
+	"TrainerHill_4F": ["trainer_hill_4f", "训练家之丘  4F", "hill"],
+	"TrainerHill_Roof": ["trainer_hill_roof", "训练家之丘  屋顶", "hill"],
+	"TrainerHill_Elevator": ["trainer_hill_elevator", "训练家之丘  电梯", "hill"],
+	"Route111_WinstrateFamilysHouse": ["route_111_winstrate_house", "111公路  连胜之家", "home"],
 }
 
 
@@ -153,6 +160,7 @@ func _initialize() -> void:
 	_configure_south_coast(playable_maps)
 	_configure_route_109(playable_maps)
 	_configure_route_111(playable_maps)
+	_configure_hill(playable_maps)
 	if _issues.is_empty():
 		for map: Dictionary in playable_maps.values():
 			_write_map(map, map.id)
@@ -205,6 +213,11 @@ func _prepare_outdoor(map: Dictionary, ids: Dictionary, group: Dictionary) -> vo
 			event["type"] = "trigger"
 	map.coord_events = coord_events
 	_localize_source_signs(map)
+	if map.id == "route_115":
+		# Keep the narrow beach below the lookout clear on regeneration.
+		for key in ["npc_events", "events"]:
+			map[key] = map.get(key, []).filter(func(event: Dictionary) -> bool:
+				return event.get("script_ref", "") != "Route115_EventScript_ItemSuperPotion")
 	_add_source_item_pickups(map)
 	for npc: Dictionary in map.npc_events:
 		if String(npc.get("graphics_id", "")) != "OBJ_EVENT_GFX_ITEM_BALL" and (not npc.has("dialogue") or (npc.dialogue is Array and npc.dialogue.is_empty())):
@@ -537,7 +550,7 @@ func _configure_route_111(maps: Dictionary) -> void:
 			npc.display_name = "岩石"
 	# The original post-challenge positions are all inside the house.
 	# No victory flags, prize or trainer sequence is fabricated here.
-	_configure_warp_landings(road, {"0": Vector2i(13, 18)})
+	_configure_warp_landings(road, {"0": Vector2i(13, 18), "4": Vector2i(31,18)})
 	_configure_warp_landings(house, {"0": Vector2i(3, 6), "1": Vector2i(4, 6)}, true)
 	var household := {
 		"Route111_WinstrateFamilysHouse_EventScript_Victor": ["父亲", "我们一家都喜欢宝可梦对战。我的儿子正在挑战宝可梦联盟。"],
@@ -554,8 +567,44 @@ func _configure_route_111(maps: Dictionary) -> void:
 		match sign_event.get("script_ref", ""):
 			"Route111_EventScript_WinstrateHouseSign": sign_event.text = "连胜之家"
 			"Route111_EventScript_RouteSignMauville": sign_event.text = "111公路\n南　紫堇市"
-			"Route111_EventScript_TrainerHillSign": sign_event.text = "训练家之丘（暂未开放）"
+			"Route111_EventScript_TrainerHillSign": sign_event.text = "训练家之丘"
 
+
+
+func _configure_hill(maps: Dictionary) -> void:
+	var hall: Dictionary = maps.trainer_hill_entrance
+	_configure_warp_landings(hall, {"0":Vector2i(9,15),"1":Vector2i(10,15),"2":Vector2i(9,2)},true)
+	_configure_warp_landings(maps.trainer_hill_roof, {"0":Vector2i(9,6),"1":Vector2i(15,6)},true)
+	_configure_warp_landings(maps.trainer_hill_elevator, {"0":Vector2i(1,5),"1":Vector2i(2,5)},true)
+	# The original scripted lift returns to reception at (17,8).
+	# Use the two panel cells and land one square clear of the doors.
+	# TrainerHill_Entrance/scripts.inc opens the counter gate after a lift ride.
+	hall.grid[10][17]=hall.grid[11][17].duplicate(true)
+	var lift: Dictionary = maps.trainer_hill_elevator
+	hall.warp_events.append({"id":"lift","event_index":"3","type":"warp","cell":{"x":17,"y":8},
+		"arrival_cell":{"x":17,"y":9},"facing":"down","target_map":lift.id,"target_warp_id":"panel"})
+	lift.warp_events.append({"id":"panel","event_index":"2","type":"warp","cell":{"x":2,"y":2},
+		"arrival_cell":{"x":2,"y":4},"facing":"up","target_map":hall.id,"target_warp_id":"lift"})
+	lift.npc_events[0].dialogue=["正前方的面板通往大厅。南侧出口通往屋顶。"]
+	hall.npc_events[0].dialogue=["欢迎来到训练家之丘。正前方通往普通路线，右侧是电梯。"]
+	var course: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://scripts/tools/trainer_hill_normal.json"))
+	var catalog := preload("res://scripts/maps/map_catalog.gd")
+	var tiles: Dictionary = catalog.metatile_index(hall.tilesets)
+	for i in 4:
+		var room: Dictionary = maps["trainer_hill_%df"%(i+1)]
+		_configure_warp_landings(room, {"0":Vector2i(2,2),"1":Vector2i(12,2)},true)
+		room.spawn_points=[_spawn("validation_spawn",Vector2i(2,2),"down")]
+		# GenerateTrainerHillFloorLayout preserves five header rows.
+		var layout: Dictionary = course.floors[i]
+		for y in 16:
+			for x in 16:
+				var id := 512+int(layout.tiles[y*16+x])
+				var info: Dictionary = tiles[id]
+				var solid := (int(layout.collision[y])>>(15-x))&1
+				room.grid[y+5][x]={"metatile_id":id,"local_metatile_id":id-512,"collision":solid,
+					"collision_blocked":solid==1,"elevation":3,"raw":id|(solid<<10)|(3<<12),
+					"behavior":info.behavior,"behavior_name":info.behavior_name,"layer_type":info.layer_type,
+					"source_tileset":info.source_tileset,"upper_layer":"behind_entities" if int(info.layer_type)==1 else "foreground"}
 
 func _build_interior(template: Dictionary, map_id: String, title: String, kind: String, ids: Dictionary) -> Dictionary:
 	var map := template.duplicate(true)

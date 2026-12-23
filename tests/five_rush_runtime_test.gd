@@ -186,7 +186,7 @@ func _run() -> void:
 
 	b = _fixture("stone_edge")
 	b.enemy.ability_id = 83
-	_seed_for(b.condition_rng, 1, 8, 1)
+	_seed_for(b.crit_rng, 1, 8, 1)
 	_press(b)
 	_step(b, 46)
 	var environment_impact := _events(b, "stone_edge", "impact")

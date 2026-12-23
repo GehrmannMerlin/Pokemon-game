@@ -47,6 +47,19 @@ func _run() -> void:
 	quit(int(failed > 0))
 
 
+func _noncrit_seed(move: Dictionary) -> int:
+	var rank := int(move.get("official_secondary", {}).get("crit_rate", 0))
+	if rank >= 3:
+		return 0
+	var sides: int = [24, 8, 2][clampi(rank, 0, 2)]
+	for trial in 500:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = trial
+		if rng.randi_range(1, sides) != 1:
+			return trial
+	return 0
+
+
 func _seed(chance: int, want_miss: bool) -> int:
 	var rng := RandomNumberGenerator.new()
 	for n in 128:
@@ -71,6 +84,7 @@ func _play(key: String, mode: String) -> int:
 	var e = b.player if cpu else b.enemy
 	var slot: int = f.species.moves.find(key)
 	var m: Dictionary = f.move_at(slot)
+	b.crit_rng.seed = _noncrit_seed(m)
 	var label := key + "/" + mode
 	f.position = Vector2(300,550)
 	e.position = Vector2(1400,550)
@@ -85,7 +99,7 @@ func _play(key: String, mode: String) -> int:
 		for i in 100:
 			temp.seed = i
 			if (temp.randi_range(1,8) == 1) == (mode == "critical"):
-				b.condition_rng.seed = i
+				b.crit_rng.seed = i
 				break
 	if mode == "cpu":
 		for i in f.moves.size():

@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## Live chapter wiring. Exercises GridActor seams and MapEvents from Story
 ## startup, not only a renderer loaded in isolation.
 const Game := preload("res://scenes/story/startup.tscn")
@@ -52,10 +53,9 @@ func _run() -> void:
 		folder = OS.get_cmdline_user_args()[0]
 	_audit_arrivals()
 	var game := Game.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"):
-		game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton",true,false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld") as MapManager
 	await _wait(&"starter_town")
 	manager.set_physics_process(false)

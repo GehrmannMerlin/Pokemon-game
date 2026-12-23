@@ -1335,7 +1335,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_VERDANTURF",
-	"name": "哈吉镇 · 亲密度评价师之家",
+	"name": "哈吉镇  亲密度评价师之家",
 	"npc_events": [
 		{
 			"cell": {
@@ -1402,7 +1402,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是哈吉镇 · 亲密度评价师之家，慢慢探索周围吧。"
+				"这里是哈吉镇  亲密度评价师之家，慢慢探索周围吧。"
 			]
 		}
 	],

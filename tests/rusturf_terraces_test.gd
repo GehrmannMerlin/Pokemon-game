@@ -28,6 +28,18 @@ func _run() -> void:
 		return
 	_test_terraces(room,manager)
 	_test_palette(room)
+	# Compare both straight runs and their corner returns against the
+	# shelf above and the actual walkable floor below.
+	for x in range(22,28):
+		var upper: float = room._wall_top[Vector2i(x,11)]
+		var lower: float = room._wall_top[Vector2i(x,12)]
+		_check(is_equal_approx(upper,Tunnel.BEDROCK) and is_equal_approx(lower,Tunnel.RISE)
+			and lower>room._height_at(Vector2(x+.5,13.5)), "Two continuous beds at x=%d"%x)
+	for x in range(15,19):
+		_check(room._wall_top[Vector2i(x,7)]==room._wall_top[Vector2i(x,8)]
+			and room._wall_top[Vector2i(x,7)]>Tunnel.BEDROCK,"Unbroken raised cap x=%d"%x)
+	_check(room._stone_foot(Vector2i(32,11))==room._stone_foot(Vector2i(31,11)),
+		"Inner rubble rests on the same ground as adjacent stones")
 	_check(room.terrain.get_node("CavernWalls").mesh.get_aabb().size.y>1.4,"Continuous volumetric rock strata")
 	_check(room.terrain.find_children("*","CollisionObject3D",true,false).is_empty(),"Original grid is sole collision")
 	if DisplayServer.get_name()=="headless":

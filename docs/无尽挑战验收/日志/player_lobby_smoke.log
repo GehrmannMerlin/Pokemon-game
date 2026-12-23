@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: Missing lobby sprite: res://missing/lobby_sprite.png
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _lead_frame_data (res://scenes/lobby/player_lobby.gd:507)
+       [1] _check_defaults (res://tests/player_lobby_smoke.gd:115)
+       [2] _run (res://tests/player_lobby_smoke.gd:44)
+Player lobby smoke passed: formal save projection, four modes, endless launch, focus, modals, profile entry, lead/party persistence, loading.

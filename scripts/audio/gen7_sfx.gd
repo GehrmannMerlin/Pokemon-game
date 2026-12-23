@@ -1,6 +1,10 @@
 extends RefCounted
 # 由 scripts/tools/build_gen7_sfx.py 生成
 const BY_NAME := {
+	"电气场地": preload("res://assets/audio/sfx/move_gen7/electric_terrain.wav"),
+	"青草场地": preload("res://assets/audio/sfx/move_gen7/grassy_terrain.wav"),
+	"薄雾场地": preload("res://assets/audio/sfx/move_gen7/misty_terrain.wav"),
+	"精神场地": preload("res://assets/audio/sfx/move_gen7/psychic_terrain.wav"),
 	"三重攻击": preload("res://assets/audio/sfx/move_gen7/tri_attack.wav"),
 	"下盘踢": preload("res://assets/audio/sfx/move_gen7/low_sweep.wav"),
 	"乱击": preload("res://assets/audio/sfx/move_gen7/fury_attack.wav"),
@@ -158,6 +162,10 @@ const BY_NAME := {
 }
 
 const BY_ID := {
+	604: BY_NAME["电气场地"],
+	580: BY_NAME["青草场地"],
+	581: BY_NAME["薄雾场地"],
+	678: BY_NAME["精神场地"],
 	7: BY_NAME["火焰拳"],
 	8: BY_NAME["冰冻拳"],
 	9: BY_NAME["雷电拳"],

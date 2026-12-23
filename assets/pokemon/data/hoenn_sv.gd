@@ -13,7 +13,7 @@ const SPECIES: Array[Dictionary] = [
 		"learn": ["Lv.1", "Lv.1", "TM071", "Lv.56"],
 	},
 	{
-		"id": 497, "name": "异色君主蛇", "form": 1, "playtest_id": 49701,
+		"id": 497, "name": "异色君主蛇", "form": 1, "playtest_id": 49701, "catalog_visible": false,
 		"asset_stem": "0497-shiny", "types": ["grass"], "stage": 3,
 		"base_stats": [75, 75, 95, 75, 95, 113], "base_exp": 264, "growth_group": "medium_slow",
 		"ability": "茂盛", "hidden_ability": "唱反调", "can_fly": false,
@@ -231,14 +231,14 @@ const SPECIES: Array[Dictionary] = [
 	{
 		"id": 658, "name": "甲贺忍蛙", "form": 0, "types": ["water", "dark"], "stage": 3,
 		"base_stats": [72, 95, 67, 103, 71, 122], "base_exp": 265, "growth_group": "medium_slow",
-		"ability": "激流", "hidden_ability": "变幻自如", "can_fly": false,
+		"ability": "激流", "hidden_ability": "变幻自如", "bond_ability": "牵绊变身", "can_fly": false,
 		"visual_scale": 1.4, "jump_visual_scale": 0.80, "hit_break_visual_scale": 0.75,
 		"hydro_muzzle": Vector2(21, -49),
 		"moves": ["night_slash", "quick_attack", "water_shuriken", "hydro_pump"],
 		"learn": ["Lv.1", "Lv.1", "进化", "Lv.68"],
 	},
 	{
-		"id": 658, "name": "小智版甲贺忍蛙", "form": 2, "playtest_id": 65802,
+		"id": 658, "name": "小智版甲贺忍蛙", "form": 2, "playtest_id": 65802, "catalog_visible": false,
 		"asset_stem": "0658-ash", "card_name": "小智版忍蛙", "visual_scale": 1.12,
 		"version": "Sun/Moon", "types": ["water", "dark"], "stage": 3,
 		"base_stats": [72, 145, 67, 153, 71, 132], "base_exp": 288, "growth_group": "medium_slow",

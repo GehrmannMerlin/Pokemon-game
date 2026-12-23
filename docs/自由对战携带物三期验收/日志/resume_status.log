@@ -1,0 +1,180 @@
+ M assets/art/status_moves/aqua_heal_droplet.png.import
+ M assets/art/status_moves/aqua_ribbon_back.png.import
+ M assets/art/status_moves/aqua_ribbon_front.png.import
+ M assets/art/status_moves/heal_cast_core.png.import
+ M assets/art/status_moves/heal_prism_ring.png.import
+ M assets/art/status_moves/heal_received.png.import
+ M assets/art/status_moves/light_screen_break_shards.png.import
+ M assets/art/status_moves/light_screen_prism.png.import
+ M assets/art/status_moves/light_screen_special_hit.png.import
+ M assets/art/status_moves/protect_guard_fragments.png.import
+ M assets/art/status_moves/protect_guard_glint.png.import
+ M assets/art/status_moves/protect_hex_shell.png.import
+ M assets/art/status_moves/roost_feather_down.png.import
+ M assets/art/status_moves/roost_feather_long.png.import
+ M assets/art/status_moves/roost_heal_glint.png.import
+ M assets/art/status_moves/roost_landing_ring.png.import
+ M assets/art/vfx/five_onslaught/cannon_nucleus.png.import
+ M assets/art/vfx/five_onslaught/flight_stone_0.png.import
+ M assets/art/vfx/five_onslaught/flight_stone_1.png.import
+ M assets/art/vfx/five_onslaught/flight_stone_2.png.import
+ M assets/art/vfx/five_onslaught/round_cobble_0.png.import
+ M assets/art/vfx/five_onslaught/round_cobble_1.png.import
+ M assets/art/vfx/five_onslaught/round_cobble_2.png.import
+ M assets/art/vfx/five_onslaught/shale_blade.png.import
+ M assets/art/vfx/five_onslaught/tri_ice.png.import
+ M assets/art/vfx/five_onslaught/tri_plasma.png.import
+ M assets/art/vfx/five_onslaught/tri_spark.png.import
+ M assets/art/vfx/five_onslaught/wrath_scale.png.import
+ M assets/art/vfx/four_attacks/air_glow.png.import
+ M assets/art/vfx/four_attacks/conch_blade.png.import
+ M assets/art/vfx/four_attacks/gold_indigo_feather.png.import
+ M assets/art/vfx/four_attacks/storm_glow.png.import
+ M assets/art/vfx/seven_attacks/amber_nucleus.png.import
+ M assets/art/vfx/seven_attacks/metal_star.png.import
+ M assets/art/vfx/seven_attacks/opal_particle.png.import
+ M assets/art/vfx/seven_attacks/orchid_flame.png.import
+ M assets/art/vfx/seven_attacks/rose_lip.png.import
+ M assets/art/vfx/six_moves/amber_punch_flash.png.import
+ M assets/art/vfx/six_moves/brave_white_feather.png.import
+ M assets/art/vfx/six_moves/fire_tongue_left.png.import
+ M assets/art/vfx/six_moves/fire_tongue_right.png.import
+ M assets/art/vfx/six_moves/fire_tongue_straight.png.import
+ M assets/art/vfx/six_moves/gunk_crushed_can.png.import
+ M assets/art/vfx/six_moves/gunk_torn_purple_bag.png.import
+ M assets/art/vfx/six_moves/gunk_torn_wrapper.png.import
+ M assets/art/vfx/six_moves/gunk_violet_glow.png.import
+ M assets/art/vfx/six_moves/pink_prison_glass.png.import
+ M assets/art/vfx/six_moves/red_molten_core.png.import
+ M assets/maps/emerald/maps/route_111_south.json
+ M assets/maps/emerald/maps/route_115.json
+ M assets/pokemon/data/gen34.gd
+ M assets/ui/showdown/SOURCE.md
+ M build/HoennArenaPlaytest-HitGuard.exe
+ M docs/emerald_east_3d.md
+ M docs/制裁光砾与石板.md
+ M scenes/playtest/battle.gd
+ M scenes/playtest/battle_hud.gd
+ M scenes/playtest/battle_weather.gd
+ M scenes/playtest/fighter.gd
+ M scenes/playtest/selection.gd
+ M scenes/playtest/status_move_art.gd
+ M scenes/story/route_111_view.gd
+ M scenes/story/route_115_view.gd
+ M scenes/story/route_116_view.gd
+ M scenes/story/rusturf_view.gd
+ M scenes/story/town_hud.gd
+ M scenes/story/verdanturf_town.gd
+ M scripts/maps/map_manager.gd
+ M scripts/playtest/advanced_abilities.gd
+ M scripts/playtest/battle_status.gd
+ M scripts/tools/build_emerald_world.gd
+ M tests/advanced_abilities_test.gd
+ M tests/body_slam_runtime_test.gd
+ M tests/four_move_runtime_test.gd
+ M tests/hyper_beam_recharge_test.gd
+ M tests/legendary_plates_test.gd
+ M tests/playtest_smoke.gd
+ M tests/route_111_story_3d_test.gd
+ M tests/route_116_cliff_relief_test.gd
+ M tests/rusturf_terraces_test.gd
+ M tests/solar_charge_state_test.gd
+ M tests/weather_timing_test.gd
+ M 战斗框架.md
+?? assets/maps/emerald/maps/trainer_hill_1f.json
+?? assets/maps/emerald/maps/trainer_hill_2f.json
+?? assets/maps/emerald/maps/trainer_hill_3f.json
+?? assets/maps/emerald/maps/trainer_hill_4f.json
+?? assets/maps/emerald/maps/trainer_hill_elevator.json
+?? assets/maps/emerald/maps/trainer_hill_entrance.json
+?? assets/maps/emerald/maps/trainer_hill_roof.json
+?? assets/maps/emerald/source_maps/TrainerHill_1F.json
+?? assets/maps/emerald/source_maps/TrainerHill_2F.json
+?? assets/maps/emerald/source_maps/TrainerHill_3F.json
+?? assets/maps/emerald/source_maps/TrainerHill_4F.json
+?? assets/maps/emerald/source_maps/TrainerHill_Elevator.json
+?? assets/maps/emerald/source_maps/TrainerHill_Entrance.json
+?? assets/maps/emerald/source_maps/TrainerHill_Roof.json
+?? assets/maps/emerald/tilesets/Building__BattleFrontier/
+?? assets/maps/emerald/tilesets/Building__TrainerHill/
+?? assets/ui/showdown/items/
+?? docs/reference/
+?? docs/自由对战携带物一期实施任务书.md
+?? docs/自由对战携带物一期验收/
+?? docs/自由对战携带物三期即时适配草案.md
+?? docs/自由对战携带物三期实施任务书.md
+?? docs/自由对战携带物三期验收/
+?? docs/自由对战携带物二期实施任务书.md
+?? docs/自由对战携带物二期验收/
+?? docs/自由对战携带物接入建议.md
+?? previews/route111_east_grass.png
+?? previews/route111_east_grass.png.import
+?? previews/route111_gate.png
+?? previews/route111_gate.png.import
+?? previews/route111_junction.png
+?? previews/route111_junction.png.import
+?? previews/route111_junction_reference.png
+?? previews/route111_junction_reference.png.import
+?? previews/route111_rounded_south.png
+?? previews/route111_rounded_south.png.import
+?? previews/route111_rounded_stairs.png
+?? previews/route111_rounded_stairs.png.import
+?? previews/route111_south_reference.png
+?? previews/route111_south_reference.png.import
+?? previews/route111_west_grass.png
+?? previews/route111_west_grass.png.import
+?? previews/rusturf_strata_gallery.png
+?? previews/rusturf_strata_gallery.png.import
+?? previews/rusturf_strata_gameplay.png
+?? previews/rusturf_strata_gameplay.png.import
+?? previews/trainer_hill/
+?? scenes/playtest/held_item_picker.gd
+?? scenes/playtest/held_item_picker.gd.uid
+?? scenes/playtest/held_item_picker.tscn
+?? scenes/story/hoenn_region_map.gd
+?? scenes/story/hoenn_region_map.gd.uid
+?? scenes/story/trainer_hill_interior.gd
+?? scenes/story/trainer_hill_interior.gd.uid
+?? scripts/playtest/held_item_rules.gd
+?? scripts/playtest/held_item_rules.gd.uid
+?? scripts/playtest/held_items.gd
+?? scripts/playtest/held_items.gd.uid
+?? scripts/playtest/pokemon_weights.gd
+?? scripts/playtest/pokemon_weights.gd.uid
+?? scripts/tools/trainer_hill_normal.json
+?? tests/_held_item_stats_diagnostic.gd
+?? tests/_held_item_stats_diagnostic.gd.uid
+?? tests/_probe_tmp.gd
+?? tests/_probe_tmp.gd.uid
+?? tests/held_item_accuracy_screen_test.gd
+?? tests/held_item_accuracy_screen_test.gd.uid
+?? tests/held_item_battle_test.gd
+?? tests/held_item_battle_test.gd.uid
+?? tests/held_item_catalog_test.gd
+?? tests/held_item_catalog_test.gd.uid
+?? tests/held_item_phase2_battle_test.gd
+?? tests/held_item_phase2_battle_test.gd.uid
+?? tests/held_item_phase3_a_test.gd
+?? tests/held_item_phase3_a_test.gd.uid
+?? tests/held_item_phase3_b_test.gd
+?? tests/held_item_phase3_b_test.gd.uid
+?? tests/held_item_phase3_base.gd
+?? tests/held_item_phase3_base.gd.uid
+?? tests/held_item_phase3_c_test.gd
+?? tests/held_item_phase3_c_test.gd.uid
+?? tests/held_item_phase3_d_test.gd
+?? tests/held_item_phase3_d_test.gd.uid
+?? tests/held_item_phase3_ui_test.gd
+?? tests/held_item_phase3_ui_test.gd.uid
+?? tests/held_item_picker_test.gd
+?? tests/held_item_picker_test.gd.uid
+?? tests/held_item_rules_test.gd
+?? tests/held_item_rules_test.gd.uid
+?? tests/held_item_ui_capture.gd
+?? tests/held_item_ui_capture.gd.uid
+?? tests/pokemon_weights_test.gd
+?? tests/pokemon_weights_test.gd.uid
+?? tests/speed_runtime_test.gd
+?? tests/speed_runtime_test.gd.uid
+?? tests/trainer_hill_test.gd
+?? tests/trainer_hill_test.gd.uid

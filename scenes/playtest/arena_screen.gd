@@ -8,12 +8,12 @@ const Layout = preload("res://scenes/playtest/arena_art.gd")
 const RESOLUTION := Vector2i(640, 360)
 const PIXEL_SIZE := 0.45
 const PANEL_SIZE := Vector2(RESOLUTION) * PIXEL_SIZE
-const BOARD_WHITE := Color("#ffffff")
-const PORTRAIT_PAPER := Color("#eef5fb")
-const PORTRAIT_STRIPE := Color("#dbe8f4")
+const UI := preload("res://scripts/ui/ui_kit.gd")
+const BOARD_WHITE := UI.CARD_SOFT
+const PORTRAIT_PAPER := UI.CARD_SUNKEN
 const PORTRAIT_RADIUS := 16
-const INK := Color("#17283c")
-const MUTED := Color("#47607a")
+const INK := UI.INK
+const MUTED := UI.INK_SOFT
 
 static var _font: SystemFont
 static var _bold: SystemFont
@@ -101,14 +101,6 @@ func _draw_portrait_plate(bounds: Rect2) -> void:
 	plate.bg_color = PORTRAIT_PAPER
 	plate.set_corner_radius_all(PORTRAIT_RADIUS)
 	_card.draw_style_box(plate, bounds)
-
-	for y in range(6, int(bounds.size.y) - 2, 6):
-		var distance := minf(y, bounds.size.y - y - 2.0)
-		var corner_offset := maxf(PORTRAIT_RADIUS - distance, 0.0)
-		# Inset the ends of each stripe so it stays inside the rounded silhouette.
-		var inset := ceilf(PORTRAIT_RADIUS - sqrt(PORTRAIT_RADIUS * PORTRAIT_RADIUS - corner_offset * corner_offset))
-		_card.draw_rect(Rect2(bounds.position + Vector2(inset, y),
-			Vector2(bounds.size.x - 2.0 * inset, 2.0)), PORTRAIT_STRIPE)
 
 
 func _text(point: Vector2, value: String, text_size: int, color: Color, font: Font) -> void:

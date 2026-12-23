@@ -32,8 +32,8 @@ def cue(key, samples, rate, start, end, attack, decay):
 for table in ("hoenn_sv", "kanto", "johto", "gen34"):
     data = (ROOT / f"assets/pokemon/data/{table}.gd").read_text(encoding="utf8").split("const MOVES :=")[1]
     for key, body in re.findall(r'^\t"(\w+)":\s*\{(.*?)(?=^\t"\w+":|^})', data, re.S | re.M):
-        # 本轮仅接入第三、四世代表中的破坏光线，其余音源保持不变。
-        if table == "gen34" and key != "hyper_beam":
+        # 第三、四世代表中接入破坏光线及四种场地。
+        if table == "gen34" and key != "hyper_beam" and not key.endswith("_terrain"):
             continue
         name = re.search(r'"name":\s*"([^"]+)', body)[1]
         if name in by_name:

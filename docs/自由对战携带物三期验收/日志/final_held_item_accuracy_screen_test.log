@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HELD ITEM ACCURACY/SCREEN: checks=122 failures=0
+[ITEM][PASS] widelens   广角镜  新增23 checks=30 fails=0
+[ITEM][PASS] lightclay  光之黏土 新增23 checks=54 fails=0
+HELD ITEM ACCURACY/SCREEN ITEMS: pass=2 fail=0 (widelens, lightclay; other 43 covered by held_item_battle_test.gd)

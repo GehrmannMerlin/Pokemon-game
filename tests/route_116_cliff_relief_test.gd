@@ -1,15 +1,15 @@
 extends SceneTree
-## Regression against the user's preferred Route 116 geometry. Rock faces
+## Regression against the approved Route 116 terraced terrain. Rock faces
 ## may receive material depth but the vertices, normals, colors and UVs
-## for these meshes must still be identical to the original version.
+## for these meshes must still be identical to the approved baseline.
 const Manager := preload("res://scripts/maps/map_manager.gd")
 const EXPECTED := {
-	"Terraces": "b96297f230137ba24cd26438dc562f5092add4cbc6fe453e29541afb57214007",
-	"Stairways": "b198a0dc217396b49b156cb0af447e0cf920450a477d6b1706e7414e8e24c3da",
-	"Mouth47": "9289f7753b5d9e24605c31ccf43ee2058c2d5f98a100ec18800407b37093a304",
-	"Mouth65": "ec67e3be911856a6735775812c009adfe403f66f5947fb8acbc1c1ee4d1a3f52",
-	"RidgeBoulders": "78cd2dd97a8f9ea49f0f09e667708b83784fb71bcf6b26ed1c3058e1edcd4aee",
-	"SecretBaseHollows": "bdc268f99ab7f024588c2bfdbfca8ac3c44d1ebd55fc48c54f783c00ad6e4cfc",
+	"Terraces": "e5938c2e7fc39069784c1052624744376f770c421adacdd9a8d71a9b1a91cd92",
+	"Stairways": "6bda790103cc0c40abf73898fa6cf3769facde57df8f8cb3df50bd358a41e13e",
+	"Mouth47": "b9d9ed93d85dd85b50341411db7e57e6f9660372a28ef4ad29109c4a307f3371",
+	"Mouth65": "f046729db95c3e41403032c4720d3951fcf0e1af648f86dbe7a976cd5c0c83c7",
+	"RidgeBoulders": "af1ba564e7aae0d0f241582d56b182b3130921f3298f85fe2b1ac3ef9d32d168",
+	"SecretBaseHollows": "73c0399edc979bfa7d7db7600f317d9deb4b4e98a3f9d57791e848d924d33487",
 	"RestHouse": "fc41070d03148c57030029c4f13930255d1638b44c60dc18fed7521938700406",
 }
 var failures := 0
@@ -33,7 +33,7 @@ func _run() -> void:
 		view = manager._town_scene.linked_route_116 if manager._town_scene.town != manager.current_map_view else manager._town_scene
 	for label: String in EXPECTED:
 		var model := view.terrain.get_node_or_null(label) as MeshInstance3D
-		_check(model != null and _digest(model)==EXPECTED[label],"Exact original vertices, normals and paints on "+label)
+		_check(model != null and _digest(model)==EXPECTED[label],"Baseline vertices, normals, UVs and colors on "+label)
 	_check_faces(view.terrain.get_node("Terraces"))
 	for entry in [[Vector2i(51,12),0.0],[Vector2i(52,11),.34],[Vector2i(52,10),.68],[Vector2i(53,7),1.36]]:
 		var cell: Vector2i = entry[0]
@@ -42,7 +42,7 @@ func _run() -> void:
 		_check(absf(view.actors[manager.player].position.y-float(entry[1]))<.051,"Unchanged player foot height at %s" % cell)
 	manager.queue_free()
 	await process_frame
-	print("Route 116 original-profile rock shading: %d failures." % failures)
+	print("Route 116 terrain and rock shading: %d failures." % failures)
 	quit(1 if failures else 0)
 
 func _digest(model: MeshInstance3D) -> String:

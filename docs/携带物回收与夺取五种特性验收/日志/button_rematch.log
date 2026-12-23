@@ -1,0 +1,31 @@
+launched pid 3620 window 593180 title=丰缘对战 · 试玩版 client=(896, 640)
+SHOT button_01_title.png size=(896, 640)
+added index 264
+added index 190
+added index 186
+added index 171
+added index 128
+added index 12
+SHOT button_02_team.png size=(896, 640)
+SHOT button_03_battle.png size=(896, 640)
+elapsed 0 white 0.0
+elapsed 0 white 0.0
+elapsed 12 white 0.0
+elapsed 12 white 0.0
+elapsed 24 white 0.0
+elapsed 24 white 0.0
+elapsed 36 white 0.0
+elapsed 36 white 0.0
+elapsed 48 white 0.0
+elapsed 48 white 0.0
+elapsed 60 white 0.0
+elapsed 60 white 0.0
+elapsed 72 white 0.0
+elapsed 72 white 0.0
+elapsed 84 white 0.0
+elapsed 84 white 0.0
+SHOT button_04_result.png size=(896, 640)
+result seconds 94.125
+SHOT button_05_restart.png size=(896, 640)
+SHOT button_06_rematch.png size=(896, 640)
+closed 0

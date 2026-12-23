@@ -1,0 +1,285 @@
+{
+  "abilities": 171,
+  "entries": 536,
+  "entries_bad_default_no_replacement": 2,
+  "entries_bad_default_with_replacement": 14,
+  "entries_default_unimplemented": 16,
+  "entries_with_any_implemented": 534,
+  "entries_with_unimplemented": 53,
+  "five_abilities": {
+    "124": {
+      "default_count": 0,
+      "holder_count": 5,
+      "holders": [
+        "橡实果",
+        "长鼻叶",
+        "狡猾天狗",
+        "玛狃拉",
+        "狃拉"
+      ],
+      "id": 124,
+      "label": "顺手牵羊",
+      "slots": {
+        "default": [],
+        "hidden": [
+          "橡实果",
+          "长鼻叶",
+          "狡猾天狗",
+          "玛狃拉",
+          "狃拉"
+        ],
+        "secondary": []
+      }
+    },
+    "139": {
+      "default_count": 0,
+      "holder_count": 3,
+      "holders": [
+        "热带龙",
+        "蛋蛋",
+        "椰蛋树"
+      ],
+      "id": 139,
+      "label": "收获",
+      "slots": {
+        "default": [],
+        "hidden": [
+          "热带龙",
+          "蛋蛋",
+          "椰蛋树"
+        ],
+        "secondary": []
+      }
+    },
+    "170": {
+      "default_count": 0,
+      "holder_count": 3,
+      "holders": [
+        "火狐狸",
+        "长尾火狐",
+        "妖火红狐"
+      ],
+      "id": 170,
+      "label": "魔术师",
+      "slots": {
+        "default": [],
+        "hidden": [
+          "火狐狸",
+          "长尾火狐",
+          "妖火红狐"
+        ],
+        "secondary": []
+      }
+    },
+    "53": {
+      "default_count": 6,
+      "holder_count": 9,
+      "holders": [
+        "蛇纹熊",
+        "直冲熊",
+        "帕奇利兹",
+        "双尾怪手",
+        "小卡比兽",
+        "喵喵",
+        "长尾怪手",
+        "熊宝宝",
+        "小小象"
+      ],
+      "id": 53,
+      "label": "捡拾",
+      "slots": {
+        "default": [
+          "蛇纹熊",
+          "直冲熊",
+          "小卡比兽",
+          "喵喵",
+          "熊宝宝",
+          "小小象"
+        ],
+        "hidden": [],
+        "secondary": [
+          "帕奇利兹",
+          "双尾怪手",
+          "长尾怪手"
+        ]
+      }
+    },
+    "60": {
+      "default_count": 2,
+      "holder_count": 6,
+      "holders": [
+        "溶食兽",
+        "吞食兽",
+        "无壳海兔",
+        "海兔兽",
+        "臭泥",
+        "臭臭泥"
+      ],
+      "id": 60,
+      "label": "黏着",
+      "slots": {
+        "default": [
+          "无壳海兔",
+          "海兔兽"
+        ],
+        "hidden": [],
+        "secondary": [
+          "溶食兽",
+          "吞食兽",
+          "臭泥",
+          "臭臭泥"
+        ]
+      }
+    }
+  },
+  "implemented": 160,
+  "relations_with_unimplemented": 54,
+  "slot_relations": 1304,
+  "unimplemented": 11,
+  "unimplemented_list": [
+    {
+      "default_count": 13,
+      "holder_count": 22,
+      "holders": [
+        "土狼犬",
+        "刺尾虫",
+        "土居忍士",
+        "圆法师",
+        "帕奇利兹",
+        "卷卷耳",
+        "绿毛虫",
+        "独角虫",
+        "小拉达",
+        "拉达",
+        "走路草",
+        "毛球",
+        "小火马",
+        "烈焰马",
+        "嘟嘟",
+        "嘟嘟利",
+        "伊布",
+        "尾立",
+        "大尾立",
+        "长尾怪手",
+        "土龙弟弟",
+        "布鲁"
+      ],
+      "id": 50,
+      "label": "逃跑"
+    },
+    {
+      "default_count": 1,
+      "holder_count": 1,
+      "holders": [
+        "飘浮泡泡"
+      ],
+      "id": 59,
+      "label": "阴晴不定"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 1,
+      "holders": [
+        "勾魂眼"
+      ],
+      "id": 100,
+      "label": "慢出"
+    },
+    {
+      "default_count": 1,
+      "holder_count": 2,
+      "holders": [
+        "三蜜蜂",
+        "熊宝宝"
+      ],
+      "id": 118,
+      "label": "采蜜"
+    },
+    {
+      "default_count": 1,
+      "holder_count": 1,
+      "holders": [
+        "樱花儿"
+      ],
+      "id": 122,
+      "label": "花之礼"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 3,
+      "holders": [
+        "吉利蛋",
+        "美丽花",
+        "幸福蛋"
+      ],
+      "id": 131,
+      "label": "治愈之心"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 5,
+      "holders": [
+        "小福蛋",
+        "皮皮",
+        "胖丁",
+        "皮宝宝",
+        "宝宝丁"
+      ],
+      "id": 132,
+      "label": "友情防守"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 10,
+      "holders": [
+        "拉鲁拉丝",
+        "奇鲁莉安",
+        "沙奈朵",
+        "玛沙那",
+        "恰雷姆",
+        "小果然",
+        "帝牙卢卡",
+        "帕路奇亚",
+        "骑拉帝纳",
+        "果然翁"
+      ],
+      "id": 140,
+      "label": "心灵感应"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 5,
+      "holders": [
+        "勾魂眼",
+        "电萤虫",
+        "甜甜萤",
+        "利欧路",
+        "黑暗鸦"
+      ],
+      "id": 158,
+      "label": "恶作剧之心"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 3,
+      "holders": [
+        "敲音猴",
+        "啪咚猴",
+        "轰擂金刚猩"
+      ],
+      "id": 229,
+      "label": "青草制造者"
+    },
+    {
+      "default_count": 0,
+      "holder_count": 1,
+      "holders": [
+        "狡猾天狗"
+      ],
+      "id": 274,
+      "label": "乘风"
+    }
+  ],
+  "unique_dex": 534,
+  "unique_relations": 1298
+}

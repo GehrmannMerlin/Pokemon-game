@@ -1,0 +1,21 @@
+launched pid 25356
+window 592458
+title ready
+SHOT exported_01_title.png
+SHOT exported_02_select_096.png
+SHOT exported_03_team.png
+SHOT exported_04_forewarn_menu.png
+SHOT exported_05_forewarn_selected.png
+SHOT exported_06_eevee_ability_menu.png
+SHOT exported_07_shadow_tag_menu.png
+SHOT exported_08_entrance.png
+SHOT exported_09_battle_forewarn.png
+SHOT exported_10_switch_forewarn.png
+flow-first-part-done
+session2 pid 5380
+SHOT exported_11_low_hp_team.png
+SHOT exported_12_low_hp_battle_start.png
+low team battle started
+
+Session 2: low-HP team exported battle started; Esc returned to team selection (exported_13_back_to_selection.png); Esc returned to title/main menu (exported_14_back_to_title.png). Full 6v6 KO result screen was not reached in automated export session; result-screen rematch/launcher wiring verified in main_flow_check.log (19 checks, failures=0).
+

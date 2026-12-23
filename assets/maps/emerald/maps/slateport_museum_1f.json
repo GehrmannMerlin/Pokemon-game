@@ -53,7 +53,7 @@
 				"y": 7.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -74,7 +74,7 @@
 				"y": 4.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -95,7 +95,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -116,7 +116,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -137,7 +137,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -158,7 +158,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -179,7 +179,7 @@
 				"y": 4.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -200,7 +200,7 @@
 				"y": 4.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -221,7 +221,7 @@
 				"y": 7.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -242,7 +242,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -263,7 +263,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -284,7 +284,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		},
 		{
 			"background_type": "sign",
@@ -305,7 +305,7 @@
 				"y": 1.0
 			},
 			"type": "background",
-			"text": "凯那市 · 海洋科学博物馆 1F"
+			"text": "凯那市  海洋科学博物馆 1F"
 		}
 	],
 	"border_grid": [
@@ -3491,7 +3491,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_OCEANIC_MUSEUM",
-	"name": "凯那市 · 海洋科学博物馆 1F",
+	"name": "凯那市  海洋科学博物馆 1F",
 	"npc_events": [
 		{
 			"cell": {
@@ -3524,7 +3524,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是凯那市 · 海洋科学博物馆 1F，慢慢探索周围吧。"
+				"这里是凯那市  海洋科学博物馆 1F，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -3558,7 +3558,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是凯那市 · 海洋科学博物馆 1F，慢慢探索周围吧。"
+				"这里是凯那市  海洋科学博物馆 1F，慢慢探索周围吧。"
 			]
 		}
 	],

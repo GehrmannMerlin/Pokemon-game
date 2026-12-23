@@ -1396,7 +1396,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_SLATEPORT",
-	"name": "110公路 · 海滨自行车道北站",
+	"name": "110公路  海滨自行车道北站",
 	"npc_events": [
 		{
 			"cell": {

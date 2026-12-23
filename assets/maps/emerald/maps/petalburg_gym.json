@@ -53,7 +53,7 @@
 				"y": 105.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -74,7 +74,7 @@
 				"y": 105.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -95,7 +95,7 @@
 				"y": 79.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -116,7 +116,7 @@
 				"y": 79.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -137,7 +137,7 @@
 				"y": 92.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -158,7 +158,7 @@
 				"y": 92.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -179,7 +179,7 @@
 				"y": 40.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -200,7 +200,7 @@
 				"y": 53.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -221,7 +221,7 @@
 				"y": 53.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -242,7 +242,7 @@
 				"y": 66.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -263,7 +263,7 @@
 				"y": 14.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -284,7 +284,7 @@
 				"y": 27.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -305,7 +305,7 @@
 				"y": 110.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		},
 		{
 			"background_type": "sign",
@@ -326,7 +326,7 @@
 				"y": 110.0
 			},
 			"type": "background",
-			"text": "橙华市 · 道馆"
+			"text": "橙华市  道馆"
 		}
 	],
 	"border_grid": [
@@ -15224,7 +15224,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_GYM",
-	"name": "橙华市 · 道馆",
+	"name": "橙华市  道馆",
 	"npc_events": [
 		{
 			"cell": {
@@ -15258,7 +15258,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15292,7 +15292,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15326,7 +15326,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15360,7 +15360,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15394,7 +15394,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15428,7 +15428,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15462,7 +15462,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15496,7 +15496,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15530,7 +15530,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15565,7 +15565,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -15600,7 +15600,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是橙华市 · 道馆，慢慢探索周围吧。"
+				"这里是橙华市  道馆，慢慢探索周围吧。"
 			]
 		}
 	],

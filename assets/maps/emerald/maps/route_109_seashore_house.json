@@ -2219,7 +2219,7 @@
 	"map_type": "MAP_TYPE_INDOOR",
 	"metatile_size": 16.0,
 	"music": "MUS_DEWFORD",
-	"name": "109号水路 · 海滨小屋",
+	"name": "109号水路  海滨小屋",
 	"npc_events": [
 		{
 			"cell": {

@@ -627,7 +627,7 @@
 				"y": 116.0
 			},
 			"type": "background",
-			"text": "训练家之丘（暂未开放）"
+			"text": "训练家之丘"
 		}
 	],
 	"border_grid": [
@@ -24234,7 +24234,7 @@
 	"map_type": "MAP_TYPE_ROUTE",
 	"metatile_size": 16.0,
 	"music": "MUS_ROUTE110",
-	"name": "111公路 · 南段",
+	"name": "111公路  南段",
 	"npc_events": [
 		{
 			"cell": {
@@ -24399,7 +24399,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是111公路 · 南段，慢慢探索周围吧。"
+				"这里是111公路  南段，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -24433,7 +24433,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是111公路 · 南段，慢慢探索周围吧。"
+				"这里是111公路  南段，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -24467,7 +24467,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是111公路 · 南段，慢慢探索周围吧。"
+				"这里是111公路  南段，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -24501,7 +24501,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是111公路 · 南段，慢慢探索周围吧。"
+				"这里是111公路  南段，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -24535,7 +24535,7 @@
 			},
 			"type": "npc",
 			"dialogue": [
-				"这里是111公路 · 南段，慢慢探索周围吧。"
+				"这里是111公路  南段，慢慢探索周围吧。"
 			]
 		},
 		{
@@ -24623,6 +24623,30 @@
 			"type": "warp",
 			"arrival_cell": {
 				"x": 13.0,
+				"y": 18.0
+			},
+			"facing": "down"
+		},
+		{
+			"cell": {
+				"x": 31.0,
+				"y": 17.0
+			},
+			"elevation": 0.0,
+			"event_index": "4",
+			"id": "warp_4",
+			"source": {
+				"dest_map": "MAP_TRAINER_HILL_ENTRANCE",
+				"dest_warp_id": "0",
+				"elevation": 0.0,
+				"x": 31.0,
+				"y": 113.0
+			},
+			"target_map": "trainer_hill_entrance",
+			"target_warp_id": "0",
+			"type": "warp",
+			"arrival_cell": {
+				"x": 31.0,
 				"y": 18.0
 			},
 			"facing": "down"

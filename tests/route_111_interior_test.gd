@@ -1,4 +1,5 @@
 extends SceneTree
+const StoryTestLauncher = preload("res://tests/story_test_launcher.gd")
 ## End-to-end: retain source House2 and the actual doors, verify seated
 ## residents and solid furniture in the real indoor renderer.
 const Manager := preload("res://scripts/maps/map_manager.gd")
@@ -44,9 +45,9 @@ func _run() -> void:
 	var approach := Vector2i(outside.arrival_cell.x,outside.arrival_cell.y)
 	_check(approach==entry+Vector2i.DOWN,"Original approach")
 	var game := Startup.instantiate()
+	StoryTestLauncher.prepare(game)
 	root.add_child(game)
-	if game.has_node("EmeraldIntro"): game.get_node("EmeraldIntro").finished.emit()
-	game.find_child("StoryButton",true,false).pressed.emit()
+	StoryTestLauncher.launch_to_story(game)
 	manager = game.get_node("EmeraldWorld") as Manager
 	_check(await _wait_for(&"starter_town"),"Actual Story startup")
 	manager.set_physics_process(false)
