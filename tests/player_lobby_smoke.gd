@@ -49,7 +49,7 @@ func _run() -> void:
 	await _check_move_editor(session, lobby, service)
 	await _check_loading(lobby)
 	lobby.queue_free()
-	await process_frame
+	await create_timer(0.6).timeout
 	_remove_tree(ProjectSettings.globalize_path(root_dir))
 	if failures == 0:
 		print("Player lobby smoke passed: formal save projection, four modes, endless launch, focus, modals, profile entry, lead/party persistence, loading.")
@@ -319,22 +319,34 @@ func _check_lead_and_team(session: Session, lobby: Control, service: Service, or
 	_check(session.lead_id == String(order[3]) and bool(lobby.find_child("Lobby_slot_3", true, false).selected)
 		and not bool(lobby.find_child("Lobby_slot_0", true, false).selected),
 		"Lead frame and session follow saved lead UID.")
-	lobby.call("_open_adjust_modal")
-	_check(lobby.get("_modal_layer") != null, "Adjust opens the six-member modal.")
-	var rows: Array = lobby.get("_modal_rows")
-	_check(rows.size() == 6, "Adjust modal lists six saved members.")
-	rows[1].pressed.emit()
-	var draft: Array = lobby.get("_draft_team")
-	_check(String(draft[0]) == String(order[1]) and String(lobby.get("_draft_lead")) == String(order[1]),
-		"Clicking a row moves it to head of draft and marks lead.")
-	lobby.call("_close_modal", true)
+	lobby.find_child("Lobby_adjust", true, false).pressed.emit()
+	var page = lobby.get("_party_page")
+	_check(page != null and lobby.get("_modal_layer") == null, "Party opens a dedicated page.")
+	_check(page.rows.size() == 6, "Six party capsules.")
+	page.rows[1].pressed.emit()
+	_check(page.selected == 1 and page.order == order and page.members[1].max_hp > 0,
+		"Selection previews a member without mutating the order.")
+	var current = session.save_data.collection[order[1]]
+	var base = InitialCatalog.species_for(current.species_id).base_stats
+	var max_hp := InitialCatalog.Training.calculate(base, current.level, current.ivs, current.evs, StringName(current.nature))[0]
+	_check(page.members[1].max_hp == max_hp and page.members[1].hp == max_hp, "Saved individual determines HP.")
+	var first_region: Rect2 = page.atlas.region
+	for step in 100:
+		page._process(0.05)
+		if page.atlas.region != first_region:
+			break
+	_check(page.atlas.region != first_region, "Selected party member animates.")
+	page.actions[1].pressed.emit()
+	lobby.call("_handle_cancel")
+	_check(page.swap_from == -1, "Cancel an exchange before leaving.")
+	lobby.call("_handle_cancel")
 	await process_frame
 	_check(session.lead_id == String(order[3]) and int(service.load_battle().save.revision) == 2,
-		"Cancelling adjust discards draft with no save side effect.")
-	lobby.call("_open_adjust_modal")
-	rows = lobby.get("_modal_rows")
-	rows[1].pressed.emit()
-	lobby.call("_confirm_team_adjust")
+		"Browsing does not write to the save.")
+	lobby.call("_open_party_page")
+	page = lobby.get("_party_page")
+	page.rows[1].pressed.emit()
+	page.actions[2].pressed.emit()
 	await process_frame
 	var saved: Dictionary = service.load_battle().save
 	var expected := [String(order[1]), String(order[0]), String(order[2]), String(order[3]), String(order[4]), String(order[5])]
@@ -349,25 +361,40 @@ func _check_lead_and_team(session: Session, lobby: Control, service: Service, or
 		"Failed lead save keeps old display and reports retryable failure.")
 
 
+	lobby.call("_open_party_page")
+	page = lobby.get("_party_page")
+	page.rows[2].pressed.emit()
+	page.actions[1].pressed.emit()
+	service.store.simulate_io_error = true
+	page.rows[4].pressed.emit()
+	service.store.simulate_io_error = false
+	_check(lobby.get("_party_page") == page and session.team_ids == expected, "Failed swap keeps the party page open.")
+	page.rows[4].pressed.emit()
+	await process_frame
+	var after_swap: Dictionary = service.load_battle().save.party
+	_check(after_swap.order[2] == expected[4] and after_swap.order[4] == expected[2]
+		and after_swap.lead_uid == expected[0], "Swapping two slots preserves the active lead.")
+
+
 func _check_move_editor(session: Session, lobby: Control, service: Service) -> void:
 	# 大厅“调整编队”选中成员后，通过同名入口调整招式并立即持久化。
 	var uid := String(session.lead_id)
 	var runtime := int(session.member(uid).runtime_id)
 	var free: Array = InitialCatalog.free_moves(runtime)
 	_check(free.size() >= 5, "Lobby lead has more than four free moves for editing.")
-	lobby._open_adjust_modal()
+	lobby._open_party_page()
 	await process_frame
 	var adjust_button: Button = lobby.find_child("AdjustMoves", true, false)
-	_check(adjust_button != null, "Adjust modal exposes the 调整招式 entry.")
+	_check(adjust_button != null, "Party page exposes the 调整招式 entry.")
 	if adjust_button == null:
-		lobby.call("_close_modal", true)
+		lobby.call("_close_party_page", true)
 		return
 	adjust_button.pressed.emit()
 	await process_frame
 	var editor: Control = lobby.get("_move_editor")
-	_check(editor != null, "Adjust modal opens the shared move editor for the selected member.")
+	_check(editor != null, "Party page opens the shared move editor for the selected member.")
 	if editor == null:
-		lobby.call("_close_modal", true)
+		lobby.call("_close_party_page", true)
 		return
 	var original: Array = service.load_battle().save.collection[uid].moves.equipped.duplicate()
 	# 选出未装备的免费招式；满四招时先选目标槽再替换。
@@ -428,7 +455,7 @@ func _check_move_editor(session: Session, lobby: Control, service: Service) -> v
 		"Failed lobby move save keeps editor open and keeps previous loadout.")
 	editor.call("_finish", false)
 	await process_frame
-	lobby.call("_close_modal", true)
+	lobby.call("_close_party_page", true)
 	await process_frame
 
 

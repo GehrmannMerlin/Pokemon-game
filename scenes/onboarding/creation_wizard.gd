@@ -15,8 +15,10 @@ const Profiles = preload("res://scripts/save/trainer_profiles.gd")
 const Catalog = preload("res://scripts/save/initial_catalog.gd")
 const MemberAssets = preload("res://scripts/lobby/member_assets.gd")
 const Training = preload("res://scripts/training_stats.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const Roster = preload("res://scripts/playtest/roster.gd")
 const MoveEditor = preload("res://scenes/lobby/move_editor.gd")
+const IdentityBackground := preload("res://scenes/onboarding/identity_background.gdshader")
 
 const CANVAS := Vector2(896.0, 640.0)
 const TOP_H := 58.0
@@ -277,12 +279,12 @@ func _build() -> void:
 		_arm_focus_after_build()
 		return
 	if _step == 0:
-		# 选择主角是独立的晴空浅色页，不挂深色步骤条和底部教程栏。
+		# 选择主角是独立的绯红纸影页，不挂深色步骤条和底部教程栏。
 		_build_identity_step()
 		_arm_focus_after_build()
 		return
 	if _step == 1:
-		# 设置昵称沿用同一晴空主题：左侧展示卡，右侧白色输入面板，底栏只留导航。
+		# 设置昵称沿用同一绯红主题：左侧展示卡，右侧白色输入面板，底栏只留导航。
 		_build_nickname_step()
 		_arm_focus_after_build()
 		return
@@ -342,7 +344,25 @@ func controls_caption() -> void:
 	pass
 
 
+func _add_rose_backdrop() -> void:
+	# 放在子节点最底层、画在父节点自己的 _draw 之后：父节点的标题与白卡压在背景之上。
+	var backdrop := ColorRect.new()
+	backdrop.name = "RoseBackdrop"
+	backdrop.position = Vector2.ZERO
+	backdrop.size = CANVAS
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var material := ShaderMaterial.new()
+	material.shader = IdentityBackground
+	material.set_shader_parameter("crimson", Paint.CRIMSON)
+	material.set_shader_parameter("crimson_dark", Paint.CRIMSON_DARK)
+	material.set_shader_parameter("pattern_color", Paint.PAPER_WARM)
+	backdrop.material = material
+	backdrop.show_behind_parent = true
+	add_child(backdrop)
+
+
 func _build_identity_step() -> void:
+	_add_rose_backdrop()
 	var ids := Profiles.character_ids()
 	var count := ids.size()
 	if count == 0:
@@ -361,11 +381,11 @@ func _build_identity_step() -> void:
 	var left_rect := Rect2(center_rect.position.x - CARD_GAP - SIDE_CARD.x, SIDE_CARD_TOP, SIDE_CARD.x, SIDE_CARD.y)
 	var right_rect := Rect2(center_rect.end.x + CARD_GAP, SIDE_CARD_TOP, SIDE_CARD.x, SIDE_CARD.y)
 	# 左右相邻卡只接受点击；中间当前卡是唯一的角色焦点，统一承载左右切换与确认。
-	var left := _add_identity_card("neighbor_prev", "sky_side", left_rect, prev_id, -1, false)
+	var left := _add_identity_card("neighbor_prev", "rose_side", left_rect, prev_id, -1, false)
 	left.pressed.connect(_step_character.bind(-1))
-	var right := _add_identity_card("neighbor_next", "sky_side", right_rect, next_id, 1, false)
+	var right := _add_identity_card("neighbor_next", "rose_side", right_rect, next_id, 1, false)
 	right.pressed.connect(_step_character.bind(1))
-	var center := _add_identity_card("char_" + _char_id, "sky_hero", center_rect, _char_id, 0, true)
+	var center := _add_identity_card("char_" + _char_id, "rose_hero", center_rect, _char_id, 0, true)
 	center.selected = true
 	center.pressed.connect(_on_next_pressed)
 	_char_buttons[_char_id] = center
@@ -388,15 +408,15 @@ func _build_identity_step() -> void:
 		for i in outfit_ids.size():
 			var outfit_id: String = outfit_ids[i]
 			var label := String(Profiles.outfit(_char_id, outfit_id).label)
-			var chip := _add_button("outfit_%s" % outfit_id, "sky_pill",
+			var chip := _add_button("outfit_%s" % outfit_id, "rose_pill",
 				Rect2(px, py, widths[i], pill_h), {"text": label}, "outfit_" + outfit_id)
 			chip.selected = outfit_id == _outfit_id
 			chip.pressed.connect(_on_outfit_pressed.bind(outfit_id))
 			_outfit_buttons[outfit_id] = chip
 			px += widths[i] + pill_gap
-	var back := _add_button("step_back", "sky_secondary", IDENTITY_BACK_RECT, {"text": "返回"})
+	var back := _add_button("step_back", "rose_secondary", IDENTITY_BACK_RECT, {"text": "返回"})
 	back.pressed.connect(_on_back_pressed)
-	var next := _add_button("bottom_next", "sky_primary", IDENTITY_NEXT_RECT, {"text": "下一步"})
+	var next := _add_button("bottom_next", "rose_primary", IDENTITY_NEXT_RECT, {"text": "下一步"})
 	next.pressed.connect(_on_next_pressed)
 	_controls["focus_default"] = next
 	_wire_identity_focus()
@@ -456,8 +476,9 @@ func _wire_identity_focus() -> void:
 
 
 func _build_nickname_step() -> void:
+	_add_rose_backdrop()
 	# 左侧沿用「选择主角」的当前主角卡，仅作展示，不占焦点。
-	var preview := _add_button("nick_preview", "sky_hero", NICK_PREVIEW_RECT, {
+	var preview := _add_button("nick_preview", "rose_hero", NICK_PREVIEW_RECT, {
 		"texture": _character_texture(_char_id, _outfit_for(_char_id)),
 		"label": String(Profiles.character(_char_id).name), "direction": 0,
 	}, "", false)
@@ -476,14 +497,14 @@ func _build_nickname_step() -> void:
 	_nick_edit.caret_blink = true
 	_nick_edit.add_theme_font_override("font", Look.font(2))
 	_nick_edit.add_theme_font_size_override("font_size", 28)
-	_nick_edit.add_theme_color_override("font_color", Paint.SKY_INK)
-	_nick_edit.add_theme_color_override("font_selected_color", Paint.SKY_INK)
-	_nick_edit.add_theme_color_override("font_placeholder_color", Color("#86A2BC"))
-	_nick_edit.add_theme_color_override("caret_color", Paint.SKY_ACCENT)
-	_nick_edit.add_theme_color_override("selection_color", Color(0.09, 0.47, 0.9, 0.22))
-	var normal := _nickname_field_style(Paint.SKY_PLATE_TOP, Paint.SKY_CARD_EDGE, 2)
-	var focused := _nickname_field_style(Color.WHITE, Paint.SKY_ACCENT, 2)
-	focused.shadow_color = Color(0.09, 0.47, 0.9, 0.20)
+	_nick_edit.add_theme_color_override("font_color", Paint.ROSE_INK)
+	_nick_edit.add_theme_color_override("font_selected_color", Paint.ROSE_INK)
+	_nick_edit.add_theme_color_override("font_placeholder_color", Paint.ROSE_MUTED)
+	_nick_edit.add_theme_color_override("caret_color", Paint.ROSE_ACCENT)
+	_nick_edit.add_theme_color_override("selection_color", Color(0.84, 0.11, 0.24, 0.22))
+	var normal := _nickname_field_style(Paint.ROSE_PLATE_TOP, Paint.ROSE_CARD_EDGE, 2)
+	var focused := _nickname_field_style(Color.WHITE, Paint.ROSE_ACCENT, 2)
+	focused.shadow_color = Color(0.24, 0.02, 0.05, 0.22)
 	focused.shadow_size = 5
 	_nick_edit.add_theme_stylebox_override("normal", normal)
 	_nick_edit.add_theme_stylebox_override("focus", focused)
@@ -495,14 +516,14 @@ func _build_nickname_step() -> void:
 	_controls["nick_input"] = _nick_edit
 	_nick_error = _nickname_error(_nickname)
 	# 底栏与选角页同一位置：创建时「上一步／下一步」，编辑资料时「取消／上一步／保存」。
-	var next := _add_button("bottom_next", "sky_primary", IDENTITY_NEXT_RECT,
+	var next := _add_button("bottom_next", "rose_primary", IDENTITY_NEXT_RECT,
 		{"text": "保存" if mode == "profile" else "下一步"})
 	next.pressed.connect(_on_next_pressed)
-	var back := _add_button("bottom_back", "sky_secondary", IDENTITY_BACK_RECT, {"text": "上一步"})
+	var back := _add_button("bottom_back", "rose_secondary", IDENTITY_BACK_RECT, {"text": "上一步"})
 	back.pressed.connect(_on_back_pressed)
 	var ordered: Array = [_nick_edit, back]
 	if mode == "profile":
-		var cancel := _add_button("bottom_cancel", "sky_secondary", PROFILE_BACK_RECT, {"text": "取消"})
+		var cancel := _add_button("bottom_cancel", "rose_secondary", PROFILE_BACK_RECT, {"text": "取消"})
 		cancel.pressed.connect(func(): cancelled.emit())
 		ordered.append(cancel)
 		ordered.append(next)
@@ -1462,7 +1483,8 @@ func _refresh_team_ui() -> void:
 			}
 			slot.selected = i == _active_slot
 			slot.disabled = false
-			slot.tooltip_text = "%s  %s" % [String(species.get("name", "")), ability_label]
+			slot.tooltip_text = "%s  %s  %s" % [
+				String(species.get("name", "")), ability_label, Gender.summary_for(runtime)]
 		else:
 			slot.payload = {"empty": true, "index": str(i + 1)}
 			slot.selected = false
@@ -1960,21 +1982,23 @@ func _report_stats(ind: Dictionary) -> Array[int]:
 
 # ── 绘制 ────────────────────────────────────────────────
 func _draw() -> void:
-	var w := maxf(size.x, CANVAS.x)
-	var h := maxf(size.y, CANVAS.y)
-	draw_rect(Rect2(0, 0, w, h), Look.BG)
 	if not _report_save.is_empty():
+		var rw := maxf(size.x, CANVAS.x)
+		var rh := maxf(size.y, CANVAS.y)
+		draw_rect(Rect2(0, 0, rw, rh), Look.BG)
 		_paint_report()
 		_paint_notice()
 		return
-	if _step == 0 or _step == 1:
-		_paint_identity_backdrop(w, h)
-	_paint_topbar()
 	if _step == 0:
+		# 背景由 show_behind_parent 的 RoseBackdrop 着色器绘制；这里只画标题。
 		_paint_identity()
 	elif _step == 1:
 		_paint_nickname()
-	elif _step == 2:
+	else:
+		var w := maxf(size.x, CANVAS.x)
+		var h := maxf(size.y, CANVAS.y)
+		draw_rect(Rect2(0, 0, w, h), Look.BG)
+		_paint_topbar()
 		_paint_team()
 	_paint_notice()
 
@@ -1983,48 +2007,20 @@ func _paint_topbar() -> void:
 	pass
 
 
-## 沿用旧选人页的晴空浅色背景：天空蓝渐变、白色斜向光带、点阵与四枚低透明色圆。
-func _paint_identity_backdrop(w: float, h: float) -> void:
-	for i in 64:
-		var t := float(i) / 63.0
-		draw_rect(Rect2(0, h * float(i) / 64.0, w, h / 64.0 + 1.0),
-			Paint.SKY_TOP.lerp(Paint.SKY_BOTTOM, t))
-	var drift := w * 0.42
-	draw_colored_polygon(PackedVector2Array([Vector2(w * 0.56, 0), Vector2(w * 0.72, 0),
-		Vector2(w * 0.72 - drift, h), Vector2(w * 0.56 - drift, h)]), Color(1, 1, 1, 0.11))
-	draw_colored_polygon(PackedVector2Array([Vector2(w * 0.81, 0), Vector2(w * 0.89, 0),
-		Vector2(w * 0.89 - drift, h), Vector2(w * 0.81 - drift, h)]), Color(1, 1, 1, 0.08))
-	draw_colored_polygon(PackedVector2Array([Vector2(w * 0.21, 0), Vector2(w * 0.27, 0),
-		Vector2(w * 0.27 - drift, h), Vector2(w * 0.21 - drift, h)]), Color(1, 1, 1, 0.07))
-	draw_circle(Vector2(w * 0.09, h * 0.25), 72.0, Color(1.0, 0.86, 0.42, 0.34))
-	draw_circle(Vector2(w * 0.915, h * 0.18), 46.0, Color(1.0, 0.62, 0.75, 0.36))
-	draw_circle(Vector2(w * 0.94, h * 0.80), 84.0, Color(0.45, 0.91, 0.76, 0.38))
-	draw_circle(Vector2(w * 0.07, h * 0.85), 62.0, Color(0.68, 0.64, 1.0, 0.30))
-	draw_circle(Vector2(w * 0.5, h * 0.47), 248.0, Color(1, 1, 1, 0.15))
-	for gy in 23:
-		for gx in 33:
-			var dot := Vector2(14.0 + gx * 28.0 + (14.0 if gy % 2 == 1 else 0.0), 16.0 + gy * 28.0)
-			if dot.x < w and dot.y < h:
-				draw_rect(Rect2(dot.x, dot.y, 2.0, 2.0), Color(1, 1, 1, 0.32))
-	for i in 20:
-		var t2 := float(i + 1) / 20.0
-		draw_rect(Rect2(0, h - 132.0 + float(i) * 6.6, w, 7.0), Color(1, 1, 1, 0.32 * t2))
-
-
 func _paint_identity() -> void:
 	# 卡片、名字与造型都由 PosterButton 绘制；这里只留页题与短下划线。
-	Look.draw_text(self, 74.0, 62.0, "选择主角", 32, Paint.SKY_INK, 2)
-	Look.surface(self, Rect2(74, 74, 46, 5), Paint.SKY_ACCENT, Color.TRANSPARENT, 2, 0)
+	Look.draw_text(self, 74.0, 62.0, "选择主角", 32, Paint.ROSE_PAPER, 2)
+	Look.surface(self, Rect2(74, 74, 46, 5), Paint.CRIMSON_LIGHT, Color.TRANSPARENT, 2, 0)
 
 
 func _paint_nickname() -> void:
 	# 页题与选角页同一位置、同一字号与短下划线。
-	Look.draw_text(self, 74.0, 62.0, "设置昵称", 32, Paint.SKY_INK, 2)
-	Look.surface(self, Rect2(74, 74, 46, 5), Paint.SKY_ACCENT, Color.TRANSPARENT, 2, 0)
+	Look.draw_text(self, 74.0, 62.0, "设置昵称", 32, Paint.ROSE_PAPER, 2)
+	Look.surface(self, Rect2(74, 74, 46, 5), Paint.CRIMSON_LIGHT, Color.TRANSPARENT, 2, 0)
 	# 右侧白卡（左侧展示卡由昵称步骤的 PosterButton 绘制）。
 	var card := NICK_CARD_RECT
-	var box := Kit.box(Paint.SKY_CARD, Paint.SKY_CARD_EDGE, 20, 2)
-	box.shadow_color = Paint.SKY_SIDE_SHADOW
+	var box := Kit.box(Paint.ROSE_CARD, Paint.ROSE_CARD_EDGE, 20, 2)
+	box.shadow_color = Paint.ROSE_SIDE_SHADOW
 	box.shadow_size = 8
 	box.shadow_offset = Vector2(0, 5)
 	draw_style_box(box, card)
@@ -2032,9 +2028,9 @@ func _paint_nickname() -> void:
 	var text_y := NICK_FIELD_RECT.end.y + 30.0
 	var warning := not _nick_error.is_empty()
 	Look.draw_text_right(self, card.end.x - 32.0, text_y, "%d / 10" % _nickname.length(), 15,
-		Color("#C23B3B") if warning else Paint.SKY_MUTED, 1)
+		Paint.ROSE_ACCENT_DARK if warning else Paint.ROSE_MUTED, 1)
 	if warning:
-		Look.draw_text(self, card.position.x + 32.0, text_y, _nick_error, 15, Color("#C23B3B"), 1)
+		Look.draw_text(self, card.position.x + 32.0, text_y, _nick_error, 15, Paint.ROSE_ACCENT_DARK, 1)
 
 
 func _paint_team() -> void:
@@ -2065,7 +2061,8 @@ func _paint_team() -> void:
 		var draw_size := Vector2(portrait_tex.get_width(), portrait_tex.get_height()) * scale
 		draw_texture_rect(portrait_tex, Rect2(portrait_rect.position + (portrait_rect.size - draw_size) * 0.5, draw_size), false)
 	Look.draw_text(self, 640.0, 102.0, String(species.name), 24, Look.INK, 2)
-	Look.draw_text(self, 640.0, 126.0, "Lv.50  %s  %s" % ["%04d" % runtime, Catalog.region_of(runtime)], 12, Look.MUTED, 1)
+	Look.draw_text(self, 640.0, 126.0, "Lv.50  %s  %s  %s" % [
+		"%04d" % runtime, Catalog.region_of(runtime), Gender.summary_for(runtime)], 12, Look.MUTED, 1)
 	# 属性徽标
 	var tx := 640.0
 	for type_id: Variant in species.get("types", []):
@@ -2173,7 +2170,7 @@ func _paint_report() -> void:
 	Look.draw_border_rect(self, Rect2(20, 64, 278, 556), Look.LINE, 1.0)
 	draw_rect(Rect2(20, 64, 4, 556), Look.GOLD)
 	Look.draw_text(self, 36.0, 92.0, "伙伴报告", 22, Look.INK, 2)
-	Look.draw_text(self, 36.0, 112.0, "点击任一伙伴查看性格、个体值与六维", 11, Look.MUTED, 0)
+	Look.draw_text(self, 36.0, 112.0, "点击任一伙伴查看性格、性别、个体值与六维", 11, Look.MUTED, 0)
 	for i in _report_buttons.size():
 		var button: Button = _report_buttons[i]
 		button.selected = String(order[i]) == _report_uid
@@ -2192,7 +2189,8 @@ func _paint_report() -> void:
 	draw_rect(Rect2(detail.position.x, detail.position.y, 4, detail.size.y), Look.ORANGE)
 	var portrait := MemberAssets.portrait_texture(runtime)
 	Look.draw_text(self, 338.0, 104.0, name, 28, Look.INK, 2)
-	Look.draw_text(self, 338.0, 130.0, "Lv.%d  %s  训练家 %s" % [int(ind.level), Catalog.region_of(runtime), nick], 13, Look.GOLD_SOFT, 1)
+	Look.draw_text(self, 338.0, 130.0, "Lv.%d  %s  %s  训练家 %s" % [
+		int(ind.level), Gender.label(ind.get("gender", "")), Catalog.region_of(runtime), nick], 13, Look.GOLD_SOFT, 1)
 	# 对照大立绘（立绘纹理首帧）或头像
 	var sprite_path := MemberAssets.sprite_path(runtime)
 	if not sprite_path.is_empty():
@@ -2262,8 +2260,8 @@ func _paint_notice() -> void:
 	var width := maxf(220.0, Look.text_size(_notice, 14, 2).x + 44.0)
 	if _step <= 1 and _report_save.is_empty():
 		var toast := Rect2(roundf(CANVAS.x * 0.5 - width * 0.5), 20.0, width, 34.0)
-		Look.surface(self, toast, Paint.SKY_CARD, Paint.SKY_ACCENT, 17, 2)
-		Look.draw_text_centered(self, toast, _notice, 14, Paint.SKY_INK, 2)
+		Look.surface(self, toast, Paint.ROSE_CARD, Paint.ROSE_ACCENT, 17, 2)
+		Look.draw_text_centered(self, toast, _notice, 14, Paint.ROSE_INK, 2)
 		return
 	var rect := Rect2(roundf(CANVAS.x * 0.5 - width * 0.5), 64.0, width, 34.0)
 	draw_rect(rect, Color("#2A1A24"))

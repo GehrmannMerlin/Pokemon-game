@@ -2,6 +2,7 @@ extends RefCounted
 ## Timers advance only while active. Negative duration means until cured/withdrawn.
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
 const C = preload("res://scripts/playtest/conditional_abilities.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const MAJOR := ["灼伤","中毒","剧毒","麻痹","睡眠","冰冻"]
 const HARD := ["睡眠","冰冻"]
 const DURATIONS := {"畏缩":30,"瞌睡":600,"灭亡之歌":1800,"挑衅":900,"定身法":900,
@@ -116,7 +117,7 @@ static func apply(b, f, key: String, source, frames := 0, reflected := false, di
 		"恶梦":
 			if f.major != "睡眠": return false
 		"着迷":
-			if f.battle_gender == "" or source.battle_gender == "" or f.battle_gender == source.battle_gender: return false
+			if not Gender.opposites(f.battle_gender, source.battle_gender): return false
 		"混乱":
 			frames = b.condition_rng.randi_range(360,720)
 		"畏缩":
@@ -399,6 +400,8 @@ static func queue_hit(b,s,t,m: Dictionary,cast: Dictionary, hit_context: Diction
 	if defense != 19 and s.ability_id == 143 and rng.randi_range(1,100) <= 30:
 		b._pending_markers.append({"fighter":t,"source":s,"marker":"中毒","move":m,"cast_id":held_cast_id,"hit_id":held_hit_id,"passive":s})
 	if b.fighters.has(s) and t.ability_id in CONTACT_PASSIVES:
+		if CONTACT_PASSIVES[t.ability_id] == "着迷" and not Gender.opposites(s.battle_gender, t.battle_gender):
+			return
 		var roll := rng.randi_range(1,100)
 		if roll <= 30:
 			key = CONTACT_PASSIVES[t.ability_id]

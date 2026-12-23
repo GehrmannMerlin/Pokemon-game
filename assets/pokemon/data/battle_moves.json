@@ -1473,10 +1473,11 @@
    "kind": "status",
    "windup": 0.24,
    "recovery": 0.18,
-   "stamina": 8.0,
-   "ailment": "着迷",
-   "reflectable": true,
-   "effect_text": "使目标陷入着迷。"
+    "stamina": 8.0,
+    "ailment": "着迷",
+    "reflectable": true,
+    "bypass_substitute": true,
+    "effect_text": "只有异性目标会陷入着迷；同性、无性别或免疫时失败。可穿过替身。"
   },
   "sleep_talk": {
    "official_move_id": 214,

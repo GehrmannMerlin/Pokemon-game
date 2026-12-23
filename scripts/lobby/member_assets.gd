@@ -68,5 +68,7 @@ static func member_view(uid: String, individual: Dictionary) -> Dictionary:
 		"ability_id": int(individual.get("ability_id", 0)),
 		"ability_label": String(individual.get("ability_label", "")),
 		"ability_slot": String(individual.get("ability_slot", "")),
+		"gender": String(individual.get("gender", "")),
+		"gender_status": String(individual.get("gender_status", "")),
 		"nature": String(individual.get("nature", "hardy")),
 	}

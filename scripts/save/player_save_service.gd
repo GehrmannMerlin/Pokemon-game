@@ -9,6 +9,7 @@ const Catalog = preload("res://scripts/save/initial_catalog.gd")
 const Profiles = preload("res://scripts/save/trainer_profiles.gd")
 const Roster = preload("res://scripts/playtest/roster.gd")
 const Training = preload("res://scripts/training_stats.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 
 const SCHEMA_VERSION := 1
 const GENERATION_VERSION := 1
@@ -344,11 +345,19 @@ static func _validate_individual(key: String, raw: Variant, trainer_id: String) 
 		return {"ok": false, "message": "努力值总和超过上限"}
 	ind["ivs"] = ind.ivs.duplicate()
 	ind["evs"] = evs_raw.duplicate()
-	var gender := String(ind.get("gender", ""))
-	if not gender in ["", "♂", "♀"]:
-		return {"ok": false, "message": "性别值无效"}
-	var gender_status := String(ind.get("gender_status", "pending_review"))
-	if not gender_status in ["confirmed", "pending_review"]:
+	var gender := Gender.canonical(ind.get("gender", null))
+	var gender_status := String(ind.get("gender_status", ""))
+	if gender_status == Gender.STATUS_CONFIRMED:
+		if not Gender.is_valid_for(runtime, gender):
+			return {"ok": false, "message": "精灵性别与种族资料不符"}
+	elif gender_status.is_empty() or gender_status == Gender.STATUS_PENDING \
+			or not ind.has("gender") or not ind.has("gender_status"):
+		# 旧档的未收录种族或更早版本记录：按 UID 的稳定摘要补齐，随后转成已确认。
+		gender = Gender.repair_legacy(runtime, key, gender)
+		if not Gender.is_valid_for(runtime, gender):
+			return {"ok": false, "message": "该种族的性别资料无法补全"}
+		gender_status = Gender.STATUS_CONFIRMED
+	else:
 		return {"ok": false, "message": "性别核对状态无效"}
 	ind["gender"] = gender
 	ind["gender_status"] = gender_status
@@ -797,7 +806,7 @@ func _generate_individuals(claim: Dictionary, sequence: Array = []) -> Array[Dic
 		var ivs: Array[int] = []
 		for stat_index in 6:
 			ivs.append(next_value.call(0, 31))
-		var gender := Catalog.roll_gender(runtime, gender_rng)
+		var gender := Gender.roll(runtime, gender_rng)
 		var uid := String(member.uid)
 		var requested_equipped: Variant = member.get("equipped", null)
 		if requested_equipped == null:

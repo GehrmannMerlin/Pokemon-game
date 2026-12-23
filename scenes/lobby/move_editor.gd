@@ -172,7 +172,7 @@ func _build_ui() -> void:
 		slot.pressed.connect(_on_slot_pressed.bind(index))
 		add_child(slot)
 		_slot_buttons.append(slot)
-	_cancel_button = _make_action("MoveCancel", "取消", Vector2(604.0, SLOT_Y), Vector2(108.0, 42.0), "move_secondary", _attempt_close)
+	_cancel_button = _make_action("MoveCancel", "取消", Vector2(604.0, SLOT_Y), Vector2(108.0, 42.0), "move_primary", _attempt_close)
 	_save_button = _make_action("MoveSave", "保存配招", Vector2(724.0, SLOT_Y), Vector2(136.0, 42.0), "move_primary", _save)
 
 

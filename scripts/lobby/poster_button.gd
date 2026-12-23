@@ -7,7 +7,7 @@ const Paint = preload("res://scripts/lobby/lobby_palette.gd")
 const Finish = preload("res://scripts/lobby/lobby_finish.gd")
 const TypeArt = preload("res://scripts/playtest/type_art.gd")
 const Kit = preload("res://scripts/ui/ui_kit.gd")
-static var _sky_boxes: Dictionary = {}
+static var _rose_boxes: Dictionary = {}
 
 var variant := "primary"
 var payload: Dictionary = {}
@@ -100,16 +100,16 @@ func _draw() -> void:
 			_draw_move_chip(hover, focus, _sink())
 		"move_slot":
 			_draw_move_slot(hover, focus, _sink())
-		"sky_hero":
-			_draw_sky_hero(hover, focus, _sink())
-		"sky_side":
-			_draw_sky_side(hover, focus, _sink())
-		"sky_pill":
-			_draw_sky_pill(hover, focus, _sink())
-		"sky_primary":
-			_draw_sky_action(hover, focus, _sink(), true)
-		"sky_secondary":
-			_draw_sky_action(hover, focus, _sink(), false)
+		"rose_hero":
+			_draw_rose_hero(hover, focus, _sink())
+		"rose_side":
+			_draw_rose_side(hover, focus, _sink())
+		"rose_pill":
+			_draw_rose_pill(hover, focus, _sink())
+		"rose_primary":
+			_draw_rose_action(hover, focus, _sink(), true)
+		"rose_secondary":
+			_draw_rose_action(hover, focus, _sink(), false)
 		_:
 			draw_rect(Rect2(Vector2.ZERO, size), Look.PANEL)
 
@@ -164,11 +164,7 @@ func _draw_move_action(hover: bool, focus: bool, sink: float, primary: bool) -> 
 
 func _draw_move_chip(hover: bool, focus: bool, sink: float) -> void:
 	var text_h := size.y - 2.0
-	var top := Paint.SELECTED_HOVER if selected else (Paint.METAL_HIGH if hover else Paint.OPTION_HOVER_TOP)
-	var bottom := Paint.SELECTED if selected else (Paint.METAL_LOW if hover else Paint.OPTION_HOVER_BOTTOM)
-	var edge := Paint.FOCUS if focus else (Paint.SELECTED_EDGE if selected else Paint.LINE)
-	Finish.beveled(self, Rect2(0.0, sink, size.x, text_h - sink), 9, top, bottom, edge,
-		2 if focus else 1, 0.18 if (selected or hover) else 0.12, 2.0)
+	_draw_blue_plate(hover, focus or selected, sink, 9.0)
 	var label := String(payload.get("text", ""))
 	var icon_type := String(payload.get("type_icon", ""))
 	var caret := bool(payload.get("caret", false))
@@ -197,7 +193,7 @@ func _draw_move_chip(hover: bool, focus: bool, sink: float) -> void:
 
 
 func _draw_move_slot(hover: bool, focus: bool, sink: float) -> void:
-	_draw_blue_plate(hover, focus, sink, 9.0, not selected)
+	_draw_blue_plate(hover, focus or selected, sink, 9.0)
 	var text_h := size.y - 3.0
 	var label := String(payload.get("text", ""))
 	var icon_type := String(payload.get("type_icon", ""))
@@ -472,67 +468,70 @@ func _draw_step(focus: bool) -> void:
 	Look.draw_text_left_v(self, 42.0, rect, label, 14, Look.GOLD_SOFT if active else (Look.INK if done else Look.MUTED), 2)
 
 
-# ── 选择主角：晴空浅色三卡轮播 ─────────────────────────────
-func _sky_box(fill: Color, edge: Color, radius: int, border: int,
+# ── 选择主角：绯红纸影三卡轮播 ─────────────────────────────
+func _rose_box(fill: Color, edge: Color, radius: int, border: int,
 		shadow: Color = Color(0.0, 0.0, 0.0, 0.0), shadow_size: int = 0,
 		shadow_offset: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	var key := [fill, edge, radius, border, shadow, shadow_size, shadow_offset]
-	if not _sky_boxes.has(key):
+	if not _rose_boxes.has(key):
 		var box := Kit.box(fill, edge, radius, border)
 		box.shadow_color = shadow
 		box.shadow_size = shadow_size
 		box.shadow_offset = shadow_offset
-		_sky_boxes[key] = box
-	return _sky_boxes[key]
+		_rose_boxes[key] = box
+	return _rose_boxes[key]
 
 
-## 中间的当前主角：白卡、宝可梦蓝描边、浅蓝站台与脚下投影。
-func _draw_sky_hero(hover: bool, focus: bool, sink: float) -> void:
+## 中间的当前主角：暖白卡、绯红描边、淡紫站台与脚下投影。
+func _draw_rose_hero(hover: bool, focus: bool, sink: float) -> void:
 	var w := size.x
 	var h := size.y
 	var oy := sink
-	draw_style_box(_sky_box(Paint.SKY_CARD, Paint.SKY_ACCENT, 20, 3,
-		Paint.SKY_CARD_SHADOW, 10, Vector2(0, 6)), Rect2(0, oy, w, h))
+	draw_style_box(_rose_box(Paint.ROSE_CARD, Paint.ROSE_ACCENT, 20, 3,
+		Paint.ROSE_CARD_SHADOW, 10, Vector2(0, 6)), Rect2(0, oy, w, h))
+	# 选中框：亮红内描边 + 常驻浅金外环；焦点落在胶囊上时仍能看清当前选中。
+	Look.surface(self, Rect2(-4, oy - 4, w + 8, h + 8), Color.TRANSPARENT, Paint.ROSE_FOCUS, 24, 2)
 	if focus:
-		Look.surface(self, Rect2(-4, oy - 4, w + 8, h + 8), Color.TRANSPARENT, Paint.SKY_FOCUS, 24, 2)
+		Look.surface(self, Rect2(-7, oy - 7, w + 14, h + 14), Color.TRANSPARENT,
+			Color(1.0, 0.9, 0.64, 0.55), 27, 2)
 	var plate := Rect2(12, oy + 12, w - 24, 274)
-	Finish.gradient_round(self, plate, 14, Paint.SKY_PLATE_TOP, Paint.SKY_PLATE_BOTTOM)
+	Finish.gradient_round(self, plate, 14, Paint.ROSE_PLATE_TOP, Paint.ROSE_PLATE_BOTTOM)
 	draw_circle(plate.position + Vector2(plate.size.x * 0.5, 134), 98, Color(1, 1, 1, 0.42))
-	Look.draw_ellipse(self, Vector2(w * 0.5, plate.position.y + 252), 68, 11, Color(0.28, 0.52, 0.74, 0.30))
+	Look.draw_ellipse(self, Vector2(w * 0.5, plate.position.y + 252), 68, 11, Color(0.32, 0.22, 0.44, 0.28))
 	var tex: Texture2D = payload.get("texture")
 	if tex != null:
 		var draw_size := Vector2(tex.get_width(), tex.get_height()) * 3.0
 		draw_texture_rect(tex, Rect2((w - draw_size.x) * 0.5, plate.position.y + 18,
 			draw_size.x, draw_size.y), false)
 	Look.draw_text_centered(self, Rect2(0, oy + 286, w, 92), String(payload.get("label", "")), 30,
-		Paint.SKY_INK, 2)
+		Paint.ROSE_INK, 2)
 
 
 ## 左右相邻主角：略小的白卡，外侧圆钮提示可点击切换。
-func _draw_sky_side(hover: bool, focus: bool, sink: float) -> void:
+func _draw_rose_side(hover: bool, focus: bool, sink: float) -> void:
 	var w := size.x
 	var h := size.y
 	var direction := int(payload.get("direction", 1))
 	var oy := sink + (-3.0 if hover and not disabled else 0.0)
-	draw_style_box(_sky_box(Paint.SKY_CARD if hover else Paint.SKY_SIDE_FILL,
-		Paint.SKY_ACCENT if hover else Paint.SKY_CARD_EDGE, 18, 2,
-		Paint.SKY_SIDE_SHADOW, 7, Vector2(0, 5)), Rect2(0, oy, w, h))
+	draw_style_box(_rose_box(Paint.ROSE_CARD if hover else Paint.ROSE_SIDE_FILL,
+		Paint.ROSE_ACCENT if hover else Paint.ROSE_CARD_EDGE, 18, 2,
+		Paint.ROSE_SIDE_SHADOW, 7, Vector2(0, 5)), Rect2(0, oy, w, h))
 	var plate := Rect2(10, oy + 10, w - 20, 232)
-	Finish.gradient_round(self, plate, 12, Paint.SKY_SIDE_PLATE_TOP, Paint.SKY_SIDE_PLATE_BOTTOM)
+	Finish.gradient_round(self, plate, 12, Paint.ROSE_SIDE_PLATE_TOP, Paint.ROSE_SIDE_PLATE_BOTTOM)
 	draw_circle(plate.position + Vector2(plate.size.x * 0.5, 112), 82, Color(1, 1, 1, 0.40))
-	Look.draw_ellipse(self, Vector2(w * 0.5, plate.position.y + 214), 55, 9, Color(0.28, 0.52, 0.74, 0.24))
+	Look.draw_ellipse(self, Vector2(w * 0.5, plate.position.y + 214), 55, 9, Color(0.32, 0.22, 0.44, 0.22))
 	var tex: Texture2D = payload.get("texture")
 	if tex != null:
 		var draw_size := Vector2(tex.get_width(), tex.get_height()) * 2.0
 		draw_texture_rect(tex, Rect2((w - draw_size.x) * 0.5, plate.position.y + 30,
 			draw_size.x, draw_size.y), false)
 	Look.draw_text_centered(self, Rect2(0, oy + 244, w, 86), String(payload.get("label", "")), 20,
-		Paint.SKY_SIDE_INK, 2)
+		Paint.ROSE_SIDE_INK, 2)
 	var bubble := Vector2(30.0 if direction < 0 else w - 30.0, plate.position.y + plate.size.y * 0.5)
 	Look.surface(self, Rect2(bubble.x - 15, bubble.y - 15, 30, 30),
-		Paint.SKY_ACCENT if hover else Color("#FFFFFF"),
-		Paint.SKY_ACCENT if hover else Paint.SKY_CARD_EDGE, 15, 2)
-	var ink := Color.WHITE if hover else Paint.SKY_ACCENT
+		Paint.ROSE_ACCENT if hover else Color("#FFFFFF"),
+		Paint.ROSE_ACCENT if hover else Paint.ROSE_CARD_EDGE, 15, 2)
+	var ink := Color.WHITE if hover else Paint.ROSE_ACCENT
 	var pts := PackedVector2Array()
 	if direction < 0:
 		pts = PackedVector2Array([bubble + Vector2(4, -6), bubble + Vector2(-3, 0), bubble + Vector2(4, 6)])
@@ -541,66 +540,66 @@ func _draw_sky_side(hover: bool, focus: bool, sink: float) -> void:
 	draw_polyline(pts, ink, 2.5, true)
 
 
-## 同角色造型胶囊：选中为宝可梦蓝实底白字。
-func _draw_sky_pill(hover: bool, focus: bool, sink: float) -> void:
+## 同角色造型胶囊：选中为绯红实底白字。
+func _draw_rose_pill(hover: bool, focus: bool, sink: float) -> void:
 	var w := size.x
 	var h := size.y
 	var oy := sink
 	var radius := int(h * 0.5)
 	var rect := Rect2(0, oy, w, h)
-	var fill := Paint.SKY_CARD
-	var edge := Paint.SKY_CARD_EDGE
-	var ink := Paint.SKY_INK
+	var fill := Paint.ROSE_CARD
+	var edge := Paint.ROSE_CARD_EDGE
+	var ink := Paint.ROSE_INK
 	if selected:
-		fill = Color("#2C86EE") if hover else Paint.SKY_ACCENT
-		edge = Paint.SKY_ACCENT_DARK
+		fill = Paint.ROSE_ACCENT_HOVER if hover else Paint.ROSE_ACCENT
+		edge = Paint.ROSE_ACCENT_DARK
 		ink = Color.WHITE
 	elif hover:
-		fill = Paint.SKY_ACCENT_SOFT
-		edge = Paint.SKY_ACCENT
-		ink = Paint.SKY_ACCENT_DARK
-	Look.surface(self, Rect2(0, oy + 2, w, h - 2), Paint.SKY_PILL_SHADOW, Color.TRANSPARENT, radius, 0)
+		fill = Paint.ROSE_ACCENT_SOFT
+		edge = Paint.ROSE_ACCENT
+		ink = Paint.ROSE_ACCENT_DARK
+	Look.surface(self, Rect2(0, oy + 2, w, h - 2), Paint.ROSE_PILL_SHADOW, Color.TRANSPARENT, radius, 0)
 	Look.surface(self, rect, fill, edge, radius, 2 if selected else 1)
 	if focus:
-		Look.surface(self, Rect2(-3, oy - 3, w + 6, h + 6), Color.TRANSPARENT, Paint.SKY_FOCUS, radius + 3, 2)
+		Look.surface(self, Rect2(-3, oy - 3, w + 6, h + 6), Color.TRANSPARENT, Paint.ROSE_FOCUS, radius + 3, 2)
 	Look.draw_text_centered(self, rect, String(payload.get("text", "")), 15, ink, 2)
 
 
-## 底栏返回（白卡描边）与下一步（亮绿主按钮）。
-func _draw_sky_action(hover: bool, focus: bool, sink: float, primary: bool) -> void:
+## 底栏返回（暖白卡、暗红描边）与下一步（绯红主按钮）。
+func _draw_rose_action(hover: bool, focus: bool, sink: float, primary: bool) -> void:
 	var w := size.x
 	var h := size.y
 	var radius := 14
 	var oy := sink
 	var label := String(payload.get("text", ""))
 	if disabled:
-		Look.surface(self, Rect2(0, oy + 3, w, h - 3), Color("#B9C9DA"), Color.TRANSPARENT, radius, 0)
-		Look.surface(self, Rect2(0, oy, w, h - 3), Color("#EDF4FA"), Color("#C5D6E6"), radius, 2)
-		Look.draw_text_centered(self, Rect2(0, oy, w, h - 3), label, 17, Color("#8298AE"), 2)
+		Look.surface(self, Rect2(0, oy + 3, w, h - 3), Color("#8C3848"), Color.TRANSPARENT, radius, 0)
+		Look.surface(self, Rect2(0, oy, w, h - 3), Color("#F4E3E7"), Color("#DDC1C9"), radius, 2)
+		Look.draw_text_centered(self, Rect2(0, oy, w, h - 3), label, 17, Color("#9B7F88"), 2)
 		return
 	if primary:
-		var top := Paint.SKY_GO_TOP
-		var bottom := Paint.SKY_GO
+		var top := Paint.ROSE_PRIMARY_TOP
+		var bottom := Paint.ROSE_PRIMARY
 		if hover:
-			top = top.lightened(0.08)
-			bottom = bottom.lightened(0.05)
+			top = Color("#DD2D4A")
+			bottom = Paint.ROSE_PRIMARY_TOP
 		if is_pressed():
 			top = top.darkened(0.08)
 			bottom = bottom.darkened(0.09)
-		Look.surface(self, Rect2(0, oy + 5, w, h - 3), Color(0.05, 0.24, 0.10, 0.22),
+		Look.surface(self, Rect2(0, oy + 5, w, h - 3), Color(0.15, 0.01, 0.03, 0.32),
 			Color.TRANSPARENT, radius, 0)
-		Look.surface(self, Rect2(0, oy + 3, w, h - 3), Paint.SKY_GO_LIP, Paint.SKY_GO_EDGE, radius, 1)
+		Look.surface(self, Rect2(0, oy + 3, w, h - 3), Paint.ROSE_PRIMARY_LIP, Paint.ROSE_PRIMARY_EDGE, radius, 1)
 		Finish.gradient_round(self, Rect2(2, oy + 2, w - 4, h - 8), radius - 2, top, bottom)
 		Look.surface(self, Rect2(13, oy + 4, w - 26, 2), Color(1, 1, 1, 0.32), Color.TRANSPARENT, 1, 0)
 		Look.draw_text_centered(self, Rect2(0, oy + 1, w, h - 8), label, 18,
-			Paint.SKY_GO_EDGE, 2, false, 0.0, 2.0)
+			Paint.ROSE_PRIMARY_LIP, 2, false, 0.0, 2.0)
 		Look.draw_text_centered(self, Rect2(0, oy + 1, w, h - 8), label, 18, Color.WHITE, 2)
 	else:
-		var fill := Paint.SKY_ACCENT_SOFT if hover else Paint.SKY_CARD
-		var edge := Paint.SKY_ACCENT if hover else Paint.SKY_CARD_EDGE
-		Look.surface(self, Rect2(0, oy + 3, w, h - 3), Paint.SKY_SIDE_SHADOW, Color.TRANSPARENT, radius, 0)
+		var fill := Paint.ROSE_ACCENT_SOFT if hover else Paint.ROSE_CARD
+		var edge := Paint.ROSE_ACCENT if hover else Paint.ROSE_ACCENT_DARK
+		Look.surface(self, Rect2(0, oy + 3, w, h - 3), Paint.ROSE_SIDE_SHADOW, Color.TRANSPARENT, radius, 0)
 		Look.surface(self, Rect2(0, oy, w, h - 3), fill, edge, radius, 2)
-		Look.draw_text_centered(self, Rect2(0, oy, w, h - 3), label, 17, Paint.SKY_INK, 2)
+		Look.draw_text_centered(self, Rect2(0, oy, w, h - 3), label, 17, Paint.ROSE_INK, 2)
 	if focus:
-		Look.surface(self, Rect2(-4, oy - 4, w + 8, h + 3), Color.TRANSPARENT, Paint.SKY_FOCUS,
+		Look.surface(self, Rect2(-4, oy - 4, w + 8, h + 3), Color.TRANSPARENT, Paint.ROSE_FOCUS,
 			radius + 4, 2)

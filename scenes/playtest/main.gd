@@ -200,6 +200,7 @@ func _describe_move(move: Dictionary) -> String:
 		"青草场地": return "接地者草招式增强30%，每10秒回复最大HP的1/16，地震等威力减半。持续50秒。"
 		"精神场地": return "接地者超能力招式增强30%，免受对手先制攻击。持续50秒。"
 		"薄雾场地": return "接地者防止新异常与混乱，受到的龙属性伤害减半。持续50秒。"
+		"迷人": return "仅对异性目标有效；同性、无性别或免疫时失败。命中后对手有时无法行动，可穿过替身。"
 	match move.get("legendary_fx", ""):
 		"judgment": return "属性随携带的石板改变。锁定落点后 %d 帧降下光砾，光圈内结算一次。" % move.fall_frames
 		"origin_pulse": return "向前发射扇形扩张的水之脉冲，多束重叠时也只命中一次。"

@@ -5,7 +5,7 @@ extends RefCounted
 const Roster = preload("res://scripts/playtest/roster.gd")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
 const Training = preload("res://scripts/training_stats.gd")
-const Conditions = preload("res://scripts/playtest/conditional_abilities.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const Learnsets = preload("res://scripts/save/battle_learnsets.gd")
 
 const INITIAL_LEVEL := 50
@@ -27,24 +27,12 @@ const REGION_RANGES := [
 const STAGE_LABELS := {1: "一阶", 2: "二阶", 3: "最终"}
 const STAT_NAMES := ["HP", "物攻", "物防", "特攻", "特防", "速度"]
 
-# 现有战斗资料只在部分分支标记了性别条件。此处仅补充分支进化所需种族的可靠比例，
-# 其余未收录种族在个体中标记待核，不默认 1∶1。
-const BRANCH_GENDER_RATES := {
-	280: 4, 281: 4, 282: 3, 475: 0,
-	361: 4, 362: 4, 478: 8,
-	412: 4, 413: 8, 414: 0,
-	415: 1, 416: 8,
-	236: 0,
-}
-
 static var _built := false
 static var _by_runtime: Dictionary = {}
 static var _sorted: Array[Dictionary] = []
 static var _children: Dictionary = {}
 static var _terminal_cache: Dictionary = {}
 static var _eligibility_cache: Dictionary = {}
-static var _gender_rates: Dictionary = {}
-static var _gender_fixed: Dictionary = {}
 
 
 static func _ensure_built() -> void:
@@ -63,7 +51,6 @@ static func _ensure_built() -> void:
 		var ib := Roster.playtest_id(b)
 		return ia < ib)
 	_build_evolution_edges()
-	_build_gender_table()
 
 
 static func _build_evolution_edges() -> void:
@@ -89,22 +76,6 @@ static func _build_evolution_edges() -> void:
 			if alt > 0 and not targets.has(alt):
 				targets.append(alt)
 		_children[runtime] = targets
-
-
-static func _build_gender_table() -> void:
-	for key: int in Conditions.GENDER_GROUPS:
-		for dex: int in Conditions.GENDER_GROUPS[key]:
-			_gender_rates[dex] = key
-	for dex: int in BRANCH_GENDER_RATES:
-		_gender_rates[dex] = BRANCH_GENDER_RATES[dex]
-	for dex: int in _gender_rates:
-		var rate: int = _gender_rates[dex]
-		if rate < 0:
-			_gender_fixed[dex] = ""
-		elif rate == 0:
-			_gender_fixed[dex] = "♂"
-		elif rate >= 8:
-			_gender_fixed[dex] = "♀"
 
 
 static func runtime_ids() -> Array[int]:
@@ -468,23 +439,11 @@ static func base_stat_total(species: Dictionary) -> int:
 
 
 static func gender_profile(runtime_id: int) -> Dictionary:
-	_ensure_built()
-	if _gender_fixed.has(runtime_id):
-		return {"known": true, "fixed": _gender_fixed[runtime_id], "rate": int(_gender_rates.get(runtime_id, -1))}
-	if _gender_rates.has(runtime_id):
-		return {"known": true, "fixed": "", "rate": int(_gender_rates[runtime_id])}
-	return {"known": false, "fixed": "", "rate": -1}
+	return Gender.profile(runtime_id)
 
 
 static func roll_gender(runtime_id: int, rng: RandomNumberGenerator) -> Dictionary:
-	var profile := gender_profile(runtime_id)
-	if not bool(profile.known):
-		return {"gender": "", "status": "pending_review"}
-	if not String(profile.fixed).is_empty():
-		return {"gender": String(profile.fixed), "status": "confirmed"}
-	var rate := int(profile.rate)
-	var female := rng.randi_range(1, 8) <= rate
-	return {"gender": "♀" if female else "♂", "status": "confirmed"}
+	return Gender.roll(runtime_id, rng)
 
 
 ## 缺资料报告：统计总数、可选数与各类排除原因，并输出逐条清单。

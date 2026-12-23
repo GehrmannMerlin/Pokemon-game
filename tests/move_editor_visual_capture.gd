@@ -149,7 +149,7 @@ func _run() -> void:
 	_check(lobby != null and lobby.name == "PlayerLobby", "Report enters lobby.")
 	if lobby != null:
 		# 大厅调整编队：选中水箭龟后进入共享配招弹层，确认读回正式档顺序。
-		lobby.call("_open_adjust_modal")
+		lobby.call("_open_party_page")
 		await process_frame
 		var adjust_button: Button = lobby.find_child("AdjustMoves", true, false)
 		_check(adjust_button != null, "Lobby adjust modal exposes 调整招式.")
@@ -165,7 +165,7 @@ func _run() -> void:
 			if lobby_editor != null:
 				lobby_editor._finish(false)
 				await process_frame
-		lobby.call("_close_modal", true)
+		lobby.call("_close_party_page", true)
 		await process_frame
 	game.queue_free()
 	await process_frame

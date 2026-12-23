@@ -288,7 +288,11 @@ EFFECTS = {
     "endure": {"status_effect": "endure"},
     "milk-drink": {"heal_fraction": 0.5, "healing": True},
     "mean-look": {"ailment": "黑色目光"},
-    "attract": {"ailment": "着迷"},
+    "attract": {
+        "ailment": "着迷",
+        "bypass_substitute": True,
+        "text": "只有异性目标会陷入着迷；同性、无性别或免疫时失败。可穿过替身。",
+    },
     "sleep-talk": {"status_effect": "sleep_talk"},
     "heal-bell": {"status_effect": "heal_bell"},
     "pain-split": {"status_effect": "pain_split"},

@@ -102,6 +102,14 @@ func _check_identity_and_nickname() -> void:
 		"Identity page drops the dark step strip and extra action buttons.")
 	_check(wizard._outfit_buttons.size() == 3 and wizard._focusable.size() == 6,
 		"Brendan shows three outfit pills plus the center card, Back and Next only.")
+	var backdrop := wizard.get_node_or_null("RoseBackdrop") as ColorRect
+	_check(backdrop != null and backdrop.show_behind_parent and backdrop.material is ShaderMaterial
+		and String((backdrop.material as ShaderMaterial).shader.resource_path)
+			== "res://scenes/onboarding/identity_background.gdshader",
+		"Identity page draws the animated crimson/poké-ball shader behind its cards and title.")
+	_check(wizard._controls["char_brendan"].variant == "rose_hero"
+		and wizard._controls["neighbor_prev"].variant == "rose_side",
+		"Carousel cards use the crimson-theme hero and side variants.")
 	# 左右方向键切换并循环，焦点跟随新的当前卡。
 	wizard._input_guard_until = 0
 	_send_key(KEY_TAB)
@@ -160,11 +168,13 @@ func _check_identity_and_nickname() -> void:
 	_check(wizard._step == 1 and wizard._nickname == "佑树", "Step 2 prefills the character name for a fresh nickname.")
 	_check(_focus_name() == "NicknameInput" and wizard._nick_edit.placeholder_text == "输入昵称",
 		"Nickname step focuses the input and uses a short placeholder.")
-	_check(wizard._controls["bottom_next"].variant == "sky_primary"
-		and wizard._controls["bottom_back"].variant == "sky_secondary"
+	_check(wizard._controls["bottom_next"].variant == "rose_primary"
+		and wizard._controls["bottom_back"].variant == "rose_secondary"
 		and not wizard._controls.has("step_0") and not wizard._controls.has("step_back")
 		and not wizard._controls.has("bottom_cancel"),
-		"Nickname step shares the sky theme and drops the step strip and extra buttons.")
+		"Nickname step shares the crimson theme and drops the step strip and extra buttons.")
+	_check(wizard.get_node_or_null("RoseBackdrop") != null,
+		"Nickname step keeps the same animated crimson backdrop.")
 	_check(wizard._focusable.size() == 3, "Nickname step keeps only the input, Back and Next as focusables.")
 	_send_key(KEY_TAB)
 	await process_frame

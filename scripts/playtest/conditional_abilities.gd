@@ -1,5 +1,6 @@
 extends RefCounted
 ## Conditional passives. The battle owns event ordering and each fighter owns its timers.
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const PERIOD := 600
 const ANALYTIC_WINDOW := 120
 const BAD_DREAMS_PERIOD := 120
@@ -12,7 +13,7 @@ const DETAILS := {
 	62: "带有主要异常标记时，物攻 ×1.5。",
 	63: "带有主要异常标记时，物防 ×1.5。",
 	77: "带有混乱标记时，对手常规命中率 ×0.5。",
-	79: "同性目标威力 ×1.25，异性 ×0.75。任一方无性别则不变。",
+	79: "伤害招式对同性目标威力 ×1.25，对异性 ×0.75。任一方无性别则不变。",
 	80: "受到攻击并触发畏缩判定时，速度提高 1 级。",
 	83: "被击中要害后，物攻升至 +6（同帧多次触发只结算一次）。",
 	84: "在场期间失去携带物，速度翻倍，换下后解除。",
@@ -29,16 +30,6 @@ const DETAILS := {
 	159: "沙暴中岩石、地面、钢属性招式威力 ×1.3，并免沙暴伤害。",
 	172: "对手实际降低自身能力时，特攻提高 2 级。",
 	210: "普通甲贺忍蛙可按 Enter 变身为小智版。用招式直接击倒对手后，攻击、特攻和速度各提高1级，变身前后合计每场一次。",
-}
-
-# PokeAPI pokemon_species.gender_rate, in eighths. Unlisted species use 4/8.
-const GENDER_GROUPS := {
-	-1: [81, 82, 100, 101, 120, 121, 132, 137, 144, 145, 146, 150, 151, 201, 233, 243, 244, 245, 249, 250, 251, 462, 474],
-	0: [32, 33, 34, 106, 107, 128, 236, 237],
-	1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 133, 134, 135, 136, 138, 139, 140, 141, 142, 143, 152, 153, 154, 155, 156, 157, 158, 159, 160, 175, 176, 196, 197, 252, 253, 254, 255, 256, 257, 258, 259, 260, 387, 388, 389, 390, 391, 392, 393, 394, 395, 447, 448, 470, 471, 495, 496, 497, 498, 499, 500, 501, 502, 503, 650, 651, 652, 653, 654, 655, 656, 657, 658, 700, 722, 723, 724, 725, 726, 727, 728, 729, 730, 810, 811, 812, 813, 814, 815, 816, 817, 818],
-	2: [58, 59, 63, 64, 65, 66, 67, 68, 125, 126, 239, 240, 466, 467],
-	6: [35, 36, 37, 38, 39, 40, 173, 174, 209, 210, 222],
-	8: [29, 30, 31, 113, 115, 124, 238, 241, 242],
 }
 
 # PokeAPI move_meta subset for equipped moves. Values are percentages.
@@ -82,21 +73,14 @@ const HIGH_CRIT := [75, 163, 238, 299, 314, 342, 348, 400, 421, 427, 440, 529]
 
 
 static func roll_gender(dex: int, rng: RandomNumberGenerator) -> String:
-	var rate := 4
-	for key: int in GENDER_GROUPS:
-		if dex in GENDER_GROUPS[key]:
-			rate = key
-			break
-	if rate < 0:
-		return ""
-	return "♀" if rng.randi_range(1, 8) <= rate else "♂"
+	return String(Gender.roll(dex, rng).get("gender", ""))
 
 
 static func power(id: int, move_type: String, weather: String, gender: String, other: String, late: bool) -> float:
 	if id == 159 and weather == "sand" and move_type in ["ground", "rock", "steel"]:
 		return 1.3
-	if id == 79 and gender != "" and other != "":
-		return 1.25 if gender == other else 0.75
+	if id == 79:
+		return Gender.rivalry_multiplier(gender, other)
 	if id == 148 and late:
 		return 1.3
 	return 1.0

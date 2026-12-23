@@ -17,6 +17,7 @@ const MoveEditor = preload("res://scenes/lobby/move_editor.gd")
 const InitialCatalog = preload("res://scripts/save/initial_catalog.gd")
 const Session = preload("res://scripts/lobby/lobby_session.gd")
 const Profiles = preload("res://scripts/save/trainer_profiles.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const STICKER_SHADER = preload("res://scenes/lobby/sticker_outline.gdshader")
 
 const CANVAS := Vector2(896.0, 640.0)
@@ -105,12 +106,12 @@ var _modal_payload: Dictionary = {}
 var _modal_controls: Array[Control] = []
 var _modal_return_focus: Control
 var _modal_cards: Dictionary = {}
-var _modal_rows: Array[Control] = []
+const PartyPage := preload("res://scenes/lobby/party_page.gd")
+var _party_page: PartyPage
+var _hidden_lobby: Array[CanvasItem] = []
 var _modal_cancel: Control
 var _modal_confirm: Control
 var _draft_outfit := ""
-var _draft_team: Array[String] = []
-var _draft_lead := ""
 
 var _mode_menu_open := false
 var _loading := false
@@ -253,7 +254,7 @@ func _build_controls() -> void:
 	var main := _make_button("main_action", "main", RECT_MAIN, "main_action", {"text": ""})
 	main.pressed.connect(_on_main_action)
 	var adjust := _make_button("adjust", "adjust", RECT_ADJUST, "adjust", {"text": "调整编队"})
-	adjust.pressed.connect(_open_adjust_modal)
+	adjust.pressed.connect(_open_party_page)
 
 	for i in 6:
 		var rect := Rect2(SLOT_X + float(i) * (SLOT_SIZE + SLOT_GAP), SLOT_Y, SLOT_SIZE, SLOT_SIZE)
@@ -618,7 +619,7 @@ func _update_lead_cell() -> void:
 
 
 func _process(delta: float) -> void:
-	if _lead_anim.is_empty() or not is_visible_in_tree():
+	if _party_page != null or _lead_anim.is_empty() or not is_visible_in_tree():
 		return
 	_lead_elapsed_ms += minf(delta, 0.5) * 1000.0
 	var timings: Variant = _lead_anim.ms
@@ -940,7 +941,9 @@ func _move_focus_side(side: int) -> void:
 
 
 func _handle_cancel() -> void:
-	if _mode_menu_open:
+	if _party_page != null:
+		_party_page.cancel()
+	elif _mode_menu_open:
 		_close_mode_menu(true)
 	elif _modal_layer != null:
 		_close_modal(true)
@@ -1005,7 +1008,6 @@ func _begin_modal(kind: String, panel_size: Vector2, payload: Dictionary = {}) -
 		control.focus_mode = Control.FOCUS_NONE
 	_modal_controls.clear()
 	_modal_cards.clear()
-	_modal_rows.clear()
 	_modal_cancel = null
 	_modal_confirm = null
 	_modal_layer = Control.new()
@@ -1101,7 +1103,6 @@ func _close_modal(play_cancel: bool = false) -> void:
 	_modal_payload = {}
 	_modal_controls.clear()
 	_modal_cards.clear()
-	_modal_rows.clear()
 	_modal_cancel = null
 	_modal_confirm = null
 	_modal_return_focus = null
@@ -1256,85 +1257,59 @@ func _confirm_outfit() -> void:
 
 
 # ── 调整编队 ─────────────────────────────────────────
-func _open_adjust_modal() -> void:
-	if _modal_layer != null or _loading or _launching:
+func _open_party_page() -> void:
+	if _party_page != null or _modal_layer != null or _loading or _launching or _session.team_ids.is_empty():
 		return
 	if _mode_menu_open:
 		_close_mode_menu(false)
 	Sfx.play(self, Sfx.CONFIRM, -13.0)
-	var size := Vector2(540.0, 452.0)
-	if _begin_modal("adjust_team", size, {}) == null:
-		return
-	_draft_team = _session.team_snapshot()
-	_draft_lead = Catalog.lead_of(_draft_team, _session.lead_id)
-	for i in 6:
-		var rect := Rect2(30.0, 94.0 + float(i) * 48.0, 480.0, 42.0)
-		var row := _add_modal_button("TeamRow_%d" % i, "team_row", rect, {})
-		row.pressed.connect(_on_team_row_pressed.bind(row))
-		_modal_rows.append(row)
-	var moves_button := _add_modal_button("AdjustMoves", "dialog_secondary",
-		Rect2(30.0, size.y - 54.0, 186.0, 40.0), {"text": "调整招式"})
-	moves_button.pressed.connect(_open_adjust_moves)
-	var cancel := _add_modal_button("ModalCancel", "dialog_secondary",
-		Rect2(size.x - 32.0 - 124.0 - 12.0 - 120.0, size.y - 54.0, 120.0, 40.0), {"text": "取消"})
-	cancel.pressed.connect(_close_modal.bind(true))
-	var confirm := _add_modal_button("ModalConfirm", "dialog_primary",
-		Rect2(size.x - 32.0 - 124.0, size.y - 54.0, 124.0, 40.0), {"text": "确认"})
-	confirm.pressed.connect(_confirm_team_adjust)
-	_modal_cancel = cancel
-	_modal_confirm = confirm
-	_refresh_modal_rows()
-	for i in _modal_rows.size():
-		var row := _modal_rows[i]
-		_set_neighbor(row, SIDE_TOP, _modal_rows[(i - 1 + _modal_rows.size()) % _modal_rows.size()])
-		_set_neighbor(row, SIDE_BOTTOM, _modal_rows[(i + 1) % _modal_rows.size()])
-		_set_neighbor(row, SIDE_LEFT, row)
-		_set_neighbor(row, SIDE_RIGHT, row)
-	var lead_row: Control = _modal_rows[maxi(0, _draft_team.find(_draft_lead))]
-	_set_neighbor(moves_button, SIDE_LEFT, moves_button)
-	_set_neighbor(moves_button, SIDE_RIGHT, cancel)
-	_set_neighbor(moves_button, SIDE_TOP, lead_row)
-	_set_neighbor(moves_button, SIDE_BOTTOM, moves_button)
-	_set_neighbor(cancel, SIDE_LEFT, moves_button)
-	_set_neighbor(cancel, SIDE_RIGHT, confirm)
-	_set_neighbor(cancel, SIDE_TOP, lead_row)
-	_set_neighbor(cancel, SIDE_BOTTOM, cancel)
-	_set_neighbor(confirm, SIDE_LEFT, cancel)
-	_set_neighbor(confirm, SIDE_RIGHT, confirm)
-	_set_neighbor(confirm, SIDE_TOP, lead_row)
-	_set_neighbor(confirm, SIDE_BOTTOM, confirm)
-	var tab: Array = _modal_rows.duplicate()
-	tab.append(moves_button)
-	tab.append(cancel)
-	tab.append(confirm)
-	tab.append(_modal_controls[0])
-	_modal_panel.queue_redraw()
-	_finish_modal(lead_row, tab)
+	for child in get_children():
+		if child is CanvasItem and child.visible:
+			_hidden_lobby.append(child)
+			child.hide()
+	_party_page = PartyPage.new()
+	add_child(_party_page)
+	_party_page.back.connect(_close_party_page.bind(true))
+	_party_page.edit_moves.connect(_open_adjust_moves)
+	_party_page.commit.connect(_save_party)
+	_party_page.open(_session)
+	queue_redraw()
 
 
-func _on_team_row_pressed(row: LobbyButton) -> void:
-	if _modal_kind != "adjust_team":
+func _close_party_page(cancelled := false) -> void:
+	if _party_page == null:
 		return
-	var member_id := row.item_id
-	var index := _draft_team.find(member_id)
-	if index < 0:
-		return
-	var moved := index > 0
-	if moved:
-		_draft_team.remove_at(index)
-		_draft_team.push_front(member_id)
-	_draft_lead = member_id
-	_refresh_modal_rows()
-	_update_adjust_neighbors()
-	if moved and not _modal_rows.is_empty():
-		_modal_rows[0].grab_focus()
-		Sfx.play(self, Sfx.CONFIRM, -15.0)
+	if cancelled:
+		Sfx.play(self, Sfx.CANCEL, -13.0)
+	remove_child(_party_page)
+	_party_page.queue_free()
+	_party_page = null
+	for child in _hidden_lobby:
+		if is_instance_valid(child):
+			child.show()
+	_hidden_lobby.clear()
+	_refresh_after_save()
+	_controls["adjust"].grab_focus()
+	queue_redraw()
 
 
-func _open_adjust_moves() -> void:
-	if _modal_kind != "adjust_team" or _move_editor != null or _loading:
+func _save_party(order: Array[String], lead: String) -> void:
+	if _service != null:
+		var result: Dictionary = _service.update_party(order, lead)
+		if not result.get("ok", false):
+			_party_page.save_failed()
+			return
+		_session.apply_save(result.save)
+	elif not _session.apply_team_order(order, lead):
+		_party_page.save_failed()
 		return
-	var uid := _draft_lead
+	Sfx.play(self, Sfx.CONFIRM, -12.0)
+	_close_party_page()
+
+
+func _open_adjust_moves(uid: String) -> void:
+	if _party_page == null or _move_editor != null or _loading:
+		return
 	if uid.is_empty():
 		return
 	var collection: Dictionary = (_session.save_data as Dictionary).get("collection", {})
@@ -1353,6 +1328,7 @@ func _open_adjust_moves() -> void:
 	var readonly: bool = _loading or _launching or (_service != null and _service.is_locked_by_other())
 	var editor := MoveEditor.new()
 	editor.name = "MoveEditor"
+	_party_page.hide()
 	_move_editor = editor
 	add_child(editor)
 	move_child(editor, get_child_count() - 1)
@@ -1363,81 +1339,23 @@ func _open_adjust_moves() -> void:
 		if not bool(result.get("ok", false)):
 			return {"ok": false, "message": String(result.get("message", "保存失败，请重试"))}
 		_session.apply_save(result.save)
-		_refresh_after_save()
 		return {"ok": true}
 	editor.closed.connect(_on_move_editor_closed)
 	editor.open(runtime, equipped, {"readonly": readonly, "save_callback": save_cb,
 		"context": {"uid": uid}})
 
 
-func _on_move_editor_closed(saved: bool, _equipped: Array) -> void:
-	if _move_editor != null and is_instance_valid(_move_editor):
+func _on_move_editor_closed(_saved: bool, _equipped: Array) -> void:
+	if is_instance_valid(_move_editor):
 		_move_editor.queue_free()
 	_move_editor = null
-	if _modal_layer != null and _modal_kind == "adjust_team":
-		_refresh_modal_rows()
-		_modal_panel.queue_redraw()
-		if saved:
-			show_notice("配招已保存")
-		var restore := _adjust_return_focus
-		if restore != null and is_instance_valid(restore) and restore.is_inside_tree() and restore.focus_mode == Control.FOCUS_ALL:
-			restore.grab_focus()
+	if _party_page != null:
+		_party_page.show()
+		if is_instance_valid(_adjust_return_focus):
+			_adjust_return_focus.grab_focus()
 		else:
-			for control in _modal_controls:
-				if String(control.name) == "AdjustMoves":
-					control.grab_focus()
-					break
+			_party_page.actions[0].grab_focus()
 	_adjust_return_focus = null
-
-
-func _refresh_modal_rows() -> void:
-	for i in _modal_rows.size():
-		if i >= _draft_team.size():
-			continue
-		var member_id: String = _draft_team[i]
-		var member: Dictionary = _session.member(member_id)
-		var portrait: Texture2D = Look.texture(String(member.get("portrait", "")))
-		if portrait == null:
-			push_warning("Missing lobby portrait: %s" % String(member.get("portrait", "")))
-		var row: LobbyButton = _modal_rows[i]
-		row.item_id = member_id
-		row.update_payload({
-			"portrait": portrait,
-			"name": member.name,
-			"level": "Lv.%d" % int(member.level),
-		})
-		row.set_selected(member_id == _draft_lead)
-	_modal_panel.queue_redraw()
-
-
-func _update_adjust_neighbors() -> void:
-	if _modal_rows.is_empty():
-		return
-	var lead_index := maxi(0, _draft_team.find(_draft_lead))
-	if _modal_cancel != null:
-		_set_neighbor(_modal_cancel, SIDE_TOP, _modal_rows[lead_index])
-	if _modal_confirm != null:
-		_set_neighbor(_modal_confirm, SIDE_TOP, _modal_rows[lead_index])
-
-
-func _confirm_team_adjust() -> void:
-	if _modal_kind != "adjust_team":
-		return
-	if _service != null:
-		var result: Dictionary = _service.update_party(_draft_team, _draft_lead)
-		if not bool(result.get("ok", false)):
-			_close_modal(false)
-			show_notice("编队保存失败，请重试")
-			return
-		_close_modal(false)
-		_session.apply_save(result.save)
-		_refresh_after_save()
-		Sfx.play(self, Sfx.CONFIRM, -12.0)
-		return
-	_close_modal(false)
-	if _session.apply_team_order(_draft_team, _draft_lead):
-		Sfx.play(self, Sfx.CONFIRM, -12.0)
-		_apply_lead_visual()
 
 
 # ── 弹层绘制 ─────────────────────────────────────────
@@ -1454,8 +1372,6 @@ func _paint_modal(canvas: CanvasItem) -> void:
 			_paint_info_modal(canvas, sz)
 		"outfit":
 			_paint_outfit_modal(canvas, sz)
-		"adjust_team":
-			_paint_adjust_modal(canvas, sz)
 
 
 func _paint_header(canvas: CanvasItem, icon_key: String, title: String, with_icon: bool = true) -> void:
@@ -1540,13 +1456,9 @@ func _paint_outfit_modal(canvas: CanvasItem, sz: Vector2) -> void:
 		String(outfit.blurb), 12, Paint.MUTED, 0)
 
 
-func _paint_adjust_modal(canvas: CanvasItem, sz: Vector2) -> void:
-	_paint_header(canvas, "", "调整编队", false)
-	Look.draw_text(canvas, 30.0, 84.0, "点击队员移至队首并设为首发  \"调整招式\"编辑当前选中成员", 13, Paint.MUTED, 0)
-
-
-# ── 主画面绘制（背景、大字、阴影、面板、名牌与提示）──
 func _draw() -> void:
+	if _party_page != null:
+		return
 	draw_texture_rect(LEAGUE_MAP, Rect2(MAP_ORIGIN, LEAGUE_MAP.get_size() * MAP_ZOOM), false)
 	draw_rect(Rect2(Vector2.ZERO, CANVAS), Paint.SCENE_TINT)
 	_draw_shadows()
@@ -1569,45 +1481,54 @@ func _draw_shadows() -> void:
 
 func _draw_panels() -> void:
 	# 我的编队面板
-	Finish.beveled(self, RECT_TEAM_PANEL, 12, Paint.PANEL_SOFT, Paint.PANEL, Paint.LINE, 1, 0.10, 2.0)
+	Look.surface(self, RECT_TEAM_PANEL, Paint.PANEL, Paint.LINE, 12, 1)
 	# 面板标题：首发 + 当前名称
 	var lead_member: Dictionary = _session.member(Catalog.lead_of(_session.team_ids, _session.lead_id))
 	var header_rect := Rect2(RECT_TEAM_PANEL.position.x + 15.0, RECT_TEAM_PANEL.position.y + 4.0, 260.0, 26.0)
 	Look.draw_text_left_v(self, header_rect.position.x, header_rect, "首发", 12, Paint.MUTED, 1)
 	var lead_w := Look.text_size("首发", 12, 1).x
-	Look.draw_text_left_v(self, header_rect.position.x + lead_w + 10.0, header_rect,
-		String(lead_member.get("name", "未选择")), 14, Paint.INK, 2)
+	var lead_name := String(lead_member.get("name", "未选择"))
+	var lead_name_x := header_rect.position.x + lead_w + 10.0
+	Look.draw_text_left_v(self, lead_name_x, header_rect, lead_name, 14, Paint.INK, 2)
 	if not lead_member.is_empty():
+		Look.draw_text_left_v(self, lead_name_x + Look.text_size(lead_name, 14, 2).x + 8.0,
+			header_rect, Gender.short_label(lead_member.get("gender", "")), 11, Paint.MUTED, 1)
 		Look.draw_text_right(self, RECT_ADJUST.position.x - 8.0, header_rect.position.y + 18.0,
 			"Lv.%d" % int(lead_member.get("level", Catalog.MEMBER_LEVEL)), 12, Paint.GOLD_SOFT, 1)
 
 	# 底部功能栏
-	Finish.beveled(self, RECT_FUNCTIONS, 12, Paint.PANEL_SOFT, Paint.PANEL, Paint.LINE, 1, 0.10, 2.0)
+	Look.surface(self, Rect2(RECT_FUNCTIONS.position.x, RECT_FUNCTIONS.position.y + 2.0,
+		RECT_FUNCTIONS.size.x, RECT_FUNCTIONS.size.y), Paint.SHADOW, Color.TRANSPARENT, 12, 0)
+	Look.surface(self, RECT_FUNCTIONS, Paint.LIGHT_PANEL, Paint.LIGHT_PANEL_EDGE, 12, 1)
 	_draw_battle_card()
 
 
 func _draw_battle_card() -> void:
 	var rect := RECT_BATTLE_CARD
-	Finish.beveled(self, rect, 16, Paint.PANEL_SOFT, Paint.PANEL, Paint.LINE, 1, 0.10, 4.0)
+	Look.surface(self, Rect2(rect.position.x, rect.position.y + 3.0, rect.size.x, rect.size.y),
+		Paint.SHADOW, Color.TRANSPARENT, 16, 0)
+	Look.surface(self, rect, Paint.LIGHT_PANEL, Paint.LIGHT_PANEL_EDGE, 16, 1)
 	var info: Dictionary = Catalog.mode(_session.mode_id)
 	Look.draw_icon(self, String(info.icon), Vector2(rect.position.x + 24.0, rect.position.y + 22.0),
-		20.0, Paint.GOLD, 2.0)
+		20.0, Paint.LIGHT_INK, 2.0)
 	Look.draw_text_left_v(self, rect.position.x + 42.0,
-		Rect2(0.0, rect.position.y, 0.0, 44.0), String(info.name), 17, Paint.INK, 2)
+		Rect2(0.0, rect.position.y, 0.0, 44.0), String(info.name), 17, Paint.LIGHT_INK, 2)
 
 
 func _draw_mode_picker() -> void:
 	var rect := RECT_MODE_PICKER
-	Finish.beveled(self, rect, 14, Paint.PANEL_SOFT, Paint.PANEL, Paint.LINE, 1, 0.10, 4.0)
+	Look.surface(self, Rect2(rect.position.x, rect.position.y + 3.0, rect.size.x, rect.size.y),
+		Paint.SHADOW, Color.TRANSPARENT, 14, 0)
+	Look.surface(self, rect, Paint.LIGHT_PANEL, Paint.LIGHT_PANEL_EDGE, 14, 1)
 	# 小尖角指向下方的模式切换按钮，表明展开层属于这张对战卡片。
 	var cx := RECT_MODE_TOGGLE.get_center().x
 	var notch_top := rect.end.y - 1.0
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(cx - 7.0, notch_top), Vector2(cx, notch_top + 7.0),
-		Vector2(cx + 7.0, notch_top)]), Paint.PANEL)
+		Vector2(cx + 7.0, notch_top)]), Paint.LIGHT_PANEL)
 	draw_polyline(PackedVector2Array([
 		Vector2(cx - 7.0, notch_top), Vector2(cx, notch_top + 7.0),
-		Vector2(cx + 7.0, notch_top)]), Paint.LINE, 1.5, true)
+		Vector2(cx + 7.0, notch_top)]), Paint.LIGHT_PANEL_EDGE, 1.5, true)
 
 
 func _draw_notice() -> void:

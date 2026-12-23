@@ -5,6 +5,7 @@ extends Control
 
 const Roster = preload("res://scripts/playtest/roster.gd")
 const HeldItems = preload("res://scripts/playtest/held_items.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const TypeArt = preload("res://scripts/playtest/type_art.gd")
 const Look := preload("res://scripts/lobby/lobby_skin.gd")
 const UI = preload("res://scripts/ui/ui_kit.gd")
@@ -277,7 +278,7 @@ func _refresh_party_slots(buttons: Array[Button], party: Array, active: int, blo
 		var held_label: String = item_name if not item_name.is_empty() else "未携带"
 		if not item_name.is_empty() and not Abilities.item_effects_enabled(fighter.ability_id):
 			held_label += "（失效）"
-		button.tooltip_text = "%s%s  %d/%d HP\n%s  %s" % [fighter.species.name, fighter.battle_gender,
+		button.tooltip_text = "%s  %s  %d/%d HP\n%s  %s" % [fighter.species.name, Gender.label(fighter.battle_gender),
 			fighter.hp, fighter.panel[0], Abilities.label_for(fighter.native_ability) + ("（受压制）" if fighter.gas_suppressed else ""),
 			held_label]
 		if buttons == _player_slots and battle.has_method("switch_block_text"):
@@ -711,7 +712,11 @@ func _status(fighter: Node2D, bounds: Rect2, mirrored: bool, view: Dictionary) -
 	var left := origin.x + (CONTENT_OUTER if mirrored else CONTENT_INSET)
 	var right := origin.x + (width - CONTENT_INSET if mirrored else width - CONTENT_OUTER)
 	var name_point := Vector2(right if mirrored else left, origin.y + NAME_BASELINE)
-	_status_text(name_point, fighter.species.name, SIZE_MID, INK, mirrored)
+	var glyph := Gender.glyph(fighter.battle_gender)
+	var display_name := String(fighter.species.name)
+	if not glyph.is_empty():
+		display_name += "  " + glyph
+	_status_text(name_point, display_name, SIZE_MID, INK, mirrored)
 
 	# 等级写在名称正下方，属性徽标接在等级外侧。
 	var level_text := "Lv.%d" % fighter.battle_level

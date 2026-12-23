@@ -212,6 +212,7 @@ const AERIAL_ACE_ICE := Color("#a4e7ff")
 const AERIAL_ACE_BLUE := Color("#57addc")
 const Abilities = preload("res://scripts/playtest/ability_registry.gd")
 const Conditions = preload("res://scripts/playtest/conditional_abilities.gd")
+const Gender = preload("res://scripts/pokemon_gender.gd")
 const CriticalHitRules = preload("res://scripts/playtest/critical_hit_rules.gd")
 const Tempo = preload("res://scripts/playtest/tempo_abilities.gd")
 const SwitchTrap = preload("res://scripts/playtest/switch_trap_rules.gd")
@@ -1028,7 +1029,11 @@ func _make_fighter_from_profile(profile: Dictionary, team: int, slot: int) -> Fi
 		fighter.ability_id = chosen_ability
 	fighter.battle_nature = nature
 	fighter.held_item = HeldItems.canonical_name(String(profile.get("held_item", "")))
-	fighter.battle_gender = String(profile.get("gender", ""))
+	var profile_gender := Gender.canonical(profile.get("gender", ""))
+	if Gender.is_valid_for(runtime, profile_gender):
+		fighter.battle_gender = profile_gender
+	else:
+		fighter.battle_gender = String(Gender.roll(runtime, condition_rng).get("gender", ""))
 	add_child(fighter)
 	return fighter
 
@@ -1047,7 +1052,7 @@ func _make_party(ids: Array[int], team: int, nature: StringName, abilities: Arra
 			continue
 		var fighter := _make_fighter(ids[slot], team, nature, fallback_level)
 		fighter.held_item = HeldItems.canonical_name(items.get(ids[slot], ""))
-		fighter.battle_gender = Conditions.roll_gender(fighter.species.id, condition_rng)
+		fighter.battle_gender = String(Gender.roll(fighter.species.id, condition_rng).get("gender", ""))
 		if terrain_trial:
 			var example: Array = Terrain.LEGACY.get(ids[slot],Terrain.TRIAL[ids[slot]]) if legacy_trial and team == 0 else Terrain.TRIAL[ids[slot]]
 			fighter.ability_id = example[0]
@@ -3731,12 +3736,15 @@ func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: 
 		"role_play":
 			fighter.ability_id = target.native_ability
 			_sync_gas(false)
+			_settle_oblivious_infatuation(fighter)
 			_show_feedback(fighter, "复制特性  " + Abilities.label_for(fighter.ability_id), Color("#cfefff"))
 		"skill_swap":
 			var own_ability := fighter.native_ability
 			fighter.ability_id = target.native_ability
 			target.ability_id = own_ability
 			_sync_gas(false)
+			_settle_oblivious_infatuation(fighter)
+			_settle_oblivious_infatuation(target)
 			_show_feedback(fighter, "交换了特性", Color("#cfefff"))
 		"magic_coat":
 			var coat_side := fighters.find(fighter)
@@ -3912,10 +3920,18 @@ func _status_audio(move_name: String, event: String) -> void:
 	MoveSfx.play_status(self, move_name, event)
 
 
+## 迟钝在获得时立刻解除已有着迷；用于特性复制、交换与变身。
+func _settle_oblivious_infatuation(fighter: Fighter) -> void:
+	if fighter != null and is_instance_valid(fighter) and fighter.hp > 0 \
+			and fighter.ability_id == 12 and fighter.effects.has("着迷"):
+		Status.clear(self, fighter, "着迷", true)
+
+
 func _copy_form(fighter: Fighter, target: Fighter) -> void:
 	if _transformed.has(fighter) or _transformed.has(target) or target.substitute_hp > 0 or fighter.hp <= 0: return
 	_transformed[fighter] = {"species":fighter.species,"moves":fighter.moves,"panel":fighter.panel.duplicate(),
 		"speed":_base_speeds.get(fighter,fighter.panel[5]),"ability":fighter.native_ability,
+		"gender":fighter.battle_gender,
 		"pp":fighter.pp_left.duplicate(),"max":fighter.pp_max.duplicate(),"spent":fighter.pp_spent.duplicate(),
 		"stamina":fighter.max_stamina,"cooldowns":fighter.cooldowns.duplicate(),"totals":fighter.cooldown_totals.duplicate(),
 		"timers":fighter.cooldown_timers.duplicate()}
@@ -3928,6 +3944,8 @@ func _copy_form(fighter: Fighter, target: Fighter) -> void:
 	fighter.change_form(target.species, Roster.stats(target.species), target.moves.duplicate())
 	# 变身是特性护具例外；之后护具保护复制到的特性。
 	fighter.ability_id = target.native_ability
+	# 第五世代起变身复制目标性别，用于迷人、迷人之躯与斗争心；换下时恢复原性别。
+	fighter.battle_gender = target.battle_gender
 	fighter.changed_type = target.changed_type
 	fighter.flash_fire_active = false
 	fighter.condition_frames = 0
@@ -3945,6 +3963,7 @@ func _copy_form(fighter: Fighter, target: Fighter) -> void:
 	_base_speeds[fighter] = _base_speeds.get(target, target.panel[5])
 	_update_effective_speed(fighter)
 	_sync_gas(false)
+	_settle_oblivious_infatuation(fighter)
 	_sync_tempo_after_ability_change(fighter, _stepping_swaps or frame_number <= 0)
 	var active_side := fighters.find(fighter)
 	if active_side >= 0:
@@ -9920,6 +9939,7 @@ func _on_ability_entry(fighter: Fighter, opponent: Fighter) -> void:
 	if fighter.ability_id == 36 and not HeldItems.ability_protected(fighter) and opponent.ability_id not in Rules.NO_TRACE:
 		fighter.trace_original = 36
 		fighter.ability_id = opponent.ability_id
+		_settle_oblivious_infatuation(fighter)
 		arena.screens[fighters.find(fighter)].set_fighter(fighter)
 		_show_feedback(fighter,"复制  "+Abilities.label_for(fighter.ability_id),Color("#ffe091"))
 	elif fighter.ability_id == 150 and opponent.ability_id != 150 and opponent.hp > 0 and not _transformed.has(fighter):
@@ -10472,6 +10492,7 @@ func _restore_form(f: Fighter) -> void:
 	f.change_form(saved.species,Roster.stats(saved.species),saved.moves)
 	f.panel.assign(saved.panel)
 	f.hp = health
+	f.battle_gender = String(saved.get("gender", f.battle_gender))
 	f.max_stamina = saved.stamina
 	f.stamina = minf(f.stamina,f.max_stamina)
 	f.ability_id = saved.ability
