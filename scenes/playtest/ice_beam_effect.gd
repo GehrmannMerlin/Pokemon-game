@@ -64,6 +64,13 @@ func hold_for_clash() -> void:
 	_joined_clash = true
 
 
+## Preserve the original muzzle and ice path when the tree wall yields.
+func resume_from_tree_clash(point:Vector2,height:float)->void:
+	_joined_clash=false
+	stop_frame=-1
+	move_front(point,height)
+
+
 func expired(frame: int) -> bool:
 	return stop_frame >= 0 and frame >= stop_frame + THAW_WAIT + THAW_WAVE + THAW_FADE
 

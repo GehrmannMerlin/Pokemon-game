@@ -32,6 +32,12 @@ const GUNK_GLOW := preload("res://assets/art/vfx/six_moves/gunk_violet_glow.png"
 const PUNCH_FLASH := preload("res://assets/art/vfx/six_moves/amber_punch_flash.png")
 const MOLTEN_FLASH := preload("res://assets/art/vfx/six_moves/red_molten_core.png")
 
+## Shared source anchor for flight, clash, and the confirmed-hit connection.
+static func muzzle(view, source, toward: Vector2) -> Vector2:
+	var position: Vector2 = source.position
+	return view.screen_point(position + position.direction_to(toward) * (16.0 * source.sprite_scale),
+		source.height + 35.0 * source.sprite_scale)
+
 static func draw_fx(c: Node2D, id: int, phase: StringName, a: Vector2, b: Vector2, age: float, progress: float = 0.0, scale: float = 1.0, trail: PackedVector2Array = PackedVector2Array()) -> void:
 	var p := clampf(progress, 0.0, 1.0)
 	var s := clampf(scale, 0.18, 4.5)
@@ -41,6 +47,9 @@ static func draw_fx(c: Node2D, id: int, phase: StringName, a: Vector2, b: Vector
 				_psy_line(c, a, b, age, s, p if phase == &"hold" else -1.0)
 				if phase == &"hold":
 					_prison(c, b, age, p, s)
+			elif phase == &"clash_end":
+				# A defeated beam retracts without a contact/prison event.
+				_psy_line(c, a, a.lerp(b, 1.0 - smoothstep(0.0, 1.0, p)), age, s, lerpf(0.84, 1.0, p))
 			elif phase == &"hit":
 				_psy_shatter(c,a,b,p,s)
 			elif phase == &"land":

@@ -1,0 +1,17 @@
+{
+  "overheat": {
+    "kinetic_six": true,
+    "kind": "projectile",
+    "contact": false,
+    "width": 56.0,
+    "speed": 2250.0,
+    "aerial": true,
+    "self_attack_stages_on_hit": {
+      "special_attack": -2
+    },
+    "windup": 0.38,
+    "recovery": 0.31,
+    "effect_text": "向前喷出压缩的大团高热火流，实际攻击成功后自身特攻下降2级。",
+    "source": "pokeapi_moves_csv+project_kinetic_six"
+  }
+}

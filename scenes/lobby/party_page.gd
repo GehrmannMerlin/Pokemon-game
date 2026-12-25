@@ -8,9 +8,7 @@ const Look := preload("res://scripts/lobby/lobby_skin.gd")
 const Dex := preload("res://assets/ui/showdown/dex_sprites.gd")
 const Catalog := preload("res://scripts/save/initial_catalog.gd")
 const Training := preload("res://scripts/training_stats.gd")
-const Gender := preload("res://scripts/pokemon_gender.gd")
-const MALE_PIXELS := ["00111", "00011", "00101", "01100", "10010", "10010", "01100"]
-const FEMALE_PIXELS := ["01110", "10001", "10001", "01110", "00100", "11111", "00100"]
+const UI := preload("res://scripts/ui/ui_kit.gd")
 const Background := preload("res://scenes/lobby/party_background.gdshader")
 const Paint := preload("res://scripts/lobby/lobby_palette.gd")
 const INK := Color("#09080d")
@@ -225,14 +223,7 @@ func _draw_row(b: Button, i: int) -> void:
 	while px > 14 and Look.text_size(m.name, px, 1).x > 222:
 		px -= 1
 	Look.draw_text_left_v(b, 122, Rect2(0, 1, 0, 37), m.name, px, ink, 1)
-	var gender := Gender.canonical(m.get("gender", ""))
-	if gender in [Gender.MALE, Gender.FEMALE]:
-		var pixels := MALE_PIXELS if gender == Gender.MALE else FEMALE_PIXELS
-		var color := Color("#2554df") if gender == Gender.MALE else Color("#d61027")
-		for y in pixels.size():
-			for x in pixels[y].length():
-				if pixels[y][x] == "1":
-					b.draw_rect(Rect2(352 + x * 4, 7 + y * 4, 4, 4), color)
+	UI.draw_gender_icon(b, Vector2(352, 7), m.get("gender", ""))
 	var ratio := float(m.hp) / float(m.max_hp)
 	var tint := Color("#20db51") if ratio > 0.5 else (Color("#ffb820") if ratio > 0.2 else Color("#f34347"))
 	b.draw_rect(Rect2(122, 39, 250, 8), Color("#84858b"))

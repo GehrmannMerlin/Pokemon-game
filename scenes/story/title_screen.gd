@@ -4,7 +4,7 @@ extends Control
 signal continue_requested
 
 const COVER := preload("res://assets/ui/infinite-war-title-plate.png")
-const TITLE_MUSIC := preload("res://assets/audio/title-bgm.mp3")
+const TITLE_MUSIC_PATH := "res://assets/audio/title-bgm.mp3"
 const UI := preload("res://scripts/ui/ui_kit.gd")
 const PROMPT := "PRESS ANY KEY"
 const PROMPT_BASELINE_RATIO := 0.86
@@ -22,11 +22,13 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	resized.connect(queue_redraw)
 	_music.name = "TitleMusic"
-	_music.stream = TITLE_MUSIC
+	if ResourceLoader.exists(TITLE_MUSIC_PATH):
+		_music.stream = load(TITLE_MUSIC_PATH) as AudioStream
 	_music.volume_db = -10.0
 	_music.bus = &"Music"
 	add_child(_music)
-	_music.play()
+	if _music.stream != null:
+		_music.play()
 	set_process(true)
 	queue_redraw()
 

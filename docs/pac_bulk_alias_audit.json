@@ -1,0 +1,1711 @@
+{
+  "source_revision": "e4d1e3f76e4e2a6c21e9a7cbb128cf23ec21b828",
+  "source_root": "app/public/src/game/components/",
+  "counts": {
+    "partial_component": 10,
+    "safe_alias": 23,
+    "not_semantically_safe": 25,
+    "procedural_no_direct_frames": 40
+  },
+  "safe_aliases": {
+    "roar": [
+      "whirlwind"
+    ],
+    "charm": [
+      "lovely_kiss"
+    ],
+    "encore": [
+      "helping_hand"
+    ],
+    "uproar": [
+      "echo"
+    ],
+    "screech": [
+      "puff_red"
+    ],
+    "toxic": [
+      "gunk_shot",
+      "dive"
+    ],
+    "expanding_force": [
+      "psychic"
+    ],
+    "sweet_scent": [
+      "magic_powder"
+    ],
+    "electro_ball": [
+      "zap_cannon",
+      "discharge"
+    ],
+    "sing": [
+      "relic_song"
+    ],
+    "drill_peck": [
+      "hurricane"
+    ],
+    "crunch": [
+      "bite"
+    ],
+    "metal_claw": [
+      "crush_claw"
+    ],
+    "thunder_shock": [
+      "thunder"
+    ],
+    "poison_gas": [
+      "smog"
+    ],
+    "mach_punch": [
+      "fighting/fist"
+    ],
+    "force_palm": [
+      "anchor_shot"
+    ],
+    "cotton_guard": [
+      "cotton_spore"
+    ],
+    "infestation": [
+      "attack_order"
+    ],
+    "mega_punch": [
+      "fighting/fist"
+    ],
+    "octazooka": [
+      "armor_cannon",
+      "smoke_screen"
+    ],
+    "silver_wind": [
+      "extreme_speed"
+    ],
+    "triple_kick": [
+      "fighting/paw"
+    ]
+  },
+  "rows": [
+    {
+      "move_id": "tera_blast",
+      "name": "太晶爆发",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 2908,
+      "native_excerpt": "  [Ability.TERA_BLAST]: [\n    onCaster({ ability: \"TERASTALIZE\", scale: 2 }),\n    (args) => {\n      const shards = args.data.shards as Item[]\n      OrientationArray.map((orientation, i) =>\n        projectile({\n          orientation,\n          distance: 8,\n          ability: undefined,\n          scale: 0.5,\n          textureKey: \"item\",\n          frame: `${shards[i]}.png`,\n          oriented: true,\n          rotation: (-7 * Math.PI) / 4,\n          duration: 1000\n        })({ ...args, ability: \"\" })\n      )\n    }\n  ],",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "TERASTALIZE"
+      ],
+      "reason": "只有太晶变身的亮星；真正攻击使用 item texture 的八向属性碎片，不在当前PNG群。",
+      "groups": [
+        {
+          "group": "terastalize",
+          "frames": 41,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "roar",
+      "name": "吼叫",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1896,
+      "native_excerpt": "  [Ability.ROAR]: projectile({\n    ability: Ability.WHIRLWIND,\n    oriented: true,\n    rotation: Math.PI / 2,\n    duration: 400,\n    distance: 2\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "WHIRLWIND"
+      ],
+      "playback": "projectile",
+      "reason": "青蓝空气环形成风压，短前向飞行；PAC rotation +90°,400ms。只展示实际吼叫效果，不新增推退。",
+      "groups": [
+        {
+          "group": "whirlwind",
+          "frames": 52,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "charm",
+      "name": "撒娇",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 841,
+      "native_excerpt": "  [Ability.CHARM]: poppingIcon({\n    ability: Ability.LOVELY_KISS,\n    maxScale: 3,\n    startPositionOffset: [0, -50]\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "LOVELY_KISS"
+      ],
+      "playback": "popping_icon",
+      "reason": "粉心组合，施法者上方由小放大；PAC maxScale3、上移50px。",
+      "groups": [
+        {
+          "group": "lovely_kiss",
+          "frames": 26,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "encore",
+      "name": "再来一次",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 213,
+      "native_excerpt": "  [Ability.ENCORE]: onCaster({ ability: Ability.HELPING_HAND }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "HELPING_HAND"
+      ],
+      "playback": "caster",
+      "reason": "两只金色手掌鼓掌；PAC施法者处播放，适合再来一次的喝彩意象。",
+      "groups": [
+        {
+          "group": "helping_hand",
+          "frames": 14,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "uproar",
+      "name": "吵闹",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 811,
+      "native_excerpt": "  [Ability.UPROAR]: onCaster({\n    ability: Ability.ECHO,\n    origin: [0.5, 0.7],\n    scale: 2\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "ECHO"
+      ],
+      "playback": "caster",
+      "reason": "粉红音符及黄色声环；PAC origin(0.5,0.7),scale2。",
+      "groups": [
+        {
+          "group": "echo",
+          "frames": 23,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "screech",
+      "name": "刺耳声",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 387,
+      "native_excerpt": "  [Ability.SCREECH]: onTarget({\n    ability: \"PUFF_RED\",\n    scale: 2\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "PUFF_RED"
+      ],
+      "playback": "target",
+      "reason": "红色多层膨胀圆波确实对应尖锐声压的统一图形；PAC目标处2倍。",
+      "groups": [
+        {
+          "group": "puff_red",
+          "frames": 7,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "spite",
+      "name": "怨恨",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 426,
+      "native_excerpt": "  [Ability.SPITE]: onTarget({ ability: Ability.ACID_SPRAY, scale: 2 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "ACID_SPRAY素材为多组酸液暗粒，源借代不足以表达削减对手PP的怨恨状态。"
+    },
+    {
+      "move_id": "stored_power",
+      "name": "辅助力量",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 235,
+      "native_excerpt": "  [Ability.STORED_POWER]: storedPowerAnimation,",
+      "module": "app/public/src/game/components/animations/stored-power.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "foul_play",
+      "name": "移花接木",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1112,
+      "native_excerpt": "  [Ability.FOUL_PLAY]: foulPlayAnimation,",
+      "module": "app/public/src/game/components/animations/foul-play.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "toxic",
+      "name": "剧毒",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1715,
+      "native_excerpt": "  [Ability.TOXIC]: projectile({\n    ability: Ability.GUNK_SHOT,\n    scale: 1.5,\n    duration: 500,\n    tint: 0xc0ffa0,\n    hitAnim: onTarget({\n      ability: Ability.DIVE,\n      scale: 1.5,\n      tint: 0xc06080,\n      depth: DEPTH.ABILITY_GROUND_LEVEL\n    })\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "GUNK_SHOT",
+        "DIVE"
+      ],
+      "playback": "projectile_then_target",
+      "reason": "实际阴紫毒泡飞出后落点形成液体圈；必须复用源Tint #c0ffa0/#c06080、500ms与命中阶段；仅动画，不伤害或额外剧毒。",
+      "groups": [
+        {
+          "group": "gunk_shot",
+          "frames": 45,
+          "fps": 20
+        },
+        {
+          "group": "dive",
+          "frames": 7,
+          "fps": 10
+        }
+      ]
+    },
+    {
+      "move_id": "future_sight",
+      "name": "预知未来",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 248,
+      "native_excerpt": "  [Ability.FUTURE_SIGHT]: futureSightCastAnimation,",
+      "module": "app/public/src/game/components/animations/future-sight-cast.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "fury_swipes",
+      "name": "乱抓",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1207,
+      "native_excerpt": "  [Ability.FURY_SWIPES]: furySwipesAnimation,",
+      "module": "app/public/src/game/components/animations/fury-swipes.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "mega_drain",
+      "name": "超级吸取",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 232,
+      "native_excerpt": "  [Ability.MEGA_DRAIN]: megaDrainAnimation,",
+      "module": "app/public/src/game/components/animations/mega-drain.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "expanding_force",
+      "name": "广域战力",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1167,
+      "native_excerpt": "  [Ability.EXPANDING_FORCE]: onCaster({\n    ability: Ability.PSYCHIC,\n    tint: 0xff90d0,\n    scale: 3,\n    depth: DEPTH.ABILITY_BELOW_POKEMON\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "PSYCHIC"
+      ],
+      "playback": "caster",
+      "reason": "放大的彩色超能力能量环，源粉色 #ff90d0，3倍，地层绘制。",
+      "groups": [
+        {
+          "group": "psychic",
+          "frames": 17,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "sweet_scent",
+      "name": "甜甜香气",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 497,
+      "native_excerpt": "  [Ability.SWEET_SCENT]: onCaster({\n    ability: Ability.MAGIC_POWDER,\n    tint: 0xffc0c0,\n    scale: 3\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "MAGIC_POWDER"
+      ],
+      "playback": "caster",
+      "reason": "飘散小型芳香粒子，源粉色 #ffc0c0、3倍。",
+      "groups": [
+        {
+          "group": "magic_powder",
+          "frames": 8,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "electro_ball",
+      "name": "电球",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1262,
+      "native_excerpt": "  [Ability.ELECTRO_BALL]: (args) =>\n    projectile({\n      ability: Ability.ZAP_CANNON,\n      duration: args.delay ?? 300,\n      hitAnim: onTarget({ ability: Ability.DISCHARGE, scale: 1 })\n    })(args),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "ZAP_CANNON",
+        "DISCHARGE"
+      ],
+      "playback": "projectile_then_target",
+      "reason": "金色电球及独立电弧命中，必须双阶段；PAC300ms（可传delay）。",
+      "groups": [
+        {
+          "group": "zap_cannon",
+          "frames": 35,
+          "fps": 20
+        },
+        {
+          "group": "discharge",
+          "frames": 4,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "stockpile",
+      "name": "蓄力",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 481,
+      "native_excerpt": "  [Ability.STOCKPILE]: onCaster({\n    oriented: true,\n    rotation: -Math.PI / 2,\n    ability: Ability.SWALLOW\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "SWALLOW是蓝色水泡，缺少蓄力体势或储存能量的清晰语义。"
+    },
+    {
+      "move_id": "sing",
+      "name": "唱歌",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 835,
+      "native_excerpt": "  [Ability.SING]: poppingIcon({ ability: Ability.RELIC_SONG, maxScale: 2 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "RELIC_SONG"
+      ],
+      "playback": "popping_icon",
+      "reason": "粉红乐谱/音符，源maxScale2；播放后仅依据真实机制显示状态。",
+      "groups": [
+        {
+          "group": "relic_song",
+          "frames": 16,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "soak",
+      "name": "浸水",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 420,
+      "native_excerpt": "  [Ability.SOAK]: soakAnimation,",
+      "module": "app/public/src/game/components/animations/soak.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "heat_crash",
+      "name": "高温重压",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1835,
+      "native_excerpt": "  [Ability.HEAT_CRASH]: projectile({\n    ability: Ability.SUNSTEEL_STRIKE,\n    oriented: true,\n    rotation: -Math.PI / 2,\n    scale: 0.5,\n    duration: 300,\n    depth: DEPTH.ABILITY_BELOW_POKEMON\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "SUNSTEEL_STRIKE"
+      ],
+      "reason": "源炽红压顶热冠可作为重压接触火光，但仅源短投射，不能代替完整重体冲压动作；需要本项目已有对应冲击动作。",
+      "groups": [
+        {
+          "group": "sunsteel_strike",
+          "frames": 6,
+          "fps": 30
+        }
+      ]
+    },
+    {
+      "move_id": "wish",
+      "name": "祈愿",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 596,
+      "native_excerpt": "  [Ability.WISH]: wishAnimation,",
+      "module": "app/public/src/game/components/animations/wish.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "petal_blizzard",
+      "name": "落英缤纷",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 932,
+      "native_excerpt": "  [Ability.PETAL_BLIZZARD]: onCaster({\n    scale: 3,\n    ability: Ability.AROMATHERAPY\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "AROMATHERAPY在实际PNG中仅有黄色四角星群，无花瓣，不能当落英。"
+    },
+    {
+      "move_id": "lava_plume",
+      "name": "喷烟",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1458,
+      "native_excerpt": "  [Ability.LAVA_PLUME]: projectile({\n    ability: Ability.SLUDGE_WAVE,\n    scale: 1,\n    duration: 800,\n    tint: 0xffc020,\n    tweenProps: { scale: 2 },\n    hitAnim: onTarget({ ability: \"FLAME_HIT\", scale: 2 })\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "SLUDGE_WAVE为深紫污泥团，源乘色后近棕色，仍非自然喷出的大范围热焰；FLAME_HIT只能作为末端命中。"
+    },
+    {
+      "move_id": "shell_smash",
+      "name": "破壳",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 850,
+      "native_excerpt": "  [Ability.SHELL_SMASH]: shellSmashAnimation,",
+      "module": "app/public/src/game/components/animations/shell-smash.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "drill_peck",
+      "name": "啄钻",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1889,
+      "native_excerpt": "  [Ability.DRILL_PECK]: projectile({\n    ability: Ability.HURRICANE,\n    duration: 500,\n    distance: 1,\n    oriented: true,\n    rotation: -Math.PI / 2\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "HURRICANE"
+      ],
+      "playback": "projectile",
+      "reason": "白风环沿轴旋转成尖钻风压，源-90度/短距离1/500ms；应作为本项目真实突击的旋转空气层，不另造第二次伤害或独立远程风球。",
+      "groups": [
+        {
+          "group": "hurricane",
+          "frames": 52,
+          "fps": 40
+        }
+      ]
+    },
+    {
+      "move_id": "slack_off",
+      "name": "偷懒",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 675,
+      "native_excerpt": "  [Ability.SLACK_OFF]: onCaster({ ability: Ability.CAMOUFLAGE, scale: 1 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "CAMOUFLAGE是白烟，不是偷懒或真实回复。"
+    },
+    {
+      "move_id": "fell_stinger",
+      "name": "致命针刺",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 672,
+      "native_excerpt": "  [Ability.FELL_STINGER]: fellStingerAnimation,",
+      "module": "app/public/src/game/components/animations/fell-stinger.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "sludge",
+      "name": "污泥攻击",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 640,
+      "native_excerpt": "  [Ability.SLUDGE]: onTarget({\n    ability: Ability.SMOG,\n    scale: 3,\n    tint: 0xa0c020\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "SMOG是紫色烟团，非黏稠污泥命中。"
+    },
+    {
+      "move_id": "high_jump_kick",
+      "name": "飞膝踢",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 846,
+      "native_excerpt": "  [Ability.HIGH_JUMP_KICK]: highJumpKickAnimation,",
+      "module": "app/public/src/game/components/animations/high-jump-kick.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "boomburst",
+      "name": "爆音波",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 617,
+      "native_excerpt": "  [Ability.BOOMBURST]: boomburstAnimation,",
+      "module": "app/public/src/game/components/animations/boomburst.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "arm_thrust",
+      "name": "猛推",
+      "starter_gap_in_prior_audit": true,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 2400,
+      "native_excerpt": "  [Ability.ARM_THRUST]: (args) => {\n    // delay is used to pass the info of the number of hits\n    for (let i = 0; i < (args.delay ?? 2); i++) {\n      tweenAnimation({\n        ability: Ability.BRICK_BREAK,\n        startCoords: \"target\",\n        startPositionOffset: [randomBetween(-30, 30), randomBetween(-30, 30)],\n        tweenProps: { alpha: 0, delay: i * 250 }\n      })(args)\n    }\n  },",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "BRICK_BREAK显示碎石与冲击，没有手掌连推；不能拿已独立的劈瓦类图代替。"
+    },
+    {
+      "move_id": "hyper_beam",
+      "name": "破坏光线",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 557,
+      "native_excerpt": "  [Ability.HYPER_BEAM]: hyperBeamAnimation,",
+      "module": "app/public/src/game/components/animations/hyper-beam.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "body_slam",
+      "name": "泰山压顶",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 712,
+      "native_excerpt": "  [Ability.BODY_SLAM]: shakeCamera({}),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "仅相机震动，无PNG；项目已有定稿泰山压顶。"
+    },
+    {
+      "move_id": "double_edge",
+      "name": "舍身冲撞",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 987,
+      "native_excerpt": "  [Ability.DOUBLE_EDGE]: onTarget({\n    ability: \"FIGHTING_KNOCKBACK\",\n    scale: 2,\n    tint: 0x606060\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "FIGHTING_KNOCKBACK"
+      ],
+      "reason": "准确源只有L987的灰染爆裂接触帧；可作命中，不包括舍身突进尾迹。CSV中的DIG/DIVE/SOFT_BOILED来自相邻独立入口。",
+      "groups": [
+        {
+          "group": "fighting_knockback",
+          "frames": 6,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "bulldoze",
+      "name": "重踏",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 713,
+      "native_excerpt": "  [Ability.BULLDOZE]: bulldozeAnimation,",
+      "module": "app/public/src/game/components/animations/bulldoze.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "blizzard",
+      "name": "暴风雪",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 875,
+      "native_excerpt": "  [Ability.BLIZZARD]: blizzardAnimation,",
+      "module": "app/public/src/game/components/animations/blizzard.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "stone_edge",
+      "name": "尖石攻击",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1156,
+      "native_excerpt": "  [Ability.STONE_EDGE]: onCaster({ ability: Ability.TORMENT }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "TORMENT是白烟/气团，不是岩刺；项目已有已定稿尖石攻击，保留。"
+    },
+    {
+      "move_id": "hydro_pump",
+      "name": "水炮",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 588,
+      "native_excerpt": "  [Ability.HYDRO_PUMP]: hydroPumpAnimation,",
+      "module": "app/public/src/game/components/animations/hydro-pump.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "crunch",
+      "name": "咬碎",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 645,
+      "native_excerpt": "  [Ability.CRUNCH]: onTarget({ ability: Ability.BITE, scale: 3 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "BITE"
+      ],
+      "playback": "target",
+      "reason": "上下尖牙实际咬合帧，源scale3；接入真实接触时刻。",
+      "groups": [
+        {
+          "group": "bite",
+          "frames": 12,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "shadow_claw",
+      "name": "暗影爪",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 2203,
+      "native_excerpt": "  [Ability.SHADOW_CLAW]: (args) => {\n    const orientations = [\n      args.orientation,\n      OrientationArray[(OrientationArray.indexOf(args.orientation) + 1) % 8],\n      OrientationArray[(OrientationArray.indexOf(args.orientation) + 7) % 8]\n    ]\n    orientations.forEach((orientation) => {\n      projectile({\n        scale: 2,\n        orientation,\n        distance: 1,\n        duration: 500,\n        ability: \"DARK_HARVEST\"\n      })(args)\n    })\n  },",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "DARK_HARVEST是紫黑团雾/徽形，没有爪击斩线，不能用作暗影爪。"
+    },
+    {
+      "move_id": "iron_head",
+      "name": "铁头",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 986,
+      "native_excerpt": "  [Ability.IRON_HEAD]: ironHeadAnimation,",
+      "module": "app/public/src/game/components/animations/iron-head.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "drain_punch",
+      "name": "吸取拳",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 423,
+      "native_excerpt": "  [Ability.DRAIN_PUNCH]: drainPunchAnimation,",
+      "module": "app/public/src/game/components/animations/drain-punch.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "overheat",
+      "name": "过热",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 876,
+      "native_excerpt": "  [Ability.OVERHEAT]: overheatAnimation,",
+      "module": "app/public/src/game/components/animations/overheat.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "headbutt",
+      "name": "头锤",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 982,
+      "native_excerpt": "  [Ability.HEADBUTT]: onTarget({ ability: \"FIGHTING_KNOCKBACK\" }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "通用FIGHTING_KNOCKBACK爆裂不能覆盖已有专属头锤。"
+    },
+    {
+      "move_id": "fire_spin",
+      "name": "火焰旋涡",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 444,
+      "native_excerpt": "  [Ability.FIRE_SPIN]: onTarget({ ability: Ability.MAGMA_STORM, scale: 2 }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "项目已有定稿火焰旋涡持续附着效果，不替换。"
+    },
+    {
+      "move_id": "metal_claw",
+      "name": "金属爪",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 967,
+      "native_excerpt": "  [Ability.METAL_CLAW]: onTarget({ ability: Ability.CRUSH_CLAW, scale: 2 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "CRUSH_CLAW"
+      ],
+      "playback": "target",
+      "reason": "银白黑边的爪形斩击从交叉到消失；源scale2；实际命中。",
+      "groups": [
+        {
+          "group": "crush_claw",
+          "frames": 11,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "gravity",
+      "name": "重力",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 599,
+      "native_excerpt": "  [Ability.GRAVITY]: onCaster({\n    ability: Ability.MEDITATE,\n    scale: 3,\n    tint: 0xccff33,\n    depth: DEPTH.ABILITY_BELOW_POKEMON\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "MEDITATE是多颗粉紫点光，无下沉重力场或方向性受压。"
+    },
+    {
+      "move_id": "high_horsepower",
+      "name": "十万马力",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 763,
+      "native_excerpt": "  [Ability.HIGH_HORSEPOWER]: onCaster({\n    ability: Ability.COUNTER,\n    scale: 2,\n    tint: 0xc4a484\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "COUNTER为能量手环，缺少高质量土石重击的语义；通用圆圈不足。"
+    },
+    {
+      "move_id": "bug_bite",
+      "name": "虫咬",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 342,
+      "native_excerpt": "  [Ability.BUG_BITE]: bugBiteAnimation,",
+      "module": "app/public/src/game/components/animations/bug-bite.ts",
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "BUG_HIT"
+      ],
+      "reason": "animations/bug-bite.ts:118/150取BUG_HIT命中帧，另外有啄咬轨迹、碎屑和绘制，四帧命中群不是完整虫咬。",
+      "groups": [
+        {
+          "group": "bug_hit",
+          "frames": 4,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "close_combat",
+      "name": "近身战",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 436,
+      "native_excerpt": "  [Ability.CLOSE_COMBAT]: closeCombatAnimation,",
+      "module": "app/public/src/game/components/animations/close-combat.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "disarming_voice",
+      "name": "魅惑之声",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 836,
+      "native_excerpt": "  [Ability.DISARMING_VOICE]: onCaster({ ability: Ability.RELIC_SONG }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "已经定稿独立魅惑之声，不改为RELIC_SONG。"
+    },
+    {
+      "move_id": "lunge",
+      "name": "猛扑",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 847,
+      "native_excerpt": "  [Ability.LUNGE]: onTarget({ ability: Ability.CEASELESS_EDGE }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "CEASELESS_EDGE"
+      ],
+      "reason": "交叉斩线仅为命中素材；猛扑需真实身体跃扑，不能用剑气飞行替代。",
+      "groups": [
+        {
+          "group": "ceaseless_edge",
+          "frames": 21,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "aqua_tail",
+      "name": "水流尾",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 938,
+      "native_excerpt": "  [Ability.AQUA_TAIL]: projectile({\n    ability: Ability.SPIN_OUT,\n    tint: 0x80eeff,\n    distance: 1,\n    duration: 400,\n    oriented: true,\n    rotation: 0,\n    scale: 3,\n    destroyOnComplete: true\n  }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "已有定稿贴合尾部的水流尾；SPIN_OUT是旋转灰色尘线，不替换。"
+    },
+    {
+      "move_id": "fake_out",
+      "name": "击掌奇袭",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 742,
+      "native_excerpt": "  [Ability.FAKE_OUT]: onCaster({ ability: Ability.FACADE }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "已有定稿瞬身攻击；FACADE只是白气团，不替换。"
+    },
+    {
+      "move_id": "bug_buzz",
+      "name": "虫鸣",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 343,
+      "native_excerpt": "  [Ability.BUG_BUZZ]: bugBuzzAnimation,",
+      "module": "app/public/src/game/components/animations/bug-buzz.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "aqua_ring",
+      "name": "水流环",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 221,
+      "native_excerpt": "  [Ability.AQUA_RING]: aquaRingAnimation,",
+      "module": "app/public/src/game/components/animations/aqua-ring.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "struggle_bug",
+      "name": "虫之抵抗",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 913,
+      "native_excerpt": "  [Ability.STRUGGLE_BUG]: onCaster({ ability: Ability.PSYCHIC }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "PSYCHIC是彩色超能圆环，虫属性和削弱特攻的表现都不足。"
+    },
+    {
+      "move_id": "aqua_jet",
+      "name": "水流喷射",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 480,
+      "native_excerpt": "  [Ability.AQUA_JET]: aquaJetAnimation,",
+      "module": "app/public/src/game/components/animations/aqua-jet.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "thunder_shock",
+      "name": "电击",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 583,
+      "native_excerpt": "  [Ability.THUNDER_SHOCK]: onTarget({\n    ability: Ability.THUNDER,\n    scale: 2,\n    origin: [0.5, 1]\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "THUNDER"
+      ],
+      "playback": "target",
+      "reason": "黄色竖向电流，缩小源规模2；命中电击适配。",
+      "groups": [
+        {
+          "group": "thunder",
+          "frames": 9,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "drill_run",
+      "name": "直冲钻",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1882,
+      "native_excerpt": "  [Ability.DRILL_RUN]: projectile({\n    ability: Ability.HURRICANE,\n    duration: 500,\n    distance: 1,\n    oriented: true,\n    rotation: -Math.PI / 2\n  }),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "已有定稿直冲钻；HURRICANE白风环不是完整钻地土石轨迹。"
+    },
+    {
+      "move_id": "powder_snow",
+      "name": "细雪",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1872,
+      "native_excerpt": "  [Ability.POWDER_SNOW]: projectile({\n    ability: Ability.SHEER_COLD,\n    duration: 1600,\n    distance: 12\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "源指向 SHEER_COLD，但该同名PNG序列已不存在；绝对零度属于程序绘制，不可当现成细雪素材。"
+    },
+    {
+      "move_id": "tri_attack",
+      "name": "三重攻击",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1439,
+      "native_excerpt": "  [Ability.TRI_ATTACK]: triAttackAnimation,",
+      "module": "app/public/src/game/components/animations/tri-attack.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "aurora_beam",
+      "name": "极光束",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1932,
+      "native_excerpt": "  [Ability.AURORA_BEAM]: auroraBeamAnimation,",
+      "module": "app/public/src/game/components/animations/aurora-beam.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "head_smash",
+      "name": "双刃头锤",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 984,
+      "native_excerpt": "  [Ability.HEAD_SMASH]: headSmashAnimation,",
+      "module": "app/public/src/game/components/animations/head-smash.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "sheer_cold",
+      "name": "绝对零度",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 429,
+      "native_excerpt": "  [Ability.SHEER_COLD]: sheerColdAnimation,",
+      "module": "app/public/src/game/components/animations/sheer-cold.ts",
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "GLACIAL_LANCE",
+        "GLACIATE"
+      ],
+      "reason": "animations/sheer-cold.ts:48/75/140，冰枪与14组冰晶帧只负责部分；原版还包含专门的蓄能、飞行和冰冻Graphics，不是简单冰枪贴图。",
+      "groups": [
+        {
+          "group": "glacial_lance",
+          "frames": 6,
+          "fps": 20
+        },
+        {
+          "group": "glaciate",
+          "frames": 15,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "horn_attack",
+      "name": "角撞",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 678,
+      "native_excerpt": "  [Ability.HORN_ATTACK]: onTarget({ ability: Ability.CUT, scale: 3 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "CUT是单条亮白斜斩，没有撞击的角尖突刺特征，非明确匹配。"
+    },
+    {
+      "move_id": "poison_gas",
+      "name": "毒瓦斯",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 634,
+      "native_excerpt": "  [Ability.POISON_GAS]: onCaster({\n    ability: Ability.SMOG,\n    scale: 3,\n    tint: 0xa0f0f0,\n    depth: DEPTH.ABILITY_BELOW_POKEMON\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "SMOG"
+      ],
+      "playback": "caster",
+      "reason": "紫色烟云，源 #a0f0f0 tint /scale3 /角色下；仅真实有效状态范围。",
+      "groups": [
+        {
+          "group": "smog",
+          "frames": 9,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "horn_drill",
+      "name": "角钻",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 679,
+      "native_excerpt": "  [Ability.HORN_DRILL]: hornDrillAnimation,",
+      "module": "app/public/src/game/components/animations/horn-drill.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "fairy_wind",
+      "name": "妖精之风",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 826,
+      "native_excerpt": "  [Ability.FAIRY_WIND]: fairyWindAnimation,",
+      "module": "app/public/src/game/components/animations/fairy-wind.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "mach_punch",
+      "name": "音速拳",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1509,
+      "native_excerpt": "  [Ability.MACH_PUNCH]: poppingIcon({\n    ability: \"FIGHTING/FIST\",\n    maxScale: 2,\n    startCoords: \"target\"\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "FIGHTING/FIST"
+      ],
+      "playback": "popping_icon",
+      "reason": "单帧拳头，但完整源动作=目标处快速放大后消失；需实现拳击命中时缩放节拍，不算PNG序列独立动画。",
+      "groups": [
+        {
+          "group": "fighting/fist",
+          "frames": 1,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "pollen_puff",
+      "name": "花粉团",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1351,
+      "native_excerpt": "  [Ability.POLLEN_PUFF]: projectile({\n    ability: Ability.HEAL_ORDER,\n    duration: 1000\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "HEAL_ORDER"
+      ],
+      "reason": "含蜂群、绿色治疗十字，可能只能用于实际友军回复剧情；不能直接拿治疗图标覆盖伤害敌方的花粉弹。",
+      "groups": [
+        {
+          "group": "heal_order",
+          "frames": 36,
+          "fps": 30
+        }
+      ]
+    },
+    {
+      "move_id": "quiver_dance",
+      "name": "蝶舞",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 648,
+      "native_excerpt": "  [Ability.QUIVER_DANCE]: quiverDanceAnimation,",
+      "module": "app/public/src/game/components/animations/quiver-dance.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "entrainment",
+      "name": "找伙伴",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 960,
+      "native_excerpt": "  [Ability.ENTRAINMENT]: onSprite(({ targetSprite }) =>\n    targetSprite?.emoteAnimation()\n  ),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "只调用 targetSprite.emoteAnimation()，无独立特效PNG。"
+    },
+    {
+      "move_id": "force_palm",
+      "name": "发劲",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 751,
+      "native_excerpt": "  [Ability.FORCE_PALM]: onTarget({ ability: Ability.ANCHOR_SHOT }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "ANCHOR_SHOT"
+      ],
+      "playback": "target",
+      "reason": "源帧确实先画出手掌再打击炸开，不是锚链；目标处。",
+      "groups": [
+        {
+          "group": "anchor_shot",
+          "frames": 35,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "cotton_guard",
+      "name": "棉花防守",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 957,
+      "native_excerpt": "  [Ability.COTTON_GUARD]: onCaster({ ability: Ability.COTTON_SPORE, scale: 3 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "COTTON_SPORE"
+      ],
+      "playback": "caster",
+      "reason": "白棉团聚集；源scale3；自身防御表现。",
+      "groups": [
+        {
+          "group": "cotton_spore",
+          "frames": 33,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "infestation",
+      "name": "纠缠不休",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 2231,
+      "native_excerpt": "  [Ability.INFESTATION]: (args) => {\n    const { positionX, positionY, targetX, targetY } = args\n    if (positionY === 8 || positionY === 0) {\n      const duration = distanceM(positionX, positionY, targetX, targetY) * 150\n      projectile({ ability: \"HEAL_ORDER\", scale: 3, duration })(args)\n    } else {\n      onTarget({ ability: \"ATTACK_ORDER\" })(args)\n    }\n  },",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "ATTACK_ORDER"
+      ],
+      "playback": "target",
+      "reason": "原代码普通战棋格子的 onTarget 分支是黄色蜂群/虫群。只取该分支；HEAL_ORDER 属于特殊边界投射，BOARD_BURN/MAGMA_STORM为后续独立键，均不混入。",
+      "groups": [
+        {
+          "group": "attack_order",
+          "frames": 29,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "meteor_mash",
+      "name": "彗星拳",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 315,
+      "native_excerpt": "  [Ability.METEOR_MASH]: meteorMashAnimation,",
+      "module": "app/public/src/game/components/animations/meteor-mash.ts",
+      "existing_custom_preserve": true,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。 已有专属特效不替换。"
+    },
+    {
+      "move_id": "nuzzle",
+      "name": "蹭蹭脸颊",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 937,
+      "native_excerpt": "  [Ability.NUZZLE]: nuzzleAnimation,",
+      "module": "app/public/src/game/components/animations/nuzzle.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "psycho_shift",
+      "name": "精神转移",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1806,
+      "native_excerpt": "  [Ability.PSYCHO_SHIFT]: [\n    projectile({\n      ability: Ability.PRESENT,\n      duration: 300,\n      tweenProps: { yoyo: true, repeat: 1 }\n    }),\n    projectile({\n      ability: Ability.PRESENT,\n      duration: 300,\n      tweenProps: { yoyo: true, repeat: 1 },\n      startCoords: \"target\",\n      endCoords: \"caster\"\n    })\n  ],",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "PRESENT为一般礼物星球，不具备可靠超能转移的可视化。需真实异常状态转移双端表现。"
+    },
+    {
+      "move_id": "first_impression",
+      "name": "迎头一击",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 392,
+      "native_excerpt": "  [Ability.FIRST_IMPRESSION]: onTarget({ ability: \"PUFF_BROWN\", scale: 3 }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "PUFF_BROWN为泛褐色圆爆环，不足以表达虫属性迎头猛扑。"
+    },
+    {
+      "move_id": "mega_punch",
+      "name": "百万吨重拳",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1514,
+      "native_excerpt": "  [Ability.MEGA_PUNCH]: poppingIcon({\n    ability: \"FIGHTING/FIST\",\n    maxScale: 3,\n    startCoords: \"target\"\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "FIGHTING/FIST"
+      ],
+      "playback": "popping_icon",
+      "reason": "单帧拳头，源目标处0→3倍缩放；节拍应和音速拳有差异。",
+      "groups": [
+        {
+          "group": "fighting/fist",
+          "frames": 1,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "aurora_veil",
+      "name": "极光幕",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 226,
+      "native_excerpt": "  [Ability.AURORA_VEIL]: auroraVeilAnimation,",
+      "module": "app/public/src/game/components/animations/aurora-veil.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "spiky_shield",
+      "name": "尖刺防守",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1950,
+      "native_excerpt": "  [Ability.SPIKY_SHIELD]: OrientationArray.map((orientation) =>\n    projectile({\n      orientation,\n      distance: 8,\n      ability: \"SPIKE\",\n      oriented: true,\n      rotation: -Math.PI / 2,\n      duration: 1000\n    })\n  ),",
+      "module": null,
+      "existing_custom_preserve": true,
+      "classification": "partial_component",
+      "source_sequences": [
+        "SPIKE"
+      ],
+      "reason": "单帧尖刺需8向散射的源播放逻辑，但不能替代防御屏障或原保护特效；保留已有项目守住/尖刺类。",
+      "groups": [
+        {
+          "group": "spike",
+          "frames": 1,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "take_heart",
+      "name": "勇气填充",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 827,
+      "native_excerpt": "  [Ability.TAKE_HEART]: takeHeartAnimation,",
+      "module": "app/public/src/game/components/animations/take-heart.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "dark_void",
+      "name": "暗黑洞",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 502,
+      "native_excerpt": "  [Ability.DARK_VOID]: darkVoidAnimation,",
+      "module": "app/public/src/game/components/animations/dark-void.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "grudge",
+      "name": "怨念",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1196,
+      "native_excerpt": "  [Ability.GRUDGE]: projectile({\n    duration: 750,\n    scale: 2,\n    ability: Ability.DARK_HARVEST\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "DARK_HARVEST"
+      ],
+      "reason": "紫黑云式球可做怨念氛围之一，但通用投射不足以明确表达濒死诅咒和减少PP。",
+      "groups": [
+        {
+          "group": "dark_harvest",
+          "frames": 9,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "heart_swap",
+      "name": "心灵互换",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 829,
+      "native_excerpt": "  [Ability.HEART_SWAP]: heartSwapAnimation,",
+      "module": "app/public/src/game/components/animations/heart-swap.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "lunar_blessing",
+      "name": "新月祈祷",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 227,
+      "native_excerpt": "  [Ability.LUNAR_BLESSING]: lunarBlessingAnimation,",
+      "module": "app/public/src/game/components/animations/lunar-blessing.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "luster_purge",
+      "name": "洁净光芒",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1943,
+      "native_excerpt": "  [Ability.LUSTER_PURGE]: lusterPurgeAnimation,",
+      "module": "app/public/src/game/components/animations/mist-ball.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "mist_ball",
+      "name": "薄雾球",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1941,
+      "native_excerpt": "  [Ability.MIST_BALL]: mistBallAnimation,",
+      "module": "app/public/src/game/components/animations/mist-ball.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "octazooka",
+      "name": "章鱼桶炮",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 970,
+      "native_excerpt": "  [Ability.OCTAZOOKA]: projectile({\n    ability: Ability.ARMOR_CANNON,\n    scale: 1,\n    tint: 0x303030,\n    hitAnim: onTarget({\n      ability: Ability.SMOKE_SCREEN,\n      tint: 0x303030,\n      scale: 3\n    })\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "ARMOR_CANNON",
+        "SMOKE_SCREEN"
+      ],
+      "playback": "projectile_then_target",
+      "reason": "发射弹和落点烟幕须同时按源 #303030 暗黑墨色 tint（原帧是火色，未着色则不合格）；源scale1/scale3。",
+      "groups": [
+        {
+          "group": "armor_cannon",
+          "frames": 4,
+          "fps": 20
+        },
+        {
+          "group": "smoke_screen",
+          "frames": 12,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "precipice_blades",
+      "name": "断崖之剑",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 969,
+      "native_excerpt": "  [Ability.PRECIPICE_BLADES]: precipiceBladesAnimation,",
+      "module": "app/public/src/game/components/animations/precipice-blades.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "raging_bull",
+      "name": "怒牛",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 661,
+      "native_excerpt": "  [Ability.RAGING_BULL]: onCaster({\n    positionOffset: [0, -50],\n    ability: Ability.TORMENT\n  }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "not_semantically_safe",
+      "source_sequences": [],
+      "reason": "TORMENT为白烟小团，并不能充当怒牛冲撞的完整形象。"
+    },
+    {
+      "move_id": "seed_flare",
+      "name": "种子闪光",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 503,
+      "native_excerpt": "  [Ability.SEED_FLARE]: seedFlareAnimation,",
+      "module": "app/public/src/game/components/animations/seed-flare.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    },
+    {
+      "move_id": "shadow_force",
+      "name": "暗影潜袭",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 2041,
+      "native_excerpt": "  [Ability.SHADOW_FORCE]: (args) => {\n    OrientationArray.forEach((orientation) => {\n      projectile({\n        orientation,\n        distance: 1,\n        ability: \"SMOKE_BLACK\",\n        duration: 1000\n      })(args)\n    })\n  },",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "partial_component",
+      "source_sequences": [
+        "SMOKE_BLACK"
+      ],
+      "reason": "只提供八向黑烟，不包含潜入/重新出现/实际攻击；可作退场/登场局部。",
+      "groups": [
+        {
+          "group": "smoke_black",
+          "frames": 12,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "silver_wind",
+      "name": "银色旋风",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1179,
+      "native_excerpt": "  [Ability.SILVER_WIND]: projectile({ ability: Ability.EXTREME_SPEED }),",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "EXTREME_SPEED"
+      ],
+      "playback": "projectile",
+      "reason": "多颗银白闪星随气流方向漂移，契合闪鳞粉；PAC直接飞行。不是复用恶之波动。",
+      "groups": [
+        {
+          "group": "extreme_speed",
+          "frames": 11,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "triple_kick",
+      "name": "三连踢",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 1530,
+      "native_excerpt": "  [Ability.TRIPLE_KICK]: [\n    poppingIcon({\n      ability: \"FIGHTING/PAW\",\n      scale: 1.5,\n      maxScale: 2,\n      duration: 250,\n      startPositionOffset: [50, 0],\n      startCoords: \"target\"\n    }),\n    poppingIcon({\n      ability: \"FIGHTING/PAW\",\n      scale: 1.5,\n      maxScale: 2,\n      duration: 250,\n      delay: 200,\n      startPositionOffset: [-25, 43],\n      startCoords: \"target\"\n    }),\n    poppingIcon({\n      ability: \"FIGHTING/PAW\",\n      scale: 1.5,\n      maxScale: 2,\n      duration: 250,\n      delay: 400,\n      startPositionOffset: [-25, -43],\n      startCoords: \"target\"\n    })\n  ],",
+      "module": null,
+      "existing_custom_preserve": false,
+      "classification": "safe_alias",
+      "source_sequences": [
+        "FIGHTING/PAW"
+      ],
+      "playback": "three_popping_icons",
+      "reason": "单帧爪足，源三次在三个偏移点，250ms各段、间隔200ms；按已有真实连击判定，不额外新增虚假伤害次数。",
+      "groups": [
+        {
+          "group": "fighting/paw",
+          "frames": 1,
+          "fps": 20
+        }
+      ]
+    },
+    {
+      "move_id": "twin_beam",
+      "name": "双光束",
+      "starter_gap_in_prior_audit": false,
+      "source": "app/public/src/game/components/abilities-animations.ts",
+      "line": 556,
+      "native_excerpt": "  [Ability.TWIN_BEAM]: twinBeamAnimation,",
+      "module": "app/public/src/game/components/animations/twin-beam.ts",
+      "existing_custom_preserve": false,
+      "classification": "procedural_no_direct_frames",
+      "source_sequences": [],
+      "reason": "固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。"
+    }
+  ],
+  "notes": [
+    "\"safe_alias\"指上游明确使用且语义兼容的借用，仍有必要实现本项目的真施法/真命中阶段；不得据此变更官方机制、伤害、次数或付诸发布。",
+    "同名单帧拳脚图是程序缩放动画而不是多帧原画。",
+    "partial_component只列做局部素材可用，不能计为完整接入。",
+    "以前已做专属特效的招式须按当前项目运行时再过滤，包括上表未列的后来定稿；所有\"×之波动\"之外不得复用恶之波动。",
+    "本次为素材语义和技术判断，不代表已取得素材再分发许可。"
+  ]
+}

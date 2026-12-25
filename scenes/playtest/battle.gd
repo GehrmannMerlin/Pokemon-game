@@ -10,6 +10,17 @@ const HeldItemRules = preload("res://scripts/playtest/held_item_rules.gd")
 const ItemAbilityRules = preload("res://scripts/playtest/item_ability_rules.gd")
 const PokemonWeights = preload("res://scripts/playtest/pokemon_weights.gd")
 const StatusMoveArt = preload("res://scenes/playtest/status_move_art.gd")
+const FrenzyEnclosure = preload("res://scenes/playtest/frenzy_enclosure_runtime.gd")
+const BlastBurnField = preload("res://scenes/playtest/blast_burn_field_runtime.gd")
+const Ultimate = preload("res://scenes/playtest/starter_ultimate_runtime.gd")
+const TenMoveSecondary=preload("res://scenes/playtest/ten_move_secondary.gd")
+const TenMoveRuntime=preload("res://scenes/playtest/ten_move_runtime.gd")
+const PacPreviewArt=preload("res://scenes/playtest/pac_preview_art.gd")
+const PacBulkArt=preload("res://scenes/playtest/pac_bulk_art.gd")
+const KineticSix = preload("res://scenes/playtest/kinetic_six_runtime.gd")
+const VoiceVacuumSpeed = preload("res://scenes/playtest/voice_vacuum_speed_runtime.gd")
+const Signature = preload("res://scenes/playtest/starter_signature_runtime.gd")
+const FieldMoves = preload("res://scenes/playtest/followup_field_runtime.gd")
 const BulldozeArea = preload("res://scenes/playtest/bulldoze_area.gd")
 const DischargeArt = preload("res://scenes/playtest/discharge_art.gd")
 const BodySlamArt = preload("res://scenes/playtest/body_slam_art.gd")
@@ -271,6 +282,8 @@ var _transformed: Dictionary[Fighter, Dictionary] = {}
 var _screens := [{},{}]
 ## Barrier set frame totals, parallel to _screens remaining frames.
 var _screen_totals := [{},{}]
+const TAILWIND_FRAMES:=2400 # 4 official turns, 600 ticks each
+var _tailwind_until: Array[int]=[-1,-1]
 var _four_events: Array[Dictionary] = []
 var _five_events: Array[Dictionary] = []
 var _five_trails: Dictionary = {}
@@ -289,6 +302,19 @@ const SIX_GUNK_RETRACT := 9
 var _six_magma_binds: Dictionary[Fighter, int] = {}
 const SIX_PSY_HOLD := 82
 const SIX_PSY_FALL := 20
+var _signature := Signature.new()
+var _frenzy := FrenzyEnclosure.new()
+var _blast := BlastBurnField.new()
+var _ultimate := Ultimate.new()
+var _ten_secondary:=TenMoveSecondary.new()
+var _ten:=TenMoveRuntime.new()
+var _pac:=PacPreviewArt.new()
+var _pac_bulk:=PacBulkArt.new()
+var _pac_bulk_overlay:=Node2D.new()
+var _pac_overlay:=Node2D.new()
+var _kinetic := KineticSix.new()
+var _vvs := VoiceVacuumSpeed.new()
+var _field_moves := FieldMoves.new()
 var _status_overlay := Node2D.new()
 var _status_aqua: Dictionary = {}
 var _status_guards: Dictionary = {}
@@ -451,6 +477,16 @@ func _ready() -> void:
 	_status_overlay.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_status_overlay.draw.connect(_draw_status_overlay)
 	$Interface.add_child(_status_overlay)
+	_pac_overlay.name="PacPreviewArt"
+	_pac_overlay.z_index=1
+	_pac_overlay.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	_pac_overlay.draw.connect(func():_pac.draw(self,_pac_overlay))
+	$Interface.add_child(_pac_overlay)
+	_pac_bulk_overlay.name="PacBulkArt"
+	_pac_bulk_overlay.z_index=1
+	_pac_bulk_overlay.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	_pac_bulk_overlay.draw.connect(func():_pac_bulk.draw(self,_pac_bulk_overlay))
+	$Interface.add_child(_pac_bulk_overlay)
 	var shuriken_material := ShaderMaterial.new()
 	shuriken_material.shader = SHURIKEN_SHADER
 	shuriken_effects.material = shuriken_material
@@ -459,6 +495,7 @@ func _ready() -> void:
 	foreground_effects.add_child(shuriken_effects)
 	add_child(world_view)
 	world_view.setup(world_camera, ground_effects, foreground_effects, arena.framing_points())
+	_blast.setup(self)
 
 
 func setup(player_id: int, enemy_id: int, nature: StringName = Roster.DEFAULT_NATURE,
@@ -470,6 +507,17 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 		nature: StringName = Roster.DEFAULT_NATURE, player_abilities: Array[int] = [],
 		enemy_abilities: Array[int] = [], player_items: Dictionary = {}, enemy_items: Dictionary = {},
 		player_profiles: Array = [], enemy_level: int = Roster.PLAYTEST_LEVEL) -> void:
+	_frenzy.reset()
+	_blast.reset()
+	_ultimate.reset()
+	_ten_secondary=TenMoveSecondary.new()
+	_ten.reset()
+	_pac.reset()
+	_pac_bulk.reset()
+	_kinetic.reset()
+	_vvs.reset()
+	_signature.reset()
+	_field_moves.reset()
 	_combos.clear()
 	_outrage_runs.clear()
 	_endure_guard = [-1, -1]
@@ -516,6 +564,7 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 	_status_screen_hit = [-1, -1]
 	_screens = [{}, {}]
 	_screen_totals = [{}, {}]
+	_tailwind_until=[-1,-1]
 	_player_nature = nature
 	player_party = _make_party(player_ids, 0, nature, player_abilities, player_items, player_profiles)
 	enemy_party = _make_party(enemy_ids, 1, Roster.DEFAULT_NATURE, enemy_abilities, enemy_items, [], enemy_level)
@@ -630,6 +679,8 @@ func setup_teams(player_ids: Array[int], enemy_ids: Array[int],
 func _fit_arena_camera() -> void:
 	world_view.fit(Hud.arena_view_rect(get_viewport_rect().size))
 	_status_overlay.queue_redraw()
+	_pac_overlay.queue_redraw()
+	_pac_bulk_overlay.queue_redraw()
 	electric.sync(orb_effects, world_view, fighters, frame_number)
 	metal_claw_effects.sync(world_view, fighters, bursts, frame_number)
 	air_cutter_effects.queue_redraw()
@@ -1070,6 +1121,7 @@ func _make_party(ids: Array[int], team: int, nature: StringName, abilities: Arra
 
 
 func switch_player_to_slot(slot: int) -> bool:
+	if _ten_secondary.has_choice(self):return _ten_secondary.select_slot(self,slot)
 	if player == null or fighters.size() < 2:
 		return false
 	if slot < 0 or slot >= player_party.size() or slot == player_party_slot or player_party[slot].hp <= 0:
@@ -1087,6 +1139,7 @@ func switch_player_to_slot(slot: int) -> bool:
 
 
 func can_switch_party() -> bool:
+	if _ten_secondary.has_choice(self):return true
 	return voluntary_switch_block_reason(0).is_empty()
 
 
@@ -1149,6 +1202,9 @@ func switch_trap_reason(side: int) -> String:
 		var ability_reason := SwitchTrap.ability_trap_reason(opponent, fighter)
 		if not ability_reason.is_empty():
 			return ability_reason
+	if _frenzy.is_closed_for(fighter):return "frenzy_enclosure"
+	if _signature.is_bound(self, fighter):
+		return "spirit_shackle"
 	return SwitchTrap.status_trap_reason(fighter)
 
 
@@ -1172,6 +1228,9 @@ func _notify_switch_blocked(side: int, reason: String) -> void:
 
 func _begin_swap(team: int, slot: int, direction := Vector2.ZERO) -> void:
 	var fighter := fighters[team]
+	_frenzy.withdraw(self,fighter)
+	_blast.withdraw(self,fighter)
+	_kinetic.withdraw(fighter)
 	_status_aqua.erase(fighter)
 	_status_guards.erase(fighter)
 	if fighter.hp > 0:
@@ -1311,6 +1370,7 @@ func _sync_swap_pose(team: int) -> void:
 
 func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	var outgoing := fighters[team]
+	_signature.withdraw(outgoing)
 	var incoming := player_party[slot] if team == 0 else enemy_party[slot]
 	_endure_guard[team] = -1
 	_mist_until[team] = 0
@@ -1391,6 +1451,7 @@ func _switch_party_member(team: int, slot: int, landing: Vector2) -> void:
 	incoming.item_swap_request = ""
 	_clear_tempo_state(incoming)
 	fighters[team] = incoming
+	if _tailwind_until[team]>frame_number:_update_effective_speed(outgoing)
 	_faint_announced[team] = false
 	_begin_field_presence(incoming)
 	if team == 0:
@@ -1669,6 +1730,10 @@ func _physics_process(delta: float) -> void:
 func advance(direction: Vector2, jump: bool, slots: Array,
 		enemy_direction := Vector2.ZERO, enemy_slots: Array = [], enemy_jump := false,
 		dodge := false, enemy_dodge := false) -> void:
+	_ten_secondary.tick(self)
+	if _ten_secondary.has_choice(self):
+		hud.refresh()
+		return
 	if is_mega_evolving():
 		_step_mega_evolution()
 		return
@@ -1683,6 +1748,12 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 				if barriers[key] <= 0:
 					_erase_screen_record(side, key)
 	frame_number += 1
+	for side in _tailwind_until.size():
+		if _tailwind_until[side]>=0 and _tailwind_until[side]<=frame_number:
+			_tailwind_until[side]=-1
+			if side<fighters.size():
+				_update_effective_speed(fighters[side])
+				if fighters[side].hp>0:_show_feedback(fighters[side],"顺风  结束",Color("#cfefff"))
 	_status_visuals = _status_visuals.filter(func(event: Dictionary) -> bool: return frame_number < event.until)
 	for guard in _status_guards.keys():
 		if guard.hp <= 0 or int(_status_guards[guard].locked_until) <= frame_number:
@@ -1696,6 +1767,14 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 	if not result.is_empty():
 		_tick_scout_notices()
 		_stone_spines.clear()
+		_frenzy.finish(self)
+		_blast.finish(self)
+		_ultimate.expire(self)
+		_ten.expire(self)
+		_pac.expire(self)
+		_pac_bulk.expire(self)
+		_kinetic.finish(self)
+		_vvs.finish(self)
 		var positions: Array[Vector2] = [player.position, enemy.position]
 		var ignored_hits: Array[Dictionary] = []
 		_step_ranged_attacks(positions, ignored_hits, false)
@@ -1728,6 +1807,10 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 	_frame_weather = _active_weather()
 	_resolving_frame = true
 	var retreating: Array[bool] = [player.hit_retreat_left > 0, enemy.hit_retreat_left > 0]
+	_ten.expire(self)
+	_pac.expire(self)
+	_pac_bulk.expire(self)
+	_frenzy.begin_frame(self)
 	var movement_locked := not ranged_clashes.is_empty()
 	var releases: Array[bool] = [false, false]
 	var hits: Array[Dictionary] = []
@@ -1765,12 +1848,24 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 				else:
 					_cancel(fighter)
 				continue
-		var input_dir := Vector2.ZERO if _combos.has(fighter) else directions[index]
+		var input_dir := Vector2.ZERO if _combos.has(fighter) or fighter.pending_cast.has("ten_polygon") or _kinetic.owns_shadow(fighter) else directions[index]
 		if _outrage_runs.has(fighter) and fighter.action_slot < 0:
 			input_dir = (Vector2(_outrage_runs[fighter].peel_point) - fighter.position).limit_length(6.0) / 6.0
 		releases[index] = _move_fighter(fighter, input_dir, old_positions[1 - index], movement_locked)
 	# Resolve close-in movement against both fighters' positions after their ordinary movement.
 	var positions_after_movement: Array[Vector2] = [player.position, enemy.position]
+	for index in range(2):
+		var fighter := fighters[index]
+		if releases[index] and fighter.action_slot >= 0 and fighter.move_at(fighter.action_slot).get("speed_blink",false):
+			if _frenzy.block_blink(self,fighter,fighters[1-index].position):
+				old_positions[index]=fighter.position
+				positions_after_movement[index]=fighter.position
+				continue
+			if _vvs.blink(self,fighter,fighters[1-index],positions_after_movement[1-index],fighter.move_at(fighter.action_slot)):
+				# Discontinuity: neither contact nor ranged collision sweeps a phantom
+				# path between the source and destination, nor adds walked distance.
+				old_positions[index]=fighter.position
+				positions_after_movement[index]=fighter.position
 	for index in range(2):
 		var fighter := fighters[index]
 		if not movement_locked and fighter.pending_cast.has("slam"):
@@ -1779,6 +1874,9 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			var move := fighter.move_at(fighter.action_slot)
 			_close_on_target(fighter, positions_after_movement[1 - index], move)
 
+	for index in range(2):
+		var fighter:=fighters[index]
+		if _frenzy.constrain(self,fighter,old_positions[index],true):releases[index]=true
 	# Resolve dash contact against the original paths before any body separation.
 	if not movement_locked and not fighters.any(func(fighter: Fighter) -> bool:
 		return fighter.has_boundary_dash() or fighter.pending_cast.has("slam") or fighter.ace_return_flying() or (
@@ -1787,6 +1885,8 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if not _absent(0) and not _absent(1):
 			_separate_fighters()
 
+	for index in range(2):
+		_frenzy.constrain(self,fighters[index],old_positions[index],false)
 	if not movement_locked:
 		var target_heights: Array[float] = [enemy.height, player.height]
 		for index in range(2):
@@ -1807,7 +1907,7 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if fighter.action_slot < 0 or fighter.windup_left > 0:
 			continue
 		var move := fighter.move_at(fighter.action_slot)
-		if move.kind != "dash":
+		if move.kind != "dash" or fighter.pending_cast.get("frenzy_wall_blocked",false):
 			continue
 		var target := fighters[1 - index]
 		if move.get("locked_dash", false):
@@ -1869,6 +1969,8 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if move.has("seven_lunge") and fighter.moving and frame_number % 2 == 0 and fighter.lock_dash_pose in [
 				Fighter.LockDashPose.DASH, Fighter.LockDashPose.CLOSE]:
 			_seven_lunge_event(int(move.official_move_id), &"trail", old_positions[index], fighter.position, 17, fighter)
+		if ((move.get("starter_signature",false) and move.official_move_id == 663) or (move.get("followup_field",false) or move.get("voice_vacuum_speed",false) or move.get("kinetic_six",false) or move.get("ten_move",false)) and move.kind == "dash") and fighter.moving and fighter.pending_cast.has("rush_launch_frame"):
+			_signature.trace(fighter, old_positions[index], fighter.position)
 		if move.get("four_ground_lunge", false) and fighter.moving and fighter.lock_dash_pose in [
 				Fighter.LockDashPose.DASH, Fighter.LockDashPose.CLOSE]:
 			_four_event(int(move.official_move_id), &"trail", old_positions[index], fighter.position, 18, fighter,
@@ -1978,8 +2080,15 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			_release(fighter, fighters[1 - index], move, dash_connected, hits)
 
 	_step_combos(hits, movement_locked)
+	_ultimate.expire(self)
+	_kinetic.step(self,hits,old_positions,old_heights)
+	_vvs.step(self,hits,old_positions,old_heights)
+	_signature.step(self,hits,old_positions)
+	_field_moves.step(self)
 	_step_stone_spines(hits)
-	_step_ranged_attacks(old_positions, hits)
+	_step_ranged_attacks(old_positions, hits,true,old_heights)
+	_frenzy.settle_due(self,hits)
+	_blast.step(self,hits)
 	var was_hit := [false, false]
 	var health_before_hits := [player.hp, enemy.hp]
 	var ace_hits: Array[Dictionary] = []
@@ -1991,6 +2100,8 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 	var bird_recoil_hits: Dictionary[Fighter, Fighter] = {}
 	var seven_kisses: Dictionary[Fighter, Fighter] = {}
 	var drained_hp: Dictionary[Fighter, int] = {}
+	var field_heals: Dictionary = {}
+	var field_recoils: Dictionary = {}
 	var drain_punch_hits := {}
 	var break_contacts: Array[Dictionary] = [{}, {}]
 	for hit in hits:
@@ -1999,10 +2110,40 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			_note_cast_failure(hit.get("cast", {}), "target_lost")
 			continue
 		var source: Fighter = hit.source
+		if _frenzy.block_direct(self,hit):continue
+		if hit.has("frenzy_ring") and not _frenzy.valid(self,hit.frenzy_ring):
+			_note_cast_failure(hit.cast,"target_lost")
+			_frenzy.settle(self,hit)
+			continue
 		var source_index := fighters.find(source)
 		var source_hp: int = health_before_hits[source_index] if source_index >= 0 else source.hp
 		var target_hp_before: int = hit.target.hp
+		var pac_sub_before: int = hit.target.substitute_hp
 		var applied := _apply_hit(hit, broken[target_index], source_hp, dodge_protected[target_index])
+		if hit.has("frenzy_ring"):_frenzy.settle(self,hit)
+		elif hit.has("blast_field"):_blast.settle(self,hit)
+		elif hit.move.get("starter_ultimate",false):_ultimate.settle(self,hit)
+
+		if hit.move.has("pac_bulk_key") and (hit.target.hp<target_hp_before or hit.target.substitute_hp<pac_sub_before):
+			_pac_bulk.event(self,String(hit.move.pac_bulk_key),"hit",source,hit.target)
+		if hit.move.get("pac_preview",false) and int(hit.move.official_move_id) in [861,491,506,317,517,246,101,484,328]:
+			if hit.target.hp<target_hp_before or hit.target.substitute_hp<pac_sub_before:
+				_pac.event(self,int(hit.move.official_move_id),hit.target,source)
+		if hit.move.get("ten_move",false):
+			var landed:bool=hit.target.hp<target_hp_before or hit.get("ten_substitute",false)
+			if landed:_ten.event(self,int(hit.move.official_move_id),"hit",source,hit.target,25)
+			elif not hit.get("protected",false):_ten.event(self,int(hit.move.official_move_id),"miss",source,hit.target,12)
+		if hit.move.get("kinetic_six",false):
+			_kinetic.settle(self,hit,applied)
+
+		if hit.move.get("speed_blink",false) and not applied and not hit.get("vvs_substitute",false):
+			_combos.erase(source) # A miss, protection or immunity cannot create another body hit.
+		if hit.move.get("voice_vacuum_speed",false) and not applied and not hit.get("protected",false) and not hit.get("vvs_substitute",false):
+			_vvs.event(self,hit.move,"miss",source.position,hit.target.position,hit.target.height,null,12)
+		if hit.move.get("followup_field",false) and not applied and not hit.get("protected",false) and not hit.get("field_status_queued",false):
+			_field_moves.event(self,int(hit.move.official_move_id),"miss",source,hit.target,15)
+		if hit.move.get("starter_signature",false) and not applied and not hit.get("protected",false):
+			_signature.event(self, int(hit.move.official_move_id), "miss", source.position, hit.target.position, hit.target, 12)
 		if hit.has("stone_endpoint"):
 			_stone_edge_spike(hit.stone_endpoint, -hit.toward_impact, hit.target.hp < target_hp_before, hit.get("critical", false))
 		if hit.move.get("outrage_fx", false) and hit.target.hp == target_hp_before and not hit.get("protected", false):
@@ -2026,9 +2167,11 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			if hit.get("broke_stamina", false):
 				break_contacts[target_index] = hit
 			if hit.has("indirect"):
-				indirect_hits.append({"source":source,"amount":hit.indirect,"label":Abilities.label_for(hit.target.ability_id)})
+				indirect_hits.append({"source":source,"amount":hit.indirect,"label":Abilities.label_for(hit.target.ability_id),
+					"field_ooze":hit.move.get("followup_field",false) and move_id==202 and hit.get("field_ooze",false),"victim":hit.target})
 			if hit.has("recoil_hp"):
 				recoil_hp[source] = recoil_hp.get(source, 0) + int(hit.recoil_hp)
+				if hit.move.get("followup_field",false) and move_id==452: field_recoils[source] = hit.target
 				if hit.move.get("four_ground_lunge", false) and hit.move.official_move_id == 528:
 					wild_recoil_points[source] = hit.target.position
 				if hit.move.get("close_vfx") == "head_smash":
@@ -2040,6 +2183,7 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 						14, hit.move.ram_fx, null, source.height + 24.0 * source.sprite_scale)
 			if hit.has("drained_hp"):
 				drained_hp[source] = drained_hp.get(source, 0) + int(hit.drained_hp)
+				if hit.move.get("followup_field",false) and move_id==202: field_heals[source] = hit.target
 				if hit.move.get("martial_fx") == "drain_punch":
 					var punch_hits: Array = drain_punch_hits.get(source, [])
 					punch_hits.append(hit)
@@ -2091,10 +2235,18 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if loss > 0:
 			event.source.hp -= loss
 			_show_damage(event.source,"%s −%d" % [event.label,loss],Color("#e897fe"))
+			if event.field_ooze: _field_moves.transfer(self,202,event.victim,event.source,true)
 	for fighter in recoil_hp:
 		var recoil := mini(fighter.hp, recoil_hp[fighter])
 		if recoil > 0:
 			fighter.hp -= recoil
+			for record:Dictionary in hits:
+				if record.source==fighter and record.move.get("kinetic_six",false) and record.move.official_move_id==834 and record.has("recoil_hp"):
+					_kinetic.event(self,834,"recoil",record.target.position,fighter.position,fighter.height,fighter,26)
+					break
+			if field_recoils.has(fighter):
+				_field_moves.event(self,452,"recoil",fighter,fighter,25)
+				MoveSfx.play_field_detail(self,452,&"recoil")
 			# Only real recoil after simultaneous hits and contact passives gets a return shock.
 			if wild_recoil_points.has(fighter):
 				_four_event(528, &"recoil", fighter.position, wild_recoil_points[fighter], 21, fighter, {"amount":recoil})
@@ -2123,6 +2275,9 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 			var before_heal := fighter.hp
 			var total_heal := mini(fighter.panel[0] - fighter.hp, drained_hp[fighter])
 			fighter.hp += total_heal
+			if total_heal > 0 and field_heals.has(fighter):
+				_field_moves.transfer(self,202,field_heals[fighter],fighter,false)
+				_show_feedback(fighter,"终极吸取 +%d" % total_heal,Color("#b7ffb0"))
 			var punch_remaining := total_heal
 			for punch_hit: Dictionary in drain_punch_hits.get(fighter, []):
 				var punch_heal := mini(punch_remaining, int(punch_hit.get("drained_hp", 0)))
@@ -2174,6 +2329,7 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 		if (was_hit[index] and not retreating[index] and fighter.hit_retreat_left == 0
 				and not movement_locked and not holding_clash and _can_start_hit_retreat(fighter)):
 			_step_hit_retreat(fighter)
+		_frenzy.constrain(self,fighter,old_positions[index],false)
 		fighter.finish_frame(broken[index], was_hit[index], frame_number, holding_clash,
 			_ranged_cast_pose_direction(fighter))
 		if not broken[index] and fighter.break_left > 0:
@@ -2183,9 +2339,12 @@ func advance(direction: Vector2, jump: bool, slots: Array,
 				var point: Vector2 = contact.get("impact_point", fighter.position)
 				var lift: float = contact.get("impact_height", fighter.height + 26.0 * fighter.sprite_scale)
 				impact_beat.queue_impact(frame_number, ImpactBeat.Strength.BREAK, point, lift,
-					fighter.break_impact_direction, not contact.has("legendary_shot"))
+					fighter.break_impact_direction, not contact.has("legendary_shot") and not contact.get("move",{}).get("starter_ultimate",false))
 			fighter.break_impact_direction = Vector2.ZERO
 		if fighter.hp <= 0:
+			_frenzy.withdraw(self,fighter)
+			_blast.withdraw(self,fighter)
+			_kinetic.withdraw(fighter)
 			# 原作在倒下动画启动前播 SE_FAINT（battle_controller_player.c / _opponent.c）。
 			if not _faint_announced[index]:
 				_faint_announced[index] = true
@@ -2293,7 +2452,7 @@ func _take_input(fighter: Fighter, target: Fighter, direction: Vector2, jump: bo
 	if dodge and fighter.pending_cast.has("roost") and fighter.grounded() and not movement_locked and (
 			fighter.stamina > DODGE_STAMINA and fighter.major not in Status.HARD):
 		_cancel(fighter)
-	if _combos.has(fighter) or _outrage_runs.has(fighter) or fighter.fail_left > 0 or fighter.effects.has("畏缩"): return
+	if _combos.has(fighter) or _outrage_runs.has(fighter) or _kinetic.owns_shadow(fighter) or fighter.fail_left > 0 or fighter.effects.has("畏缩"): return
 	if fighter.major in Status.HARD:
 		jump = false
 		dodge = false
@@ -2325,7 +2484,7 @@ func _take_input(fighter: Fighter, target: Fighter, direction: Vector2, jump: bo
 		if slot < 0 or slot >= fighter.moves.size():
 			continue
 		var move := _input_move(fighter, slot)
-		if movement_locked and (move.kind == "dash" or move.has("slam_leap")):
+		if movement_locked and (move.kind == "dash" or move.has("slam_leap") or move.get("speed_blink",false)):
 			continue
 		# Ranged moves stay locked from the first clash frame until the clash winner lands.
 		if _ranged_release_locked() and _is_ranged_move(move):
@@ -2382,15 +2541,19 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	var stored := fighter.solar_charge.active() or emerging or sky_stored
 	if not stored and fighter.stamina <= float(move.stamina):
 		return false
-	if not fighter.can_start_move_at_height(move):
+	if not fighter.can_start_move_at_height(move) or ((move.get("ultimate_ground",false) or move.get("grounded_only",false)) and not fighter.grounded()):
 		return false
 	var locked_dash: bool = move.get("locked_dash", false)
 	var sky: bool = move.get("sky_attack", false)
 	var transform_move: bool = move.get("status_effect") == "transform"
 	if transform_move and (_transformed.has(fighter) or _transformed.has(target)):
 		return false
-	var needs_target: bool = (move.kind in RANGED_KINDS or locked_dash or move.has("wave_speed")
+	var needs_target: bool = (move.kind in RANGED_KINDS or locked_dash or move.get("sacred_area",false) or move.get("blast_burn_field",false) or move.get("frenzy_enclosure",false) or move.get("shadow_runner",false) or move.get("speed_blink",false) or move.has("wave_speed")
 		or move.has("slam_leap") or move.get("stone_edge_fx", false) or transform_move or move.has("target_stages"))
+	if move.get("official_move_id",0)==275 and fighter.effects.has("扎根"):
+		return false
+	if locked_dash and int(move.get("official_move_id",0)) in [861,484] and _absent(fighters.find(target)):
+		return false
 	if needs_target and target.hp <= 0 and (not sky or sky_stored):
 		return false
 	if sky_stored and (not sky or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
@@ -2398,7 +2561,7 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	if (move.has("slam_leap") or move.get("outrage_fx", false) or move.get("stone_edge_fx", false)) and (
 			_absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
 		return false
-	if (move.has("directional_rush_fx") or move.has("legendary_fx") or move.has("seven_lunge") or move.get("four_ground_lunge", false)) and _absent(fighters.find(target)):
+	if (move.get("starter_ultimate",false) or move.get("ten_move",false) or move.get("kinetic_six",false) or move.get("voice_vacuum_speed",false) or (move.get("starter_signature",false) and move.official_move_id != 664) or move.get("followup_field",false) or move.has("directional_rush_fx") or move.has("legendary_fx") or move.has("seven_lunge") or move.get("four_ground_lunge", false)) and _absent(fighters.find(target)):
 		return false
 
 	if _damp_blocks(fighter,target,move):
@@ -2409,8 +2572,10 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	if move.name == "铁滚轮" and terrain.kind == "": return false
 	if move.name == "睡觉" and terrain.prevents(fighter,"睡眠"): return false
 	if move.name == "睡觉" and fighter.ability_id == 102 and _holder_weather(fighter) == "sun": return false
+	if not _kinetic.available(self,fighter,move) or not _frenzy.can_start(self,fighter,move): return false
 	if Status.fail_cast(self,fighter,move):
 		return false
+	_kinetic.entry_spent[fighter]=true
 	fighter.action_slot = slot
 	fighter.action_move_override = move if struggle else {}
 	fighter.action_started = frame_number
@@ -2466,6 +2631,12 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 		minimum = 24
 	elif move.get("seven_lunge") == "focus_punch":
 		minimum = 36
+	elif move.get("sacred_area",false):
+		minimum=52 # Readable target warning and heavy sword swing.
+	elif move.get("blast_burn_field",false):
+		minimum = 48 # Readable charge; native stat/item timing still applies.
+	elif move.get("speed_blink",false):
+		minimum = 4 # Actual disappearing frames; still use native priority windup.
 	fighter.windup_left = _begin_windup_timing(fighter, windup, minimum, move, status_style, sky, stored)
 	if power_herb_skipped:
 		fighter.pending_cast["power_herb_skipped"] = true
@@ -2482,6 +2653,8 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 			fighter.begin_descent(frame_number)
 		if fighter.grounded() and not fighter.height_action_active():
 			_start_roost_rest(fighter)
+	if int(move.get("official_move_id",0)) in [861,484]:
+		fighter.pending_cast["rush_target"]=target
 	if move.get("seven_ranged",false) or move.get("hyper_voice_fx",false):
 		fighter.pending_cast["seven_target_id"] = target.get_instance_id()
 	if move.has("legendary_fx"):
@@ -2489,7 +2662,35 @@ func _start_move(fighter: Fighter, target: Fighter, direction: Vector2, slot: in
 	if move.get("official_move_id") in [76, 669]:
 		fighter.pending_cast["solar_phase"] = "charge" if gathering else "fire"
 	# Rush voices start with the first dash frame, not during target acquisition.
-	if move.get("stone_edge_fx", false):
+	if move.get("starter_ultimate",false):
+		fighter.pending_cast["ultimate_target"]=target
+		if move.get("blast_burn_field",false):fighter.pending_cast["blast_targets"]=_blast.opponents(self,fighter)
+		fighter.facing=fighter.position.direction_to(target.position)
+		_move_audio.begin_cast(self,move,fighter.pending_cast,frame_number,fighter==player,fighter.windup_left)
+	elif move.get("ten_move",false):
+		_ten.start(self,fighter,target,move)
+		_move_audio.begin_cast(self,move,fighter.pending_cast,frame_number,fighter==player,fighter.windup_left)
+	elif move.get("kinetic_six",false):
+		_kinetic.start(self,fighter,target,move)
+		_move_audio.begin_cast(self,move,fighter.pending_cast,frame_number,fighter==player,fighter.windup_left)
+	elif move.get("voice_vacuum_speed",false):
+		fighter.pending_cast["vvs_target"] = target
+		if move.get("speed_blink",false):
+			fighter.pending_cast["vvs_hidden"] = true
+			_vvs.event(self,move,"warp_out",fighter.position,fighter.position+fighter.facing*40.0,fighter.height,null,8)
+		if move.kind == "dash": fighter.pending_cast["rush_target"] = target
+		if not fighter.position.is_equal_approx(target.position): fighter.facing = fighter.position.direction_to(target.position)
+		_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
+	elif move.get("followup_field",false):
+		fighter.pending_cast["field_target"] = target
+		if move.kind == "dash": fighter.pending_cast["rush_target"] = target
+		_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
+	elif move.get("starter_signature",false):
+		fighter.pending_cast["signature_target"] = target
+		if move.official_move_id == 663:
+			fighter.pending_cast["rush_target"] = target
+		_move_audio.begin_cast(self, move, fighter.pending_cast, frame_number, fighter == player, fighter.windup_left)
+	elif move.get("stone_edge_fx", false):
 		var point := _clamp_position(target.position)
 		var axis := fighter.position.direction_to(point)
 		if axis.is_zero_approx():
@@ -2673,6 +2874,9 @@ func _move_fighter(fighter: Fighter, direction: Vector2, target_position: Vector
 			fighter.position = _clamp_position(fighter.position + fighter.facing * distance)
 		return false
 	var active_move: Dictionary = {} if fighter.action_slot < 0 else fighter.move_at(fighter.action_slot)
+	if active_move.get("speed_blink",false) and (movement_locked or fighter.effects.has("畏缩") or fighter.major in Status.HARD or fighter.fail_left>0):
+		_cancel(fighter) # Do not hide indefinitely during a ranged hold or teleport under hard control.
+		return false
 	if fighter.pending_cast.has("roost"):
 		if not fighter.grounded() or fighter.height_action_active():
 			return false
@@ -2709,7 +2913,7 @@ func _move_fighter(fighter: Fighter, direction: Vector2, target_position: Vector
 	elif fighter.action_slot < 0 and not movement_locked and not sliding and not direction.is_zero_approx():
 		fighter.facing = direction.normalized()
 	# Plant the caster during Discharge so steering cannot drag its warning after opponents.
-	if movement_locked or sliding or active_move.get("stone_edge_fx", false) or active_move.get("status_vfx", "") in ["roost", "protect"] or active_move.get("discharge_fx", false) or fighter.charging_gold() or fighter.gold_release_clock > 0:
+	if movement_locked or sliding or active_move.get("speed_blink",false) or active_move.get("shadow_runner",false) or active_move.get("starter_ultimate",false) or (active_move.get("voice_vacuum_speed",false) and active_move.official_move_id==410) or active_move.get("stone_edge_fx", false) or active_move.get("status_vfx", "") in ["roost", "protect"] or active_move.get("discharge_fx", false) or fighter.charging_gold() or fighter.gold_release_clock > 0:
 		pace = 0.0
 	var next := _clamp_position(fighter.position + direction.limit_length() * fighter.move_speed * pace * STEP * (0.7 if fighter.bind_slow > 0 else 1.0))
 	if fighter.action_slot < 0 and not next.is_equal_approx(fighter.position):
@@ -2824,10 +3028,14 @@ func _move_locked_dash(fighter: Fighter, target_position: Vector2, move: Diction
 		return false
 	if starting:
 		fighter.lock_dash_started = frame_number
+		if move.get("ten_move",false) or move.get("kinetic_six",false) or move.get("voice_vacuum_speed",false) or move.get("starter_signature",false) or move.get("followup_field",false):
+			fighter.pending_cast["rush_launch_frame"] = frame_number
 		if move.get("outrage_fx", false):
 			fighter.pending_cast["rush_launch_frame"] = frame_number
 			_five_event("outrage", "release", fighter.position, target_position, 0, fighter,
 				{"round":fighter.pending_cast.outrage_round,"total":fighter.pending_cast.outrage_total})
+		if int(move.get("official_move_id",0)) in [861,484]:
+			fighter.pending_cast["rush_launch_frame"]=frame_number
 		if move.get("four_ground_lunge", false):
 			fighter.pending_cast["rush_launch_frame"] = frame_number
 			_four_event(int(move.official_move_id), &"release", fighter.position, target_position, 18, fighter)
@@ -3042,7 +3250,8 @@ func _step_combos(hits: Array[Dictionary], paused: bool) -> void:
 		seq.wait -= 1
 		if seq.wait > 0: continue
 		var gap := source.position.distance_to(target.position)
-		if gap > float(seq.move.reach) + 42.0 or not _height_contact(source,target):
+		var blink:bool=seq.move.get("speed_blink",false)
+		if gap > float(seq.move.reach) + (8.0 if blink else 42.0) or not _height_contact(source,target) or (blink and not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
 			_combos.erase(source)
 			continue
 		var dir := source.position.direction_to(target.position)
@@ -3055,6 +3264,7 @@ func _step_combos(hits: Array[Dictionary], paused: bool) -> void:
 		var final: bool = seq.index == seq.count
 		hits.append({"source":source, "target":target, "move":seq.move, "cast":seq.cast,
 			"power_multiplier":seq.power, "toward_impact":-dir, "intermediate":not final, "followup":true})
+		if blink: hits.back()["vvs_hit"]=seq.index
 		if final: _combos.erase(source)
 
 
@@ -3080,15 +3290,20 @@ func _step_outrage_runs(paused: bool) -> void:
 		source.windup_left = 7
 		source.dash_left = 0.0
 		source.lock_dash_pose = Fighter.LockDashPose.WINDUP
-		source.lock_dash_style = "outrage"
+		source.lock_dash_style = "petal_dance" if run.get("petal",false) else "outrage"
 		source.lock_dash_strike_frame = -1
 		source.facing = source.position.direction_to(target.position)
 		source.pending_cast = run.cast
 		source.pending_cast["outrage_round"] = run.next_round
 		source.pending_cast.erase("rush_launch_frame")
 		source.pending_cast.erase("accuracy_passed")
-		_five_event("outrage", "cast", source.position, target.position, source.windup_left, source,
-			{"round":run.next_round,"total":run.total})
+		if run.get("petal",false):
+			source.pending_cast.erase("signature_trace")
+			source.pending_cast.erase("rolled_flinch")
+			_move_audio.begin_cast(self,source.move_at(source.action_slot),source.pending_cast,frame_number,source==player,source.windup_left)
+		else:
+			_five_event("outrage", "cast", source.position, target.position, source.windup_left, source,
+				{"round":run.next_round,"total":run.total})
 
 
 func _continue_outrage(source: Fighter, target: Fighter, cast: Dictionary, forward: Vector2) -> void:
@@ -3165,6 +3380,37 @@ func _stone_edge_spike(point: Vector2, forward: Vector2, landed: bool, critical:
 
 func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connected: bool,
 		hits: Array[Dictionary]) -> void:
+	if move.get("blast_burn_field",false) and not _blast.can_release(self,fighter,fighter.pending_cast):
+		_cancel(fighter)
+		return
+	if move.get("starter_ultimate",false) and not move.get("blast_burn_field",false) and (fighter.pending_cast.get("ultimate_target")!=target or target.hp<=0 or not fighters.has(target) or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty() or (move.get("ultimate_ground",false) and not fighter.grounded())):
+		_cancel(fighter)
+		return
+	if move.get("ten_move",false) and (fighter.pending_cast.get("ten_target")!=target or target.hp<=0 or not fighters.has(target) or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
+		_cancel(fighter)
+		return
+	if move.get("kinetic_six",false) and (fighter.pending_cast.get("kinetic_target")!=target or target.hp<=0 or not fighters.has(target) or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
+		_cancel(fighter)
+		return
+	if move.get("counter_receipt",false):
+		move=move.duplicate()
+		move["fixed_damage"]=int(fighter.pending_cast.get("counter_value",0))
+		if int(move.fixed_damage)<=0:
+			_cancel(fighter)
+			return
+	if move.get("voice_vacuum_speed",false) and (fighter.pending_cast.get("vvs_target") != target or target.hp <= 0
+			or not fighters.has(target) or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
+		_cancel(fighter)
+		return
+	if move.get("followup_field",false) and (fighter.pending_cast.get("field_target") != target or target.hp <= 0
+			or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
+		_cancel(fighter)
+		return
+	if move.get("starter_signature",false) and move.official_move_id != 664 and (
+			fighter.pending_cast.get("signature_target") != target or target.hp <= 0
+			or _absent(fighters.find(target)) or not _trainer_entrance.swaps[fighters.find(target)].is_empty()):
+		_cancel(fighter)
+		return
 	if _damp_blocks(fighter,target,move):
 		_cancel(fighter)
 		return
@@ -3204,6 +3450,8 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			# Reuse the exact Flamethrower atlas/path renderer, not its hitbox or move stats.
 			move["flame_frames"] = Roster.get_move("flamethrower").flame_frames
 			move.power = clampi(floori(float(move.power)*fighter.hp/fighter.panel[0]),1,int(move.power))
+	if _frenzy.should_block_attack(fighter,target,move):
+		_frenzy.wall_attack(self,fighter,target.position)
 	var selected_move := move
 	move = terrain.adapt(fighter,target,move)
 	move = Rules.converted(fighter.ability_id,move)
@@ -3267,7 +3515,41 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 	if move.name == "薄雾炸裂":
 		_exploding.append(fighter)
 	var failed_roller: bool = move.name == "铁滚轮" and terrain.kind == ""
-	match "failed" if failed_roller else ("stone_edge" if move.get("stone_edge_fx", false) else move.kind):
+	var signature_area: bool = move.get("starter_signature",false) and move.kind == "ground"
+	match "frenzy_wall" if cast.get("frenzy_wall_blocked",false) else "sacred_area" if move.get("sacred_area",false) else "blast_burn_field" if move.get("blast_burn_field",false) else "frenzy_enclosure" if move.get("frenzy_enclosure",false) else "shadow_runner" if move.get("shadow_runner",false) else "speed_blink" if move.get("speed_blink",false) else "voice_fan" if (move.get("voice_vacuum_speed",false) and move.official_move_id == 574) else "signature_area" if signature_area else "failed" if failed_roller else ("stone_edge" if move.get("stone_edge_fx", false) else move.kind):
+		"frenzy_wall":
+			fighter.lock_dash_pose=Fighter.LockDashPose.NONE
+			_note_cast_failure(cast,"frenzy_wall")
+			_move_audio.contact(cast)
+		"sacred_area":
+			_ten.sword(self,fighter,target,move,cast,hits)
+		"blast_burn_field":
+			_blast.launch(self,fighter,move,cast)
+			_begin_paid_recharge(fighter,move)
+		"frenzy_enclosure":
+			_frenzy.launch(self,fighter,target,move,cast)
+			_begin_paid_recharge(fighter,move)
+		"shadow_runner":
+			_kinetic.launch_shadow(self,fighter,target,move,cast)
+		"speed_blink":
+			if cast.get("vvs_arrived",false) and _height_contact(fighter,target) and fighter.position.distance_to(target.position)<=float(move.reach):
+				const COUNT := 5
+				const INTERVAL := 5
+				direction=fighter.position.direction_to(target.position)
+				if move.get("kinetic_six",false):
+					hits.append({"source":fighter,"target":target,"move":move,"power_multiplier":fighter.action_power_multiplier,"toward_impact":-direction})
+				else:
+					_combos[fighter]={"target":target,"move":move,"cast":cast,"power":fighter.action_power_multiplier,
+						"count":COUNT,"index":1,"wait":INTERVAL+1,"interval":INTERVAL}
+					hits.append({"source":fighter,"target":target,"move":move,"vvs_hit":1,"intermediate":true,
+						"power_multiplier":fighter.action_power_multiplier,"toward_impact":-direction})
+			else:
+				if move.get("kinetic_six",false):_kinetic.event(self,252,"miss",fighter.position,fighter.position,fighter.height,null,10)
+				else:_vvs.event(self,move,"miss",fighter.position,fighter.position,fighter.height,null,10)
+		"voice_fan":
+			_vvs.launch(self,fighter,target,move,cast)
+		"signature_area":
+			_signature.launch_area(self,fighter,target,move,cast)
 		"stone_edge":
 			direction = cast.stone_aim
 			_launch_stone_spines(fighter, move, cast)
@@ -3279,6 +3561,8 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				# A lock guarantees pursuit, not vertical reach for ground-level strikes.
 				hits_target = target.hp > 0 and (
 					not move.get("requires_height_contact", false) or _height_contact(fighter, target))
+				if move.get("ten_move",false) or move.get("voice_vacuum_speed",false) or move.get("kinetic_six",false) or int(move.get("official_move_id",0)) in [861,484]:
+					hits_target = hits_target and fighter.position.distance_to(target.position) <= float(move.reach)+0.25
 				if cast.has("rush_target"):
 					hits_target = hits_target and cast.rush_target == target and not _absent(fighters.find(target))
 				if hits_target and not fighter.position.is_equal_approx(target.position):
@@ -3305,7 +3589,23 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 					_five_event("outrage", "miss", fighter.position, target.position, 16, null,
 						{"height":fighter.height,"round":cast.outrage_round,"total":cast.outrage_total})
 				_continue_outrage(fighter, target, cast, direction)
-			elif move.get("four_ground_lunge", false):
+			elif int(move.get("official_move_id",0)) in [861,484]:
+				fighter.lock_dash_pose=Fighter.LockDashPose.STRIKE
+			elif move.get("ten_move",false):
+				fighter.lock_dash_pose=Fighter.LockDashPose.STRIKE
+				if not hits_target:_ten.event(self,int(move.official_move_id),"miss",fighter,target,12)
+			elif move.get("kinetic_six",false):
+				fighter.lock_dash_pose=Fighter.LockDashPose.STRIKE
+				if not hits_target: 
+					_kinetic.event(self,int(move.official_move_id),"miss",fighter.position,target.position,target.height,null,12)
+					if move.get("petal_dance_fx",false):_outrage_runs.erase(fighter)
+			elif move.get("voice_vacuum_speed",false):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				if not hits_target: _vvs.event(self,move,"miss",fighter.position,target.position,target.height,null,12)
+			elif move.get("followup_field",false):
+				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
+				if not hits_target: _field_moves.event(self,int(move.official_move_id),"miss",fighter,target,16)
+			elif move.get("four_ground_lunge", false) or move.get("starter_signature",false):
 				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
 			elif move.get("sky_attack", false):
 				fighter.lock_dash_pose = Fighter.LockDashPose.STRIKE
@@ -3412,6 +3712,29 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 						"frame": frame_number + shot * interval,
 						"release_frame": frame_number + shot * interval, "source_speed": fighter.panel[5],
 						"height": fighter.height, "color": color, "segments": shots, "intermediate": shot+1 < shots, "cast": cast}
+					if move.get("starter_ultimate",false):
+						_ultimate.prepare(effect,false)
+					if move.get("ten_move",false):
+						effect["ten_origin"]=fighter.position
+						effect.position=fighter.position+direction*minf(14.0,fighter.position.distance_to(target.position)*0.5)
+						effect["zap_slope"]=_zap_slope(effect)
+					if move.get("kinetic_six",false):
+						effect["kinetic_origin"]=fighter.position
+						effect.position=fighter.position+direction*minf(14.0,fighter.position.distance_to(target.position)*0.5)
+						effect["zap_slope"]=_zap_slope(effect)
+					if move.get("voice_vacuum_speed",false):
+						effect["vvs_origin"] = fighter.position
+						effect.position = fighter.position + direction * minf(14.0, fighter.position.distance_to(target.position) * 0.5)
+						effect["zap_slope"] = _zap_slope(effect)
+					if move.get("followup_field",false):
+						effect["field_origin"] = fighter.position
+						effect["field_goal"] = target.position
+						effect.position = fighter.position + direction * minf(14.0, fighter.position.distance_to(target.position) * 0.5)
+					if move.get("starter_signature",false):
+						effect["signature_origin"] = fighter.position
+						effect.position = fighter.position + direction * minf(14.0, fighter.position.distance_to(target.position) * 0.5)
+						if move.official_move_id == 745:
+							effect["zap_slope"] = _zap_slope(effect)
 					if move.has("onslaught_ranged"):
 						effect["onslaught_ordinal"] = shot
 						if move.onslaught_ranged == "zap_cannon":
@@ -3435,8 +3758,7 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 				if move.has("five_style"):
 					_move_audio.release_five(self, move, cast, float(cast.get("spout_ratio", 1.0)))
 				# Start at emission. Hits, misses and clash resolution cannot reset or skip it.
-				if move.has("recharge_frames"):
-					fighter.recharge_left = int(move.recharge_frames)
+				_begin_paid_recharge(fighter,move)
 				if shots > 1:
 					_show_feedback(fighter, "%s连击" % HIT_COUNT_NAMES[mini(shots, HIT_COUNT_NAMES.size() - 1)],
 						Color("#bfe9ff"))
@@ -3492,12 +3814,12 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 	if fighter.species.get("asset_stem") == "0658-ash" and _is_ranged_move(move) and not move.get("gold_shuriken", false):
 		cast["pose_direction"] = direction if not direction.is_zero_approx() else fighter.attack_direction
 		fighter.ranged_pose_cast = cast
-	if fighter == player and hits.size() == hits_before and move.kind != "status" and not _is_ranged_move(move) and (
+	if fighter == player and not move.get("blast_burn_field",false) and hits.size() == hits_before and move.kind != "status" and not _is_ranged_move(move) and (
 			fighter.position.distance_squared_to(target.position) <= AI_CLOSE_ENGAGEMENT_DISTANCE ** 2):
 		ai_player_whiff_frame = frame_number
 	fighter.attack_direction = direction
 	fighter.released_slot = fighter.action_slot
-	fighter.attack_flash = 9
+	fighter.attack_flash = 0 if cast.get("frenzy_wall_blocked",false) else 9
 	if not outrage_followup:
 		_start_cooldown(fighter)
 	var combo_frames := 0
@@ -3515,6 +3837,10 @@ func _release(fighter: Fighter, target: Fighter, move: Dictionary, dash_connecte
 			_metronome_credit(fighter, cast)
 	if move.get("counts_for_gold", false):
 		_maybe_unlock_golden_shuriken(fighter)
+
+
+func _begin_paid_recharge(fighter: Fighter, move: Dictionary) -> void:
+	if move.has("recharge_frames"):fighter.recharge_left=int(move.recharge_frames)
 
 
 func _note_truant_release(fighter: Fighter, cast: Dictionary, followup: bool) -> void:
@@ -3538,6 +3864,7 @@ func _set_screen(fighter: Fighter, wall: String) -> int:
 	var frames := HeldItems.screen_frames(fighter)
 	_screens[side][wall] = frames
 	_screen_totals[side][wall] = frames
+	if wall=="反射壁":_pac.event(self,115,fighter)
 	return frames
 
 
@@ -3555,6 +3882,7 @@ func _erase_screen_record(side: int, wall: String) -> void:
 
 
 func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: Array[Dictionary]) -> void:
+	if move.has("pac_bulk_key"):_pac_bulk.release_status(self,fighter,target,move)
 	if move.name == "保护色":
 		fighter.changed_type = terrain.kind if terrain.kind != "" else "normal"
 		arena.screens[fighters.find(fighter)].set_fighter(fighter)
@@ -3610,7 +3938,7 @@ func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: 
 		self_stages = {"defense": 1}
 	if not self_stages.is_empty():
 		_pending_stages.append({"fighter": fighter, "changes": self_stages,
-			"source":fighter,"cause":"move_self"})
+			"source":fighter,"cause":"move_self","pac_nasty":int(move.get("official_move_id",0))==417,"pac_bulk":int(move.get("official_move_id",0))==339})
 		_burst(fighter.position, Color("#c7ddfa"), "ring", Vector2.RIGHT, 22, 40.0)
 	if move.name in ["反射壁","光墙","极光幕"]:
 		_set_screen(fighter, move.name)
@@ -3636,6 +3964,15 @@ func _release_status(fighter: Fighter, target: Fighter, move: Dictionary, hits: 
 	if move.has("weather"):
 		_queue_weather(fighter, move.weather)
 	match move.get("status_effect", ""):
+		"tailwind":
+			var wind_side:=fighters.find(fighter)
+			if wind_side>=0 and _tailwind_until[wind_side]<=frame_number:
+				_tailwind_until[wind_side]=frame_number+TAILWIND_FRAMES
+				_pac.event(self,366,fighter)
+				_update_effective_speed(fighter)
+				_show_feedback(fighter,"顺风  40 秒",Color("#cfefff"))
+		"ingrain":
+			Status.apply(self,fighter,"扎根",fighter,0,false,"",{"move":move,"cast":fighter.last_release_cast})
 		"splash":
 			_show_feedback(fighter, "什么也没有发生", Color("#bfe9ff"))
 		"transform":
@@ -3993,6 +4330,9 @@ func _update_effective_speed(fighter: Fighter) -> void:
 	var item_speed := HeldItems.speed_multiplier(fighter) * fighter.terrain_speed
 	if not is_equal_approx(item_speed, 1.0):
 		fighter.panel[5] = maxi(1, floori(float(fighter.panel[5]) * item_speed))
+	var wind_side:=fighters.find(fighter)
+	if wind_side>=0 and _tailwind_until[wind_side]>frame_number:
+		fighter.panel[5]*=2
 	fighter.refresh_speed()
 
 
@@ -4096,8 +4436,8 @@ func _resolve_hit_attack(attack_holder: Fighter, attack_stat: String, move: Dict
 
 
 func _resolve_hit_defense(target: Fighter, defense_stat: String, source: Fighter, defense_id: int,
-		reads_physical_defense: bool, crit: bool) -> float:
-	var defense := float(target.staged_stat(defense_stat, source.ability_id == 109,
+		reads_physical_defense: bool, crit: bool, ignore_stages := false) -> float:
+	var defense := float(target.staged_stat(defense_stat, source.ability_id == 109 or ignore_stages,
 		defense_id != target.ability_id, crit))
 	if not _active_weather().is_empty():
 		defense *= weather.defense_multiplier(target.battle_types, reads_physical_defense)
@@ -4152,6 +4492,8 @@ static func _move_power(source: Fighter, target: Fighter, move: Dictionary, sour
 				return float(band.y)
 		return 20.0
 	var base := float(move.get("power", 0))
+	if move.get("hex_status_power",false) and not target.major.is_empty():
+		return base * 2.0
 	if move.get("brine_power", false) and target.hp * 2 <= target.panel[0]:
 		return base * 2.0
 	return base
@@ -4344,6 +4686,8 @@ func _slot_item_usable(fighter: Fighter, slot: int) -> bool:
 	if slot < 0 or slot >= fighter.moves.size() or not fighter.has_pp(slot):
 		return false
 	var move := fighter.equipped_move(slot)
+	if not _kinetic.available(self,fighter,move):return false
+	if not _frenzy.move_allowed(fighter,move):return false
 	if _assault_vest_active(fighter) and String(move.get("category", "")) == "status":
 		return false
 	if _choice_lock_active(fighter) and String(move.get("name", "")) != String(fighter.choice_lock_move):
@@ -4368,7 +4712,7 @@ func _needs_struggle_for(fighter: Fighter) -> bool:
 	# Only an item restriction may open the Struggle fallback. If no move is
 	# usable even without the item (all PP gone under other rules), stay blocked.
 	for slot in range(fighter.moves.size()):
-		if fighter.has_pp(slot) and Status.blocked(fighter, fighter.equipped_move(slot)) == "":
+		if fighter.has_pp(slot) and _kinetic.available(self,fighter,fighter.equipped_move(slot)) and Status.blocked(fighter, fighter.equipped_move(slot)) == "":
 			return true
 	return false
 
@@ -4805,6 +5149,17 @@ func _cast_still_resolving(cast: Dictionary) -> bool:
 			return true
 	for wave in _status_waves:
 		if is_same(wave.get("cast"), cast):
+			return true
+	for ring in _frenzy.rings:
+		if is_same(ring.cast,cast):return true
+	for field in _blast.fields:
+		if is_same(field.cast,cast) and not field.damage_committed and not field.aborted:return true
+	for shadow in _kinetic.shadows:
+		if is_same(shadow.cast,cast):return true
+	for wave in _vvs.waves:
+		if is_same(wave.cast,cast) and wave.age < wave.frames and not wave.spent: return true
+	for wave in _signature.waves:
+		if is_same(wave.cast, cast) and wave.age < wave.frames:
 			return true
 	for spine in _stone_spines:
 		if is_same(spine.get("cast"), cast):
@@ -5597,13 +5952,13 @@ static func _distance_to_boundary(point: Vector2, direction: Vector2, bounds: Re
 
 
 func _ice_lift(fighter: Fighter) -> Vector2:
-	var muzzle: Vector2 = fighter.species.get("ice_muzzle", Vector2(16.0, -27.0))
-	return ArenaArt.visual_lift(fighter.height - muzzle.y * fighter.sprite_scale)
+	var muzzle := fighter.visual_socket("ice_muzzle", Vector2(16.0, -27.0))
+	return ArenaArt.visual_lift(fighter.height - muzzle.y)
 
 
 func _ice_muzzle(fighter: Fighter, direction: Vector2) -> Vector2:
-	var muzzle: Vector2 = fighter.species.get("ice_muzzle", Vector2(16.0, -27.0))
-	return fighter.position + direction * muzzle.x * fighter.sprite_scale - _ice_lift(fighter)
+	var muzzle := fighter.visual_socket("ice_muzzle", Vector2(16.0, -27.0))
+	return fighter.position + direction * muzzle.x - _ice_lift(fighter)
 
 
 func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
@@ -5612,6 +5967,9 @@ func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
 	var target: Fighter = effect.target
 	var direction: Vector2 = effect.direction
 	if move.get("hyper_voice_fx",false) and not effect.has("voice_origin"):
+		# Keep the pre-calibration hit cone independent of the rendered mouth.
+		var collision_scale := Fighter.ARENA_SPRITE_SCALE * float(source.species.get("visual_scale",1.0))
+		effect["voice_collision_origin"] = source.position + direction*13.0*collision_scale
 		effect["voice_origin"] = source.position + direction*13.0*source.sprite_scale
 		effect["voice_muzzle_height"] = source.height + 25.0*source.sprite_scale
 	if move.has("legendary_fx"):
@@ -5668,14 +6026,14 @@ func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
 			var shift := source.position - Vector2(effect.position) + Vector2(mouth.x, mouth.y)
 			effect["fire_blast_launch_offset"] = Vector3(shift.x, shift.y, mouth.z - FireBlastEffect.FLIGHT_LIFT)
 	elif move.has("flame_frames"):
-		var muzzle: Vector2 = source.species.get("flame_muzzle", Vector2(12.0, -20.0))
+		var muzzle: Vector2 = source.visual_socket("flame_muzzle", Vector2(12.0, -20.0))
 		effect["flame_origin"] = effect.position
-		effect["flame_lift"] = -muzzle.y * source.sprite_scale
+		effect["flame_lift"] = -muzzle.y
 		effect["flame_until"] = -1
 		var ratio := float(effect.cast.get("eruption_ratio", -1.0))
 		effect["flame_scale"] = lerpf(0.66, 1.86, ratio) if ratio >= 0.0 else 1.0
 		effect["flame_fade_frames"] = roundi(lerpf(15.0, 30.0, ratio)) if ratio >= 0.0 else FLAME_FADE_FRAMES
-		effect["flame_offset"] = Vector2.ZERO if resumed else source.position - effect.position + direction * muzzle.x * source.sprite_scale
+		effect["flame_offset"] = Vector2.ZERO if resumed else source.position - effect.position + direction * muzzle.x
 	elif move.get("hydro_pump", false):
 		var mouth := HydroPumpEffect.muzzle(source, direction)
 		var lift := mouth.z - source.height
@@ -5683,6 +6041,8 @@ func _prepare_ranged_visuals(effect: Dictionary, resumed := false) -> void:
 		effect["hydro_origin"] = Vector3(effect.position.x, effect.position.y, float(effect.height) + lift) if resumed else mouth
 		effect["hydro_until"] = -1
 		effect["path"] = ProjectilePath.new(effect.position, direction, float(effect.height))
+	elif move.get("ice_trail", false) and resumed and effect.get("frenzy_resumed",false) and effect.has("ice_effect"):
+		effect.ice_effect.resume_from_tree_clash(effect.position,effect.height)
 	elif move.get("ice_trail", false):
 		var muzzle_point := Vector2(effect.position) - _ice_lift(source) if resumed else _ice_muzzle(source, direction)
 		var lift_offset := _ice_lift(source) - ArenaArt.visual_lift(source.height)
@@ -5750,7 +6110,9 @@ func _projectile_radius(effect: Dictionary) -> float:
 	return float(effect.move.get("tracking_contact_radius", float(effect.move.get("width", 28.0)) * 0.5))
 
 
-func _projectile_step(effect: Dictionary, previous_target: Vector2, allow_hits: bool) -> Dictionary:
+func _projectile_step(effect: Dictionary, previous_target: Vector2, allow_hits: bool, previous_height:=INF) -> Dictionary:
+	if effect.move.get("starter_ultimate",false):
+		return _ultimate.advance_front(self,effect,previous_target,previous_height,allow_hits)
 	var start: Vector2 = effect.position
 	var distance := float(effect.speed) * STEP
 	var target: Fighter = effect.target
@@ -5783,7 +6145,7 @@ func _projectile_step(effect: Dictionary, previous_target: Vector2, allow_hits: 
 		height = lerpf(height, target.height, 0.36)
 		if effect.move.get("hyper_voice_fx",false):
 			var axis := start.direction_to(next)
-			var span := _hyper_voice_half_width(Vector2(effect.voice_origin).distance_to(next))
+			var span := _hyper_voice_half_width(Vector2(effect.get("voice_collision_origin",effect.voice_origin)).distance_to(next))
 			hit_time = _hyper_voice_crossing(start-previous_target,next-target.position,axis,span)
 		elif effect.move.has("pulse_span"):
 			hit_time = Legendary.pulse_time(effect, next, previous_target, target.position)
@@ -5794,6 +6156,7 @@ func _projectile_step(effect: Dictionary, previous_target: Vector2, allow_hits: 
 
 func _move_projectile(effect: Dictionary, point: Vector2, height: float) -> void:
 	var previous: Vector2 = effect.position
+	if effect.move.get("starter_ultimate",false):_ultimate.note_path(effect,point)
 	if effect.move.get("volley_fx") in Volley.SHOWCASE_KEYS:
 		effect["showcase_travel"] = float(effect.get("showcase_travel", 0.0)) + previous.distance_to(point)
 	if effect.has("trail"):
@@ -5816,11 +6179,16 @@ func _move_projectile(effect: Dictionary, point: Vector2, height: float) -> void
 		effect.ice_effect.move_front(point, height)
 
 
-func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary], allow_hits := true) -> void:
+func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary], allow_hits := true, old_heights:Array[float]=[]) -> void:
 	var removed := {}
 	var plans: Array[Dictionary] = []
 	for index in range(projectiles.size()):
 		var effect := projectiles[index]
+		if effect.get("frenzy_resumed",false) and (not _frenzy.active(self,effect.source) or not _frenzy.active(self,effect.target)):
+			_note_cast_failure(effect.get("cast",{}),"target_lost")
+			_frenzy.finish_counter_shot(self,effect,effect.position)
+			removed[index]=true
+			continue
 		if effect.has("zap_whizz_frame"):
 			var step_size := float(effect.speed) * STEP
 			_move_projectile(effect, Vector2(effect.position) + Vector2(effect.direction) * step_size,
@@ -5829,7 +6197,13 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 				_onslaught_shot_event(effect, "miss", 9)
 				removed[index] = true
 			continue
-		if effect.move.has("onslaught_ranged"):
+		if effect.move.get("starter_ultimate",false):
+			if not _ultimate.valid_shot(self,effect):
+				_ultimate.end_shot(self,effect)
+				_clear_clash_followup(effect)
+				removed[index]=true
+				continue
+		if effect.move.get("ten_move",false) or effect.move.get("kinetic_six",false) or effect.move.get("voice_vacuum_speed",false) or effect.move.has("onslaught_ranged") or effect.move.get("starter_signature",false) or effect.move.get("followup_field",false):
 			var bound_index := fighters.find(effect.target)
 			if bound_index < 0 or effect.target.hp <= 0 or _absent(bound_index):
 				if effect.get("onslaught_emitted", false):
@@ -5881,13 +6255,21 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 				removed[index] = true
 			continue
 		var previous_target: Vector2 = old_positions[target_index] if target_active else effect.target.position
-		var plan := _projectile_step(effect, previous_target, allow_hits and target_active)
+		var prev_height:=old_heights[target_index] if target_active and target_index<old_heights.size() else float(effect.target.height)
+		var plan := _projectile_step(effect, previous_target, allow_hits and target_active,prev_height)
 		plan["shot"] = effect
 		plan["index"] = index
+		_frenzy.route_plan(self,plan)
 		plans.append(plan)
 
 	if allow_hits:
 		for wave in surf_waves:
+			if wave.cast.get("frenzy_resumed_wave",false) and wave.clash_followup and (not _frenzy.active(self,wave.source) or not _frenzy.active(self,wave.target)):
+				wave.spent=true
+				wave.clash_followup=false
+				_note_cast_failure(wave.cast,"target_lost")
+				_move_audio.contact(wave.cast)
+				continue
 			if not wave.can_sweep(frame_number):
 				continue
 			var target_index := fighters.find(wave.target)
@@ -5896,7 +6278,9 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 			var shot := {"wave": wave, "source": wave.source, "target": wave.target, "move": wave.move, "cast": wave.cast,
 				"position": wave.origin + wave.heading * wave.front_at(frame_number - 1), "direction": wave.heading,
 				"release_frame": wave.release_frame, "source_speed": wave.source_speed, "color": type_color(wave.move.type)}
-			plans.append({"shot": shot, "hit_time": time, "hit_position": previous.lerp(wave.target.position, time)})
+			var wave_plan:Dictionary={"shot": shot, "hit_time": time, "hit_position": previous.lerp(wave.target.position, time)}
+			_frenzy.route_plan(self,wave_plan)
+			plans.append(wave_plan)
 		_intercept_ranged_attacks(plans)
 	for plan in plans:
 		var effect: Dictionary = plan.shot
@@ -5908,7 +6292,7 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 				wave.clash_followup = false
 				if wave.target.grounded():
 					hits.append({"source": wave.source, "target": wave.target, "move": wave.move,
-							"toward_impact": -wave.heading, "surf_wave": wave, "cast": wave.cast})
+							"toward_impact": -wave.heading, "surf_wave": wave, "cast": wave.cast, "frenzy_bypass":effect.get("frenzy_bypass",false),"frenzy_accuracy_passed":wave.cast.get("frenzy_resumed_wave",false)})
 				elif wave.move.has("five_style"):
 					_move_audio.contact(wave.cast)
 			continue
@@ -5935,7 +6319,12 @@ func _step_ranged_attacks(old_positions: Array[Vector2], hits: Array[Dictionary]
 			if effect.has("gleam_radius"):
 				effect.gleam_radius += float(plan.growth)
 			var expired := float(effect.gleam_radius) > FLOOR.size.length() + 40.0 if effect.has("gleam_radius") else not FLOOR.grow(6.0).has_point(effect.position)
-			if (target.hp <= 0 and allow_hits) or expired:
+			if (target.hp <= 0 and allow_hits) or expired or plan.get("ultimate_terminal",false):
+				if effect.move.get("starter_ultimate",false):_ultimate.end_shot(self,effect)
+				if effect.move.get("kinetic_six",false):
+					_kinetic.event(self,315,"miss",effect.kinetic_origin,effect.position,effect.height,null,12)
+				if effect.move.get("voice_vacuum_speed",false):
+					_vvs.event(self,effect.move,"miss",effect.vvs_origin,effect.position,effect.height,null,10)
 				if effect.move.has("onslaught_ranged"):
 					_onslaught_shot_event(effect, "miss", 10)
 				if effect.move.get("volley_fx") in Volley.SHOWCASE_KEYS:
@@ -6029,6 +6418,9 @@ func _finish_projectile_contact(effect: Dictionary, hits: Array[Dictionary]) -> 
 	var target: Fighter = effect.target
 	var hit := {"source": effect.source, "target": target, "move": effect.move,
 		"toward_impact": -Vector2(effect.direction), "segments": effect.segments, "intermediate":effect.get("intermediate",false), "cast": effect.get("cast", {})}
+	if effect.move.get("starter_ultimate",false):hit["ultimate_shot"]=effect
+	if effect.get("frenzy_bypass",false):hit["frenzy_bypass"]=true
+	if effect.get("frenzy_accuracy_passed",false):hit["frenzy_accuracy_passed"]=true
 	if effect.move.has("onslaught_ranged"):
 		hit["onslaught_shot"] = effect
 	if effect.move.has("five_style"):
@@ -6122,11 +6514,18 @@ func _intercept_ranged_attacks(plans: Array[Dictionary]) -> void:
 	for index in range(plans.size()):
 		var first_plan := plans[index]
 		var first: Dictionary = first_plan.shot
+		var tree_contact:Dictionary=_frenzy.plan_contact(self,first_plan)
+		if not tree_contact.is_empty():
+			tree_contact["first"]=first_plan
+			tree_contact["order"]=contacts.size()
+			contacts.append(tree_contact)
 		for next_index in range(index + 1, plans.size()):
 			var second_plan := plans[next_index]
 			var second: Dictionary = second_plan.shot
 			if first.source == second.source:
 				continue
+			# Underground roots erupt at their victim, not as airborne clash orbs.
+			if (first.move.get("starter_ultimate",false) and first.move.official_move_id==338) or (second.move.get("starter_ultimate",false) and second.move.official_move_id==338):continue
 			var geometry := _ranged_contact(first_plan, second_plan)
 			if geometry.is_empty():
 				continue
@@ -6140,6 +6539,9 @@ func _intercept_ranged_attacks(plans: Array[Dictionary]) -> void:
 		return left.order < right.order if left.time == right.time else left.time < right.time)
 	for contact in contacts:
 		var first_plan: Dictionary = contact.first
+		if contact.get("frenzy_tree",false):
+			if not first_plan.get("held",false):_frenzy.intercept(self,first_plan,contact)
+			continue
 		var second_plan: Dictionary = contact.second
 		if first_plan.get("held", false) or second_plan.get("held", false):
 			continue
@@ -6305,6 +6707,29 @@ func _clash_winner(first: Dictionary, second: Dictionary) -> int:
 	return -1
 
 
+## Resume the already-paid winning projectile. The ring path must preserve
+## continuous flame/water length from the original muzzle across its contact
+## point; ordinary projectile clashes retain their historical restart rendering.
+func _resume_ranged_clash_projectile(projectile:Dictionary,clash:Dictionary,keep_stream:=false)->void:
+	var target:Fighter=projectile.target
+	var retained:Dictionary={}
+	if keep_stream and (projectile.has("flame_origin") or projectile.has("hydro_origin")):
+		for key in ["flame_origin","flame_offset","flame_lift","hydro_origin","hydro_lift","path"]:
+			if projectile.has(key):retained[key]=projectile[key]
+	projectile.position=clash.position
+	projectile.height=clash.height
+	projectile.direction=Vector2(clash.position).direction_to(target.position)
+	if projectile.has("zap_slope"):projectile.zap_slope=_zap_slope(projectile)
+	if keep_stream and projectile.move.get("volley_fx") in Volley.SHOWCASE_KEYS:projectile["showcase_travel"]=0.0
+	projectile.frame=frame_number
+	projectile["clash_followup"]=true
+	_prepare_ranged_visuals(projectile,true)
+	if not retained.is_empty():
+		for key in retained:projectile[key]=retained[key]
+		if projectile.has("path"):projectile.path.add(projectile.position,projectile.height)
+	projectiles.append(projectile)
+
+
 func _resolve_ranged_clashes() -> void:
 	for index in range(ranged_clashes.size() - 1, -1, -1):
 		var clash := ranged_clashes[index]
@@ -6320,7 +6745,11 @@ func _resolve_ranged_clashes() -> void:
 		ranged_clashes.remove_at(index)
 		if ranged_clashes.is_empty():
 			_move_audio.resolve_clash(self, clash.winner < 0)
+		if clash.has("frenzy_ring"):
+			_frenzy.resolve_clash(self,clash)
+			continue
 		var sides: Array = [clash.first, clash.second]
+		var extrasensory_endings: Array[Dictionary] = []
 		for side in range(sides.size()):
 			var shot: Dictionary = sides[side]
 			if side != int(clash.winner):
@@ -6332,6 +6761,10 @@ func _resolve_ranged_clashes() -> void:
 				else:
 					shot["showcase_travel"] = 0.0
 			if side != int(clash.winner) or shot.target.hp <= 0:
+				if shot.move.get("starter_ultimate",false):
+					_ultimate.end_shot(self,shot,clash.position,clash.height)
+				if RangedClashEffect.is_extrasensory(shot.move):
+					extrasensory_endings.append({"source": shot.source, "age": frame_number - int(shot.release_frame)})
 				_finish_legendary(shot)
 				_finish_five_stream(shot)
 				_finish_lens_beam(shot)
@@ -6360,24 +6793,22 @@ func _resolve_ranged_clashes() -> void:
 			var push_direction: Vector2 = projectile.wave.heading if projectile.has("wave") else (
 				Vector2(clash.position).direction_to(target.position))
 			_start_camera_shake(push_direction, 8, 12.0, SHAKE_CLASH)
-			if target.hp > 0 and not projectile.has("wave"):
-				projectile.position = clash.position
-				projectile.height = clash.height
-				projectile.direction = Vector2(clash.position).direction_to(target.position)
-				if projectile.has("zap_slope"):
-					projectile.zap_slope = _zap_slope(projectile)
-				projectile.frame = frame_number
-				# The winner holds the ranged lock until it lands on its target.
-				projectile["clash_followup"] = true
-				_prepare_ranged_visuals(projectile, true)
-				projectiles.append(projectile)
+			if target.hp > 0 and not projectile.has("wave") and (not projectile.move.get("starter_ultimate",false) or _ultimate.valid_shot(self,projectile)):
+				_resume_ranged_clash_projectile(projectile,clash)
 			_burst(clash.position, projectile.color, "ranged_clash_break", clash.axis, 24, clash.height)
 			last_notice = "%s  对波胜出" % projectile.move.name
 			_show_feedback_at(clash.position, float(clash.height) + 58.0, "对波胜出", Color("#ffe07a"))
+		if not extrasensory_endings.is_empty():
+			# Preserve only the losing visual on the existing result burst.
+			# A winner is already back in projectiles, with no duplicate beam.
+			bursts.back()["extrasensory_endings"] = extrasensory_endings
 		notice_left = 65
 
 
 func _passes_accuracy(hit: Dictionary) -> bool:
+	if hit.get("frenzy_accuracy_passed",false):
+		hit["accuracy_cache_read"]=true
+		return true
 	var move: Dictionary = hit.move
 	if move.get("always_hits", false):
 		return true
@@ -6390,7 +6821,7 @@ func _passes_accuracy(hit: Dictionary) -> bool:
 	if base_accuracy <= 0.0:
 		return true
 	var cast: Dictionary = hit.get("cast", {})
-	var shared: bool = not move.get("multi_accuracy", false)
+	var shared: bool = not move.get("multi_accuracy", false) and not hit.get("blast_independent_accuracy",false)
 	if shared and cast.has("accuracy_passed"):
 		hit["accuracy_cache_read"] = true
 		hit["accuracy_roll_failed"] = false
@@ -6399,6 +6830,8 @@ func _passes_accuracy(hit: Dictionary) -> bool:
 	if source.ability_id == 99 or defense == 99: return true
 	if defense == 147 and move.get("category") == "status": base_accuracy = minf(50.0,base_accuracy)
 	var stage := Rules.inaccurate_stage(source,target,defense)
+	if move.get("sacred_area",false) or (move.get("starter_signature",false) and move.official_move_id == 663):
+		stage = 0 if defense == 109 else clampi(int(source.stages.accuracy), -6, 6)
 	var factor := (3.0 + stage) / 3.0 if stage >= 0 else 3.0 / (3.0 - stage)
 	if source.ability_id == 55 and move.get("category") == "physical": factor *= 0.8
 	if defense == 77 and target.effects.has("混乱"):
@@ -6447,6 +6880,29 @@ func _passes_accuracy(hit: Dictionary) -> bool:
 		cast["accuracy_passed"] = passed
 	return passed
 
+func _report_attack_accuracy_miss(hit:Dictionary,type_multiplier:float)->void:
+	var source:Fighter=hit.source
+	var target:Fighter=hit.target
+	var move:Dictionary=hit.move
+	_note_cast_failure(hit.cast, "accuracy_miss")
+	var miss_event := _held_item_event(source, source, target, hit, move, type_multiplier,
+		false, target.hp, 0, "accuracy_roll_failed", true, false)
+	miss_event["accuracy_roll_failed"] = bool(hit.get("accuracy_roll_failed", false))
+	miss_event["accuracy_cache_read"] = bool(hit.get("accuracy_cache_read", false))
+	_record_held_item_event(miss_event)
+	if not bool(move.get("multi_accuracy", false)):
+		_metronome_cast_failed(source, hit.get("cast", {}))
+	if bool(hit.get("accuracy_roll_failed", false)):
+		var blunder: Dictionary = HeldItemRules.blunder_result({"holder": source,
+			"cause": "accuracy_roll_failed", "accuracy_roll_failed": true})
+		if blunder.get("eligible", false) and blunder.get("consume", false):
+			_queue_consumed_item_stages(source, blunder.get("item", {}),
+				_item_result_changes(blunder), "accuracy_roll_failed", miss_event)
+	if move.get("onslaught_ranged", "") == "zap_cannon" and hit.has("onslaught_shot"):
+		hit["zap_accuracy_miss"] = true
+	_show_feedback(target, "未命中", Color("#e9eef8"))
+
+
 func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target_dodge_protected := false) -> bool:
 	if terrain.blocks(hit.source,hit.target,hit.move):
 		_note_cast_failure(hit.get("cast", {}), "terrain")
@@ -6457,7 +6913,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var move: Dictionary = hit.move
 	var locked_dash: bool = move.get("locked_dash", false)
 	if target_dodge_protected and (locked_dash or move.has("slam_leap") or move.get("stone_edge_fx", false) or move.get("discharge_fx", false)
-			or hit.get("followup",false) or move.kind in RANGED_KINDS or move.get("five_style") == "muddy_water"):
+			or move.get("ten_move",false) or move.get("blast_burn_field",false) or move.get("frenzy_enclosure",false) or move.get("kinetic_six",false) or move.get("voice_vacuum_speed",false) or move.get("starter_signature",false) or move.get("followup_field",false) or hit.get("followup",false) or move.kind in RANGED_KINDS or move.get("five_style") == "muddy_water"):
 		_note_cast_failure(hit.get("cast", {}), "dodged")
 		if hit.get("intermediate",false) and locked_dash: _combos.erase(source)
 		if locked_dash:
@@ -6501,24 +6957,11 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		_note_cast_failure(hit.get("cast", {}), "immune")
 		_show_feedback(target, "神奇守护  无效", Color("#c9d6e8"))
 		return false
+	# Counter preserves the immunity checks above, but never applies type
+	# effectiveness feedback/consumables to its fixed HP amount.
+	if move.get("counter_receipt",false):type_multiplier=1.0
 	if not _passes_accuracy(hit):
-		_note_cast_failure(hit.cast, "accuracy_miss")
-		var miss_event := _held_item_event(source, source, target, hit, move, type_multiplier,
-			false, target.hp, 0, "accuracy_roll_failed", true, false)
-		miss_event["accuracy_roll_failed"] = bool(hit.get("accuracy_roll_failed", false))
-		miss_event["accuracy_cache_read"] = bool(hit.get("accuracy_cache_read", false))
-		_record_held_item_event(miss_event)
-		if not bool(move.get("multi_accuracy", false)):
-			_metronome_cast_failed(source, hit.get("cast", {}))
-		if bool(hit.get("accuracy_roll_failed", false)):
-			var blunder: Dictionary = HeldItemRules.blunder_result({"holder": source,
-				"cause": "accuracy_roll_failed", "accuracy_roll_failed": true})
-			if blunder.get("eligible", false) and blunder.get("consume", false):
-				_queue_consumed_item_stages(source, blunder.get("item", {}),
-					_item_result_changes(blunder), "accuracy_roll_failed", miss_event)
-		if move.get("onslaught_ranged", "") == "zap_cannon" and hit.has("onslaught_shot"):
-			hit["zap_accuracy_miss"] = true
-		_show_feedback(target, "未命中", Color("#e9eef8"))
+		_report_attack_accuracy_miss(hit,type_multiplier)
 		return false
 	var guard: Dictionary = _status_guards.get(target, {})
 	if frame_number < int(guard.get("until", -1)):
@@ -6553,12 +6996,33 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 				_show_feedback(target, "魔法反射", Color("#d9c6ff"))
 				_magic_coat_until[status_defend_side] = -1
 			var reflected := {"source":target,"target":source,"move":move,"reflected":true,"cast":{"accuracy_passed":true}}
+			if move.get("followup_field",false) and move.official_move_id == 73:
+				hit["field_status_queued"] = true # Reflection owns the resulting receipt.
+				_note_cast_failure(hit.cast,"reflected")
+				var result := _apply_hit(reflected,false,target.hp)
+				if not reflected.get("field_status_queued",false) and not reflected.get("protected",false):
+					_field_moves.event(self,73,"miss",target,source,15)
+				return result
 			return _apply_hit(reflected,false,target.hp)
 		if target.substitute_hp > 0 and not bypass: return false
 		if move.name == "清除浓雾":
 			terrain.defog(self,target)
 		elif move.name == "花疗":
 			terrain.heal_target(self,target)
+		if move.get("followup_field",false) and move.official_move_id == 73:
+			if "grass" in target.battle_types or target.effects.has("寄生种子"):
+				_note_cast_failure(hit.cast,"immune" if "grass" in target.battle_types else "no_effect")
+				return false
+			var start:=_pending_markers.size()
+			Status.queue_hit(self,source,target,move,hit.get("cast",{}),hit)
+			for i in range(start,_pending_markers.size()):
+				var marker:Dictionary=_pending_markers[i]
+				if marker.marker=="寄生种子":
+					marker["field_seed_cast"]=hit.cast
+					hit["field_status_queued"]=true
+			return false # Credit only when BattleStatus actually installs the seed.
+		if move.has("pac_bulk_key"):
+			_pac_bulk.event(self,String(move.pac_bulk_key),"target_attempt",source,target)
 		hit.cast["item_result"] = "status_hit"
 		_metronome_credit(source, hit.cast)
 		Status.queue_hit(self,source,target,move,hit.get("cast",{}),hit)
@@ -6587,24 +7051,37 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var hit_defense_stat := "defense" if reads_physical_defense else "special_defense"
 	var segments := float(hit.get("segments", 1))
 	var power := _move_power(source, target, move, source_hp) * segments
+	if move.get("ten_move",false) and move.official_move_id==282:power*=_ten_secondary.power_factor(target,move,hit)
 	if (int(move.get("official_move_id", 0)) == 484 or move.get("weight_ratio_power", false)) and power <= 0.0:
 		_show_feedback(source, "体重资料待核", Color("#f0d19b"))
 		return false
+	var multi_blink:bool=hit.has("vvs_hit") and move.get("speed_blink",false)
+	if multi_blink and hit_cast.has("vvs_crit"):
+		var cached:Dictionary=hit_cast.vvs_crit.duplicate()
+		cached["rolled"]=false
+		cached["roll"]=0
+		if defense_id in CriticalHitRules.ARMOR_ABILITIES:
+			cached["critical"]=false
+			cached["crit_blocked"]=true
+			cached["crit_multiplier"]=1.0
+		hit["critical_result"]=cached
 	var crit_result := CriticalHitRules.hit_result(hit, move, source.ability_id, defense_id, crit_rng,
 		_critical_extra_rank(source))
+	if multi_blink and not hit_cast.has("vvs_crit"):
+		hit_cast["vvs_crit"]=crit_result.duplicate()
 	var critical: bool = bool(crit_result.get("critical", false))
 	var crit_multiplier: float = float(crit_result.get("crit_multiplier", 1.0))
 	var attack := _resolve_hit_attack(attack_holder, attack_stat, move, source, target, defense_id,
 		physical, source_hp, false)
 	var defense := _resolve_hit_defense(target, hit_defense_stat, source, defense_id,
-		reads_physical_defense, false)
+		reads_physical_defense, false, int(move.get("official_move_id", 0)) in [533,663])
 	var hit_attack := attack
 	var hit_defense := defense
 	if critical:
 		hit_attack = _resolve_hit_attack(attack_holder, attack_stat, move, source, target, defense_id,
 			physical, source_hp, true)
 		hit_defense = _resolve_hit_defense(target, hit_defense_stat, source, defense_id,
-			reads_physical_defense, true)
+			reads_physical_defense, true, int(move.get("official_move_id", 0)) in [533,663])
 	var halved_by_ability: bool = not struggle and (
 		(move.type == "fire" and defense_id in [47,85]) or
 		(move.type == "ice" and defense_id == 47))
@@ -6688,6 +7165,8 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var substitute_hit := target.substitute_hp > 0 and not bypass
 	var hp_before := target.hp
 	var predicted_damage := maxi(1, floori(raw_damage))
+	if multi_blink and hit_cast.has("vvs_damage_budget"):
+		predicted_damage=VoiceVacuumSpeed.share(mini(int(hit_cast.vvs_damage_budget),predicted_damage),int(hit.vvs_hit))
 	var item_event := _held_item_event(target, source, target, hit, move, type_multiplier,
 		substitute_hit, hp_before, mini(hp_before, predicted_damage), "direct_damage", true, not substitute_hit)
 	var held_entry := HeldItems.entry(HeldItems.effective_id(target))
@@ -6717,11 +7196,28 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		damage = maxi(1, int(move.fixed_damage))
 	elif move.get("half_current_hp", false):
 		damage = maxi(1, floori(float(target.hp) * 0.5))
+	if multi_blink:
+		# The original single-hit formula (including crit, STAB, ability, weather,
+		# items and the +2 rounding constant) defines ONE cast damage budget.
+		# Each contact consumes its assigned integer share; later changes may
+		# reduce a share, never mint new damage or roll another critical.
+		if not hit_cast.has("vvs_damage_budget"):hit_cast["vvs_damage_budget"]=damage
+		damage=VoiceVacuumSpeed.share(mini(int(hit_cast.vvs_damage_budget),damage),int(hit.vvs_hit))
 	var endure_side := fighters.find(target)
 	if damage >= target.hp and target.hp > 1 and endure_side >= 0 and _endure_guard[endure_side] >= frame_number:
 		damage = target.hp - 1
 		_show_feedback(target, "挺住", Color("#ffe69a"))
 	if substitute_hit:
+		if move.get("ten_move",false):
+			hit["ten_substitute"]=true
+			if int(move.official_move_id) in [359,276,229]:_queue_hit_stages(hit)
+		if move.get("starter_ultimate",false):hit["ultimate_substitute"]=true
+		if move.get("kinetic_six",false):
+			hit["kinetic_substitute"]=true
+			if move.official_move_id==315:_queue_hit_stages(hit)
+		if multi_blink and damage>0:
+			hit["vvs_substitute"]=true
+			_vvs.event(self,move,"hit_%d"%int(hit.vvs_hit),source.position,target.position,target.height,target,11 if hit.intermediate else 22)
 		hit_cast["item_result"] = "substitute_hit"
 		target.substitute_hp = maxi(0,target.substitute_hp-damage)
 		if critical:
@@ -6737,6 +7233,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		else:
 			_apply_life_orb_cost(source, target, hit, move)
 		_metronome_credit(source, hit_cast)
+		if damage>0 and move.get("ten_move",false):_ten_contact(hit,true)
 		return false
 	if defense_id == 5 and full_hp and damage >= target.hp:
 		damage = target.hp - 1
@@ -6762,6 +7259,8 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	var strong_brine: bool = move.get("brine_power", false) and power > float(move.power)
 	var hp_lost := mini(target.hp, damage)
 	target.hp -= hp_lost
+	if hp_lost>0:
+		_kinetic.record(self,source,target,hp_lost,move)
 	_maybe_pop_air_balloon(target, source, move, hit)
 	var actual_contact_now: bool = HeldItems.attack_is_contact(source, move) and not HeldItems.contact_effects_blocked(source)
 	item_event["hp_loss"] = hp_lost
@@ -6833,7 +7332,11 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	if drain_fraction > 0.0 and hp_lost > 0:
 		var drain := maxi(1,roundi(float(hp_lost)*drain_fraction))
 		if defense_id == 64:
-			if source.ability_id != 98: hit["indirect"] = drain
+			if source.ability_id != 98:
+				if move.get("followup_field",false) and move.official_move_id == 202:
+					drain = _drain_heal_amount(source,drain)
+					hit["field_ooze"] = true
+				hit["indirect"] = drain
 			_announce_passive(target)
 		else:
 			hit["drained_hp"] = _drain_heal_amount(source, drain)
@@ -6846,8 +7349,11 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	if not target_was_broken:
 		var stamina_before := target.stamina
 		var ratio := 2.0 * attack / (attack + defense)
-		target.spend(15.0 * (power / 80.0) * ratio * sqrt(type_multiplier)
-			* float(move.get("stamina_damage_multiplier", 1.0)) * weight)
+		var stamina_damage:=15.0 * (power / 80.0) * ratio * sqrt(type_multiplier) * float(move.get("stamina_damage_multiplier", 1.0)) * weight
+		if multi_blink:
+			if not hit_cast.has("vvs_stamina_budget"):hit_cast["vvs_stamina_budget"]=stamina_damage
+			stamina_damage=minf(float(hit_cast.vvs_stamina_budget),stamina_damage)*(0.15 if hit.intermediate else 0.4)
+		target.spend(stamina_damage)
 		if hp_lost > 0 and stamina_before > 0.0 and is_zero_approx(target.stamina):
 			target.break_impact_direction = -toward_impact
 			hit["broke_stamina"] = true
@@ -6937,6 +7443,22 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 				24, 0.0, null, target.height + 28.0 * target.sprite_scale)
 			bursts.back().merge({"style":move.five_style, "spout_ratio":hit.cast.get("spout_ratio", 1.0)})
 			hit["five_hit"] = bursts.back()
+	elif move.get("starter_ultimate",false):
+		pass # Independent terminal art follows the real HP/substitute receipt.
+	elif move.get("ten_move",false):
+		pass # Presentation is generated from an actual resolved hit below.
+	elif move.get("kinetic_six",false):
+		pass # Receipt-driven hit/retract/confusion are settled after _apply_hit.
+	elif move.get("voice_vacuum_speed",false):
+		if hp_lost > 0:
+			var phase: String="hit_%d"%int(hit.vvs_hit) if multi_blink else "hit"
+			_vvs.event(self,move,phase,source.position,target.position,target.height,target,
+				9 if multi_blink and hit.intermediate else 21)
+	elif move.get("followup_field",false):
+		if hp_lost > 0: _field_moves.event(self,int(move.official_move_id),"hit",source,target,36)
+	elif move.get("starter_signature",false):
+		if hp_lost > 0:
+			_signature.confirm_hit(self,hit,source,target,defense_id)
 	elif move.get("hyper_voice_fx",false):
 		if hp_lost > 0:
 			_four_event(304,&"hit",target.position,source.position,22,target)
@@ -7092,7 +7614,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 		_burst(center, type_color(move.type), "hit", Vector2.RIGHT, 16, 22.0)
 	if hp_lost > 0:
 		var phase_cast: Dictionary = hit.get("cast", {})
-		var outrage_prefinal: bool = move.get("outrage_fx", false) and (
+		var outrage_prefinal: bool = (move.get("outrage_fx", false) or move.get("petal_dance_fx",false)) and (
 			int(phase_cast.get("outrage_round", 1)) < int(phase_cast.get("outrage_total", 1)))
 		if outrage_prefinal:
 			# Keep real hurt/impact feedback without queuing or redirecting any retreat.
@@ -7102,7 +7624,7 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 				target._face_hit(toward_impact.normalized())
 				target.hit_pose_clock = 0
 			_present_hit_contact(hit, -toward_impact)
-		elif hit.get("intermediate",false) and target.hp > 0:
+		elif hit.get("intermediate",false) and (target.hp > 0 or multi_blink):
 			target.incoming_hit_direction = toward_impact.normalized()
 			target.hit_flash = 3
 			target.hit_pose_clock = 0
@@ -7153,7 +7675,22 @@ func _apply_hit(hit: Dictionary, target_was_broken: bool, source_hp: int, target
 	notice_left = 93
 	if hp_lost > 0:
 		_record_item_theft_fact(hit, source, target, move, hp_lost, actual_contact_now)
+		if move.get("ten_move",false):_ten_contact(hit,false)
 	return true
+
+
+func _ten_contact(hit:Dictionary,substitute:bool)->void:
+	var id:=int(hit.move.official_move_id)
+	if id not in [229,282,369]:return
+	var receipt:Dictionary=_ten_secondary.after_contact(self,hit,substitute)
+	if not receipt.get("spin_removed",[]).is_empty():
+		_ten.event(self,229,"cleanse",hit.source,hit.source,28,{"removed":receipt.spin_removed})
+	if not String(receipt.get("knocked_item","")).is_empty():
+		_ten.event(self,282,"drop",hit.source,hit.target,30,{"item_texture":HeldItems.icon(receipt.knocked_item),"item_id":receipt.knocked_item})
+
+
+func _ten_pivot_committed(source,_target)->void:
+	_ten.recall(self,source)
 
 
 func _present_hit_contact(hit: Dictionary, direction: Vector2) -> void:
@@ -7168,7 +7705,7 @@ func _present_hit_contact(hit: Dictionary, direction: Vector2) -> void:
 	hit["impact_point"] = point
 	hit["impact_height"] = lift
 	var strength := ImpactBeat.Strength.HEAVY if heavy else ImpactBeat.Strength.NORMAL
-	impact_beat.queue_impact(frame_number, strength, point, lift, direction, not hit.has("legendary_shot"))
+	impact_beat.queue_impact(frame_number, strength, point, lift, direction, not hit.has("legendary_shot") and not move.get("starter_ultimate",false) and not hit.get("frenzy_accuracy_passed",false))
 	if move.get("close_vfx") == "bulldoze":
 		return  # The compact stomp does not shake the entire camera.
 	if heavy:
@@ -7303,7 +7840,7 @@ func _computer_attack_slot(distance: float, offset: Vector2) -> int:
 			if ranged and cooldown <= AI_RANGED_RECHARGE_WAIT:
 				ranged_recharging = true
 			continue
-		var locked: bool = move.get("locked_dash", false)
+		var locked: bool = move.get("locked_dash", false) or move.get("speed_blink",false) or move.get("shadow_runner",false)
 		var score: float
 		if move.get("requires_target_attack", false) and (
 				player.action_slot < 0 or player.move_at(player.action_slot).category == "status"):
@@ -7325,6 +7862,8 @@ func _computer_attack_slot(distance: float, offset: Vector2) -> int:
 			else:
 				continue
 		elif ranged:
+			if move.get("followup_field",false) and move.official_move_id == 73 and (player.effects.has("寄生种子") or "grass" in player.battle_types):
+				continue
 			if move.get("status_effect") == "string_shot" and int(player.stages.speed) <= -4:
 				continue
 			score = 29.0 if move.get("status_effect") == "string_shot" else (34.0 if move.kind == "projectile" else 30.0)
@@ -7398,6 +7937,15 @@ func _computer_movement(offset: Vector2, distance: float, has_ranged: bool) -> V
 
 
 func _computer_contact_in_range(move: Dictionary, distance: float, offset: Vector2) -> bool:
+	if move.get("blast_burn_field",false):return enemy.grounded() and absf(player.height)<BlastBurnField.MAX_CONTACT_HEIGHT
+	if move.get("sacred_area",false):
+		return _height_contact(enemy,player) and Geometry2D.is_point_in_polygon(player.position,TenMoveRuntime.footprint(enemy.position))
+	if move.get("frenzy_enclosure",false):return enemy.grounded() and player.grounded()
+	if move.get("speed_blink",false) or move.get("shadow_runner",false): return _height_contact(enemy,player)
+	if move.get("voice_vacuum_speed",false) and move.official_move_id==574:
+		return distance <= float(move.reach) and _height_contact(enemy,player)
+	if move.get("starter_signature",false) and move.kind == "ground":
+		return player.grounded() if move.official_move_id == 778 else distance <= BulldozeArea.quarter_radius(enemy.position)
 	if move.get("stone_edge_fx", false):
 		return player.grounded()
 	if move.get("discharge_fx", false):
@@ -7445,7 +7993,7 @@ func _queue_hit_stages(hit: Dictionary) -> void:
 	var move: Dictionary = hit.move
 	if move.get("four_ground_lunge", false) and move.official_move_id == 534 and not hit.get("razor_shell_stage_eligible", false):
 		return
-	if Rules.forced(hit.source.ability_id,move): return
+	if Rules.forced(hit.source.ability_id,move) and not move.get("mandatory_self_cost",false) and not (move.get("kinetic_six",false) and move.official_move_id==315): return
 	var self_changes: Dictionary = move.get("self_stages", move.get("self_attack_stages_on_hit", {}))
 	var target_changes: Dictionary = move.get("target_stages", move.get("target_attack_stages_on_hit", {}))
 	if move.get("status_effect", "") == "string_shot" and target_changes.is_empty():
@@ -7462,16 +8010,16 @@ func _queue_hit_stages(hit: Dictionary) -> void:
 		return
 	if not per_hit:
 		cast["stages_checked"] = true
-	var chance := Abilities.secondary_chance(hit.source.ability_id,move,int(move.get("stage_chance", 100)))
+	var chance := 100 if move.get("mandatory_self_cost",false) or (move.get("kinetic_six",false) and move.official_move_id==315) else Abilities.secondary_chance(hit.source.ability_id,move,int(move.get("stage_chance", 100)))
 	if chance < 100 and hit_rng.randi_range(1, 100) > chance:
 		return
 	if not self_changes.is_empty():
 		_pending_stages.append({"fighter": hit.source, "changes": self_changes, "beam":move.get("charged_fx") == "charge_beam",
-			"seven_meteor_boost":move.get("seven_lunge") == "meteor_mash", "impact":hit.target.position,
+			"seven_meteor_boost":move.get("seven_lunge") == "meteor_mash", "kinetic_overheat":move.get("kinetic_six",false) and move.official_move_id==315,"impact":hit.target.position,
 			"source":hit.source,"cause":"move_self"})
 	if not target_changes.is_empty() and not HeldItemRules.powder_blocked(hit.target, move):
 		_pending_stages.append({"fighter": hit.target, "changes": target_changes, "opponent": hit.source != hit.target,"defense_id":defense_id,
-			"source":hit.source,"cause":"move_target",
+			"source":hit.source,"cause":"move_target","pac_bulk_status":String(move.get("pac_bulk_key","")) if move.category=="status" else "","pac_feather":int(move.get("official_move_id",0))==297,"ten_tail":move.get("ten_move",false) and move.official_move_id==231,"signature_drum":move.get("starter_signature",false) and move.official_move_id == 778,
 			"icy_wind":move.get("volley_fx")=="icy_wind" or move.get("martial_fx")=="low_sweep","arcane":move.get("volley_fx",""),
 			"bubble":move.get("volley_fx")=="bubble_beam","crunch":move.get("charged_fx") == "crunch",
 			"five_hit":hit.get("five_hit"), "muddy":move.get("five_style") == "muddy_water",
@@ -7711,6 +8259,7 @@ func _apply_frame_effects() -> void:
 				continue
 			_announce_passive(event.fighter)
 		var previous_accuracy := int(event.fighter.stages.accuracy)
+		var previous_evasion := int(event.fighter.stages.evasion)
 		var previous_attack := int(event.fighter.stages.attack)
 		# A stage roll is not a visible boost if the caster fell or is already capped.
 		if event.get("seven_meteor_boost", false) and event.fighter.hp <= 0:
@@ -7725,9 +8274,24 @@ func _apply_frame_effects() -> void:
 			continue # Already capped or fainted: no lower-stage feedback or overlay.
 		_apply_attack_stage_changes(event.fighter, event.changes, event.get("opponent", false),
 			event.get("defense_id",-1), event.get("source"), String(event.get("cause", "")))
+		var pac_key:=String(event.get("pac_bulk_status",""))
+		if not pac_key.is_empty() and (int(event.fighter.stages.accuracy)!=previous_accuracy or int(event.fighter.stages.evasion)!=previous_evasion or int(event.fighter.stages.attack)!=previous_attack or int(event.fighter.stages.defense)!=previous_def or int(event.fighter.stages.special_attack)!=previous_spa or int(event.fighter.stages.special_defense)!=previous_spd or int(event.fighter.stages.speed)!=previous_speed):
+			_pac_bulk.event(self,pac_key,"status",event.source,event.fighter)
+		if event.get("pac_nasty",false) and int(event.fighter.stages.special_attack)!=previous_spa:
+			_pac.event(self,417,event.fighter)
+		if event.get("pac_bulk",false) and (int(event.fighter.stages.attack)!=previous_attack or int(event.fighter.stages.defense)!=previous_def):
+			_pac.event(self,339,event.fighter)
+		if event.get("pac_feather",false) and int(event.fighter.stages.attack)!=previous_attack:
+			_pac.event(self,297,event.fighter,event.source)
+		if event.get("ten_tail",false) and int(event.fighter.stages.defense)<previous_def:
+			_ten.event(self,231,"drop_def",event.source,event.fighter,24)
+		if event.get("kinetic_overheat",false) and int(event.fighter.stages.special_attack)<previous_spa:
+			_kinetic.event(self,315,"debuff",event.fighter.position,event.fighter.position,event.fighter.height,event.fighter,35)
 		if razor_stage and int(event.fighter.stages.defense) < previous_def:
 			_four_event(534, &"defense_down", event.fighter.position, event.razor_impact, 28, event.fighter,
 				{"delta":int(event.fighter.stages.defense)-previous_def})
+		if event.get("signature_drum",false) and int(event.fighter.stages.speed) < previous_speed:
+			_signature.event(self, 778, "slow", event.source.position, event.fighter.position, event.fighter, 25)
 		if event.get("mystical_impact") != null and int(event.fighter.stages.special_attack) < previous_spa:
 			_seven_event(595,&"debuff",event.fighter.position,event.mystical_impact.position,33,event.fighter)
 		if event.get("five_hit") != null:
@@ -7767,12 +8331,21 @@ func _apply_frame_effects() -> void:
 			Status.clear(self,holder,"冰冻")
 		else:
 			if Status.apply(self,holder,event.marker,event.source,0,false,event.get("disable_name",""),event):
+				if event.has("field_seed_cast"):
+					event.field_seed_cast["item_result"]="status_hit"
+					_metronome_credit(event.source,event.field_seed_cast)
 				var marker_move: Dictionary = event.get("move", {})
+				if marker_move.get("starter_signature",false) and marker_move.official_move_id == 780 and event.marker == "灼伤" and holder.major == "灼伤":
+					_signature.event(self, 780, "burn", event.source.position, holder.position, holder, 28)
 				if not marker_move.is_empty():
 					_trigger_throat_spray(event.source, marker_move, true, event)
+				if event.get("kinetic_petal",false) and event.marker=="混乱" and holder.effects.has("混乱"):
+					_kinetic.event(self,80,"confusion",holder.position,holder.position,holder.height,holder,32)
 				if event.has("outrage_total") and event.marker == "混乱":
 					_five_event("outrage", "status", holder.position, holder.position + holder.facing * 100.0, 35, holder,
 						{"status":"混乱","total":event.outrage_total,"round":event.outrage_total})
+				if event.get("ten_head",false) and event.marker=="畏缩" and holder.effects.has("畏缩"):
+					_ten.event(self,442,"stagger",event.source,holder,22)
 				if event.get("sky_flinch",false) and event.marker == "畏缩":
 					_sky_event(&"flinch",holder,event.source.position,19)
 				var onslaught_id := int(event.get("six_id", 0))
@@ -7816,6 +8389,9 @@ func _apply_frame_effects() -> void:
 						_charged_feedback(holder, "charged_paralysis", 30)
 					elif event.marker == "畏缩":
 						_charged_feedback(holder, "fang_flinch", 16)
+			elif event.has("field_seed_cast"):
+				_note_cast_failure(event.field_seed_cast,"no_effect")
+				_field_moves.event(self,73,"miss",event.source,holder,15)
 	_pending_markers.clear()
 	_flush_mental_herb_frame_clears()
 	var previous_weather := _active_weather()
@@ -7949,11 +8525,14 @@ func _sync_view() -> void:
 		shake = contact_shake
 	arena.set_earthquake(quake_age)
 	world_view.focus_cast(player.position, _gold_camera_facing, smoothstep(0.0, 1.0, _gold_camera_weight), shake)
+	_blast.update_scene(self)
 	_six_update()
 	_seven_update()
 	_four_update()
 	_five_update()
 	_status_overlay.queue_redraw()
+	_pac_overlay.queue_redraw()
+	_pac_bulk_overlay.queue_redraw()
 	electric.sync(orb_effects, world_view, fighters, frame_number)
 	metal_claw_effects.sync(world_view, fighters, bursts, frame_number)
 	air_cutter_effects.queue_redraw()
@@ -7979,7 +8558,11 @@ func _sync_view() -> void:
 	hydro_pump_effects.queue_redraw()
 	gold_effects.queue_redraw()
 	for fighter in fighters:
+		# Update caster-centred warning if real movement (e.g. knockback) shifted the caster.
+		if fighter.pending_cast.has("ten_polygon"):_ten.refresh_caster(fighter,fighter.pending_cast)
+		_ten.prepare_actor(self,fighter)
 		world_view.sync_fighter(fighter, bursts, _six_catch_profile(_six_catches.get(fighter, {})), frame_number * STEP)
+		_ten.actor(self,fighter)
 	for team in 2:
 		_sync_swap_pose(team)
 	for flame in flame_charges.values():
@@ -8927,6 +9510,8 @@ func support_badges(fighter: Fighter) -> Dictionary:
 	var badges := {}
 	if _screens[side].has("光墙"):
 		badges["光墙"] = int(_screens[side]["光墙"])
+	if _tailwind_until[side]>frame_number:
+		badges["顺风"]=_tailwind_until[side]-frame_number
 	if _status_aqua.has(fighter):
 		badges["水流环"] = maxi(0, int(_status_aqua[fighter].end) - frame_number)
 	if fighter.roost_grounded:
@@ -8946,6 +9531,14 @@ func _draw_status_overlay() -> void:
 	_draw_seven_moves()
 	_draw_four_moves()
 	_draw_five_onslaught()
+	_frenzy.draw(self,_status_overlay)
+	_blast.draw_air(self,_status_overlay)
+	_ultimate.draw(self,_status_overlay)
+	_ten.draw(self,_status_overlay)
+	_kinetic.draw(self,_status_overlay)
+	_vvs.draw(self, _status_overlay)
+	_signature.draw(self, _status_overlay)
+	_field_moves.draw(self, _status_overlay)
 	for side in fighters.size():
 		if _absent(side) or not result.is_empty():
 			continue
@@ -9076,8 +9669,7 @@ func _six_update() -> void:
 
 
 func _six_muzzle(f: Fighter, toward: Vector2) -> Vector2:
-	return world_view.screen_point(f.position + f.position.direction_to(toward) * (16.0 * f.sprite_scale),
-		f.height + 35.0 * f.sprite_scale)
+	return SixMoveArt.muzzle(world_view, f, toward)
 
 
 func _draw_sky_attack_rig() -> void:
@@ -9485,6 +10077,8 @@ func _draw_five_onslaught() -> void:
 
 
 func _draw_ground_effects() -> void:
+	_frenzy.draw_sigils(self,ground_effects)
+	_blast.draw_ground(self,ground_effects)
 	for event in _status_visuals:
 		var age := (frame_number - int(event.start)) * STEP
 		if event.kind == "heal_wave":
@@ -9547,7 +10141,7 @@ func _draw_ground_effects() -> void:
 		if fighter.action_slot < 0 or fighter.windup_left <= 0:
 			continue
 		var move: Dictionary = fighter.move_at(fighter.action_slot)
-		if move.kind != "ground" or move.get("stone_edge_fx", false):
+		if move.kind != "ground" or move.get("sacred_area",false) or move.get("stone_edge_fx", false) or move.get("frenzy_enclosure",false) or move.get("blast_burn_field",false):
 			continue
 		if move.get("discharge_fx", false):
 			DischargeArt.draw_ground(ground_effects, _discharge_event("windup", fighter, move.reach))
@@ -9565,7 +10159,7 @@ func _draw_ground_effects() -> void:
 			var progress := age / maxf(1.0, age + fighter.windup_left)
 			EarthquakeEffect.draw_warning(ground_effects, fighter.position, progress)
 			continue
-		if move.get("close_vfx") in ["bulldoze", "body_slam"]:
+		if move.get("voice_vacuum_speed",false) or move.get("starter_signature",false) or move.get("close_vfx") in ["bulldoze", "body_slam"]:
 			continue  # The projected perimeter is drawn by the dedicated windup.
 		ground_effects.draw_circle(fighter.position, float(move.reach), Color(color, 0.13))
 		ground_effects.draw_arc(fighter.position, float(move.reach), 0.0, TAU, 48, color, 2)
@@ -9573,7 +10167,7 @@ func _draw_ground_effects() -> void:
 		SurfEffect.draw_waterline(ground_effects, wave, frame_number)
 	for effect in projectiles:
 		if (effect.frame > frame_number or effect.move.kind == "homing" or effect.move.has("volley_fx") or effect.move.has("electric_fx") or effect.move.has("charged_fx")
-				or effect.move.has("lens_beam_fx") or effect.move.has("five_style") or effect.move.has("legendary_fx") or effect.move.get("six_ranged", false) or effect.move.get("seven_ranged", false) or effect.move.get("hyper_voice_fx",false)
+				or effect.move.has("pac_bulk_key") or effect.move.get("pac_preview",false) or effect.move.get("ten_move",false) or effect.move.get("starter_ultimate",false) or effect.move.get("kinetic_six",false) or effect.move.get("voice_vacuum_speed",false) or effect.move.get("starter_signature",false) or effect.move.get("followup_field",false) or effect.move.has("lens_beam_fx") or effect.move.has("five_style") or effect.move.has("legendary_fx") or effect.move.get("six_ranged", false) or effect.move.get("seven_ranged", false) or effect.move.get("hyper_voice_fx",false)
 				or effect.move.has("projectile_frames") or effect.has("pulse_origin") or effect.has("gold_charge_frames")
 				or effect.has("flame_origin") or effect.has("hydro_origin") or effect.has("ice_effect")
 				or effect.move.get("energy_ball_effect", false) or effect.move.has("fire_blast_frames")
@@ -9996,6 +10590,9 @@ func _queue_condition_hit(source: Fighter, target: Fighter, move: Dictionary, ca
 		return
 	var before := _pending_markers.size()
 	Status.queue_hit(self,source,target,move,cast,hit_context)
+	if move.get("ten_move", false) and move.official_move_id==442:
+		for index in range(before,_pending_markers.size()):
+			if _pending_markers[index].marker=="畏缩":_pending_markers[index]["ten_head"]=true
 	if move.get("sky_attack", false):
 		for index in range(before,_pending_markers.size()):
 			if _pending_markers[index].marker == "畏缩":
@@ -10358,6 +10955,25 @@ func _tick_held_item(fighter: Fighter, advance_clock := true) -> void:
 	event["holder_effective_item_id"] = String(consumed.get("id", ""))
 	event["triggered_item_id"] = String(consumed.get("id", ""))
 	_record_held_item_event(event)
+
+
+func _field_status_applied(holder, key:String, source, context:Dictionary) -> void:
+	_field_moves.applied(self,holder,key,source,context)
+	var id:=int(context.get("move",{}).get("official_move_id",0))
+	if key=="扎根" and id==275:_pac.event(self,275,holder,source)
+	if key=="睡眠" and id==95:_pac.event(self,95,holder,source)
+	if key=="束缚" and id==328:_pac.mark_sand(self,holder)
+	var pac_move:Dictionary=context.get("move",{})
+	if pac_move.has("pac_bulk_key") and pac_move.get("category","")=="status":
+		_pac_bulk.event(self,String(pac_move.pac_bulk_key),"status",source,holder)
+
+
+func _field_status_cleared(holder, key:String) -> void:
+	_field_moves.cleared(self,holder,key)
+
+
+func _field_status_pulse(holder, other, key:String, loss:int, healed:int, reversed_loss:int) -> void:
+	_field_moves.pulse(self,holder,other,key,loss,healed,reversed_loss)
 
 
 func _tick_conditions() -> void:

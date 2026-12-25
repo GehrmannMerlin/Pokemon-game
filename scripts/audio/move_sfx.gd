@@ -3,8 +3,73 @@ extends RefCounted
 ## 未收录的招式沿用绿宝石音效。
 const CLASH_DECISIVE = preload("res://assets/audio/sfx/clash/decisive.wav")
 const CLASH_TIE = preload("res://assets/audio/sfx/clash/tie.wav")
+# Existing CC0 mixes only; no musical track or original game recording is copied.
+# Reuse licensed, already-project-resident CC0 effects (no additional recording).
+# Reuse matching action timbres; none of these ten needs a Gen7 recording.
+const TEN_CAST={
+	231:preload("res://assets/audio/sfx/move_cc0/razor_shell_release.wav"),
+	442:preload("res://assets/audio/sfx/move_cc0/meteor_mash_release.wav"),
+	282:preload("res://assets/audio/sfx/move_cc0/focus_punch_interrupt.wav"),
+	420:preload("res://assets/audio/sfx/move_cc0/ice_fang.wav"),
+	359:preload("res://assets/audio/sfx/move_cc0/focus_punch_release.wav"),
+	276:preload("res://assets/audio/sfx/move_cc0/dynamic_punch_release.wav"),
+	224:preload("res://assets/audio/sfx/move_cc0/starter_signature/spirit_shackle_cast.wav"),
+	533:preload("res://assets/audio/sfx/move_cc0/spacial_rend_release.wav"),
+	229:preload("res://assets/audio/sfx/move_cc0/starter_signature/darkest_lariat_cast.wav"),
+	369:preload("res://assets/audio/sfx/move_cc0/field_moves/vine_whip_cast.wav"),
+}
+const TEN_ICE_CLASH=preload("res://assets/audio/sfx/move_cc0/aurora_beam_clash.wav")
+const TEN_CONTACT={
+	231:preload("res://assets/audio/sfx/move_cc0/razor_shell_hit.wav"),
+	442:preload("res://assets/audio/sfx/move_cc0/meteor_mash_hit.wav"),
+	359:preload("res://assets/audio/sfx/move_cc0/focus_punch_hit.wav"),
+	276:preload("res://assets/audio/sfx/move_cc0/dynamic_punch_hit.wav"),
+	224:preload("res://assets/audio/sfx/move_cc0/starter_signature/spirit_shackle_hit.wav"),
+	533:preload("res://assets/audio/sfx/move_cc0/spacial_rend_impact.wav"),
+	229:preload("res://assets/audio/sfx/move_cc0/starter_signature/darkest_lariat_hit.wav"),
+	369:preload("res://assets/audio/sfx/move_cc0/field_moves/vine_whip_hit.wav"),
+	282:preload("res://assets/audio/sfx/move_cc0/starter_signature/drum_beating_hit.wav"),
+	420:preload("res://assets/audio/sfx/move_cc0/ice_fang_impact.wav"),
+}
+const ULTIMATE_CAST={
+	338:preload("res://assets/audio/sfx/move_cc0/field_moves/wood_hammer_cast.wav"),
+	307:preload("res://assets/audio/sfx/move_cc0/eruption_release.wav"),
+	308:preload("res://assets/audio/sfx/move_cc0/origin_pulse_release.wav")}
+const ULTIMATE_HIT={
+	338:preload("res://assets/audio/sfx/move_cc0/field_moves/wood_hammer_hit.wav"),
+	307:preload("res://assets/audio/sfx/move_cc0/eruption_hit.wav"),
+	308:preload("res://assets/audio/sfx/move_cc0/origin_pulse_impact.wav")}
+const ULTIMATE_CLASH={
+	307:preload("res://assets/audio/sfx/move_cc0/solar_beam_clash.wav"),
+	308:preload("res://assets/audio/sfx/move_cc0/origin_pulse_clash.wav")}
+const KINETIC_CAST={
+	834:preload("res://assets/audio/sfx/move_cc0/water_spout_release.wav"),
+	425:preload("res://assets/audio/sfx/move_cc0/starter_signature/spirit_shackle_cast.wav"),
+	252:preload("res://assets/audio/sfx/move_cc0/dynamic_punch_release.wav"),
+	315:preload("res://assets/audio/sfx/move_cc0/eruption_release.wav"),
+	80:preload("res://assets/audio/sfx/move_cc0/field_moves/vine_whip_cast.wav"),
+	68:preload("res://assets/audio/sfx/move_cc0/focus_punch_release.wav")}
+const KINETIC_HIT={
+	834:preload("res://assets/audio/sfx/move_cc0/water_spout_impact.wav"),
+	425:preload("res://assets/audio/sfx/move_cc0/starter_signature/spirit_shackle_hit.wav"),
+	252:preload("res://assets/audio/sfx/move_cc0/dynamic_punch_hit.wav"),
+	315:preload("res://assets/audio/sfx/move_cc0/eruption_hit.wav"),
+	80:preload("res://assets/audio/sfx/move_cc0/field_moves/vine_whip_hit.wav"),
+	68:preload("res://assets/audio/sfx/move_cc0/focus_punch_hit.wav")}
+const KINETIC_CLASH=preload("res://assets/audio/sfx/move_cc0/solar_beam_clash.wav")
+const VVS_CAST = {
+	574:preload("res://assets/audio/sfx/move_cc0/starter_signature/sparkling_aria_cast.wav"),
+	410:preload("res://assets/audio/sfx/move_cc0/starter_signature/spirit_shackle_cast.wav"),
+	245:preload("res://assets/audio/sfx/move_cc0/brave_bird_release.wav")}
+const VVS_HIT = {
+	574:preload("res://assets/audio/sfx/move_cc0/draining_kiss_hit.wav"),
+	410:preload("res://assets/audio/sfx/move_cc0/starter_signature/snipe_shot_hit.wav"),
+	245:preload("res://assets/audio/sfx/move_cc0/body_slam_impact.wav")}
+const VVS_AIR_CLASH = preload("res://assets/audio/sfx/move_cc0/starter_signature/spirit_shackle_clash.wav")
 const Gen7 = preload("res://scripts/audio/gen7_sfx.gd")
 const Table = preload("res://scripts/audio/move_sfx_table.gd")
+const FieldMoves = preload("res://scripts/audio/field_moves_sfx.gd")
+const StarterSignature = preload("res://scripts/audio/starter_signature_sfx.gd")
 const SixMove = preload("res://scripts/audio/six_move_sfx.gd")
 const SevenMove = preload("res://scripts/audio/seven_move_sfx.gd")
 const FourAttack = preload("res://scripts/audio/four_attack_sfx.gd")
@@ -139,6 +204,9 @@ func begin_cast(host: Node, move: Dictionary, cast: Dictionary, frame: int, is_p
 	if (_beam_charging or next.stream == CC0_RELEASE[435] or CC0_FLIGHT.has(move_id)) and windup_frames > 0:
 		next.pitch_scale = clampf(next.stream.get_length() * 60.0 / windup_frames, 0.8, 1.3)
 	var duration := maxf(MAX_SECONDS, windup_frames / 60.0 + 0.25)
+	if move_id == 664:
+		# Give the held vowel its natural tail on long shots; contact/cancel still fades it.
+		duration = maxf(duration, next.stream.get_length())
 	if next.stream == Gen7.BY_ID[583]:
 		# 录音 0.4 秒后进入乱打声，长距离追踪时不能提前听到命中。
 		duration = 0.39
@@ -192,7 +260,13 @@ func _release_prepared(host: Node, move: Dictionary, cast: Dictionary, hp_ratio:
 
 
 func has_impact(move: Dictionary) -> bool:
-	return IMPACTS.has(move.get("official_move_id")) or SixMove.BY_ID.has(move.get("official_move_id")) \
+	if move.get("ten_move",false):return TEN_CONTACT.has(move.official_move_id)
+	if move.get("starter_ultimate",false):return ULTIMATE_HIT.has(move.official_move_id)
+	if move.get("kinetic_six",false):return KINETIC_HIT.has(move.official_move_id)
+	if move.get("voice_vacuum_speed",false): return VVS_HIT.has(move.official_move_id)
+	if FieldMoves.BY_ID.has(FieldMoves.id_for(move)):
+		return FieldMoves.stream_for(FieldMoves.id_for(move), &"hit") != null
+	return StarterSignature.BY_ID.has(StarterSignature.move_id_for(move)) or IMPACTS.has(move.get("official_move_id")) or SixMove.BY_ID.has(move.get("official_move_id")) \
 		or SevenMove.BY_ID.has(move.get("official_move_id")) or FourAttack.BY_ID.has(move.get("official_move_id")) \
 		or Onslaught.BY_ID.has(move.get("official_move_id"))
 
@@ -217,6 +291,21 @@ func head_smash_recoil(host: Node) -> void:
 # 占用原有单次命中音的位置，沿用克制音量层级，不再叠一声通用打击。
 func rush_impact(host: Node, move: Dictionary, type_multiplier: float) -> AudioStreamPlayer:
 	var move_id := int(move.get("official_move_id", -1))
+	if move.get("ten_move",false) and TEN_CONTACT.has(move_id):
+		return Sfx.play_battle(host,TEN_CONTACT[move_id],-11.0 if type_multiplier>1 else (-15.0 if type_multiplier<1 else -13.0))
+	if move.get("starter_ultimate",false) and ULTIMATE_HIT.has(move_id):return Sfx.play_battle(host,ULTIMATE_HIT[move_id],-11.0 if type_multiplier>1 else (-15.0 if type_multiplier<1 else -13.0))
+	if move.get("kinetic_six",false) and KINETIC_HIT.has(move_id):
+		return Sfx.play_battle(host,KINETIC_HIT[move_id],-11.0 if type_multiplier>1 else (-15.0 if type_multiplier<1 else -13.0))
+	if move.get("voice_vacuum_speed",false) and VVS_HIT.has(move_id):
+		return Sfx.play_battle(host,VVS_HIT[move_id],-11.0 if type_multiplier>1 else (-15.0 if type_multiplier<1 else -13.0))
+	var field_hit := FieldMoves.stream_for(FieldMoves.id_for(move), &"hit")
+	if field_hit != null:
+		var gain := -11.0 if type_multiplier > 1.0 else (-15.0 if type_multiplier < 1.0 else -13.0)
+		return Sfx.play_battle(host, field_hit, gain)
+	var signature_hit := StarterSignature.stream_for(StarterSignature.move_id_for(move), &"hit")
+	if signature_hit != null:
+		var gain := -11.0 if type_multiplier > 1.0 else (-15.0 if type_multiplier < 1.0 else -13.0)
+		return Sfx.play_battle(host, signature_hit, gain)
 	if Onslaught.BY_ID.has(move_id):
 		return Onslaught.play(host, Onslaught.BY_ID[move_id], &"impact", type_multiplier)
 	if SixMove.BY_ID.has(move_id):
@@ -282,6 +371,17 @@ static func stream_for(move: Dictionary) -> AudioStream:
 	if move.is_empty():
 		return null
 	var move_id := int(move.get("official_move_id", -1))
+	if move.get("ten_move",false) and TEN_CAST.has(move_id):return TEN_CAST[move_id]
+	if move.get("starter_ultimate",false) and ULTIMATE_CAST.has(move_id):return ULTIMATE_CAST[move_id]
+	if move.get("kinetic_six",false) and KINETIC_CAST.has(move_id):return KINETIC_CAST[move_id]
+	if move.get("voice_vacuum_speed",false) and VVS_CAST.has(move_id):
+		return VVS_CAST[move_id]
+	var field_cast := FieldMoves.stream_for(FieldMoves.id_for(move), &"cast")
+	if field_cast != null:
+		return field_cast
+	var signature_cast := StarterSignature.stream_for(StarterSignature.move_id_for(move), &"cast")
+	if signature_cast != null:
+		return signature_cast
 	if FIELD_AUDIO.has(move.get("name","")):
 		return FIELD_AUDIO[move.name]
 	if move_id in [759,767,769,773]:
@@ -332,6 +432,10 @@ static func play(host: Node, move: Dictionary, volume_db: float = RELEASE_VOLUME
 
 
 ## 实际回复、减伤、拆幕或格挡才播；沿用总线限流，回复不重新压背景乐。
+static func play_field_detail(host: Node, move_id: int, phase: StringName) -> AudioStreamPlayer:
+	return FieldMoves.detail(host, move_id, phase)
+
+
 static func play_status(host: Node, move_name: String, event: String) -> AudioStreamPlayer:
 	var cue: Array = STATUS_EVENTS.get(move_name + "/" + event, [])
 	if cue.is_empty():
@@ -369,9 +473,21 @@ func begin_clash(host: Node, first: Dictionary, second: Dictionary) -> void:
 	_envelope = null
 	_voice = null
 	var streams: Array[AudioStream] = []
+	var signature_beds: Array[AudioStream] = []
 	for move in [first, second]:
 		var stream := stream_for(move)
-		if stream == Gen7.BY_ID[63]:
+		var signature_clash := StarterSignature.stream_for(StarterSignature.move_id_for(move), &"clash")
+		if signature_clash == null:
+			signature_clash = FieldMoves.stream_for(FieldMoves.id_for(move), &"clash")
+		if move.get("starter_ultimate",false) and ULTIMATE_CLASH.has(move.official_move_id):signature_clash=ULTIMATE_CLASH[move.official_move_id]
+		if move.get("ten_move",false) and move.official_move_id==420:signature_clash=TEN_ICE_CLASH
+		if move.get("kinetic_six",false) and move.official_move_id==315:signature_clash=KINETIC_CLASH
+		if move.get("voice_vacuum_speed",false) and move.official_move_id==410:
+			signature_clash=VVS_AIR_CLASH
+		if signature_clash != null:
+			stream = signature_clash
+			signature_beds.append(stream)
+		elif stream == Gen7.BY_ID[63]:
 			stream = BEAM_CLASH
 		elif stream == CC0_RELEASE[93]:
 			stream = WAVE_CLASH
@@ -384,7 +500,7 @@ func begin_clash(host: Node, first: Dictionary, second: Dictionary) -> void:
 		voice.stream = stream
 		voice.bus = Sfx.SFX_BUS
 		voice.volume_db = -15.0 if streams.size() > 1 else -10.0
-		if stream not in [BEAM_CLASH, WAVE_CLASH] and stream not in CC0_CLASH.values():
+		if stream not in [BEAM_CLASH, WAVE_CLASH] and stream not in CC0_CLASH.values() and stream not in signature_beds:
 			voice.pitch_scale = clampf(stream.get_length() / 2.5, 0.88, 1.08)
 		host.add_child(voice)
 		clash_voices.append(voice)

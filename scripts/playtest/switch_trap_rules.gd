@@ -23,7 +23,10 @@ const REASON_LABELS := {
 	REASON_MAGNET_PULL: "磁力  无法换下",
 	REASON_ARENA_TRAP: "沙穴  无法换下",
 	REASON_BIND: "束缚  无法换下",
+	"spirit_shackle": "缝影  无法换下",
+	"frenzy_enclosure":"疯狂植物  无法换下",
 	REASON_MEAN_LOOK: "黑色目光  无法换下",
+	"ingrain": "扎根  无法换下",
 }
 
 const REASON_ABILITY_IDS := {
@@ -80,7 +83,7 @@ static func magnet_pull_traps(holder, target) -> bool:
 static func arena_trap_grounded(target) -> bool:
 	if target == null:
 		return false
-	if HeldItems.grounds_holder(target):
+	if target.effects.has("扎根") or HeldItems.grounds_holder(target):
 		return true
 	if not target.grounded():
 		return false
@@ -109,6 +112,8 @@ static func status_trap_reason(target) -> String:
 		return REASON_BIND
 	if target.effects.has("黑色目光"):
 		return REASON_MEAN_LOOK
+	if target.effects.has("扎根"):
+		return "ingrain"
 	return ""
 
 

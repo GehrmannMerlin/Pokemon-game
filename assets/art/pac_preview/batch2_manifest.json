@@ -1,0 +1,2907 @@
+{
+  "source_repository": "https://github.com/keldaanCommunity/pokemonAutoChess",
+  "source_commit": "e4d1e3f76e4e2a6c21e9a7cbb128cf23ec21b828",
+  "source_atlas": "app/public/src/assets/atlas.json",
+  "source_playback": "app/public/src/game/animation-manager.ts, FPS_EFFECTS=20",
+  "license_notice": "Source project LICENSE GPL-3.0 addresses its code. Individual PNG provenance and redistribution rights not verified. These PNGs are retained solely for this requested local preview; do not publish, distribute, commit or include in exported releases without confirming rights. Original source bytes unchanged.",
+  "moves": {
+    "inferno": {
+      "source_sequence": "INFERNO",
+      "count": 11,
+      "fps": 16,
+      "source_repeat": 0,
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/000.png",
+          "git_blob": "0448d4932fc8448e1a71b0d2034077110fce09b8",
+          "sha256": "deec156e6326ac0aface4d7f0f6e7dc7b45a9feb9bd90649430cedefc8525e30",
+          "size": [
+            64,
+            48
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            7,
+            7,
+            57,
+            41
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/001.png",
+          "git_blob": "693b82473f31684fd0c3fcfca7f3d3f0b244e645",
+          "sha256": "f154798818fbff0ff11ca2105b2364a14b7a577e6320c44797bc280fb833cf44",
+          "size": [
+            64,
+            48
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            3,
+            6,
+            59,
+            43
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/002.png",
+          "git_blob": "2034dfe5873b201bdd94a67215de9f824d13688a",
+          "sha256": "2d5ff03dd4c5ed3a10dee00cbe538b141992321c63bb5109f38e24aeb3018563",
+          "size": [
+            64,
+            48
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            1,
+            2,
+            63,
+            46
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/003.png",
+          "git_blob": "595c05a7b991a73971e9530ee2821fedcb981a4f",
+          "sha256": "2e3e41f8d49d0b4d40a05db1642ed053951977ff163fdc9d73269523ececb105",
+          "size": [
+            64,
+            48
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            0,
+            64,
+            46
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/004.png",
+          "git_blob": "398b946fe12151c9424ed350425a4603a62aefdc",
+          "sha256": "c36aab7ddf61ae0cda79641a9e437597c8676d728730c4cf5c5afc56a0da5d9b",
+          "size": [
+            80,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            4,
+            10,
+            75,
+            62
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/005.png",
+          "git_blob": "2af49d2ca98e031e1fc43dccab396bdca3d5ef3f",
+          "sha256": "cf831345b38400a970116ff2ae8be24bc70183f98fbc2cbe6da6c9aefb4266ca",
+          "size": [
+            80,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            1,
+            7,
+            78,
+            62
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/006.png",
+          "git_blob": "13a02b7c275287df24ae3cee4a04bbfcacb1d49c",
+          "sha256": "a030ea29546f95590375efd70635faadf855a3e632103bf746b408c28357a30e",
+          "size": [
+            80,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            2,
+            78,
+            63
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/007.png",
+          "git_blob": "7f6cec7dc906e4a5c2b441dfdf0bb3556a0c9612",
+          "sha256": "66334d671bfa78a95060dc8800eb9b87ecbdd895cb1abcc41eb82ecf257fe1a5",
+          "size": [
+            80,
+            72
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            2,
+            77,
+            71
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/008.png",
+          "git_blob": "d440fb0a8675ffe3c597de26cf5f2af029981533",
+          "sha256": "7ae1ef960ed81ddbd48e18e5d7368fd9ea7d8c0114f6987c3ba9c2c9a36d4834",
+          "size": [
+            80,
+            72
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            1,
+            79,
+            71
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "009.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/009.png",
+          "git_blob": "0f334b5c3c4452d7cf3d19e5a1e4256a9c058aa4",
+          "sha256": "a1ae9b07a3ceef542da5632ccd239b385f1180adbb8e79622a094f8346cca0d1",
+          "size": [
+            80,
+            72
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            3,
+            4,
+            78,
+            70
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "010.png",
+          "source_path": "app/public/src/assets/abilities{tps}/INFERNO/010.png",
+          "git_blob": "22880e2f4435dfe58fb3c217904eb5b458cbf56c",
+          "sha256": "84a2a00df14eaf7621b94b84a8d21baf8919bf1b867e046d321e5d62028ce31f",
+          "size": [
+            80,
+            72
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            3,
+            77,
+            71
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    },
+    "ancient_power": {
+      "source_sequence": "ANCIENT_POWER",
+      "count": 21,
+      "fps": 20,
+      "source_repeat": 0,
+      "size": [
+        80,
+        80
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/000.png",
+          "git_blob": "0e9084a23eac3ef2f339454dc3e8f3ea9d6deca6",
+          "sha256": "953755bb607a484a135eadb57d166ca07b9264fc81ad17bc71177dae652bb49e",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            29,
+            36,
+            50,
+            57
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/001.png",
+          "git_blob": "57a66220effad147262e23271f822d5e2a21f547",
+          "sha256": "3ab285100063498dc74390633bef06de230b6e9aa4e2a4d846dc77b486f570ce",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            26,
+            32,
+            53,
+            61
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/002.png",
+          "git_blob": "0a24f4cc56835775b195ffa90ec08c5550b69970",
+          "sha256": "e3ba0b73a9b091b193a06496dd5ead9d930ca477683fb75f0530a760b5d11544",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            26,
+            32,
+            53,
+            61
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/003.png",
+          "git_blob": "783c4d2639c53994675f61286ff740c05fe46794",
+          "sha256": "1cde7093615e228c9e68e7909785d0b18482716e31071aac6cca537124599264",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            23,
+            30,
+            56,
+            63
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/004.png",
+          "git_blob": "117722c45b58e4cc83bd6aea06bfebe3e277a999",
+          "sha256": "5ef3f02ddedada0efca166c11060e25347f81d6898341501b6b502a3ca38bf27",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            22,
+            27,
+            57,
+            64
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/005.png",
+          "git_blob": "a5fbf67ee2f9fa7424a21e89b986f6f7e07916eb",
+          "sha256": "0775c163dbccb248aa76b813b9de64e1304880904fef556972f7c930b33c0d4e",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            20,
+            22,
+            58,
+            64
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/006.png",
+          "git_blob": "df73c4d14e7e8ba8d2fa278f228dc88c65eb7048",
+          "sha256": "5e692f18ef5c2139a89b0fa43ee2c967661deaf7627a3deaa7cc448c384756e7",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            19,
+            61,
+            58
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/007.png",
+          "git_blob": "eb705e6af46bc48c24945b8cac61df512d584318",
+          "sha256": "2266293d421c83cda5750ac860e84108e107844cf90e2b8a2027bef50921f384",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            14,
+            15,
+            62,
+            58
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/008.png",
+          "git_blob": "334a81fe17d1a4e78e028a82c3f66316bf07b7eb",
+          "sha256": "46d9ac8c86ced246b11fc1952f8aacc1a244e5e93a0b22a6512142028a700a78",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            10,
+            10,
+            64,
+            64
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "009.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/009.png",
+          "git_blob": "a9909744c7601d675c70ddb1edd69483f1acc70e",
+          "sha256": "fde10af6b790e681bfa7555ec1d1ff238aacd9a779d45b8fdc7c0e4119113401",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            9,
+            65,
+            68
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "010.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/010.png",
+          "git_blob": "f16f25b10b49b3a67483d47c08f6ae65bd91078a",
+          "sha256": "99250165cab5e6e113166e40e591e6346a2f114c2885552feba67358a57a6e9e",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            6,
+            8,
+            66,
+            73
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "011.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/011.png",
+          "git_blob": "ad363ba4e125e4be2cad54b58b3e2d43a3adef23",
+          "sha256": "d00db1935b6b1cad5db7225280f1c35b97f8fd650e99a3bf83a95ea672c60afb",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            7,
+            71,
+            75
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "012.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/012.png",
+          "git_blob": "a7d1d25439f302faf56e080aa12a1fac62f4ea11",
+          "sha256": "00801bcfc29609dee30ca4ee79ba5f4a47f60fcabfa059bc3daed4739e44e8dc",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            7,
+            69,
+            62
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "013.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/013.png",
+          "git_blob": "bda20e13639af36924b1ba142720fb28dd157aac",
+          "sha256": "60eb310bc6ab55af05f6ab96127baada59c45ed4ed7661b239379e995dde9152",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            6,
+            73,
+            70
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "014.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/014.png",
+          "git_blob": "aaa2b1085ab91a5a56e68c48e32e10c5f5c6724b",
+          "sha256": "7105a887836974f3c8580de164aad6c1af9254bd9608c40340ee7bc1660bd5d0",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            17,
+            8,
+            74,
+            70
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "015.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/015.png",
+          "git_blob": "e8bd71efe9382cd1c60947f2134d8a2d8801738c",
+          "sha256": "3de2bcc4ab6dcdc1b95c8514f26bc26f25927ecc71ee682db6a6e4c8041dec3f",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            13,
+            70,
+            72
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "016.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/016.png",
+          "git_blob": "a85abeccb39bf4e6b188bfa2728eb2717f2eb62f",
+          "sha256": "bd74098e4f4f66407860a8b15a1a1e487ae3b165772ffe1a6a2d5c2fecedf10f",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            10,
+            8,
+            76,
+            72
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "017.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/017.png",
+          "git_blob": "31a7887d7b06b4e9906032f61c03f71e19ec90e6",
+          "sha256": "32a449c6ce9ea082596169cb529d5a855c3cbd8ed585590d62c8447f2ad0333e",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            16,
+            68,
+            71
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "018.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/018.png",
+          "git_blob": "02e7969ae358c2bfd3e2bb899d33d1fa12a6cc32",
+          "sha256": "56458cf3cdff66a871dc89c1ec6bf8fa47aa80237ac2e5312eb8fe869c9c4af6",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            11,
+            76,
+            73
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "019.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/019.png",
+          "git_blob": "1f95ee8e6f84b69bd8676555555b4829a11d83c2",
+          "sha256": "94848c6d3b682f14a5d91f1252d44f119b7237e27593bb1d5d8cc450663385af",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            24,
+            66,
+            71
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "020.png",
+          "source_path": "app/public/src/assets/abilities{tps}/ANCIENT_POWER/020.png",
+          "git_blob": "c0dc268cc9ae9154aeb6f2221dc37d0b6266dcee",
+          "sha256": "f45f1b4c8e8f375b0b8b6fd268c795203ab0e8040afe3666721b8d9b84919931",
+          "size": [
+            80,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            10,
+            23,
+            72,
+            73
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    },
+    "night_shade": {
+      "source_sequence": "NIGHT_SHADE",
+      "count": 34,
+      "fps": 20,
+      "source_repeat": 0,
+      "size": [
+        64,
+        57
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/000.png",
+          "git_blob": "c54f99651f664a7bd114053a4226e5f412eaa66a",
+          "sha256": "516748a259951e1e7579a2d415dfb96adfd7282d8e266b3a942191a76222e8ae",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            44,
+            48,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/001.png",
+          "git_blob": "c54f99651f664a7bd114053a4226e5f412eaa66a",
+          "sha256": "516748a259951e1e7579a2d415dfb96adfd7282d8e266b3a942191a76222e8ae",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            44,
+            48,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/002.png",
+          "git_blob": "c54f99651f664a7bd114053a4226e5f412eaa66a",
+          "sha256": "516748a259951e1e7579a2d415dfb96adfd7282d8e266b3a942191a76222e8ae",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            44,
+            48,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/003.png",
+          "git_blob": "c54f99651f664a7bd114053a4226e5f412eaa66a",
+          "sha256": "516748a259951e1e7579a2d415dfb96adfd7282d8e266b3a942191a76222e8ae",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            44,
+            48,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/004.png",
+          "git_blob": "db16a84eff4c18b1772002468476e6e71ac59b1f",
+          "sha256": "8089c4eacafb143880709f0f11d521f224e9c6ce7cec5ae4b3cfc23ee5b59c19",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            33,
+            55,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/005.png",
+          "git_blob": "db16a84eff4c18b1772002468476e6e71ac59b1f",
+          "sha256": "8089c4eacafb143880709f0f11d521f224e9c6ce7cec5ae4b3cfc23ee5b59c19",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            33,
+            55,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/006.png",
+          "git_blob": "db16a84eff4c18b1772002468476e6e71ac59b1f",
+          "sha256": "8089c4eacafb143880709f0f11d521f224e9c6ce7cec5ae4b3cfc23ee5b59c19",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            33,
+            55,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/007.png",
+          "git_blob": "db16a84eff4c18b1772002468476e6e71ac59b1f",
+          "sha256": "8089c4eacafb143880709f0f11d521f224e9c6ce7cec5ae4b3cfc23ee5b59c19",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            33,
+            55,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/008.png",
+          "git_blob": "db16a84eff4c18b1772002468476e6e71ac59b1f",
+          "sha256": "8089c4eacafb143880709f0f11d521f224e9c6ce7cec5ae4b3cfc23ee5b59c19",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            33,
+            55,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "009.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/009.png",
+          "git_blob": "b396aa45b18350a9833066b03895fc3663a0d00e",
+          "sha256": "76e8e9c3a6ffb4810bf52b5791027647e44ef8e1a759ee9165a9966b1b4abdb2",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            24,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "010.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/010.png",
+          "git_blob": "b396aa45b18350a9833066b03895fc3663a0d00e",
+          "sha256": "76e8e9c3a6ffb4810bf52b5791027647e44ef8e1a759ee9165a9966b1b4abdb2",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            24,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "011.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/011.png",
+          "git_blob": "b396aa45b18350a9833066b03895fc3663a0d00e",
+          "sha256": "76e8e9c3a6ffb4810bf52b5791027647e44ef8e1a759ee9165a9966b1b4abdb2",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            24,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "012.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/012.png",
+          "git_blob": "b396aa45b18350a9833066b03895fc3663a0d00e",
+          "sha256": "76e8e9c3a6ffb4810bf52b5791027647e44ef8e1a759ee9165a9966b1b4abdb2",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            24,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "013.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/013.png",
+          "git_blob": "391e0cc3bfdf0f0e3e19398958aec4efd1f05a44",
+          "sha256": "2ef9ee3ab23a4b70c82ca6213b5269775d3266a18549d7a18c7e9314277d9778",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            16,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "014.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/014.png",
+          "git_blob": "391e0cc3bfdf0f0e3e19398958aec4efd1f05a44",
+          "sha256": "2ef9ee3ab23a4b70c82ca6213b5269775d3266a18549d7a18c7e9314277d9778",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            16,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "015.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/015.png",
+          "git_blob": "2ed608b9ef00a33ab3051f2668d1047a821d95ab",
+          "sha256": "bcd0b155f2dad720719147f44b346ba042c98bf1c2998816e20f7d563f404425",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            9,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "016.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/016.png",
+          "git_blob": "2ed608b9ef00a33ab3051f2668d1047a821d95ab",
+          "sha256": "bcd0b155f2dad720719147f44b346ba042c98bf1c2998816e20f7d563f404425",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            9,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "017.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/017.png",
+          "git_blob": "d58fcd125ec415cf3827634507a0223c4504f7f3",
+          "sha256": "b5e31f06f6ae1e456468fa5fe0e8cebd95a84fe215e9ae48707b629756046d3c",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            8,
+            56,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "018.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/018.png",
+          "git_blob": "230ee9da338f25b55f8d0fb1d775ce986e20e922",
+          "sha256": "aeda06d275ff1428dd49f4381b54947afe916423f6aa11b35a618803858a200e",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            9,
+            55,
+            55
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "019.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/019.png",
+          "git_blob": "e194a15a34d4455c8c8fd06286b0b9509d0dd108",
+          "sha256": "3744e4b01c8274832b3e37e635d9e8d860f1b79cc757ba8450826c20a6c948cb",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            10,
+            10,
+            54,
+            54
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "020.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/020.png",
+          "git_blob": "9b6dcf9e07ec2850fc4626e20c15ec4f88813d60",
+          "sha256": "9c7950430e2c616eb973350fb8b208a4e1e2eef93603e599772f63107e5b8c67",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            11,
+            11,
+            53,
+            53
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "021.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/021.png",
+          "git_blob": "7bba6f2cd8710b6ebd0486691cba9fd3b2c45c9b",
+          "sha256": "b0b36578ae5a0282450e62c87c20e48153e8191ad9c59f2c7959084d2e5ee96b",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            12,
+            12,
+            52,
+            52
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "022.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/022.png",
+          "git_blob": "83e3b3dbaed344abcb0ee5e55358127904e53994",
+          "sha256": "07730145909106bc8c1e8d68e415b4d14cefa3e3288f59bcea4d9a9f4be70774",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            14,
+            14,
+            50,
+            50
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "023.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/023.png",
+          "git_blob": "37b93787521668a206968fdb69c28f7578f6af5d",
+          "sha256": "19d37266370104ecf6303c6fecf740ddf3f8a3dd5857760be5e7915bfd39ea13",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            15,
+            15,
+            49,
+            49
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "024.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/024.png",
+          "git_blob": "ebeee688e4779b9dc6e18613bb7784ded07b4a9f",
+          "sha256": "22bfe914fec5697ffc5384a84fae6fe8e0daca33c69f3804181fe0b2631a1bf0",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            16,
+            16,
+            48,
+            48
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "025.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/025.png",
+          "git_blob": "1b2061bd4a9080996de62eb30ea53e5425c8f0c6",
+          "sha256": "39d1de42ff02b927cd7b2797d2116a7acb80379341440b5ceb9b2d069834e8c3",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            20,
+            20,
+            44,
+            44
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "026.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/026.png",
+          "git_blob": "4b61d6720d4602a8259f8e5bf5b6bc5a1a48fd3c",
+          "sha256": "6ffce22a2d7bbae6b3e1389e5f886fc905f2ee0489b6f960bd54c149f8f908ce",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            25,
+            27,
+            38,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "027.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/027.png",
+          "git_blob": "dad1591c1e6a8ca92b684b67bd410b64c4352d74",
+          "sha256": "3e8bc0eaf58a795c26ef6d1ac1cd0f627ebaf3748235b908e26414c987919629",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            22,
+            19,
+            41,
+            43
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "028.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/028.png",
+          "git_blob": "e4bc1347be1fefac33cbc6d591ee74ddd18d43a4",
+          "sha256": "e1a2ac379d34c7edc2dbb6bb77ba9c381494445efc0ef8791cc2fb34c9aa80eb",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            21,
+            18,
+            42,
+            44
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "029.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/029.png",
+          "git_blob": "4ab04555f9177f9cd69e7cbf92d4221b438d1e9d",
+          "sha256": "7e24ad7b97022559f921424c3a2f5f8c7f3c26c5027b0b9dc2e781a6454bf531",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            21,
+            19,
+            42,
+            44
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "030.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/030.png",
+          "git_blob": "e8ad829f90c4769e6485f7d6bb151f0bd88e3f3c",
+          "sha256": "8a2f2e20c82c4353631807cf667ebeb9cadf1a6fdf88721686654ca680426aa6",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            20,
+            18,
+            43,
+            45
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "031.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/031.png",
+          "git_blob": "faae34213676f5e6b721b87cc71b6dad230d4733",
+          "sha256": "04e566f83ac07a559a7dec886ba42bebfa59faab8060069238ff84858bccf968",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            20,
+            18,
+            43,
+            45
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "032.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/032.png",
+          "git_blob": "640bec74b5b45fdd075842234051413021113ed3",
+          "sha256": "8f0d7c28c8a9ac31ec44c64e30b13eb192e0960200269cb59595c8e654e1f709",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            19,
+            17,
+            44,
+            46
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "033.png",
+          "source_path": "app/public/src/assets/abilities{tps}/NIGHT_SHADE/033.png",
+          "git_blob": "8cca19a5dda1ce10785336e65d24d00e6bfe12f4",
+          "sha256": "50e00cfb44edd86b612f8238629a2304f9e7e1d99fc4f8e3a8e2b75e7c4d0102",
+          "size": [
+            64,
+            57
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            19,
+            17,
+            44,
+            46
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    },
+    "heavy_slam": {
+      "source_sequence": "HEAVY_SLAM",
+      "count": 12,
+      "fps": 20,
+      "source_repeat": 0,
+      "size": [
+        31,
+        16
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/000.png",
+          "git_blob": "897d0630b55605a061abf46eca44c845e559b439",
+          "sha256": "5c10993d28654dafbacf8656e69bb32de8d7b84ec177b350aa3fea753d2aed66",
+          "size": [
+            31,
+            16
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            3,
+            24,
+            13
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/001.png",
+          "git_blob": "4f2c11b1543b476e7d505601a024b9ce1c9a619d",
+          "sha256": "374b658b50f2b98aac790c60684cf8f27175615104e4120293477936712458f7",
+          "size": [
+            48,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            5,
+            40,
+            27
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/002.png",
+          "git_blob": "c5d6164e887605e2c128f2dfabac375b19e51def",
+          "sha256": "1669a7831e2641e35bc4559a4e23c5012833c1ff1ffc1284fac6cf34a1737899",
+          "size": [
+            64,
+            48
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            6,
+            62,
+            42
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/003.png",
+          "git_blob": "869aaeba5cdf2966350eb59618b608aec0d86add",
+          "sha256": "6e98d8da35849c4347db1f2104e41e84464da2b73106c87d5e8ab4e212f8213c",
+          "size": [
+            80,
+            48
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            4,
+            0,
+            76,
+            48
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/004.png",
+          "git_blob": "23c1630321dffe561d9085dbd6cdc4ffa17842c2",
+          "sha256": "a451bd4a115cc895c6ca51e47e8b75f8d6ef0b90034de5a14e7d9037e902a039",
+          "size": [
+            80,
+            56
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            1,
+            7,
+            79,
+            56
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/005.png",
+          "git_blob": "63e7c3e1fc2590a51dd4c9c53508293c367fbaf2",
+          "sha256": "9276aaa7a1ec0d019e6298c38b75945d53a0dddb4309fe47412a080e93f81204",
+          "size": [
+            96,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            7,
+            1,
+            89,
+            57
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/006.png",
+          "git_blob": "baabca1fae48c9824bde4d4f89578726c311c15e",
+          "sha256": "a102beb7beb3c2ab39765b4eaac8ab9fc5b3255a7f87d9c07516046cdb345ba4",
+          "size": [
+            96,
+            72
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            3,
+            2,
+            93,
+            67
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/007.png",
+          "git_blob": "9de764556c7b2ec64ab1156bc31a107b15361c45",
+          "sha256": "f469af694345f86b7984aba310ec3243de2c5cf39311c2278a6a0c3119bc133b",
+          "size": [
+            112,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            7,
+            6,
+            105,
+            76
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/008.png",
+          "git_blob": "b1569fe3d3eb8945444aac952794bd74e71bd497",
+          "sha256": "27e80db6fd4eb051a3acf636d48df51d430cece5cd58aee2f53586de51e9bef4",
+          "size": [
+            112,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            5,
+            4,
+            107,
+            77
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "009.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/009.png",
+          "git_blob": "90f560225bb4218bb7b84718b992f3fb1df9f6f5",
+          "sha256": "3a6fe675286ed963bef0292dec4da0d18da13f2ae98356dc9e627aead4151ef0",
+          "size": [
+            112,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            4,
+            3,
+            108,
+            78
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "010.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/010.png",
+          "git_blob": "a96abf70b717b12893ae2a8b41d2dba4fdfe5056",
+          "sha256": "fd085143cfb7b8757f17ad4aabe999a05564b6ece2e58f7c7f56fe251e417c98",
+          "size": [
+            112,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            2,
+            110,
+            79
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "011.png",
+          "source_path": "app/public/src/assets/abilities{tps}/HEAVY_SLAM/011.png",
+          "git_blob": "103592bef5d7c7d0014dc9bac7be8fd99278f271",
+          "sha256": "cadd5ab6b02a878d46a9ed87482aa15834dc1955fd205ae7591528ab934cea20",
+          "size": [
+            112,
+            80
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            1,
+            1,
+            111,
+            80
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    },
+    "sand_tomb": {
+      "source_sequence": "SAND_TOMB",
+      "count": 14,
+      "fps": 20,
+      "source_repeat": 0,
+      "size": [
+        104,
+        104
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/000.png",
+          "git_blob": "4a05b05fe77a368e686240bc3db1f3c377e30e2c",
+          "sha256": "888bf131e1c1318b4804ed77db2ed4591836152a4ad59b648debded33e0388c2",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            36,
+            38,
+            67,
+            71
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/001.png",
+          "git_blob": "cffa2db4d7946d81832c90f9fc23d6b78856f485",
+          "sha256": "4af8c3af7917d7657bdfa45e0fed0fd5bae6545d914419e477dd37ba56bf2fcb",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            31,
+            28,
+            72,
+            76
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/002.png",
+          "git_blob": "b4debc8b9bf64067bec6b37d0e353316eb152bde",
+          "sha256": "1dcb1c5461c545e8a1be994eff05f22b0dea4c6901a5716e45cfef849ad81282",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            22,
+            18,
+            83,
+            85
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/003.png",
+          "git_blob": "c4e17aee1450d8a89e41e79bcf9811fd879d7ee2",
+          "sha256": "8622d02bc41ec4b95258153f1b8b886432d6ae85c549f8e0bf25f6f0987eb669",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            17,
+            13,
+            88,
+            93
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/004.png",
+          "git_blob": "aca9aaac46850565e5a93d04d2d58dfdfc1f2965",
+          "sha256": "daaf0427beca3a9409407c09c370f8911f399f5c4b254dbb0d27eedafb71f301",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            13,
+            9,
+            92,
+            93
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/005.png",
+          "git_blob": "59a4ecb53437ad7c8d68735493fa760e6a0edaf1",
+          "sha256": "67e50ce39bb07e97ae4075bb15fa2583def75b235134e8429c6976b8135722c9",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            12,
+            5,
+            97,
+            99
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/006.png",
+          "git_blob": "6ff50c26d706c4150ca80557214e844b9b4faba7",
+          "sha256": "f69e6dc8e65e9c115d579919b7007357aa1fd159f33221060c3adfbb1dfb324f",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            7,
+            3,
+            100,
+            102
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/007.png",
+          "git_blob": "5636bd7440d043c03512ae4101f018985f09f996",
+          "sha256": "52e9724653db6868614acef9cdd17df6b552a4b6bb7f76c5398c38f7bb80610f",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            30,
+            32,
+            77,
+            78
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/008.png",
+          "git_blob": "4ac992868f9d985b3fa79ab93547c9d0a96c6708",
+          "sha256": "de4fdf50e50b342dfba8257bdcd89173530319628e947e221cb62ed356030c86",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            30,
+            31,
+            78,
+            78
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "009.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/009.png",
+          "git_blob": "3ce9fd7081e2f11508fbe595d8d9515177bb57e5",
+          "sha256": "b3e18905d775c9aaaffaccf93d993b31c407edf35bf0d34eca6dd95d4557e411",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            30,
+            32,
+            78,
+            78
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "010.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/010.png",
+          "git_blob": "d7da954d7837233a03bb0e56654e98f4d3e093db",
+          "sha256": "aff1f4f426e972170df29e653d86e9d479adfaa90d172e80d6645b1b8e79f4e7",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            31,
+            31,
+            78,
+            78
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "011.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/011.png",
+          "git_blob": "626b30f9be58e1fd1a9baf08c2c675c2ba514456",
+          "sha256": "dd2810f0b0f347e86d127c6143f29021ac423aea53ccaed5ad887de99ab3f86e",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            31,
+            34,
+            75,
+            78
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "012.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/012.png",
+          "git_blob": "3b9da82e68338b08ebfe0a4a17a324e4ec0915a7",
+          "sha256": "e093efaef0afd4404e5b9e175eda310996036bbb91b0caece084ec6e0c71b02c",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            32,
+            36,
+            73,
+            77
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "013.png",
+          "source_path": "app/public/src/assets/abilities{tps}/SAND_TOMB/013.png",
+          "git_blob": "3f306ec6b2cebbe4bf45163fd759f9964a6a559e",
+          "sha256": "483d63e7310affca98bde2b378ab57f8c89b86d96cd9ba51572858c8d4cbc252",
+          "size": [
+            104,
+            104
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            34,
+            36,
+            73,
+            74
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    },
+    "feather_dance": {
+      "source_sequence": "FEATHER_DANCE",
+      "count": 7,
+      "fps": null,
+      "source_repeat": null,
+      "size": [
+        40,
+        40
+      ],
+      "kind": "independent_sprite_variants",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/CLEVER_FEATHER.png",
+          "git_blob": "1fee0f40ae306c1ddfd4949f0670b2ac5a5dabef",
+          "sha256": "ccfca8e45231f3073f60e8f7d4ae3840c1ab9f13335167ff961455fea494ac69",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/GENIUS_FEATHER.png",
+          "git_blob": "0212a10644c3e69d0ab0ac75d3e275ca1ceeb4e3",
+          "sha256": "5bfe610cde8f66a9d7384bdfa5386dfbae3ce66014e6a9aa663ee2c4d183e4c5",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/HEALTH_FEATHER.png",
+          "git_blob": "fbf0021e8240eaf0d593c5a10dec8e3d3a4e74d3",
+          "sha256": "8a85ccfffedb424a4cd015eb1b71895fff727c307c8895946c07ba62903455c4",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/MUSCLE_FEATHER.png",
+          "git_blob": "3e3d53cf5f2204045e8cef3ad70791876a0ef585",
+          "sha256": "f12fb5f683017fc4ced3796b7da0990818d8a980c2929cd1b395f5b3cb55ca26",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/PRETTY_FEATHER.png",
+          "git_blob": "1665648d10b38eb7afe07eca0849c411aa7009c5",
+          "sha256": "453756ebf914cfc50428a51febc119aec567c4033883ca3dbaf52fc49057417b",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/RESIST_FEATHER.png",
+          "git_blob": "361967984245f7fedd71360310ead572ea6ed8b9",
+          "sha256": "d70764d5f84a7b1aeff76fe423116f0232e8a235f91bbdcc2bd33903e04bd89a",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/FEATHER_DANCE/SWIFT_FEATHER.png",
+          "git_blob": "0a299d2f9684bbae3014dbec0a09f53e715b4c72",
+          "sha256": "023f9d288aabff05339326a844053c00140ebe9248bcf10fd30397ece5ebdb4a",
+          "size": [
+            40,
+            40
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            1,
+            40,
+            40
+          ],
+          "mode": "RGBA"
+        }
+      ],
+      "note": "Seven independent named item sprites, alphabetically indexed as 000–006. Not a source animation. Animate feather paths independently."
+    },
+    "bulk_up": {
+      "source_sequence": "BULK_UP",
+      "count": 9,
+      "fps": 20,
+      "source_repeat": 0,
+      "size": [
+        32,
+        32
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/000.png",
+          "git_blob": "b054e1920ce8067d504c8be2b42909481b9c48d8",
+          "sha256": "cd4d863d078495c98826d6b9718bbcc4a7fb7d025d9c34b673f9c82a09a40fa3",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/001.png",
+          "git_blob": "03f0cec1553e027c01e489b4621f646a09a376f5",
+          "sha256": "843516206a01462157d8ceef77609abc7e6320526c79aa01f727d2ff81d22c3f",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/002.png",
+          "git_blob": "5e36969332470d990334c4b160a620b15d44325c",
+          "sha256": "fa796ca51e14eb63a27a359672086e90b69c289acefb24898adad9e2e2e03573",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            1,
+            1,
+            31,
+            31
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/003.png",
+          "git_blob": "6b33e55a04efaf343855188b48108de14e2636ac",
+          "sha256": "68c5fe23e219920da10b6bcb5d400e9339cd4f1275a4dab5fa60436d9884c890",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            1,
+            1,
+            31,
+            31
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/004.png",
+          "git_blob": "4efb139681bf8891aa1c0be6e3c811461d4e955b",
+          "sha256": "1996e6b9a93ade1d2cd0e89f57409782e56708a6c8bbc752261cc61755706c48",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            2,
+            2,
+            30,
+            30
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/005.png",
+          "git_blob": "726cc0c87d0a7c4960d550389c1cf8d3b3940054",
+          "sha256": "cba1a13d04381baeb5a58fefc9879a75bad971c0957d55a9e7fce153b93079c4",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            5,
+            5,
+            27,
+            27
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/006.png",
+          "git_blob": "e63ed1a343d9d2d3ccd80e25f8cf6aa18bdfa62c",
+          "sha256": "bf6bb1c93f68318147159f7622f0fe172da18997a6cb1eef63d773efd522981c",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            8,
+            8,
+            24,
+            24
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/007.png",
+          "git_blob": "e981de44a6f5686475a80e9abefad24943295107",
+          "sha256": "748d02853f5b2fa91643a6057a67a1342f94a46564dd83325cf428e86c758c16",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            9,
+            9,
+            23,
+            23
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/BULK_UP/008.png",
+          "git_blob": "4baf1305b34ee8417a3bac5e9f2a9dd09f9d2469",
+          "sha256": "1f882141cd9e7cb1ed2152dbe22878aff137661b7cfe55e1581bcadcc947a7bd",
+          "size": [
+            32,
+            32
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            12,
+            12,
+            20,
+            20
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    },
+    "tailwind": {
+      "source_sequence": "TAILWIND",
+      "count": 25,
+      "fps": 20,
+      "source_repeat": 0,
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sequence",
+      "files": [
+        {
+          "frame": "000.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/000.png",
+          "git_blob": "36227dc6c6a67b8b2a1737bd1f0f8ad7b6761c91",
+          "sha256": "08a11515169c33178cf40db58f1a6d272182a866178368c0865cc944f6db000a",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            8,
+            29,
+            28
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "001.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/001.png",
+          "git_blob": "486c55949dbe6046b7bfbf579ded79d51fc682cb",
+          "sha256": "eb8fbc62a3a964caecfb0fb49a69fa7df769faf870550a848f9ac9739918b94a",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            9,
+            29,
+            29
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "002.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/002.png",
+          "git_blob": "95aa4d4e29f767da8b1384110f47446a7f667e6c",
+          "sha256": "1272eec2bf9414851e89469491a6cdc8ea98d0c40b9ab1c9e98b6f344f2429c5",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            9,
+            29,
+            39
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "003.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/003.png",
+          "git_blob": "f19d7ef5753d384455f8e80bd99336bf1a7fb6bb",
+          "sha256": "265ccdc9d971fc51dcc138d73f20a52bad8d43215165d76fd91debb393494a4e",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            2,
+            39,
+            43
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "004.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/004.png",
+          "git_blob": "66eec552ed2a7193cff7ec3fa4d8c2860b69fda6",
+          "sha256": "9c7e92e71015e86ec9d2e3d4c584881b5200ad35f71d37a372c99d75793da0c4",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            4,
+            39,
+            49
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "005.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/005.png",
+          "git_blob": "ea485ca28542e4e8d8c644801048400baf0dabd3",
+          "sha256": "c991e4dec03eb1b5630510bcebfd2a2cda5a2a89085a971f23fb78e1594a2273",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            5,
+            39,
+            51
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "006.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/006.png",
+          "git_blob": "2f24aa0fe95c15c65889791c9b3b525bd63fbe20",
+          "sha256": "2c9bae8f8496dc24d0f15d2d72fe6e725bef7e2664838c9463df388a12c89e74",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            8,
+            39,
+            51
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "007.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/007.png",
+          "git_blob": "94257ae65b12d33f2fab35752e121279ac5f0d76",
+          "sha256": "e390a7925d85a7d35c0b65feab9bec6655a67cf21823833de15cfbdaf6c8b231",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            27,
+            15,
+            39,
+            52
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "008.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/008.png",
+          "git_blob": "f9d321dda2cf52d4a9a2a83c4fe70165dc0704b5",
+          "sha256": "5ee5ff2111795e9560324f56bbe580563ae8fb82c1b2ec5e31b64642c530f313",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            33,
+            11,
+            39,
+            50
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "009.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/009.png",
+          "git_blob": "b7147e8946f56d158197a9bf73c4edc1f3dddeba",
+          "sha256": "2e472214fcbaaba0b0f6a74ef5013b68947109dbd4f70582ec35a2fc9dca96d3",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            33,
+            12,
+            39,
+            51
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "010.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/010.png",
+          "git_blob": "502292396d1100e24fce9401371e3d389026a742",
+          "sha256": "1577e7fa54f5c3ec1898664d7926b512a0da98cc0ecb874614fac37a3490e41e",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            33,
+            12,
+            39,
+            53
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "011.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/011.png",
+          "git_blob": "196a702236fc9fd44440dbfa7d468a08fd10083a",
+          "sha256": "296a64c3e4deaee363b865d8ade33798b78a0501e571b617d417d8da76302f78",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            33,
+            14,
+            35,
+            46
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "012.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/012.png",
+          "git_blob": "c894d89d04dfb10aad6160d4ca06dbad0ef5d497",
+          "sha256": "ea9168787429fdb09edbe7c600a8e92cb78c25f1518a5174d08c371fbe24359b",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            33,
+            20,
+            35,
+            52
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "013.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/013.png",
+          "git_blob": "ec7c8fc3e435d6cc5c6d9e20383c3544fde17bd5",
+          "sha256": "93cc5943261373fcc67f3f9193560dcfd7f3ca0b774d241865679efe306d1e35",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            33,
+            24,
+            35,
+            54
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "014.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/014.png",
+          "git_blob": "6c52928830898b33bc560fe296c11131864a63e5",
+          "sha256": "24a2b6c39d47129b7a8024cec8ea5773b3c3e65b36ddfac6ce80d2fb0d94636e",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            12,
+            35,
+            54
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "015.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/015.png",
+          "git_blob": "758b09c6e5c3cf66f578a4314caefe0da5fde5b9",
+          "sha256": "00a23eabe9c7a3ed549dc79bee91d10af5ee6be854c7ecee7e39123f5c93a3fb",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            14,
+            35,
+            55
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "016.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/016.png",
+          "git_blob": "055d35754e04a8cbc9a0df571af3277681b75618",
+          "sha256": "d4c9e13b229b3743051324a6ae632e8e38649392479b14be4a34cb2fc96d8b58",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            15,
+            26,
+            45
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "017.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/017.png",
+          "git_blob": "651b254d2daba4bed6a73858193c5f3b4f645aa7",
+          "sha256": "f19946beeb8e0d6ccdfebce2c55238ca798a776dcbc886b770d5fc00c763d44a",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            8,
+            31,
+            50
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "018.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/018.png",
+          "git_blob": "d0413dcab88686c6970502a594c1aa6a419f8dd3",
+          "sha256": "01306fcabf045acede323fb67ca3d82522a6dfcf87ecd4ff1df99f415fdab56a",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            9,
+            31,
+            57
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "019.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/019.png",
+          "git_blob": "03cf528367bbb9d162dd1961951ed65a522016bc",
+          "sha256": "52d627c74d4bae26c8db6f5b69dc38f05eaa932f68e179cd2b98b7eaa6237f4b",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            9,
+            31,
+            60
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "020.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/020.png",
+          "git_blob": "e7da86de2eb7e60c52d414436ff0a41a6eed246a",
+          "sha256": "f41ca6004e1c9483ab606e88ef00efa4c23eea965d11a390ede7237b449f237a",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            11,
+            31,
+            61
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "021.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/021.png",
+          "git_blob": "d81d80a3d287f5055c93608d4ab4e88997efa6a2",
+          "sha256": "9eb82762784615f4e834c64cbd442b76c5bd7e536453e35bd9f5d3fefacd444d",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            24,
+            17,
+            31,
+            63
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "022.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/022.png",
+          "git_blob": "bb77862b2ab5877699680b68b63fd149c3032bc4",
+          "sha256": "c3320a4c60f9724f0030b63228270f994cfb594f9bab689649fc54b02916bc90",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            29,
+            21,
+            31,
+            51
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "023.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/023.png",
+          "git_blob": "9726af6e0a2de85174a4bed208b1c1c12d005f1e",
+          "sha256": "5e3a6f0a69759cb58ccbf1d312dd6b2a0bfbb79c3bb2d0a2f8ebe991f73a15b8",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            29,
+            31,
+            31,
+            51
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "frame": "024.png",
+          "source_path": "app/public/src/assets/abilities{tps}/TAILWIND/024.png",
+          "git_blob": "b1a1fe834e8c4d692390b70237f3e56f4f523d03",
+          "sha256": "5d4ac998b06c9307ea732daca950597aff8b23a521578cd40b991658afb511eb",
+          "size": [
+            64,
+            64
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bbox": [
+            29,
+            32,
+            31,
+            52
+          ],
+          "mode": "RGBA"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,286 @@
+﻿招式名称,项目ID,官方编号,分类,项目执行方式,习得形态数,本次结果,对应资源组,组内PNG数量（共享组不重复累计）,原有结算限制,结算核查说明（技术原文）,素材适配／保留依据
+硬撑,facade,263,physical,melee,510,本次接入：同名原始帧,facade,16,有（原系统限制，不因导入美术而改变）,missing abnormal-state power doubling; burn half exemption exists,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+帮助,helping_hand,270,status,status,299,本次接入：同名原始帧,helping_hand,14,有（原系统限制，不因导入美术而改变）,"current self SpA+1, official ally next-hit boost absent",原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+小偷,thief,168,physical,melee,269,本次接入：同名原始帧,thief,8,有（原系统限制，不因导入美术而改变）,ordinary melee; actual item theft is not wired by this move,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+挖洞,dig,91,physical,melee,227,本次接入：同名原始帧,dig,28,有（原系统限制，不因导入美术而改变）,ordinary melee; absent two-phase underground action,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+挑衅,taunt,269,status,status,160,本次接入：同名原始帧,taunt,3,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+叫声,growl,45,status,status,136,本次接入：同名原始帧,growl,6,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+吼叫,roar,46,status,status,129,本次接入：上游兼容帧,whirlwind,52,有（原系统限制，不因导入美术而改变）,"force_out only clears stat stages in current branch, not forced replacement",原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+泥巴射击,mud_shot,341,special,projectile,124,本次接入：同名原始帧,mud_shot,6,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+迷人,attract,213,status,status,118,本次接入：同名原始帧,attract,44,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+撒娇,charm,204,status,status,112,本次接入：上游兼容帧,lovely_kiss,26,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+再来一次,encore,227,status,status,105,本次接入：上游兼容帧,helping_hand,14,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+吵闹,uproar,253,special,projectile,103,本次接入：上游兼容帧,echo,23,有（原系统限制，不因导入美术而改变）,ordinary attack; continued lock and sleep denial absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+刺耳声,screech,103,status,status,89,本次接入：上游兼容帧,puff_red,7,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+挥指,metronome,118,status,status,82,本次接入：同名原始帧,metronome,37,有（原系统限制，不因导入美术而改变）,current random stat; official random move selection absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+碎岩,rock_smash,249,physical,melee,76,本次接入：同名原始帧,rock_smash,9,有（原系统限制，不因导入美术而改变）,damage present; guaranteed/50% defense-down data missing,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+杂技,acrobatics,512,physical,melee,68,本次接入：同名原始帧,acrobatics,4,有（原系统限制，不因导入美术而改变）,"damage present, no-item doubling missing",原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+假哭,fake_tears,313,status,status,66,本次接入：同名原始帧,fake_tears,18,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+剧毒,toxic,92,status,status,59,本次接入：上游兼容帧,gunk_shot + dive,52,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+怪力,strength,70,physical,melee,54,本次接入：同名原始帧,strength,21,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+闪光,flash,148,status,status,53,本次接入：同名原始帧,flash,12,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+变圆,defense_curl,111,status,status,47,本次接入：同名原始帧,defense_curl,18,有（原系统限制，不因导入美术而改变）,status has no actual self defense stage/effect branch,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+滚动,rollout,205,physical,melee,47,本次接入：同名原始帧,rollout,7,有（原系统限制，不因导入美术而改变）,one melee hit; consecutive escalating power absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+毒液冲击,venoshock,474,special,projectile,46,本次接入：同名原始帧,venoshock,13,有（原系统限制，不因导入美术而改变）,ordinary damage; poisoned-target multiplier absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+毒菱,toxic_spikes,390,status,status,45,本次接入：同名原始帧,toxic_spikes,3,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+吸取,absorb,71,special,projectile,43,本次接入：同名原始帧,absorb,3,有（原系统限制，不因导入美术而改变）,ordinary damage; drain HP not set by registry,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+定身法,disable,50,status,status,43,本次接入：同名原始帧,disable,31,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+食梦,dream_eater,138,special,projectile,40,本次接入：同名原始帧,dream_eater,34,有（原系统限制，不因导入美术而改变）,ordinary attack; sleep gate/drain absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+哈欠,yawn,281,status,status,37,本次接入：同名原始帧,yawn,2,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+撒菱,spikes,191,status,status,36,本次接入：同名原始帧,spikes,2,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+大闹一番,thrash,37,physical,melee,36,本次接入：同名原始帧,thrash,7,有（原系统限制，不因导入美术而改变）,one strike; continued attack and self-confusion absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+恶意追击,assurance,372,physical,melee,35,本次接入：同名原始帧,assurance,21,有（原系统限制，不因导入美术而改变）,ordinary damage; conditional prior-hit doubling absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+充电,charge,268,status,status,32,本次接入：同名原始帧,charge,8,有（原系统限制，不因导入美术而改变）,status without electric charge/spdef mechanics,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+鳞射,scale_shot,799,physical,melee,32,本次接入：同名原始帧,scale_shot,8,有（原系统限制，不因导入美术而改变）,one melee hit; multi-projectile and stat effects missing,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+无理取闹,torment,259,status,status,32,本次接入：同名原始帧,torment,20,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+伏特替换,volt_switch,521,special,projectile,32,本次接入：同名原始帧,volt_switch,7,有（原系统限制，不因导入美术而改变）,ordinary projectile; actual switch continuation absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+广域战力,expanding_force,797,special,projectile,31,本次接入：上游兼容帧,psychic,17,有（原系统限制，不因导入美术而改变）,terrain power adapts; area double battles incomplete,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+甜甜香气,sweet_scent,230,status,status,31,本次接入：上游兼容帧,magic_powder,8,有（原系统限制，不因导入美术而改变）,no actual stage reduction in registry,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+汲取,leech_life,141,physical,melee,30,本次接入：同名原始帧,leech_life,20,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+吹飞,whirlwind,18,status,status,30,本次接入：同名原始帧,whirlwind,52,有（原系统限制，不因导入美术而改变）,status without forced-switch settlement,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+妒火,burning_jealousy,807,special,projectile,29,本次接入：同名原始帧,burning_jealousy,4,有（原系统限制，不因导入美术而改变）,ordinary damage; conditional burn of boosted target missing,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+大爆炸,explosion,153,physical,melee,29,本次接入：同名原始帧,explosion,37,有（原系统限制，不因导入美术而改变）,ordinary melee; self-KO settlement missing or generic explosive check only,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+踩踏,stomp,23,physical,melee,29,本次接入：同名原始帧,stomp,10,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+电球,electro_ball,486,special,projectile,28,本次接入：上游兼容帧,zap_cannon + discharge,39,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+自我再生,recover,105,status,status,28,本次接入：同名原始帧,recover,7,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+吞下,swallow,256,status,status,27,本次接入：同名原始帧,swallow,20,有（原系统限制，不因导入美术而改变）,generic immediate heal; Stockpile-dependent heal missing,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+弹跳,bounce,340,physical,melee,25,本次接入：同名原始帧,bounce,5,有（原系统限制，不因导入美术而改变）,one melee; airborne two-phase behavior absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+麻痹粉,stun_spore,78,status,status,25,本次接入：同名原始帧,stun_spore,22,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+愤怒门牙,super_fang,162,physical,melee,25,本次接入：同名原始帧,super_fang,4,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+精神之牙,psychic_fangs,706,physical,melee,23,本次接入：同名原始帧,psychic_fangs,31,有（原系统限制，不因导入美术而改变）,ordinary melee; wall break flag/behavior missing in definition,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+唱歌,sing,47,status,status,23,本次接入：上游兼容帧,relic_song,16,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+舌舔,lick,122,physical,melee,22,本次接入：同名原始帧,lick,5,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+流星群,draco_meteor,434,special,projectile,21,本次接入：同名原始帧,draco_meteor,33,有（原系统限制，不因导入美术而改变）,ordinary projectile; SpA self cost absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+地裂,fissure,90,physical,melee,19,本次接入：同名原始帧,fissure,11,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+灵骚,poltergeist,809,physical,melee,17,本次接入：同名原始帧,poltergeist,8,有（原系统限制，不因导入美术而改变）,ordinary melee; held-item eligibility and reveal absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+日光刃,solar_blade,669,physical,melee,17,本次接入：同名原始帧,solar_blade,6,有（原系统限制，不因导入美术而改变）,ordinary melee; two-phase charge/release data absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+钢翼,steel_wing,211,physical,melee,17,本次接入：同名原始帧,steel_wing,38,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+宇宙力量,cosmic_power,322,status,status,15,本次接入：同名原始帧,cosmic_power,16,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+地球上投,seismic_toss,69,physical,melee,15,本次接入：同名原始帧,seismic_toss,13,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+浊雾,smog,123,special,projectile,15,本次接入：同名原始帧,smog,9,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+电磁飘浮,magnet_rise,393,status,status,12,本次接入：同名原始帧,magnet_rise,31,有（原系统限制，不因导入美术而改变）,currently speed stages? no temporary ground immunity,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+报仇,retaliate,514,physical,melee,12,本次接入：同名原始帧,retaliate,21,有（原系统限制，不因导入美术而改变）,ordinary melee; ally-faint timing/power doubling absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+吐丝,string_shot,81,status,projectile,12,本次接入：同名原始帧,string_shot,1,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+锁定,lock_on,199,status,status,11,本次接入：同名原始帧,lock_on,26,有（原系统限制，不因导入美术而改变）,current accuracy stage; next hit guaranteed logic not implemented,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+瞬间移动,teleport,100,status,status,11,本次接入：同名原始帧,teleport,7,有（原系统限制，不因导入美术而改变）,current stage surrogate; true move/switch absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+溶化,acid_armor,151,status,status,10,本次接入：同名原始帧,acid_armor,8,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+啄钻,drill_peck,65,physical,melee,10,本次接入：上游兼容帧,hurricane,52,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+金属爆炸,metal_burst,368,physical,melee,10,本次接入：同名原始帧,metal_burst,5,有（原系统限制，不因导入美术而改变）,ordinary melee; fixed counter receipt absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+毒瓦斯,poison_gas,139,status,status,10,本次接入：上游兼容帧,smog,9,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+摇晃舞,teeter_dance,298,status,status,10,本次接入：同名原始帧,teeter_dance,42,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+潜水,dive,291,physical,melee,9,本次接入：同名原始帧,dive,7,有（原系统限制，不因导入美术而改变）,ordinary melee; absent two-phase dive,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+您先请,after_you,495,status,status,8,本次接入：同名原始帧,after_you,1,有（原系统限制，不因导入美术而改变）,stage surrogate; ally turn order support absent in 1v1,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+看我嘛,follow_me,266,status,status,8,本次接入：同名原始帧,follow_me,1,有（原系统限制，不因导入美术而改变）,stage surrogate; redirect support absent in 1v1,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+棉孢子,cotton_spore,178,status,status,7,本次接入：同名原始帧,cotton_spore,33,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+撕裂爪,crush_claw,306,physical,melee,7,本次接入：同名原始帧,crush_claw,11,有（原系统限制，不因导入美术而改变）,ordinary damage; defense down absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+奇妙空间,wonder_room,472,status,status,7,本次接入：同名原始帧,wonder_room,8,有（原系统限制，不因导入美术而改变）,stage surrogate; battlefield DEF/SPDEF swap absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+棉花防守,cotton_guard,538,status,status,6,本次接入：上游兼容帧,cotton_spore,33,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+蟹钳锤,crabhammer,152,physical,melee,6,本次接入：同名原始帧,crabhammer,17,有（原系统限制，不因导入美术而改变）,damage present; high critical rank may be absent in registry,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+冷冻干燥,freeze_dry,573,special,projectile,6,本次接入：同名原始帧,freeze_dry,10,有（原系统限制，不因导入美术而改变）,damage present; water super-effectiveness absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+纠缠不休,infestation,611,special,projectile,6,本次接入：上游兼容帧,attack_order,29,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+芳香治疗,aromatherapy,312,status,status,5,本次接入：同名原始帧,aromatherapy,19,有（原系统限制，不因导入美术而改变）,native self heal_bell path; team healing may be narrower,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+断头钳,guillotine,12,physical,melee,5,本次接入：同名原始帧,guillotine,6,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+黏黏网,sticky_web,564,status,status,5,本次接入：同名原始帧,sticky_web,7,有（原系统限制，不因导入美术而改变）,status lacks hazard effects,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+冰息,frost_breath,524,special,projectile,4,本次接入：同名原始帧,frost_breath,3,有（原系统限制，不因导入美术而改变）,damage present; forced crit absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+冰柱坠击,icicle_crash,556,physical,melee,4,本次接入：同名原始帧,icicle_crash,27,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+礼物,present,217,physical,melee,4,本次接入：同名原始帧,present,21,有（原系统限制，不因导入美术而改变）,ordinary hit; variable power or healing absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+百万吨重拳,mega_punch,5,physical,melee,3,本次接入：上游兼容帧,fighting/fist,1,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+骨头回力镖,bonemerang,155,physical,melee,2,本次接入：同名原始帧,bonemerang,8,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+抛下狠话,parting_shot,575,status,status,2,本次接入：同名原始帧,parting_shot,1,有（原系统限制，不因导入美术而改变）,Atk/SpA reductions present; actual self switch absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+旋风刀,razor_wind,13,special,projectile,2,本次接入：同名原始帧,razor_wind,8,有（原系统限制，不因导入美术而改变）,ordinary projectile; two-phase charge absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+生蛋,soft_boiled,135,status,status,2,本次接入：同名原始帧,soft_boiled,29,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+攻击指令,attack_order,454,physical,melee,1,本次接入：同名原始帧,attack_order,29,有（原系统限制，不因导入美术而改变）,damage present; elevated crit may be absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+毒千针,barb_barrage,839,physical,melee,1,本次接入：同名原始帧,barb_barrage,7,有（原系统限制，不因导入美术而改变）,damage+poison present; poisoned-target power doubling absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+喋喋不休,chatter,448,special,projectile,1,本次接入：同名原始帧,chatter,26,有（原系统限制，不因导入美术而改变）,damage present; guaranteed confusion absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+捏碎,crush_grip,462,physical,melee,1,本次接入：同名原始帧,crush_grip,8,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+破灭之愿,doom_desire,353,special,projectile,1,本次接入：同名原始帧,doom_desire,36,有（原系统限制，不因导入美术而改变）,ordinary immediate projectile; delayed hit absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+强力钻,hyper_drill,887,physical,melee,1,本次接入：同名原始帧,hyper_drill,4,有（原系统限制，不因导入美术而改变）,damage present; protection pierce may be absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+冰球,ice_ball,301,physical,melee,1,本次接入：同名原始帧,ice_ball,8,有（原系统限制，不因导入美术而改变）,one melee; successive escalating power absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+恶魔之吻,lovely_kiss,142,status,status,1,本次接入：同名原始帧,lovely_kiss,26,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+磁铁炸弹,magnet_bomb,443,physical,melee,1,本次接入：同名原始帧,magnet_bomb,6,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+章鱼桶炮,octazooka,190,special,projectile,1,本次接入：上游兼容帧,armor_cannon + smoke_screen,16,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+精神突进,psycho_boost,354,special,projectile,1,本次接入：同名原始帧,psycho_boost,20,有（原系统限制，不因导入美术而改变）,damage present; SpA−2 cost absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+屏障猛攻,psyshield_bash,828,physical,melee,1,本次接入：同名原始帧,psyshield_bash,13,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+精神击破,psystrike,540,special,projectile,1,本次接入：同名原始帧,psystrike,4,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+岩石炮,rock_wrecker,439,physical,melee,1,本次接入：同名原始帧,rock_wrecker,2,有（原系统限制，不因导入美术而改变）,ordinary melee; high-power recharge absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+银色旋风,silver_wind,318,special,projectile,1,本次接入：上游兼容帧,extreme_speed,11,有（原系统限制，不因导入美术而改变）,damage present; rare boosts absent,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+岩斧,stone_axe,830,physical,melee,1,本次接入：同名原始帧,stone_axe,4,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+三连踢,triple_kick,167,physical,melee,1,本次接入：上游兼容帧,fighting/paw,1,无已识别限制,,原始PNG保留；仅新增渲染桥接，使用游戏原生事件
+破坏光线,hyper_beam,63,special,projectile,283,已接入：保留原有效果,,,无已识别限制,,lens_beam_fx
+泰山压顶,body_slam,34,physical,ground,282,已接入：保留原有效果,,,无已识别限制,,close_vfx；slam_leap
+舍身冲撞,double_edge,38,physical,dash,275,已接入：保留原有效果,DIG + DIVE + FIGHTING_KNOCKBACK + SOFT_BOILED,,无已识别限制,,ram_fx
+岩石封锁,rock_tomb,317,physical,projectile,204,已接入：保留原有效果,ROCK_TOMB,22,无已识别限制,,PAC Preview sixteen approved moves
+岩崩,rock_slide,157,physical,projectile,197,已接入：保留原有效果,ROCK_SLIDE,79,无已识别限制,,rock_slide_effect
+暗影球,shadow_ball,247,special,projectile,197,已接入：保留原有效果,SHADOW_BALL,40,无已识别限制,,volley_fx
+劈瓦,brick_break,280,physical,dash,196,已接入：保留原有效果,BRICK_BREAK,14,无已识别限制,,martial_fx
+重踏,bulldoze,523,physical,ground,191,已接入：保留原有效果,,,无已识别限制,,close_vfx
+暴风雪,blizzard,59,special,projectile,186,已接入：保留原有效果,,,无已识别限制,,blizzard_effect
+日光束,solar_beam,76,special,projectile,181,已接入：保留原有效果,SOLAR_BEAM,4,无已识别限制,,five_style
+水之波动,water_pulse,352,special,projectile,181,已接入：保留原有效果,WATER_PULSE,22,无已识别限制,,pulse_frames
+燕返,aerial_ace,332,physical,dash,171,已接入：保留原有效果,AERIAL_ACE,4,无已识别限制,,aerial_ace_frames
+冰冻之风,icy_wind,196,special,projectile,165,已接入：保留原有效果,ICY_WIND,4,无已识别限制,,volley_fx
+真气拳,focus_punch,264,physical,dash,144,已接入：保留原有效果,FOCUS_PUNCH,28,无已识别限制,,seven_lunge
+打雷,thunder,87,special,projectile,143,已接入：保留原有效果,THUNDER,9,无已识别限制,,electric_fx
+拍落,knock_off,282,physical,dash,142,已接入：保留原有效果,KNOCK_OFF,10,无已识别限制,,ten_move
+冲浪,surf,57,special,ground,138,已接入：保留原有效果,SURF,4,无已识别限制,,native SurfWave renderer
+喷射火焰,flamethrower,53,special,projectile,133,已接入：保留原有效果,FLAMETHROWER,50,无已识别限制,,flame_frames；impact_frames
+精神强念,psychic,94,special,projectile,127,已接入：保留原有效果,PSYCHIC,17,无已识别限制,,volley_fx
+大字爆炎,fire_blast,126,special,projectile,124,已接入：保留原有效果,FIRE_BLAST,12,无已识别限制,,fire_blast_frames
+反射壁,reflect,115,status,status,113,已接入：保留原有效果,REFLECT,14,无已识别限制,,PAC Preview sixteen approved moves
+尖石攻击,stone_edge,444,physical,ground,113,已接入：保留原有效果,TORMENT,,无已识别限制,,stone_edge_fx
+水炮,hydro_pump,56,special,projectile,104,已接入：保留原有效果,,,无已识别限制,,hydro_pump
+攀瀑,waterfall,127,physical,dash,102,已接入：保留原有效果,WATERFALL,8,无已识别限制,,close_vfx；directional_rush_fx
+咬住,bite,44,physical,dash,99,已接入：保留原有效果,BITE,12,无已识别限制,,charged_fx
+咬碎,crunch,242,physical,dash,99,已接入：保留原有效果,BITE,,无已识别限制,,charged_fx
+暗影爪,shadow_claw,421,physical,dash,98,已接入：保留原有效果,DARK_HARVEST,,无已识别限制,,blade_fx
+诡计,nasty_plot,417,status,status,88,已接入：保留原有效果,NASTY_PLOT,30,无已识别限制,,PAC Preview sixteen approved moves
+铁头,iron_head,442,physical,dash,86,已接入：保留原有效果,,,无已识别限制,,ten_move
+巨声,hyper_voice,304,special,projectile,85,已接入：保留原有效果,HYPER_VOICE,4,无已识别限制,,hyper_voice_fx
+潮旋,whirlpool,250,special,projectile,82,已接入：保留原有效果,WHIRLPOOL,11,无已识别限制,,followup_field
+吸取拳,drain_punch,409,physical,dash,79,已接入：保留原有效果,,,无已识别限制,,martial_fx
+水流裂破,liquidation,710,physical,dash,77,已接入：保留原有效果,LIQUIDATION,18,无已识别限制,,dash_style:liquidation
+幻象光线,psybeam,60,special,projectile,76,已接入：保留原有效果,PSYBEAM,15,无已识别限制,,volley_fx
+魔法叶,magical_leaf,345,special,homing,74,已接入：保留原有效果,MAGICAL_LEAF,9,无已识别限制,,magical_leaf_effect
+空气之刃,air_slash,403,special,projectile,69,已接入：保留原有效果,AIR_SLASH,8,无已识别限制,,volley_fx
+原始之力,ancient_power,246,special,projectile,68,已接入：保留原有效果,ANCIENT_POWER,21,无已识别限制,,PAC Preview sixteen approved moves
+嬉闹,play_rough,583,physical,dash,65,已接入：保留原有效果,PLAY_ROUGH,23,无已识别限制,,close_vfx；directional_rush_fx
+逆鳞,outrage,200,physical,dash,61,已接入：保留原有效果,OUTRAGE,13,无已识别限制,,outrage_fx
+劈开,slash,163,physical,dash,60,已接入：保留原有效果,SLASH,4,无已识别限制,,blade_fx
+浊流,muddy_water,330,special,ground,59,已接入：保留原有效果,MUDDY_WATER,45,无已识别限制,,five_style
+过热,overheat,315,special,projectile,59,已接入：保留原有效果,,,无已识别限制,,kinetic_six
+精神冲击,psyshock,473,special,projectile,59,已接入：保留原有效果,PSYSHOCK,7,无已识别限制,,psyshock_effect
+健美,bulk_up,339,status,status,58,已接入：保留原有效果,BULK_UP,9,无已识别限制,,PAC Preview sixteen approved moves
+顺风,tailwind,366,status,status,58,已接入：保留原有效果,TAILWIND,25,无已识别限制,,PAC Preview sixteen approved moves
+垃圾射击,gunk_shot,441,physical,projectile,57,已接入：保留原有效果,GUNK_SHOT,45,无已识别限制,,six_ranged
+铁尾,iron_tail,231,physical,dash,57,已接入：保留原有效果,IRON_TAIL,7,无已识别限制,,ten_move
+头锤,headbutt,29,physical,dash,56,已接入：保留原有效果,FIGHTING_KNOCKBACK,,无已识别限制,,close_vfx；directional_rush_fx
+火焰旋涡,fire_spin,83,special,projectile,55,已接入：保留原有效果,MAGMA_STORM,,无已识别限制,,followup_field
+重磅冲撞,heavy_slam,484,physical,dash,55,已接入：保留原有效果,HEAVY_SLAM,12,无已识别限制,,PAC Preview sixteen approved moves
+双倍奉还,counter,68,physical,dash,54,已接入：保留原有效果,COUNTER,12,无已识别限制,,kinetic_six
+金属爪,metal_claw,232,physical,dash,53,已接入：保留原有效果,CRUSH_CLAW,,无已识别限制,,dash_style:metal_claw
+龙之波动,dragon_pulse,406,special,projectile,52,已接入：保留原有效果,DRAGON_PULSE,6,无已识别限制,,pulse_frames
+火焰牙,fire_fang,424,physical,dash,52,已接入：保留原有效果,FIRE_FANG,10,无已识别限制,,charged_fx
+十字剪,x_scissor,404,physical,dash,52,已接入：保留原有效果,X_SCISSOR,10,无已识别限制,,dash_style:x_scissor
+火花,ember,52,special,projectile,47,已接入：保留原有效果,EMBER,9,无已识别限制,,volley_fx
+居合劈,cut,15,physical,dash,46,已接入：保留原有效果,CUT,8,无已识别限制,,blade_fx
+蓄能焰袭,flame_charge,488,physical,dash,46,已接入：保留原有效果,FLAME_CHARGE,41,无已识别限制,,dash_style:flame_charge
+黑夜魔影,night_shade,101,special,projectile,46,已接入：保留原有效果,NIGHT_SHADE,34,无已识别限制,,PAC Preview sixteen approved moves
+寄生种子,leech_seed,73,status,projectile,45,已接入：保留原有效果,LEECH_SEED,11,无已识别限制,,followup_field
+流沙深渊,sand_tomb,328,physical,projectile,45,已接入：保留原有效果,SAND_TOMB,14,无已识别限制,,PAC Preview sixteen approved moves
+祸不单行,hex,506,special,projectile,44,已接入：保留原有效果,HEX,37,无已识别限制,,PAC Preview sixteen approved moves
+十万马力,high_horsepower,667,physical,dash,44,已接入：保留原有效果,COUNTER,,无已识别限制,,dash_style:high_horsepower
+酸液炸弹,acid_spray,491,special,projectile,43,已接入：保留原有效果,ACID_SPRAY,32,无已识别限制,,PAC Preview sixteen approved moves
+近身战,close_combat,370,physical,dash,43,已接入：保留原有效果,,,无已识别限制,,close_combat_frames
+冰冻牙,ice_fang,423,physical,dash,42,已接入：保留原有效果,ICE_FANG,9,无已识别限制,,close_vfx；directional_rush_fx
+魅惑之声,disarming_voice,574,special,ground,41,已接入：保留原有效果,RELIC_SONG,,无已识别限制,,voice_travel_frames；voice_vacuum_speed
+催眠术,hypnosis,95,status,status,41,已接入：保留原有效果,HYPNOSIS,39,无已识别限制,,PAC Preview sixteen approved moves
+冰旋,ice_spinner,861,physical,dash,38,已接入：保留原有效果,ICE_SPINNER,41,无已识别限制,,PAC Preview sixteen approved moves
+力量宝石,power_gem,408,special,projectile,38,已接入：保留原有效果,POWER_GEM,4,无已识别限制,,volley_fx
+水流尾,aqua_tail,401,physical,dash,37,已接入：保留原有效果,SPIN_OUT,,无已识别限制,,close_vfx；directional_rush_fx
+雷电牙,thunder_fang,422,physical,dash,37,已接入：保留原有效果,THUNDER_FANG,8,无已识别限制,,charged_fx
+击掌奇袭,fake_out,252,physical,melee,36,已接入：保留原有效果,FACADE,,无已识别限制,,kinetic_six
+暴风,hurricane,542,special,projectile,36,已接入：保留原有效果,HURRICANE,52,无已识别限制,,volley_fx
+虫鸣,bug_buzz,405,special,projectile,35,已接入：保留原有效果,,,无已识别限制,,volley_fx
+暗袭要害,night_slash,400,physical,dash,35,已接入：保留原有效果,NIGHT_SLASH,15,无已识别限制,,ambush_frames
+污泥波,sludge_wave,482,special,projectile,35,已接入：保留原有效果,SLUDGE_WAVE,8,无已识别限制,,volley_fx
+龙尾,dragon_tail,525,physical,dash,34,已接入：保留原有效果,DRAGON_TAIL,24,无已识别限制,,seven_lunge
+放电,discharge,435,special,ground,33,已接入：保留原有效果,DISCHARGE,4,无已识别限制,,discharge_fx
+飞叶快刀,razor_leaf,75,physical,projectile,33,已接入：保留原有效果,RAZOR_LEAF,8,无已识别限制,,volley_fx
+羽毛舞,feather_dance,297,status,status,32,已接入：保留原有效果,FEATHER_DANCE,7,无已识别限制,,PAC Preview sixteen approved moves
+水流环,aqua_ring,392,status,status,31,已接入：保留原有效果,,,无已识别限制,,status_vfx
+龙爪,dragon_claw,337,physical,dash,31,已接入：保留原有效果,DRAGON_CLAW,10,无已识别限制,,blade_fx
+勇鸟猛攻,brave_bird,413,physical,dash,30,已接入：保留原有效果,BRAVE_BIRD,7,无已识别限制,,six_lunge
+冰雹,hail,258,status,status,29,已接入：保留原有效果,HAIL,1,无已识别限制,,native weather field visual
+水流喷射,aqua_jet,453,physical,dash,27,已接入：保留原有效果,,,无已识别限制,,directional_rush_fx
+龙息,dragon_breath,225,special,projectile,26,已接入：保留原有效果,DRAGON_BREATH,9,无已识别限制,,seven_ranged
+电击,thunder_shock,84,special,projectile,25,已接入：保留原有效果,THUNDER,,无已识别限制,,electric_fx
+电光,spark,209,physical,dash,21,已接入：保留原有效果,SPARK,4,无已识别限制,,electric_fx
+月亮之力,moonblast,585,special,projectile,20,已接入：保留原有效果,MOONBLAST,11,无已识别限制,,five_style
+扎根,ingrain,275,status,status,19,已接入：保留原有效果,INGRAIN,46,无已识别限制,,PAC Preview sixteen approved moves
+高速旋转,rapid_spin,229,physical,dash,19,已接入：保留原有效果,RAPID_SPIN,11,无已识别限制,,ten_move
+影子偷袭,shadow_sneak,425,physical,melee,19,已接入：保留原有效果,SHADOW_SNEAK,32,无已识别限制,,kinetic_six
+直冲钻,drill_run,529,physical,dash,17,已接入：保留原有效果,HURRICANE,,无已识别限制,,directional_rush_fx
+龙卷风,twister,239,special,projectile,17,已接入：保留原有效果,TWISTER,15,无已识别限制,,volley_fx
+叶刃,leaf_blade,348,physical,dash,16,已接入：保留原有效果,LEAF_BLADE,26,无已识别限制,,leaf_crescent_frames
+藤鞭,vine_whip,22,physical,dash,16,已接入：保留原有效果,VINE_WHIP,9,无已识别限制,,followup_field
+三重攻击,tri_attack,161,special,projectile,15,已接入：保留原有效果,,,无已识别限制,,onslaught_ranged
+电磁炮,zap_cannon,192,special,projectile,15,已接入：保留原有效果,ZAP_CANNON,35,无已识别限制,,onslaught_ranged
+极光束,aurora_beam,62,special,projectile,14,已接入：保留原有效果,,,无已识别限制,,five_style
+双刃头锤,head_smash,457,physical,dash,13,已接入：保留原有效果,,,无已识别限制,,close_vfx；directional_rush_fx
+烈火深渊,inferno,517,special,projectile,12,已接入：保留原有效果,INFERNO,11,无已识别限制,,PAC Preview sixteen approved moves
+强力鞭打,power_whip,438,physical,projectile,12,已接入：保留原有效果,POWER_WHIP,8,无已识别限制,,power_whip_effect
+神鸟猛击,sky_attack,143,physical,dash,12,已接入：保留原有效果,SKY_ATTACK,6,无已识别限制,,sky_attack
+爆裂拳,dynamic_punch,223,physical,dash,11,已接入：保留原有效果,DYNAMIC_PUNCH,2,无已识别限制,,six_lunge
+神速,extreme_speed,245,physical,melee,11,已接入：保留原有效果,EXTREME_SPEED,11,无已识别限制,,voice_vacuum_speed
+花瓣舞,petal_dance,80,special,dash,11,已接入：保留原有效果,PETAL_DANCE,54,无已识别限制,,kinetic_six
+精神利刃,psycho_cut,427,physical,projectile,11,已接入：保留原有效果,PSYCHO_CUT,2,无已识别限制,,volley_fx
+木槌,wood_hammer,452,physical,dash,11,已接入：保留原有效果,WOOD_HAMMER,16,无已识别限制,,followup_field
+爆炸烈焰,blast_burn,307,special,ground,9,已接入：保留原有效果,BLAST_BURN,15,无已识别限制,,starter_ultimate
+音速拳,mach_punch,183,physical,dash,8,已接入：保留原有效果,,,无已识别限制,,martial_fx
+十字毒刃,cross_poison,440,physical,dash,7,已接入：保留原有效果,CROSS_POISON,6,无已识别限制,,close_vfx；directional_rush_fx
+喷火,eruption,284,special,projectile,7,已接入：保留原有效果,ERUPTION,11,无已识别限制,,seven_ranged
+发劲,force_palm,395,physical,dash,7,已接入：保留原有效果,ANCHOR_SHOT,,无已识别限制,,martial_fx
+魔法火焰,mystical_fire,595,special,projectile,7,已接入：保留原有效果,MYSTICAL_FIRE,22,无已识别限制,,seven_ranged
+彗星拳,meteor_mash,309,physical,dash,6,已接入：保留原有效果,,,无已识别限制,,seven_lunge
+火焰踢,blaze_kick,299,physical,dash,3,已接入：保留原有效果,BLAZE_KICK,15,无已识别限制,,dash_style:blaze_kick
+圣剑,sacred_sword,533,physical,ground,2,已接入：保留原有效果,SACRED_SWORD,15,无已识别限制,,ten_move
+泡影的咏叹调,sparkling_aria,664,special,ground,2,已接入：保留原有效果,SPARKLING_ARIA,44,无已识别限制,,starter_signature
+尖刺防守,spiky_shield,596,status,status,2,已接入：保留原有效果,SPIKE,,无已识别限制,,status_vfx
+DD金勾臂,darkest_lariat,663,physical,dash,1,已接入：保留原有效果,DARKEST_LARIAT,15,无已识别限制,,starter_signature
+鼓击,drum_beating,778,physical,ground,1,已接入：保留原有效果,DRUM_BEATING,12,无已识别限制,,starter_signature
+熔岩风暴,magma_storm,463,special,projectile,1,已接入：保留原有效果,MAGMA_STORM,7,无已识别限制,,six_ranged
+根源波动,origin_pulse,618,special,projectile,1,已接入：保留原有效果,ORIGIN_PULSE,4,无已识别限制,,legendary_fx
+火焰球,pyro_ball,780,physical,projectile,1,已接入：保留原有效果,PYRO_BALL,4,无已识别限制,,starter_signature
+时光咆哮,roar_of_time,459,special,projectile,1,已接入：保留原有效果,ROAR_OF_TIME,28,无已识别限制,,legendary_fx
+狙击,snipe_shot,745,special,projectile,1,已接入：保留原有效果,SNIPE_SHOT,7,无已识别限制,,starter_signature
+亚空裂斩,spacial_rend,460,special,projectile,1,已接入：保留原有效果,SPACIAL_REND,27,无已识别限制,,legendary_fx
+缝影,spirit_shackle,662,physical,projectile,1,已接入：保留原有效果,SPIRIT_SHACKLE,4,无已识别限制,,starter_signature
+飞水手里剑,water_shuriken,594,special,projectile,1,已接入：保留原有效果,WATER_SHURIKEN,8,无已识别限制,,projectile_frames；splash_frames
+太晶爆发,tera_blast,851,special,projectile,373,未接入：仅部分素材,TERASTALIZE,,有（原系统限制，不因导入美术而改变）,ordinary projectile; Tera type/class behavior not in definition,只有太晶变身的亮星；真正攻击使用 item texture 的八向属性碎片，不在当前PNG群。
+怨恨,spite,180,status,status,66,未接入：语义不符或不能直接替换,ACID_SPRAY,,无已识别限制,,ACID_SPRAY素材为多组酸液暗粒，源借代不足以表达削减对手PP的怨恨状态。
+辅助力量,stored_power,500,special,projectile,65,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+移花接木,foul_play,492,physical,melee,60,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+预知未来,future_sight,248,special,projectile,54,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,ordinary projectile; delayed hit absent,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+乱抓,fury_swipes,154,physical,melee,47,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,ordinary hit; multi-hit absent,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+重力,gravity,356,status,status,47,未接入：语义不符或不能直接替换,MEDITATE,,有（原系统限制，不因导入美术而改变）,status effect tag; verify timer/in-air interaction,MEDITATE是多颗粉紫点光，无下沉重力场或方向性受压。
+虫咬,bug_bite,450,physical,melee,43,未接入：仅部分素材,,,有（原系统限制，不因导入美术而改变）,ordinary damage; berry theft absent,animations/bug-bite.ts:118/150取BUG_HIT命中帧，另外有啄咬轨迹、碎屑和绘制，四帧命中群不是完整虫咬。
+猛扑,lunge,679,physical,melee,39,未接入：仅部分素材,CEASELESS_EDGE,,有（原系统限制，不因导入美术而改变）,ordinary damage; atk down absent,交叉斩线仅为命中素材；猛扑需真实身体跃扑，不能用剑气飞行替代。
+超级吸取,mega_drain,72,special,projectile,36,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,ordinary attack; drain HP fraction missing,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+蓄力,stockpile,254,status,status,28,未接入：语义不符或不能直接替换,SWALLOW,,有（原系统限制，不因导入美术而改变）,DEF/SPDEF stage effects; actual Stockpile counter absent,SWALLOW是蓝色水泡，缺少蓄力体势或储存能量的清晰语义。
+虫之抵抗,struggle_bug,522,special,projectile,28,未接入：语义不符或不能直接替换,PSYCHIC,,有（原系统限制，不因导入美术而改变）,ordinary attack; SpA down absent,PSYCHIC是彩色超能圆环，虫属性和削弱特攻的表现都不足。
+浸水,soak,487,status,status,23,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,status_effect field; verify type change settlement,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+高温重压,heat_crash,535,physical,melee,21,未接入：仅部分素材,SUNSTEEL_STRIKE,,无已识别限制,,源炽红压顶热冠可作为重压接触火光，但仅源短投射，不能代替完整重体冲压动作；需要本项目已有对应冲击动作。
+祈愿,wish,273,status,status,18,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,"generic immediate self heal, delayed side healing absent",固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+落英缤纷,petal_blizzard,572,physical,melee,17,未接入：语义不符或不能直接替换,AROMATHERAPY,,有（原系统限制，不因导入美术而改变）,ordinary hit; area/multi-target adaptation missing,AROMATHERAPY在实际PNG中仅有黄色四角星群，无花瓣，不能当落英。
+喷烟,lava_plume,436,special,projectile,15,未接入：语义不符或不能直接替换,SLUDGE_WAVE + FLAME_HIT,,有（原系统限制，不因导入美术而改变）,ordinary attack; burn and area behavior missing,SLUDGE_WAVE为深紫污泥团，源乘色后近棕色，仍非自然喷出的大范围热焰；FLAME_HIT只能作为末端命中。
+细雪,powder_snow,181,special,projectile,15,未接入：语义不符或不能直接替换,,,无已识别限制,,源指向 SHEER_COLD，但该同名PNG序列已不存在；绝对零度属于程序绘制，不可当现成细雪素材。
+破壳,shell_smash,504,status,status,14,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,status no native stages/settlement,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+绝对零度,sheer_cold,329,special,projectile,12,未接入：仅部分素材,,,无已识别限制,,animations/sheer-cold.ts:48/75/140，冰枪与14组冰晶帧只负责部分；原版还包含专门的蓄能、飞行和冰冻Graphics，不是简单冰枪贴图。
+角撞,horn_attack,30,physical,melee,10,未接入：语义不符或不能直接替换,CUT,,无已识别限制,,CUT是单条亮白斜斩，没有撞击的角尖突刺特征，非明确匹配。
+偷懒,slack_off,303,status,status,10,未接入：语义不符或不能直接替换,CAMOUFLAGE,,无已识别限制,,CAMOUFLAGE是白烟，不是偷懒或真实回复。
+致命针刺,fell_stinger,565,physical,melee,9,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,ordinary hit; KO-trigger attack boost absent,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+角钻,horn_drill,32,physical,melee,9,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+妖精之风,fairy_wind,584,special,projectile,8,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+花粉团,pollen_puff,676,special,projectile,8,未接入：仅部分素材,HEAL_ORDER,,无已识别限制,,含蜂群、绿色治疗十字，可能只能用于实际友军回复剧情；不能直接拿治疗图标覆盖伤害敌方的花粉弹。
+蝶舞,quiver_dance,483,status,status,8,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+污泥攻击,sludge,124,special,projectile,8,未接入：语义不符或不能直接替换,SMOG,,无已识别限制,,SMOG是紫色烟团，非黏稠污泥命中。
+找伙伴,entrainment,494,status,status,7,未接入：语义不符或不能直接替换,,,有（原系统限制，不因导入美术而改变）,status no ability replacement branch,只调用 targetSprite.emoteAnimation()，无独立特效PNG。
+飞膝踢,high_jump_kick,136,physical,melee,7,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,ordinary melee; missed attack crash cost absent,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+爆音波,boomburst,586,special,projectile,6,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+蹭蹭脸颊,nuzzle,609,physical,melee,6,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+猛推,arm_thrust,292,physical,melee,4,未接入：语义不符或不能直接替换,BRICK_BREAK,,无已识别限制,,BRICK_BREAK显示碎石与冲击，没有手掌连推；不能拿已独立的劈瓦类图代替。
+精神转移,psycho_shift,375,status,status,4,未接入：语义不符或不能直接替换,PRESENT,,有（原系统限制，不因导入美术而改变）,status effect field; verify actual status transfer,PRESENT为一般礼物星球，不具备可靠超能转移的可视化。需真实异常状态转移双端表现。
+迎头一击,first_impression,660,physical,melee,3,未接入：语义不符或不能直接替换,PUFF_BROWN,,有（原系统限制，不因导入美术而改变）,ordinary hit; first-entry gate missing,PUFF_BROWN为泛褐色圆爆环，不足以表达虫属性迎头猛扑。
+极光幕,aurora_veil,694,status,status,2,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+勇气填充,take_heart,850,status,status,2,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,status no native stages/cure branch,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+暗黑洞,dark_void,464,status,status,1,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+怨念,grudge,288,status,status,1,未接入：仅部分素材,DARK_HARVEST,,有（原系统限制，不因导入美术而改变）,status tag may lack PP removal on KO,紫黑云式球可做怨念氛围之一，但通用投射不足以明确表达濒死诅咒和减少PP。
+心灵互换,heart_swap,391,status,status,1,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,status effect field; verify actual stage exchange,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+新月祈祷,lunar_blessing,849,status,status,1,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,generic self heal+cure; double-side allies incomplete,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+洁净光芒,luster_purge,295,special,projectile,1,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,damage present; SpDef drop missing,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+薄雾球,mist_ball,296,special,projectile,1,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,damage present; SpA drop missing,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+断崖之剑,precipice_blades,619,physical,melee,1,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,ordinary melee; ground range/area adaptation incomplete,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+怒牛,raging_bull,873,physical,melee,1,未接入：语义不符或不能直接替换,TORMENT,,无已识别限制,,TORMENT为白烟小团，并不能充当怒牛冲撞的完整形象。
+种子闪光,seed_flare,465,special,projectile,1,未接入：程序化绘制，无可直接导入帧,,,有（原系统限制，不因导入美术而改变）,damage present; SpDef drop missing,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。
+暗影潜袭,shadow_force,467,physical,melee,1,未接入：仅部分素材,SMOKE_BLACK,,有（原系统限制，不因导入美术而改变）,ordinary melee; two-phase disappearance and Protect penetration absent,只提供八向黑烟，不包含潜入/重新出现/实际攻击；可作退场/登场局部。
+双光束,twin_beam,888,special,projectile,1,未接入：程序化绘制，无可直接导入帧,,,无已识别限制,,固定提交实际入口导入专属TypeScript模块，使用Graphics/容器/精灵动作时间线；未发现可直接复用的独立PNG，必须重写渲染。

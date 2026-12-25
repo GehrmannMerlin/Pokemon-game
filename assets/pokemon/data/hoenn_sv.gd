@@ -264,8 +264,9 @@ const MOVES := {
 	"vine_whip": {
 		"name": "藤鞭", "type": "grass", "category": "physical", "power": 45, "accuracy": 100, "pp": 25,
 		"official_move_id": 22,
-		"kind": "melee", "reach": 62.0, "width": 30.0,
-		"windup": 0.0, "recovery": 0.0, "stamina": 9.0,
+		"kind": "dash", "followup_field": true, "locked_dash": true, "dash_tracking": true, "dash_style": "vine_whip",
+		"dash_speed": 2050.0, "reach": 105.0, "width": 30.0, "requires_height_contact": true, "strike_delay_frames": 7,
+		"aerial": true, "contact": true, "windup": 0.15, "recovery": 0.19, "stamina": 9.0,
 	},
 	"seed_bomb": {
 		"name": "种子炸弹", "type": "grass", "category": "physical", "power": 80, "accuracy": 100, "pp": 15,
@@ -283,8 +284,9 @@ const MOVES := {
 	"disarming_voice": {
 		"name": "魅惑之声", "type": "fairy", "category": "special", "power": 40, "accuracy": 100, "pp": 15,
 		"official_move_id": 574, "always_hits": true,
-		"kind": "homing", "speed": PULSE_SPEED, "width": 24.0, "aerial": true,
-		"pulse_frames": DARK_PULSE_FRAMES, "pulse_tint": Color(1.25, 1.0, 1.1), "pulse_color": Color("#ffa6d5"),
+		"kind": "ground", "voice_vacuum_speed": true, "reach": 810.0, "aerial": true, "contact": false, "sound": true,
+		"voice_half_angle": 32.0, "voice_travel_frames": 31,
+		"effect_text": "向前展开扇形歌声，不受命中与闪避等级影响。声音穿过替身，防音可抵挡。",
 		"windup": 0.18, "recovery": 0.15, "stamina": 9.0,
 	},
 	"psyshock": {
@@ -344,10 +346,9 @@ const MOVES := {
 	},
 	"vacuum_wave": {
 		"name": "真空波", "type": "fighting", "category": "special", "power": 40, "accuracy": 100, "pp": 30,
-		"official_move_id": 410,
-		"kind": "projectile", "width": 24.0, "speed": PULSE_SPEED, "aerial": true,
-		"pulse_frames": DARK_PULSE_FRAMES, "pulse_launch_offset": 14.0,
-		"pulse_tint": Color(0.94, 1.18, 1.25), "pulse_color": Color("#b8e4f6"),
+		"official_move_id": 410, "priority": 1, "voice_vacuum_speed": true, "contact": false,
+		"kind": "projectile", "width": 31.0, "speed": 2400.0, "aerial": true,
+		"effect_text": "原地挥拳，将薄刃状的真空波沿发射时的方向高速打出。",
 		"windup": 0.11, "recovery": 0.13, "stamina": 10.0,
 	},
 	"aura_sphere": {
@@ -396,8 +397,8 @@ const MOVES := {
 		"name": "龙之波动", "type": "dragon", "category": "special", "power": 85, "accuracy": 100, "pp": 10,
 		"official_move_id": 406,
 		"kind": "projectile", "width": 26.0, "speed": PULSE_SPEED, "aerial": true,
-		"pulse_frames": DARK_PULSE_FRAMES, "pulse_launch_offset": 14.0,
-		"pulse_tint": Color(1.22, 0.94, 0.78), "pulse_color": Color("#df85ef"),
+		"pulse_frames": preload("res://assets/pokemon/vfx/dragon-pulse-type-rings.png"), "pulse_launch_offset": 14.0,
+		"pulse_color": Color("#7189fa"),
 		"windup": 0.37, "recovery": 0.23, "stamina": 17.0,
 	},
 	"earthquake": {
@@ -491,8 +492,8 @@ const MOVES := {
 		"name": "水之波动", "type": "water", "category": "special", "power": 60, "accuracy": 100, "pp": 20,
 		"official_move_id": 352,
 		"kind": "projectile", "width": 26.0, "speed": PULSE_SPEED, "aerial": true,
-		"pulse_color": Color("#4da9fa"),
-		"pulse_frames": preload("res://assets/pokemon/vfx/water-pulse-layered-rings.png"),
+		"pulse_color": Color("#28b3e3"),
+		"pulse_frames": preload("res://assets/pokemon/vfx/water-pulse-type-rings.png"),
 		"windup": 0.34, "recovery": 0.17, "stamina": 15.0,
 	},
 	"aqua_tail": {
@@ -594,8 +595,8 @@ const MOVES := {
 		"name": "恶之波动", "type": "dark", "category": "special", "power": 80, "accuracy": 100, "pp": 15,
 		"official_move_id": 399,
 		"kind": "projectile", "width": 31.0, "speed": PULSE_SPEED, "aerial": true,
-		"pulse_color": Color("#9858f4"),
-		"pulse_frames": DARK_PULSE_FRAMES,
+		"pulse_color": Color("#8a6597"),
+		"pulse_frames": preload("res://assets/pokemon/vfx/dark-pulse-type-rings.png"),
 		"windup": 0.36, "recovery": 0.21, "stamina": 16.0,
 	},
 	"iron_defense": {

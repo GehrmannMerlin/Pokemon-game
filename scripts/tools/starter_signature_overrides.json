@@ -1,0 +1,60 @@
+{
+  "spirit_shackle": {
+    "kind": "projectile",
+    "width": 24.0,
+    "effect_text": "以影箭缝住目标的影子；施招者在场时，非幽灵目标不能主动换下。不限制走位。",
+    "contact": false,
+    "speed": 1370.0,
+    "aerial": true,
+    "reach": null,
+    "ailment": null,
+    "primary_ailment": null,
+    "effect_chance": null
+  },
+  "darkest_lariat": {
+    "kind": "dash",
+    "effect_text": "旋转双臂追向锁定的目标。命中与伤害忽略目标的闪避与防御能力等级。",
+    "contact": true,
+    "locked_dash": true,
+    "dash_tracking": true,
+    "dash_style": "darkest_lariat",
+    "dash_speed": 2050.0,
+    "requires_height_contact": true,
+    "strike_delay_frames": 7,
+    "aerial": true
+  },
+  "sparkling_aria": {
+    "kind": "ground",
+    "effect_text": "向自身周围放出随歌声扩散的水泡。命中其他宝可梦并解除其灼伤。",
+    "contact": false,
+    "reach": 340.0,
+    "sound": true,
+    "width": null,
+    "speed": null,
+    "aerial": null,
+    "multi_accuracy": true,
+    "sheer_force": true
+  },
+  "snipe_shot": {
+    "width": 18.0,
+    "speed": 2850.0,
+    "effect_text": "从指尖射出高速水束。锁定发射方向，不会被引向其他目标，容易击中要害。",
+    "contact": false
+  },
+  "drum_beating": {
+    "kind": "ground",
+    "reach": 58.0,
+    "width": 100.0,
+    "effect_text": "鼓声操纵树根沿地面延伸，击中目标时降低其速度1级。",
+    "contact": false
+  },
+  "pyro_ball": {
+    "kind": "projectile",
+    "effect_text": "踢出燃烧的小石子。命中时有10%的概率令目标灼伤。",
+    "contact": false,
+    "speed": 1120.0,
+    "aerial": true,
+    "bullet": true,
+    "reach": null
+  }
+}

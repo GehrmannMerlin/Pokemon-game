@@ -3,6 +3,34 @@ extends RefCounted
 
 const PIXEL_FONT: FontFile = preload("res://assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.ttf")
 
+# 队伍与战斗面板共用原版 5×7 性别像素图标；保留各性别的原始颜色。
+const GENDER = preload("res://scripts/pokemon_gender.gd")
+const MALE_PIXELS := ["00111", "00011", "00101", "01100", "10010", "10010", "01100"]
+const FEMALE_PIXELS := ["01110", "10001", "10001", "01110", "00100", "11111", "00100"]
+const GENDER_PIXEL_SIZE := 4
+const GENDER_ICON_SIZE := Vector2(20, 28)
+
+
+static func gender_icon_data(value: Variant) -> Dictionary:
+	match GENDER.canonical(value):
+		GENDER.MALE:
+			return {"pixels": MALE_PIXELS, "color": Color("#2554df")}
+		GENDER.FEMALE:
+			return {"pixels": FEMALE_PIXELS, "color": Color("#d61027")}
+	return {}
+
+
+static func draw_gender_icon(canvas: CanvasItem, top_left: Vector2, value: Variant) -> void:
+	var icon := gender_icon_data(value)
+	if icon.is_empty():
+		return
+	for y in icon.pixels.size():
+		for x in icon.pixels[y].length():
+			if icon.pixels[y][x] == "1":
+				canvas.draw_rect(Rect2(top_left + Vector2(x, y) * GENDER_PIXEL_SIZE,
+					Vector2.ONE * GENDER_PIXEL_SIZE), icon.color)
+
+
 # ── 色板 ─────────────────────────────────────────────
 const SKY_TOP := Color("#f9f9f7")
 const SKY_BOTTOM := Color("#f9f9f7")

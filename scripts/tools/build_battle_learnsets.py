@@ -707,6 +707,12 @@ def build_missing_moves(moves, names, existing, learnset_data):
             if rec["method"] in ("level", "evolution", "reminder", "egg", "tutor"):
                 free_moves.add(rec["move"])
                 method_tags[rec["move"]].add(rec["method"])
+    # Art-specific authored delivery/secondary mechanics are not recoverable from CSV.
+    # Updates to power, PP, accuracy and source move metadata still flow from upstream.
+    signatures = json.loads(Path(__file__).with_name("starter_signature_overrides.json").read_text(encoding="utf-8"))
+    dedicated = json.loads(Path(__file__).with_name("voice_vacuum_speed_overrides.json").read_text(encoding="utf-8"))
+    dedicated.update(json.loads(Path(__file__).with_name("kinetic_six_overrides.json").read_text(encoding="utf-8")))
+    dedicated.update(json.loads(Path(__file__).with_name("starter_ultimate_overrides.json").read_text(encoding="utf-8")))
     out = {}
     missing = []
     for mid, info in moves.items():
@@ -787,7 +793,26 @@ def build_missing_moves(moves, names, existing, learnset_data):
                                      or "ailment" in entry) and "reflectable" not in cfg:
             entry["reflectable"] = True
         entry["effect_text"] = compose_text({**entry, **cfg})
+        if key in signatures:
+            entry.pop("placeholder_fx", None)
+            entry["source"] = "pokeapi_moves_csv+project_starter_signature"
+            entry["starter_signature"] = True
+            for param, value in signatures[key].items():
+                if value is None:
+                    entry.pop(param, None)
+                else:
+                    entry[param] = value
+        if key in dedicated:
+            entry.pop("placeholder_fx", None)
+            entry["source"] = "pokeapi_moves_csv+project_voice_vacuum_speed"
+            entry.update(dedicated[key])
+            if entry.get("frenzy_enclosure") or entry.get("blast_burn_field"):
+                # V2 uses an actual arena-local ring, never a linear projectile.
+                entry.pop("speed", None)
+                entry.pop("width", None)
         out[key] = entry
+        if key in signatures or key in dedicated:
+            continue  # The generated missing-effects report must not call these placeholders.
         missing.append((key, entry["name"], category, entry["kind"], entry["effect_text"]))
     return out, sorted(free_moves, key=lambda m: m), missing
 

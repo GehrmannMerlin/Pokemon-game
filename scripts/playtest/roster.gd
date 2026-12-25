@@ -1,5 +1,8 @@
 extends RefCounted
 
+const TenMoves=preload("res://scripts/playtest/ten_move_defs.gd")
+const PacMoves=preload("res://scripts/playtest/pac_move_defs.gd")
+const PacBulkDefs=preload("res://scripts/playtest/pac_bulk_defs.gd")
 const TerrainMoves = preload("res://scripts/playtest/terrain_moves.gd")
 const DATA = preload("res://assets/pokemon/data/hoenn_sv.gd")
 const STARTERS = preload("res://assets/pokemon/data/starters_sv.gd")
@@ -96,6 +99,11 @@ static func _ensure_battle_moves() -> void:
 
 
 static func get_move(id: String) -> Dictionary:
+	return PacBulkDefs.adapt(id,PacMoves.adapt(id,_get_base_move(id)))
+
+
+static func _get_base_move(id: String) -> Dictionary:
+	if TenMoves.MOVES.has(id): return TenMoves.MOVES[id]
 	if TerrainMoves.MOVES.has(id): return TerrainMoves.MOVES[id]
 	if DATA.MOVES.has(id): return DATA.MOVES[id]
 	if KANTO.MOVES.has(id): return KANTO.MOVES[id]

@@ -7,7 +7,7 @@ const MAJOR := ["灼伤","中毒","剧毒","麻痹","睡眠","冰冻"]
 const HARD := ["睡眠","冰冻"]
 const DURATIONS := {"畏缩":30,"瞌睡":600,"灭亡之歌":1800,"挑衅":900,"定身法":900,
 	"再来一次":480,"无理取闹":1200,"回复封锁":1200,"地狱突刺":600}
-const PERIODIC := ["灼伤","中毒","剧毒","寄生种子","束缚","诅咒","恶梦","盐腌"]
+const PERIODIC := ["灼伤","中毒","剧毒","寄生种子","束缚","诅咒","恶梦","盐腌","扎根"]
 const BY_NAME := {"哈欠":"瞌睡","迷人":"着迷","催眠术":"睡眠","蘑菇孢子":"睡眠","睡眠粉":"睡眠",
 	"剧毒":"剧毒","鬼火":"灼伤","电磁波":"麻痹","麻痹粉":"麻痹","毒粉":"中毒","奇异之光":"混乱",
 	"超音波":"混乱","火焰旋涡":"束缚","潮旋":"束缚","流沙地狱":"束缚","紧束":"束缚","绑紧":"束缚",
@@ -194,6 +194,8 @@ static func apply(b, f, key: String, source, frames := 0, reflected := false, di
 	if not reflected and f.ability_id == 28 and key in ["灼伤","中毒","剧毒","麻痹"] and source != f and b.fighters.has(source):
 		if apply(b,source,key,f,0,true):
 			b._announce_passive(f)
+	if b.has_method("_field_status_applied") and fx.has(key):
+		b._field_status_applied(f,key,source,context)
 	return true
 
 
@@ -204,6 +206,7 @@ static func clear(b,f,key: String, announce := true) -> void:
 	if not had_effect and not had_pulse and not was_major:
 		return
 	f.pulses.erase(key)
+	if b.has_method("_field_status_cleared"): b._field_status_cleared(f,key)
 	if was_major:
 		f.major = ""
 		f.major_age = 0
@@ -440,6 +443,14 @@ static func fail_cast(b,f,m: Dictionary) -> bool:
 
 
 static func pulse(b,f,other,key: String) -> void:
+	if key == "扎根":
+		var fraction := 1.0 / 16.0
+		if HeldItems.effect(f) == "drain_heal":
+			fraction *= float(HeldItems.params(f).get("multiplier",1.3))
+		var healed: int = b._heal_self_fraction(f,fraction,"扎根")
+		if healed > 0:
+			b._show_feedback(f,"扎根 +%d" % healed,Color("#aeffbb"))
+		return
 	var units := 2
 	match key:
 		"灼伤": units = 1
@@ -462,19 +473,25 @@ static func pulse(b,f,other,key: String) -> void:
 	if key == "束缚" and loss > 0 and b._six_magma_binds.has(f):
 		b._six_event(463, &"tick", f.position, f.position, 28, f)
 	b._show_damage(f,"%s −%d" % [key,loss],tint(key).lightened(0.5))
+	# These are the native periodic receipts; presentation never starts a second clock.
+	var healed := 0
+	var reversed_loss := 0
 	if key == "寄生种子" and other.hp > 0 and not other.effects.has("回复封锁") and not b._absent(b.fighters.find(other)):
-		if f.ability_id == 64:
-			if other.ability_id != 98:
-				other.hp = maxi(0,other.hp-loss)
-				b._show_damage(other,"污泥浆 −%d" % loss,Color("#dc95ff"))
-			return
 		var requested_heal := loss
 		var drain_item := HeldItems.entry(HeldItems.effective_id(other))
 		if String(drain_item.get("effect", "")) == "drain_heal":
 			requested_heal = maxi(1, floori(float(loss) * float(drain_item.get("params", {}).get("multiplier", 1.3))))
-		var heal := mini(requested_heal, other.panel[0] - other.hp)
-		other.hp += heal
-		if heal > 0: b._show_feedback(other,"寄生种子 +%d" % heal,Color("#aeffbb"))
+		if f.ability_id == 64:
+			if other.ability_id != 98:
+				reversed_loss = mini(other.hp,requested_heal)
+				other.hp -= reversed_loss
+				b._show_damage(other,"污泥浆 −%d" % reversed_loss,Color("#dc95ff"))
+		else:
+			healed = mini(requested_heal, other.panel[0] - other.hp)
+			other.hp += healed
+			if healed > 0: b._show_feedback(other,"寄生种子 +%d" % healed,Color("#aeffbb"))
+	if b.has_method("_field_status_pulse") and key in ["寄生种子","束缚"] and loss > 0:
+		b._field_status_pulse(f,other,key,loss,healed,reversed_loss)
 
 
 static func bind_blocks_switch(_battle, fighter) -> bool:

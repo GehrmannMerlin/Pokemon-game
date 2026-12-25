@@ -4,6 +4,7 @@ enum LockDashPose { NONE, WINDUP, DASH, CLOSE, STRIKE }
 enum FlightState { GROUNDED, FLYING, DESCENDING }
 
 const RoughSlam = preload("res://scenes/playtest/rough_slam_art.gd")
+const BodyScale = preload("res://scripts/playtest/battle_body_scale.gd")
 const StarterArt = preload("res://scenes/playtest/starter_art.gd")
 const ArenaArt = preload("res://scenes/playtest/arena_art.gd")
 const AMBUSH_SHADER = preload("res://assets/pokemon/vfx/night-slash-shadow.gdshader")
@@ -249,6 +250,8 @@ var ranged_pose_cast: Dictionary = {}
 var hit_break_atlas: Texture2D
 var rear_jump: Texture2D
 var accent: Color
+## Native texel vs generic reference-body VFX scales; neither is a hitbox.
+var atlas_pixel_scale := ARENA_SPRITE_SCALE
 var sprite_scale := ARENA_SPRITE_SCALE
 var casts_shadow := true
 var native_ability := Abilities.NO_ABILITY
@@ -427,7 +430,9 @@ func _set_form(entry: Dictionary, stats: Array[int], loadout: Array[Dictionary])
 	serperior_art.clear()
 	released_slot = -1
 	ranged_pose_cast = {}
-	sprite_scale = ARENA_SPRITE_SCALE * float(entry.get("visual_scale", 1.0))
+	var calibrated := BodyScale.resolve(entry, ARENA_SPRITE_SCALE)
+	atlas_pixel_scale = calibrated.x
+	sprite_scale = calibrated.y
 	if id == 497:
 		var palette := "shiny" if stem == "0497-shiny" else "normal"
 		for clip: String in ["idle", "walk", "hop", "hurt", "sleep", "charge", "rotate",
@@ -459,6 +464,11 @@ func _set_form(entry: Dictionary, stats: Array[int], loadout: Array[Dictionary])
 	rear_jump = load(path + "-jump-back.png") if entry.get("rear_jump", false) else null
 	flight = load(path + "-fly-4dir.png") if can_fly else null
 	hit_break_atlas = load(path + "-guard-break-sw" + action_suffix + ".png")
+
+
+## Explicit mouth sockets are pixel coordinates in species art; fallback sockets follow body height.
+func visual_socket(key: String, fallback: Vector2) -> Vector2:
+	return Vector2(species[key]) * atlas_pixel_scale if species.has(key) else fallback * sprite_scale
 
 
 func _facing_row() -> int:
@@ -632,6 +642,8 @@ func charging_gold() -> bool:
 
 
 func grounded() -> bool:
+	if effects.has("扎根"):
+		return true
 	if HeldItems.grounds_holder(self):
 		return true
 	if HeldItems.levitates_holder(self):
@@ -683,7 +695,7 @@ func is_flight_dashing() -> bool:
 
 
 func can_start_height_action() -> bool:
-	return not height_action_active() and stamina > (0.0 if species.get("can_fly", false) else HEIGHT_ACTION_STAMINA)
+	return not effects.has("扎根") and not height_action_active() and stamina > (0.0 if species.get("can_fly", false) else HEIGHT_ACTION_STAMINA)
 
 
 func start_height_action(frame_number: int) -> void:
@@ -1448,14 +1460,18 @@ func refresh_pose(frame_number := -1, holding_clash := false, cast_direction := 
 		var plant := lock_dash_pose == LockDashPose.CLOSE
 		pose_offset += attack_direction * (9.0 if plant else -4.0)
 		pose_squash *= 0.88 if plant else 0.95
-	var pose_scale := sprite_scale
+	var pose_scale := atlas_pixel_scale
 	if art == hit_break_atlas:
 		pose_scale *= float(species.get("hit_break_visual_scale", 1.0))
 	elif art == jump or (rear_jump != null and art == rear_jump):
 		pose_scale *= float(species.get("jump_visual_scale", 1.0))
 	_position_visual(pose_scale, pose_squash, pose_offset)
 	visual.flip_h = mirror
-	visual.visible = not phantom_hidden and not ace_return_flying() and not metal_claw_dashing()
+	# A blink is a visual disappearance only. Do not set phantom_hidden: the
+	# authoritative fighter remains targetable and can be hit/interrupted.
+	var speed_hidden: bool = pending_cast.get("vvs_hidden",false) and hp>0
+	if speed_hidden: casts_shadow = false
+	visual.visible = not speed_hidden and not phantom_hidden and not ace_return_flying() and not metal_claw_dashing()
 	visual.material = ambush_shadow if shadow else null
 	visual.modulate = Color(1.50, 1.35, 1.25) if hit_flash > 0 and hit_flash % 4 > 1 else Color.WHITE
 

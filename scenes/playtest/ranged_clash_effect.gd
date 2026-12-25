@@ -1,5 +1,14 @@
 extends RefCounted
 
+const FieldArt = preload("res://scenes/playtest/followup_move_art.gd")
+const FrenzyArt = preload("res://scenes/playtest/frenzy_enclosure_art.gd")
+const UltimateArt = preload("res://scenes/playtest/starter_ultimate_art.gd")
+const TenArt=preload("res://scenes/playtest/ten_move_art.gd")
+const KineticArt = preload("res://scenes/playtest/kinetic_six_move_art.gd")
+const VVSArt = preload("res://scenes/playtest/voice_vacuum_speed_art.gd")
+const SignatureArt = preload("res://scenes/playtest/starter_signature_art.gd")
+
+const SixMoveArt = preload("res://scenes/playtest/six_move_art.gd")
 const LensBeam = preload("res://scenes/playtest/lens_beam_art.gd")
 const Legendary = preload("res://scenes/playtest/legendary_effect.gd")
 const FiveRanged = preload("res://scenes/playtest/five_ranged_effect.gd")
@@ -27,6 +36,7 @@ const AirCutterEffect = preload("res://scenes/playtest/air_cutter_effect.gd")
 const LIFT := 35.0
 const FLAME_FRAME_SIZE := Vector2(1792, 144)
 const REBOUND_FRAMES := 26.0
+const EXTRASENSORY_RETRACT_FRAMES := 10
 
 
 static func draw_hold(canvas: CanvasItem, view: Arena, clash: Dictionary, age: int, duration: int, storms_only := false) -> void:
@@ -39,6 +49,16 @@ static func draw_hold(canvas: CanvasItem, view: Arena, clash: Dictionary, age: i
 		axis = Vector2.RIGHT
 	var first: Dictionary = clash.first
 	var second: Dictionary = clash.second
+	if clash.has("frenzy_ring"):
+		if storms_only:return
+		# This is an actual fixed tree boundary contact; never sway the center
+		# through the wall or resurrect the former linear Frenzy Plant shot.
+		_draw_participant(canvas,view,first,center,-axis,scale,age,0.0,ground,int(clash.start)+age)
+		var source=first.source
+		var muzzle:Vector2=view.screen_point(source.position,source.height+LIFT)
+		FrenzyArt.draw_fx(canvas,338,"clash",muzzle,center,scale,age,clampf(float(age)/duration,0,1),muzzle.direction_to(center))
+		_draw_pressure_face(canvas,center,-axis,scale,float(age),0.65,_energy_color(first))
+		return
 	var first_sustained := _is_sustained(first.move)
 	var second_sustained := _is_sustained(second.move)
 	var sustained := first_sustained or second_sustained
@@ -56,8 +76,8 @@ static func draw_hold(canvas: CanvasItem, view: Arena, clash: Dictionary, age: i
 		if second.move.get("volley_fx") in Volley.VOLUMES:
 			_draw_participant(canvas,view,second,center,axis,scale,age,-pressure*gain)
 		return
-	_draw_participant(canvas, view, first, center, -axis, scale, age, pressure * gain)
-	_draw_participant(canvas, view, second, center, axis, scale, age, -pressure * gain)
+	_draw_participant(canvas, view, first, center, -axis, scale, age, pressure * gain, ground, int(clash.start) + age)
+	_draw_participant(canvas, view, second, center, axis, scale, age, -pressure * gain, ground, int(clash.start) + age)
 	if _is_hot(first.move) and _is_cool(second.move) and sustained:
 		HydroPumpEffect.draw_steam(canvas, center, -axis, scale, age)
 	elif _is_hot(second.move) and _is_cool(first.move) and sustained:
@@ -84,8 +104,12 @@ static func _uses_shared_debris(move: Dictionary) -> bool:
 		and not move.get("power_whip_effect", false))
 
 
+static func is_extrasensory(move: Dictionary) -> bool:
+	return move.get("six_ranged", false) and int(move.get("official_move_id", 0)) == 326
+
+
 static func _is_sustained(move: Dictionary) -> bool:
-	return (move.has("legendary_fx") or move.has("five_style") or move.get("volley_fx") in ["heat_wave","bubble_beam","hurricane","icy_wind","flash_cannon","power_gem"] or move.get("charged_fx") == "charge_beam" or move.has("flame_frames") or move.get("ice_trail", false) or move.get("hydro_pump", false)
+	return (move.get("ultimate_stream",false) or is_extrasensory(move) or move.has("legendary_fx") or move.has("five_style") or move.get("volley_fx") in ["heat_wave","bubble_beam","hurricane","icy_wind","flash_cannon","power_gem"] or move.get("charged_fx") == "charge_beam" or move.has("flame_frames") or move.get("ice_trail", false) or move.get("hydro_pump", false)
 		or move.has("pulse_frames") or move.has("wave_speed") or move.get("psyshock_effect", false))
 
 
@@ -104,9 +128,40 @@ static func _energy_color(shot: Dictionary) -> Color:
 
 
 static func _draw_participant(canvas: CanvasItem, view: Arena, shot: Dictionary, center: Vector2,
-		outward: Vector2, scale: float, age: int, advantage: float) -> void:
+		outward: Vector2, scale: float, age: int, advantage: float, ground := Vector2.ZERO, visual_frame := 0) -> void:
 	var move: Dictionary = shot.move
 	var time := float(age)
+	if move.get("starter_ultimate",false):
+		var source=shot.source
+		var id:=int(move.official_move_id)
+		if not is_instance_valid(source) or not source.visible or source.hp<=0:return
+		var from:Vector2=view.screen_point(source.position,source.height+(31.0 if id==308 else 1.0))
+		UltimateArt.draw_fx(canvas,id,"clash",from,center,scale,visual_frame-int(shot.release_frame),0.65,from.direction_to(center))
+		return
+	if move.get("ten_move",false) and int(move.official_move_id)==420:
+		TenArt.draw_fx(canvas,420,"clash",center+outward*85.0*scale,center,scale,age,0.65,-outward)
+		return
+	if move.get("kinetic_six",false):
+		KineticArt.draw_fx(canvas,315,"clash",center+outward*85.0*scale,center,scale,age,0.65,-outward)
+		return
+	if move.get("voice_vacuum_speed",false):
+		VVSArt.draw_fx(canvas,410,"clash",center+outward*75.0*scale,center,scale,age,0.65,-outward)
+		return
+	if move.get("followup_field",false):
+		FieldArt.draw_fx(canvas,int(move.official_move_id),"clash",center + outward*95.0*scale,center,scale,age,0.65,-outward)
+		return
+	if move.get("starter_signature",false):
+		SignatureArt.draw_fx(canvas, int(move.official_move_id), "clash", center + outward * 85.0 * scale,
+			center, scale, age, 0.6, -outward)
+		return
+	if is_extrasensory(move):
+		# Held shots no longer live in the flight array. Keep their original
+		# beam attached to the caster and the same animated center used by the rival.
+		var source = shot.source
+		if is_instance_valid(source) and source.visible and source.hp > 0:
+			SixMoveArt.draw_fx(canvas as Node2D, 326, &"flight", SixMoveArt.muzzle(view, source, ground), center,
+				float(visual_frame - int(shot.release_frame)) / 60.0, 0.0, scale)
+		return
 	if move.has("legendary_fx"):
 		Legendary.flight(canvas, view, shot, int(shot.release_frame) + shot.path.points.size() + age,
 			null, [], {}, center)
@@ -173,10 +228,10 @@ static func _draw_participant(canvas: CanvasItem, view: Arena, shot: Dictionary,
 		return
 	var is_fire := move.has("flame_frames")
 	var is_pulse := move.has("pulse_frames")
-	var muzzle: Vector2 = source.species.get("flame_muzzle", Vector2(12, -20)) if is_fire else (
-		Vector2(19, -27) if is_pulse else source.species.get("ice_muzzle", Vector2(16, -27)))
-	var position: Vector2 = source.position + source.facing * muzzle.x * source.sprite_scale
-	var start := view.screen_point(position, source.height - muzzle.y * source.sprite_scale)
+	var muzzle: Vector2 = source.visual_socket("flame_muzzle", Vector2(12, -20)) if is_fire else (
+		Vector2(19, -27) * source.sprite_scale if is_pulse else source.visual_socket("ice_muzzle", Vector2(16, -27)))
+	var position: Vector2 = source.position + source.facing * muzzle.x
+	var start := view.screen_point(position, source.height - muzzle.y)
 	if is_fire:
 		_draw_fire(canvas, move.flame_frames, start, finish, scale * (1.0 + 0.13 * advantage), age)
 	elif is_pulse:
@@ -368,6 +423,13 @@ static func draw_finish(canvas: CanvasItem, view: Arena, burst: Dictionary) -> v
 		axis = Vector2.RIGHT
 	var scale := view.screen_scale(ground)
 	var tie: bool = burst.kind == "ranged_clash_tie"
+	var fade_age := int(burst.max) - int(burst.left)
+	if fade_age < EXTRASENSORY_RETRACT_FRAMES:
+		for ending: Dictionary in burst.get("extrasensory_endings", []):
+			var source = ending.source
+			if is_instance_valid(source) and source.visible and source.hp > 0:
+				SixMoveArt.draw_fx(canvas as Node2D, 326, &"clash_end", SixMoveArt.muzzle(view, source, ground), center,
+					float(int(ending.age) + fade_age) / 60.0, float(fade_age) / EXTRASENSORY_RETRACT_FRAMES, scale)
 	var progress := 1.0 - float(burst.left) / float(burst.max)
 	var swell := 1.0 - (1.0 - progress) ** 2.5
 	var alpha := 1.0 - smoothstep(0.13, 1.0, progress)

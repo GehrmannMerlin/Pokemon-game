@@ -1,0 +1,50 @@
+{
+  "frenzy_plant": {
+    "starter_ultimate": true,
+    "kind": "ground",
+    "contact": false,
+    "recharge_frames": 600,
+    "stamina": 25.0,
+    "recovery": 0.75,
+    "source": "pokeapi_moves_csv+project_starter_ultimate",
+    "ultimate_ground": true,
+    "grounded_only": true,
+    "aerial": false,
+    "windup": 0.52,
+    "effect_text": "双方脚下显现大型法阵，目标周围树环封住移动，枝鞭末击一次伤害。近战撞树反弹；远程对波胜出则破阵并继续攻击原施招者。真实释放后回气10秒。",
+    "frenzy_enclosure": true,
+    "reach": 150.0
+  },
+  "blast_burn": {
+    "starter_ultimate": true,
+    "kind": "ground",
+    "contact": false,
+    "recharge_frames": 600,
+    "stamina": 25.0,
+    "recovery": 0.75,
+    "source": "pokeapi_moves_csv+project_starter_ultimate",
+    "ultimate_ground": true,
+    "grounded_only": true,
+    "aerial": false,
+    "windup": 1.16,
+    "effect_text": "全场地面聚热开裂，烈焰从地面喷涌，对所有在场合格敌方一次伤害；无直线弹体，不能参加弹体对波。真实释放后回气10秒。",
+    "arena_wide": true,
+    "blast_burn_field": true,
+    "reach": 1.0
+  },
+  "hydro_cannon": {
+    "starter_ultimate": true,
+    "kind": "projectile",
+    "contact": false,
+    "recharge_frames": 600,
+    "stamina": 25.0,
+    "recovery": 0.75,
+    "source": "pokeapi_moves_csv+project_starter_ultimate",
+    "aerial": true,
+    "ultimate_stream": true,
+    "windup": 0.46,
+    "speed": 2350.0,
+    "width": 56.0,
+    "effect_text": "持续高压水柱推进至锁定目标，撞击只结算一次，释放后回气10秒。"
+  }
+}

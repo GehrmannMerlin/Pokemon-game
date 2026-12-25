@@ -15,9 +15,9 @@ const WHITE := Color("#edfeff")
 
 
 static func muzzle(fighter: Fighter, direction: Vector2) -> Vector3:
-	var socket: Vector2 = fighter.species.get("hydro_muzzle", Vector2(21.0, -49.0))
-	var position := fighter.position + direction * socket.x * fighter.sprite_scale
-	return Vector3(position.x, position.y, fighter.height - socket.y * fighter.sprite_scale)
+	var socket: Vector2 = fighter.visual_socket("hydro_muzzle", Vector2(21.0, -49.0))
+	var position := fighter.position + direction * socket.x
+	return Vector3(position.x, position.y, fighter.height - socket.y)
 
 
 static func draw_charge(canvas: CanvasItem, view: Arena, fighter: Fighter, frame: int) -> void:

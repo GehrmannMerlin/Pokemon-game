@@ -60,7 +60,10 @@ const SKILL_RADIUS := 20.0
 const SKILL_SPACING := 86.0
 const SKILL_CENTER_INSET := 55.0
 const TYPE_ICON_SIZE := Vector2(24, 24)
-const STATUS_SIZE := Vector2(272, 80)
+const STATUS_SIZE := Vector2(324, 80)
+const GENDER_SLOT_WIDTH := 26.0
+const NAME_GAP := 6.0
+const CENTER_PAD := 6.0
 const STATUS_TOP := 12.0
 const STATUS_MARGIN := 20.0
 const PORTRAIT_RADIUS := 25.0
@@ -209,7 +212,7 @@ func refresh() -> void:
 	if showing_struggle != _showing_struggle:
 		_showing_struggle = showing_struggle
 		_layout_controls()
-	var input_blocked: bool = finished or battle.is_showing_entrance() or battle.is_mega_evolving() or (
+	var input_blocked: bool = finished or battle._ten_secondary.has_choice(battle) or battle.is_showing_entrance() or battle.is_mega_evolving() or (
 		battle.player != null and (battle.player.recharge_left > 0 or battle.player.pending_cast.get("solar_phase") == "charge"))
 	var solar_lock: bool = battle.player != null and battle.player.solar_charge.active()
 	_refresh_party_slots(_player_slots, battle.player_party, battle.player_party_slot, not battle.can_switch_party())
@@ -369,10 +372,20 @@ func _commentary(center_x: float) -> void:
 		var feed: Array = battle.status_lines[side]
 		if feed.is_empty(): continue
 		var text: String = feed.front().text
-		var y := STATUS_TOP + (9 if side == 0 else 71)
-		var w := minf(296,font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_SMALL).x + 20)
-		draw_style_box(_style(PANEL_FILL,battle.fighters[side].accent,1,8),Rect2(center_x-w/2,y-11,w,22))
-		_center(Vector2(center_x,y+4),text,SIZE_SMALL if w < 296 else 10,Color.WHITE)
+		var room := _center_width(center_x * 2.0)
+		var w := minf(room, font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE_SMALL).x + 16.0)
+		var inner := w - 12.0
+		var flags := TextServer.BREAK_MANDATORY | TextServer.BREAK_GRAPHEME_BOUND
+		var font_size := SIZE_SMALL
+		if font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_CENTER,inner,font_size,-1,flags).y > 2.0 * font.get_height(font_size):
+			font_size = 10
+		var h := minf(font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_CENTER,inner,font_size,-1,flags).y, 2.0 * font.get_height(font_size))
+		var y := STATUS_TOP + (9.0 if side == 0 else 71.0)
+		var box := Rect2(center_x - w * 0.5, y - h * 0.5 - 3.0, w, h + 6.0)
+		draw_style_box(_style(PANEL_FILL,battle.fighters[side].accent,1,8),box)
+		draw_multiline_string(font, Vector2(box.position.x + 6.0, y - h * 0.5 + font.get_ascent(font_size)), text,
+			HORIZONTAL_ALIGNMENT_CENTER, inner, font_size, 2, Color.WHITE, flags)
+
 
 
 const BurnArt = preload("res://scenes/playtest/blaze_kick_effect.gd")
@@ -419,8 +432,9 @@ func _condition_art(f) -> void:
 	if f.hp <= 0 or f.effects.is_empty() or battle._absent(battle.fighters.find(f)): return
 	var p: Vector2 = battle.world_view.screen_point(f.position, f.height + 50.0 * f.sprite_scale)
 	var phase: float = battle.frame_number / 15.0
-	# Magma Storm already draws the actual moving fire around its victim.
-	if f.effects.has("束缚") and not battle._six_magma_binds.has(f):
+	# The world effect itself signals an active trap; only legacy traps need a HUD arc.
+	if f.effects.has("束缚") and not battle._six_magma_binds.has(f) \
+			and not battle._field_moves.has_attached_art(f, "束缚") and not battle._pac.sand_bound.has(f):
 		var origin: Vector2 = battle.world_view.screen_point(f.bind_position,0)
 		draw_arc(origin,28,phase,phase+5.6,24,Color("#f5a950"),2)
 	match f.major:
@@ -439,7 +453,7 @@ func _condition_art(f) -> void:
 	if f.effects.has("着迷"): _center(p+Vector2(-18,-6),"♥",SIZE_MID,Color("#ff86a8"),1)
 	if f.effects.has("瞌睡"): _center(p+Vector2(12,0),"z",SIZE_SMALL,Color("#ceeaff"),2)
 	if f.effects.has("畏缩"): _center(p,"!",SIZE_MID,Color.WHITE,2)
-	if f.effects.has("寄生种子"):
+	if f.effects.has("寄生种子") and not battle._field_moves.has_attached_art(f, "寄生种子"):
 		draw_arc(p+Vector2(0,23),14,phase,phase+4,18,Color("#82ee85"),2)
 
 
@@ -514,8 +528,8 @@ func _draw() -> void:
 		return
 	var frame_size := get_viewport_rect().size
 	var center := (frame_size * 0.5).floor()
-	var player_bounds := Rect2(Vector2(STATUS_MARGIN, STATUS_TOP), STATUS_SIZE)
-	var enemy_bounds := Rect2(Vector2(frame_size.x - STATUS_SIZE.x - STATUS_MARGIN, STATUS_TOP), STATUS_SIZE)
+	var player_bounds := _status_bounds(frame_size.x, false)
+	var enemy_bounds := _status_bounds(frame_size.x, true)
 	_status(battle.player, player_bounds, false, _view("player", battle.player))
 	_status(battle.enemy, enemy_bounds, true, _view("enemy", battle.enemy))
 	_draw_weather(center.x)
@@ -600,11 +614,9 @@ func _draw_weather(center_x: float) -> void:
 	var timers := _environment_timers()
 	if timers.is_empty():
 		return
-	var center := Vector2(center_x, STATUS_TOP + STATUS_SIZE.y * 0.5)
-	var left_x := -70.0 if timers.size() == 2 else 0.0
 	for index in timers.size():
 		var timer: Dictionary = timers[index]
-		_draw_environment_timer(center + Vector2(left_x + float(index) * 140.0, 0.0),
+		_draw_environment_timer(_timer_bounds(center_x * 2.0, timers.size(), index),
 			String(timer.get("label", "")), timer.get("tint", Color.WHITE),
 			int(timer.get("frames_left", 0)))
 
@@ -627,8 +639,8 @@ func _environment_timers() -> Array[Dictionary]:
 	return timers
 
 
-func _draw_environment_timer(center: Vector2, label: String, tint: Color, frames_left: int) -> void:
-	var box := Rect2(center - Vector2(67.0, 16.0), Vector2(134.0, 32.0))
+func _draw_environment_timer(box: Rect2, label: String, tint: Color, frames_left: int) -> void:
+	var center := box.get_center()
 	draw_style_box(_style(UI.CARD, UI.LINE, 1, 8), box)
 	var seconds := ceili(frames_left / 60.0)
 	_center(center + Vector2(0.0, 4.0), "%s  %d秒" % [label, seconds], SIZE_SMALL, tint, 0)
@@ -691,6 +703,9 @@ func _draw_skill(slot: int, struggle := false) -> void:
 		draw_arc(center + Vector2(0, -2), 5, PI, TAU, 16, Color.WHITE, 2, true)
 		draw_rect(Rect2(center + Vector2(-7, -2), Vector2(14, 10)), Color.WHITE)
 		draw_circle(center + Vector2(0, 3), 2, INK)
+	elif move.get("counter_receipt",false) and not dim:
+		var stored_counter:int=int(battle._kinetic.receipts.get(player,{}).get("amount",0))*2
+		_center(center+Vector2(0,4),str(stored_counter),SIZE_SMALL,Color.WHITE,2)
 	elif stored and not dim:
 		draw_arc(center, SKILL_RADIUS + 2, 0, TAU, 36, GOLD, 2, true)
 		_center(center + Vector2(0, 4), "释放", SIZE_SMALL, Color.WHITE, 2)
@@ -699,60 +714,112 @@ func _draw_skill(slot: int, struggle := false) -> void:
 			false, modulate_icon)
 
 
+# Author left-hand slots once. Reflect their positions, not text or textures.
+static func _status_bounds(view_width: float, mirrored: bool) -> Rect2:
+	var room := minf(208.0, floorf(view_width * 0.25))
+	var width := minf(STATUS_SIZE.x, floorf((view_width - 2.0 * STATUS_MARGIN - room) * 0.5))
+	return Rect2(view_width - STATUS_MARGIN - width if mirrored else STATUS_MARGIN, STATUS_TOP, width, STATUS_SIZE.y)
+
+
+static func _center_width(view_width: float) -> float:
+	return view_width - 2.0 * (_status_bounds(view_width, false).end.x + CENTER_PAD)
+
+
+static func _timer_bounds(view_width: float, count: int, index: int) -> Rect2:
+	var room := _center_width(view_width)
+	var mid := Vector2(view_width * 0.5, STATUS_TOP + STATUS_SIZE.y * 0.5)
+	if count == 2 and room < 180:
+		return Rect2(mid + Vector2(-room * 0.5, -18.0 + index * 19.0), Vector2(room, 17.0))
+	var width := minf(134.0, (room - (count - 1) * 6.0) / count)
+	var total := count * width + (count - 1) * 6.0
+	return Rect2(mid.x - total * 0.5 + index * (width + 6.0), mid.y - 16.0, width, 32.0)
+
+
+static func _slot(panel: Rect2, local: Rect2, mirrored: bool) -> Rect2:
+	if mirrored:
+		local.position.x = panel.size.x - local.end.x
+	return Rect2(panel.position + local.position, local.size)
+
+
+static func _status_slots(panel: Rect2, mirrored: bool) -> Dictionary:
+	var radius := PORTRAIT_RADIUS + 3.0
+	var content := panel.size.x - CONTENT_INSET - CONTENT_OUTER
+	return {
+		"portrait": _slot(panel, Rect2(PORTRAIT_CENTER-radius,panel.size.y*0.5-radius,2.0*radius,2.0*radius),mirrored),
+		"name": _slot(panel,Rect2(CONTENT_INSET,1,content-GENDER_SLOT_WIDTH-NAME_GAP,30),mirrored),
+		"gender": _slot(panel,Rect2(panel.size.x-CONTENT_OUTER-GENDER_SLOT_WIDTH,1,GENDER_SLOT_WIDTH,30),mirrored),
+		"detail": _slot(panel,Rect2(CONTENT_INSET,BADGE_TOP,content,BADGE_HEIGHT),mirrored),
+		"hp_label": _slot(panel,Rect2(CONTENT_INSET,HP_BAR_TOP,LABEL_WIDTH,HP_BAR_HEIGHT),mirrored),
+		"stamina_label": _slot(panel,Rect2(CONTENT_INSET,STAMINA_BAR_TOP,LABEL_WIDTH,STAMINA_BAR_HEIGHT),mirrored),
+		"hp": _slot(panel,Rect2(CONTENT_INSET+LABEL_WIDTH,HP_BAR_TOP,content-LABEL_WIDTH,HP_BAR_HEIGHT),mirrored),
+		"stamina": _slot(panel,Rect2(CONTENT_INSET+LABEL_WIDTH,STAMINA_BAR_TOP,content-LABEL_WIDTH,STAMINA_BAR_HEIGHT),mirrored)
+	}
+
+
+func _fit_status_name(text: String, width: float) -> Dictionary:
+	if font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_MID).x <= width:
+		return {"text":text, "size":SIZE_MID}
+	if font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_SMALL).x <= width:
+		return {"text":text, "size":SIZE_SMALL}
+	# Only unbounded custom strings need shortening; keep whole graphemes intact.
+	var shaped := TextLine.new()
+	shaped.add_string(text,font,SIZE_SMALL)
+	shaped.width = maxf(0.0,width)
+	shaped.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var ts := TextServerManager.get_primary_interface()
+	shaped.get_size()
+	var trim := ts.shaped_text_get_trim_pos(shaped.get_rid())
+	var shortened := text.left(maxi(0,trim)) + "…"
+	while shortened.length() > 1 and font.get_string_size(shortened,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_SMALL).x > width:
+		shortened = shortened.left(shortened.length()-2) + "…"
+	return {"text":shortened,"size":SIZE_SMALL}
+
+
+static func _type_slot(detail: Rect2, level_width: float, index: int, count: int, mirrored: bool) -> Rect2:
+	var full := TypeArt.badge_size(BADGE_HEIGHT)
+	var w := minf(full.x, maxf(0,detail.size.x - level_width - count*BADGE_GAP) / maxi(1,count))
+	var h := full.y * w / full.x
+	return _slot(detail,Rect2(level_width+BADGE_GAP+index*(w+BADGE_GAP),(detail.size.y-h)*0.5,w,h),mirrored)
+
+
+static func _at_outer(rect: Rect2, mirrored: bool, baseline: float) -> Vector2:
+	return Vector2(rect.end.x if mirrored else rect.position.x, baseline)
+
+
+static func _gender_icon_bounds(slot: Rect2) -> Rect2:
+	return Rect2(slot.get_center() - UI.GENDER_ICON_SIZE * 0.5, UI.GENDER_ICON_SIZE)
+
+
 func _status(fighter: Node2D, bounds: Rect2, mirrored: bool, view: Dictionary) -> void:
-	var origin := bounds.position
-	var width := bounds.size.x
-	var height := bounds.size.y
+	var slots := _status_slots(bounds,mirrored)
+	var y := bounds.position.y
 	draw_style_box(_status_style(), bounds)
-	var portrait_center := origin + Vector2(width - PORTRAIT_CENTER if mirrored else PORTRAIT_CENTER, height * 0.5)
+	var portrait_center: Vector2 = slots.portrait.get_center()
 	draw_circle(portrait_center, PORTRAIT_RADIUS + 3.0, fighter.accent)
 	draw_circle(portrait_center, PORTRAIT_RADIUS + 1.0, Color("#ffffff"))
 	_draw_portrait(_portrait_for(fighter.species), portrait_center, PORTRAIT_RADIUS)
 
-	var left := origin.x + (CONTENT_OUTER if mirrored else CONTENT_INSET)
-	var right := origin.x + (width - CONTENT_INSET if mirrored else width - CONTENT_OUTER)
-	var name_point := Vector2(right if mirrored else left, origin.y + NAME_BASELINE)
-	var glyph := Gender.glyph(fighter.battle_gender)
-	var display_name := String(fighter.species.name)
-	if not glyph.is_empty():
-		display_name += "  " + glyph
-	_status_text(name_point, display_name, SIZE_MID, INK, mirrored)
+	var name_field: Rect2 = slots.name
+	var name := _fit_status_name(String(fighter.species.name),name_field.size.x)
+	var baseline := y + NAME_BASELINE - (SIZE_MID-int(name.size))*0.5
+	_status_text(_at_outer(name_field,mirrored,baseline),name.text,name.size,INK,mirrored)
+	UI.draw_gender_icon(self, _gender_icon_bounds(slots.gender).position, fighter.battle_gender)
 
-	# 等级写在名称正下方，属性徽标接在等级外侧。
 	var level_text := "Lv.%d" % fighter.battle_level
-	var level_width := font.get_string_size(level_text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, SIZE_SMALL).x
-	var level_point := Vector2(right if mirrored else left, origin.y + LEVEL_BASELINE)
-	_status_text(level_point, level_text, SIZE_SMALL, MUTED, mirrored)
+	var level_width := font.get_string_size(level_text,HORIZONTAL_ALIGNMENT_LEFT,-1,SIZE_SMALL).x
+	_status_text(_at_outer(slots.detail,mirrored,y+LEVEL_BASELINE),level_text,SIZE_SMALL,MUTED,mirrored)
 	var types: Array = fighter.battle_types
-	var badge_width := TypeArt.badge_size(BADGE_HEIGHT).x
-	var cursor := right - level_width - (badge_width + BADGE_GAP) * types.size() \
-			if mirrored else left + level_width + BADGE_GAP
-	for element: String in types:
-		draw_texture_rect(TypeArt.badge(element), Rect2(Vector2(cursor, origin.y + BADGE_TOP),
-			Vector2(badge_width, BADGE_HEIGHT)), false)
-		cursor += badge_width + BADGE_GAP
+	for i in types.size():
+		draw_texture_rect(TypeArt.badge(types[i]),_type_slot(slots.detail,level_width,i,types.size(),mirrored),false)
 
-	# 数值不再上屏，条形直接顶到内容区外沿。
-	var bar_left := left + (0.0 if mirrored else LABEL_WIDTH)
-	var bar_right := right - (LABEL_WIDTH if mirrored else 0.0)
 	var hp_ratio := clampf(float(fighter.hp) / float(fighter.panel[0]), 0.0, 1.0)
-	var hp_color := HP_FULL
-	if hp_ratio <= 0.2:
-		hp_color = HP_LOW
-	elif hp_ratio <= 0.5:
-		hp_color = HP_MID
-	var hp_rect := Rect2(Vector2(bar_left, origin.y + HP_BAR_TOP), Vector2(bar_right - bar_left, HP_BAR_HEIGHT))
-	_gauge(hp_rect, hp_ratio, clampf(float(view.ghost) / float(fighter.panel[0]), 0.0, 1.0), hp_color, HP_TRACK)
-	_status_text(Vector2(right if mirrored else left, origin.y + HP_LABEL_BASELINE), "HP", SIZE_SMALL, Look.MUTED if hp_ratio > 0.2 else FIELD_LOW, mirrored)
-
+	var hp_color := HP_LOW if hp_ratio <= 0.2 else (HP_MID if hp_ratio <= 0.5 else HP_FULL)
+	_gauge(slots.hp,hp_ratio,clampf(float(view.ghost)/float(fighter.panel[0]),0.0,1.0),hp_color,HP_TRACK,mirrored)
+	_status_text(_at_outer(slots.hp_label,mirrored,y+HP_LABEL_BASELINE),"HP",SIZE_SMALL,FIELD_LOW if hp_ratio <= 0.2 else Look.MUTED,mirrored)
 	var broken: bool = fighter.break_left > 0
-	var stamina_color := HP_LOW if broken else STAMINA
 	var stamina_ratio := clampf(fighter.stamina / fighter.max_stamina, 0.0, 1.0)
-	var stamina_rect := Rect2(Vector2(bar_left, origin.y + STAMINA_BAR_TOP),
-		Vector2(bar_right - bar_left, STAMINA_BAR_HEIGHT))
-	_gauge(stamina_rect, stamina_ratio, stamina_ratio, stamina_color, STAMINA_TRACK)
-	_status_text(Vector2(right if mirrored else left, origin.y + STAMINA_LABEL_BASELINE),
-		"体力", SIZE_SMALL, FIELD_LOW if broken else Look.MUTED, mirrored)
+	_gauge(slots.stamina,stamina_ratio,stamina_ratio,HP_LOW if broken else STAMINA,STAMINA_TRACK,mirrored)
+	_status_text(_at_outer(slots.stamina_label,mirrored,y+STAMINA_LABEL_BASELINE),"体力",SIZE_SMALL,FIELD_LOW if broken else Look.MUTED,mirrored)
 
 
 func _status_style() -> StyleBoxFlat:
@@ -869,12 +936,17 @@ func _draw_portrait(texture: Texture2D, center: Vector2, radius: float) -> void:
 	draw_polygon(points, colors, uvs, texture)
 
 
-func _gauge(rect: Rect2, ratio: float, ghost: float, fill: Color, track: Color) -> void:
+static func _fill_rect(rect: Rect2, ratio: float, mirrored: bool) -> Rect2:
+	var width := 0.0 if ratio <= 0.0 else clampf(rect.size.x*ratio,minf(4.0,rect.size.x),rect.size.x)
+	return _slot(rect,Rect2(0,0,width,rect.size.y),mirrored)
+
+
+func _gauge(rect: Rect2, ratio: float, ghost: float, fill: Color, track: Color, mirrored: bool) -> void:
 	draw_style_box(_style(track, track, 0, 5), rect)
 	if ghost > ratio:
-		_bar(Rect2(rect.position, Vector2(maxf(rect.size.x * ghost, 4.0), rect.size.y)), HP_GHOST)
+		_bar(_fill_rect(rect, ghost, mirrored), HP_GHOST)
 	if ratio > 0.0:
-		_bar(Rect2(rect.position, Vector2(maxf(rect.size.x * ratio, 4.0), rect.size.y)), fill)
+		_bar(_fill_rect(rect, ratio, mirrored), fill)
 
 
 func _bar(rect: Rect2, color: Color) -> void:

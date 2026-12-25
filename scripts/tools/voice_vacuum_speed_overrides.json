@@ -1,0 +1,13 @@
+{
+  "extreme_speed": {
+    "voice_vacuum_speed": true,
+    "kind": "melee",
+    "windup": 0.08,
+    "recovery": 0.18,
+    "aerial": true,
+    "contact": true,
+    "reach": 53.0,
+    "effect_text": "瞬间消失并出现在锁定目标身前，分五次结算攻击，总威力不变；仅末击击退。",
+    "speed_blink": true
+  }
+}

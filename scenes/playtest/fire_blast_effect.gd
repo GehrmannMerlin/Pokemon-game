@@ -12,9 +12,9 @@ const IMPACT_CEL_END_TICKS := [1, 2, 4, 11, 13, 16, 21, IMPACT_FRAMES]
 
 
 static func muzzle_offset(fighter: Fighter) -> Vector3:
-	var muzzle: Vector2 = fighter.species.get("flame_muzzle", Vector2(12.0, -20.0))
-	var horizontal: Vector2 = fighter.facing * muzzle.x * fighter.sprite_scale
-	return Vector3(horizontal.x, horizontal.y, -muzzle.y * fighter.sprite_scale)
+	var muzzle: Vector2 = fighter.visual_socket("flame_muzzle", Vector2(12.0, -20.0))
+	var horizontal: Vector2 = fighter.facing * muzzle.x
+	return Vector3(horizontal.x, horizontal.y, -muzzle.y)
 
 
 static func draw_charge(canvas: CanvasItem, view: Arena, fighter: Fighter, elapsed: int) -> void:

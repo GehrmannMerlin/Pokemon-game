@@ -87,7 +87,7 @@ const SPECIES: Array[Dictionary] = [
 
 const MOVES := {
 	"hidden_power": {"name":"觉醒力量","type":"normal","category":"special","power":50,"accuracy":100,"pp":15,"official_move_id":237,"official_type":"normal","kind":"projectile","speed":2500.0,"width":28.0,"aerial":true,"windup":0.24,"recovery":0.18,"stamina":12.0,"playtest_note":"《传说 阿尔宙斯》原始威力为 50，且会动态选择对目标效果绝佳的属性；实时试玩暂按一般属性处理。"},
-	"counter": {"name":"双倍奉还","type":"fighting","category":"physical","power":70,"accuracy":100,"pp":20,"official_move_id":68,"official_power":0,"kind":"melee","reach":58.0,"width":38.0,"windup":0.3,"recovery":0.28,"stamina":16.0,"playtest_note":"实时固定威力替代原作按本回合所受物理伤害双倍反击。"},
+	"counter": {"name":"双倍奉还","type":"fighting","category":"physical","power":0,"accuracy":100,"pp":20,"official_move_id":68,"kind":"dash","reach":58.0,"width":38.0,"windup":0.14,"recovery":0.28,"stamina":16.0,"kinetic_six":true,"locked_dash":true,"dash_tracking":true,"dash_speed":2050.0,"requires_height_contact":true,"no_dash_armor":true,"contact":true,"aerial":true,"priority":-5,"fixed_damage":true,"counter_receipt":true,"dash_style":"counter","cooldown_power":70.0,"effect_text":"记录敌方最后一次实际单次直伤，对同一敌方反击两倍该伤害。没有记录或目标离场时不可使用。"},
 	"mirror_coat": {"name":"镜面反射","type":"psychic","category":"special","power":70,"accuracy":100,"pp":20,"official_move_id":243,"official_power":0,"kind":"projectile","speed":2500.0,"width":32.0,"aerial":true,"windup":0.32,"recovery":0.3,"stamina":16.0,"playtest_note":"实时固定威力弹体替代原作按本回合所受特殊伤害双倍反击。"},
 	"charm": {"name":"撒娇","type":"fairy","category":"status","power":0,"accuracy":100,"pp":20,"official_move_id":204,"kind":"status","status_effect":"stage","target_stages":{"attack":-2},"windup":0.24,"recovery":0.15,"stamina":8.0},
 }
